@@ -1,0 +1,69 @@
+import { Box, Typography } from "@mui/material";
+import { blackOlive } from "../utils/colorPalette";
+import { SearchBar } from "../components/SearchBar";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+
+/**
+ * A React functional component for the Landing page of the mushroom website
+ *
+ * Contains a logo, introductory information, and a searchbar.
+ *
+ * @returns A styled and responsive React functional component for the Landing page of the mushroom
+ * website
+ */
+export const LandinPage = () => {
+  const { isScreenMinimumMedium, isScreenMinimumLarge } =
+    useScreenBreakPoints();
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <img width={"70px"} src="/logo.svg" alt="Logo" />
+      <Box
+        sx={{
+          p: "25px",
+          borderRadius: "15px",
+          mx: "auto",
+          width: isScreenMinimumLarge
+            ? "50%"
+            : isScreenMinimumMedium
+            ? "70%"
+            : "90%",
+          color: blackOlive,
+        }}
+      >
+        <Typography
+          variant={isScreenMinimumMedium ? "h4" : "h5"}
+          fontFamily={"Times New Roman, serif"}
+          sx={{ paddingBottom: "25px" }}
+        >
+          Velkommen til SoppErTopp
+        </Typography>
+        <Typography
+          variant={isScreenMinimumMedium ? "body1" : "body2"}
+          sx={{ mb: "40px" }}
+        >
+          Utforsk den rike soppbiologien i Norge, oppdag detaljert informasjon
+          om ulike sopparter og bidra ved å rapportere dine egne funn!
+        </Typography>
+        <SearchBar />
+        <Typography
+          variant="body2"
+          sx={{
+            pt: "20px",
+            pb: "10px",
+          }}
+        >
+          Søk etter en spesifikk sopp, eller klikk "Se alle" for å se hele
+          katalogen
+        </Typography>
+      </Box>
+    </Box>
+  );
+};
