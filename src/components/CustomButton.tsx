@@ -1,4 +1,4 @@
-import { Button, styled } from "@mui/material";
+import { Button, Typography, styled } from "@mui/material";
 import { blackOlive, flame } from "../utils/colorPalette";
 
 interface Props {
@@ -43,7 +43,7 @@ export const CustomButton = ({ label, onClick }: Props) => {
         ml: "10px",
       }}
     >
-      {label}
+      <Typography variant="body2">{label}</Typography>
     </StyledButton>
   );
 };
