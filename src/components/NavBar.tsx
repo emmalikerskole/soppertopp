@@ -1,7 +1,9 @@
 import { AppBar, Toolbar, Typography, Box, useTheme, useMediaQuery } from "@mui/material"
 import { SearchBar } from "./SearchBar";
 import { Link } from "react-router-dom"; 
-
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { flame } from "../utils/colorPalette";
+import { blackOlive } from "../utils/colorPalette";
 
 /**
  * A navigation bar
@@ -9,17 +11,16 @@ import { Link } from "react-router-dom";
  * @returns a navigation bar including a logo and a searchbox
  */
 const NavBar = () => {
-  const theme = useTheme();
-  const isSmScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const { isScreenMinimumSmall } =useScreenBreakPoints();
   
   return(
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="fixed" sx={{ backgroundColor: '#4444' }}>
+      <AppBar position="fixed" sx={{ backgroundColor: '#FFFF' }}>
         <Toolbar sx={{ paddingRight: "16px", paddingY: "10px" }}>
           <Link to="/">
             <img src="/logo.svg" alt="Logo" style={{ width: '70px', marginRight: '10px' }} />
           </Link>
-          {!isSmScreen && (
+          {isScreenMinimumSmall && (
             <Typography
               variant="h5"
               component={Link}
@@ -30,7 +31,10 @@ const NavBar = () => {
                 alignItems: 'center',
                 flexGrow: 1,
                 textDecoration: 'none',
-                color: 'inherit',
+                color: flame,
+                "&:hover": {
+                  color: blackOlive
+                }
               }}
             >
               SoppErTopp
