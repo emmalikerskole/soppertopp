@@ -1,4 +1,4 @@
-import { AppBar, Toolbar, Typography, Box } from "@mui/material"
+import { AppBar, Toolbar, Typography, Box, useTheme, useMediaQuery } from "@mui/material"
 import { SearchBar } from "./SearchBar";
 import { Link } from "react-router-dom"; 
 
@@ -9,26 +9,36 @@ import { Link } from "react-router-dom";
  * @returns a navigation bar including a logo and a searchbox
  */
 const NavBar = () => {
+  const theme = useTheme();
+  const isSmScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  
   return(
-    <Box sx={{ flexGrow: 1 }} >
-      <AppBar position="fixed"  sx={{backgroundColor:'#4444'}}> 
-      <Toolbar sx={{ paddingRight: '16px' }}>
+    <Box sx={{ flexGrow: 1 }}>
+      <AppBar position="fixed" sx={{ backgroundColor: '#4444' }}>
+        <Toolbar sx={{ paddingRight: '16px' }}>
           <Link to="/">
             <img src="/logo.svg" alt="Logo" style={{ width: '70px', marginRight: '10px' }} />
           </Link>
-          <Typography
-            variant="h6"
-            component={Link}
-            to="/"
-            sx={{ display: 'flex', alignItems: 'center', flexGrow: 1, textDecoration: 'none', color: 'inherit' }}
-          >
-            SoppErTopp
-          </Typography>
+          {!isSmScreen && (
+            <Typography
+              variant="h6"
+              component={Link}
+              to="/"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                flexGrow: 1,
+                textDecoration: 'none',
+                color: 'inherit',
+              }}
+            >
+              SoppErTopp
+            </Typography>
+          )}
           <SearchBar />
         </Toolbar>
       </AppBar>
     </Box>
   );
 };
-
 export default NavBar;
