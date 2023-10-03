@@ -24,6 +24,7 @@ const NavBar = () => {
               variant="h5"
               component={Link}
               to="/"
+              fontFamily={"Times New Roman, serif"}
               sx={{
                 display: 'flex',
                 alignItems: 'center',
