@@ -3,7 +3,6 @@ import { SearchBar } from "./SearchBar";
 import { Link } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { flame } from "../utils/colorPalette";
-import { blackOlive } from "../utils/colorPalette";
 
 /**
  * A navigation bar
