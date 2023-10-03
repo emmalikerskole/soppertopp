@@ -21,7 +21,7 @@ const NavBar = () => {
           </Link>
           {!isSmScreen && (
             <Typography
-              variant="h6"
+              variant="h5"
               component={Link}
               to="/"
               sx={{
