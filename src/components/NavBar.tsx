@@ -15,7 +15,7 @@ const NavBar = () => {
   return(
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="fixed" sx={{ backgroundColor: '#4444' }}>
-        <Toolbar sx={{ paddingRight: '16px' }}>
+        <Toolbar sx={{ paddingRight: "16px", paddingY: "10px" }}>
           <Link to="/">
             <img src="/logo.svg" alt="Logo" style={{ width: '70px', marginRight: '10px' }} />
           </Link>
