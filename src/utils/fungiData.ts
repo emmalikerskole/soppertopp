@@ -4621,4 +4621,1259 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     habitatAndPrevalence: ``,
     similarSpecies: ``,
   },
+  {
+    name: "Fjellkartlav",
+    latinName: "Rhizocarpon alpicola",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Fjellkartlav er en vanlig art på stein i fjellet, og kan, sammen med vanlig kartlav, gi hele fjellsider et gult preg. Arten er synlig på lang avstand. Fjellkartlav gjenkjennes på de store, gule areolene, men for sikker bestemmelse må man kontrollere at den også har store, to-rommete (én tverrvegg mellom) sporer, og at den ikke reagerer ved tilførsel av kalilutløsning (K–).`,
+    characteristics: `Fjellkartlav har et areolert thallus som er opptil 20 cm i diameter. Prothalluset er godt utviklet, svart, og noen ganger svakt pruinøst. Areolene er 1,5–3 mm i diameter, sterkt gule (svært sjelden er de blekt grå), og matte. De er sammenstilte til vidt spredte, vanligvis oppsprukne, og ganske tykke. Videre er areolene runde til kantete eller irregulære, flate til moderat konvekse, og glatte eller sjeldent svakt ru. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1,5 mm i diameter, svarte, og ikke pruinøse. De er runde til kantete, flate til svakt konvekse, og med utydelig kant. Excipulumet er rødbrunt, og reagerer rødt med tilførsel av K (K+ rødt), mens hypotheciet er mørkebrunt, og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst, og epihymeniet er lyst brunt eller delvis mørkebrunt, og reagerer svakt rødt med tilførsel av K (K+ svakt rødt). Fjellkartlav har ingen krystaller eller gryn i apotheciene. I hver ascus er det 8 ascosporer, som er 1-septerte, mørkebrune, og 18–32 × 9–15 µm. `,
+    habitatAndPrevalence: `Fjellkartlav er vanlig på silikatstein i fjellet, og er også spredt i lavlandet. Den forekommer fra eksponerte rabber og topper til snøleier.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Elvekartlav",
+    latinName: "Rhizocarpon amphibium",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Elvekartlav vokser på svaberg og steiner langs elver og innsjøer i hele landet. Den er ganske vanlig, selv om den er relativt lite samlet. Arten kjennes i felt på grå areoler som vokser jevnhøyt med apothecieskiven og delvis litt innover den.`,
+    characteristics: `Thallus er areolert til oppsprukket og opp til 5 cm i diameter. Prothallus er ofte dårlig utviklet, svart og vanligvis svakt pruinøst. Areolene er opp til 0,5 mm i diameter, mellomgrå og matte. Areolene er sammenhengende, kantete, flate til svakt konvekse eller ofte vorteformete. Margen reagerer ikke med KI (KI–). Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse.
+
+    Apotheciene er ofte nedsenket mellom areolene, de er runde til kantete, holder seg mer eller mindre flate og er vanligvis med utydelig kant. Excipulumet er smalt og brunlig, eller delvis grønnsvart i randen og innvendig noen ganger lysere brunt. Excipulumet reagerer ikke med tilførsel av K (K–). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er grønnlig til rødbrunt og reagerer enten ikke med tilførsel av K, eller det blir svakt rødt (K– eller K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Ascosporene er muriforme, vedvarende fargeløse eller svakt brune når de blir gamle, 25–32 × 11–16 µm. `,
+    habitatAndPrevalence: `Arten vokser på silikatberg i sprøyte- og oversvømmelsesonene ved bekker og innsjøer. Den er sparsomt samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon anaperum",
+    latinName: "Rhizocarpon anaperum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon anaperum er en lite kjent art som må studeres nærmere. Den er beskrevet fra Finland og er ellers kjent fra spredte funn i Nordvest-Europa og Nord-Amerika. Det norske materialet er med noe tvil bestemt til arten.`,
+    characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er tynt, svart og delvis manglende. Areolene er dårlig utviklet, flate eller svakt konvekse og danner en tynn, grynet og sammenhengende skorpe. Areolene er blekt brune eller blekt grå, matte og ikke pruinøse. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apotheciene er opp til 0,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, flate til svakt konvekse og med en vedvarende kant. Excipulumet er mørkt olivenbrunt i randen, blekt til fargeløst i indre del og inneholder spredte krystaller som løses i K. Excipulumet reagerer ikke når K tilføres (K–). Hypotheciet er middels brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder ingen krystaller. Epihymeniet er olivenbrunt og reagerer ikke når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 31–39 × 14–17 µm.`,
+    habitatAndPrevalence: `Rhizocarpon anaperum vokser på silikatstein.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon atroflavescens",
+    latinName: "Rhizocarpon atroflavescens",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon atroflavescens tilhører komplekset rundt vanlig kartlav (R. geographicum), og skilles fra denne hovedsakelig ved å ha pruinøst hypothallus og noe mindre sporer. Den vokser på kalkrik stein, noe som kan forklare forekomsten av pruina, som er utskilt kalsiumoksalat. Genetiske studier er nødvendige for å avgjøre om dette er en distinkt art.`,
+    characteristics: `Thallus er areolert eller delvis oppsprukket og blir opp til 3 cm i diameter eller flere thalli er sammenvokst. Prothallus er godt utviklet, er svart og vanligvis hvit-pruinøst. Areolene er opptil 1,2 mm i diameter, sterk gule, matte og vanligvis svakt hvit-pruinøse. Areolene er sammenstilte, tykke, kantete, flate til moderat konvekse og glatte. Margen blir mørk fiolett med tilførsel av KI (KI+ mørk fiolett).
+
+    Apotheciene er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konkave og med tynn kant. Excipulumet er bruntsvart og blir rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mellombrunt og blir rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er (1–) 3-septerte til submuriforme, ofte med uregelmessig størrelse og form, mørkt grønnbrune og måler 10–24 × 6–10 µm.`,
+    habitatAndPrevalence: `Rhizocarpon atroflavescens vokser på kalkrikt berg i fjellet. Arten er sparsomt samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Brunsvart kartlav",
+    latinName: "Rhizocarpon badioatrum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Brunsvart kartlav er en vanlig art på stein i Norge, både i lavlandet og i fjellet. Den vokser ofte på litt fuktige steder, som ved bekker eller innsjøstrender. Den tilhører en liten gruppe arter som har store, brune, to-rommete sporer og rødbrunt epihymenium som ikke inneholder krystaller. Blant disse artene, kjennes brunsvart kartlav på mangel på lavsyrer i thallus. Gruppen er under revisjon, og taksonomien som presenteres her er midlertidig.`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 2 mm i diameter, mellombrune til mørkebrune, noen ganger delvis gråbrune og de er matte. Areolene er sammenhengende, tykke, vanligvis kantete eller tannete og mer eller mindre flate. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og uten pruina. Apotheciene er runde til kantete, forblir mer eller mindre flate og har kant. Excipulumet er brunsvart i randen, rødbrunt i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet rødbrunt og blir rødt når K tilføres (K+ rødt). Epihymeniet kan inneholde små, røde gryn som løses i K. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, blir snart mørkebrune og måler 27–38 × 13–19 µm.`,
+    habitatAndPrevalence: `Brunsvart kartlav vokser på silikatberg, ofte på fuktige steder eller nær innsjøer og elver, både i lavlandet og i fjellet. Arten er vanlig.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Tosporet skjoldkartlav",
+    latinName: "Rhizocarpon bolanderi",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "CR",
+    description: `Tosporet skjoldkartlav er en overveiende Nord-Amerikansk art som i Europa bare er kjent fra en eneste lokalitet, på svabergene ved Hallandsfossen i Valle. Her ble den oppdaget i 1955, og bestanden er fortsatt tilstede. Arten er lett å kjenne på de store, skjoldformede, brune areolene med grå kant og ved at den har bare to sporer i hver ascus. Våre to andre skjoldkartlaver har åtte sporer i ascus.`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet, og er svart. Areolene er opptil 1,2 mm i diameter, mellombrune og matte til glinsende, med en grå til svart og noe buktet kant. Areolene er spredtstilte til sammenstilte, mer eller mindre runde, flate til dypt konkave og skjoldformede. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, forblir mer eller mindre flate og har en distinkt kant. Excipulumet er lysebrunt i indre del og inneholder krystaller som løses i K. Randen er brunsvart og reagerer rødt når K tilføres (K+ rød). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mellombrunt, inneholder krystaller som løses i K og blir rødt når K tilføres (epihymenium K+ rødt). Det er 2 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 40–50 × 18–32 µm.`,
+    habitatAndPrevalence: `Tosporet skjoldkartlav vokser på surt, eksponert, hellende berg nær elv. I Norge (og Europa) er arten kun kjent fra én lokalitet, Hallandsfoss i Valle i Aust-Agder, hvor den ble oppdaget i 1955.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon caeruleoalbum",
+    latinName: "Rhizocarpon caeruleoalbum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon caeruleoalbum er en kritthvit art på kalkrik stein som i Norge bare er kjent fra noen få funn i Nord-Norge. Den er antagelig mye oversett da den er morfologisk svært lik langt vanligere arter i samme habitat, særlig kalkkartlav R. umbilicatum, snøkartlav R. chioneum og Porpidia speirea. Ved mikroskopisk og kjemisk undersøkelse er den imidlertid lett å bestemme.`,
+    characteristics: `Thallus er areolert eller oppsprukket til delvis sammenhengende og blir opptil 5 cm i diameter. Hypothallus er dårlig utviklet eller fraværende, svart, og hvit-pruinøst. Areolene er opp til 1,5 mm i diameter, rent hvite til gråhvite, matte og pruinøse. Areolene er hovedsakelig kantete, flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1,5 mm i diameter og svarte. Apotheciene er hovedsakelig runde, flate til svakt konvekse, med en tykk, vedvarende og vanligvis tydelig pruinøs kant og med en ikke-pruinøs eller mer sjelden svakt pruinøs skive. Excipulumet er mørkt grønnbrunt i randen, innvendig lysebrunt til fargeløst, inneholder krystaller som delvis løses i K og excipulumet reagerer gult når K tilføres (excipulum K+ gult). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypthecium K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og inneholder krystaller som løses i K. Epihymeniet blir klarere grønt når K tilføres og krystallene blir gule (epihymenium K– krystaller K+ gule). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse eller blir etter hvert svakt grønne og måler 16–20 × 8–10 µm`,
+    habitatAndPrevalence: `Rhizocarpon caeruleoalbum vokser på kalkrikt berg.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Snøkartlav",
+    latinName: "Rhizocarpon chioneum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Snøkartlav er en relativt sjelden art som finnes på kalkrik grunn i fjellet i Sør-Norge og også i lavlandet i Nord-Norge. Den danner små, snøhvite flekker, mest under en centimeter i diameter, gjerne på litt fuktige bergvegger. I mikroskopet er den kjennetegnet ved rødbrunt epihymenium og to-cellete, fargeløse sporer.`,
+    characteristics: `Thallus er sammenhenende til oppsprukket og kan bli opptil 1 cm i diameter eller flere thalli er sammenflytende. Thallus er rent hvitt, pruinøst og matt. Hypothallus er utydelig. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte med pruinøs kant og vanligvis ikke-pruinøs skive. Apotheciene er runde, forblir mer eller mindre flate og med kant. Excipulumet er mørkebrunt i randen, innvendig lysere brunt og inneholder krystaller som løses i K. Pigmentet i excipulumet blir rødt og krystallene løses til gul væske når K tilføres (pigment K+ rødt, krystaller K+ gule). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til blekt brunt og inneholder krystaller som i det minste delvis løses i K. Epihymeniet er rødbrunt og reagerer rødt når K tilføres (K+ rødt). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, forblir lenge fargeløse, senere vanligvis ujevnt grønne eller brune og måler 12–16 × 6–10 µm. `,
+    habitatAndPrevalence: `Snøkartlav vokser på kalkrikt berg. I Sør-Norge vokser den i fjellet, mens i Nord-Norge også i lavlandet. Arten er relativt sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon cinereonigrum",
+    latinName: "Rhizocarpon cinereonigrum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon cinereonigrum tilhører komplekset omkring brunsvart kartlav R. badioatrum, som for tiden er under revisjon. Den aksepteres her kun midlertidig.`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 1 mm i diameter, gråbrune til mørkebrune og matte. Areolene er vanligvis mer eller mindre sammenstilte, runde eller kantete til svakt tannete og flate til middels konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1 mm diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende mer eller mindre flate og med vedvarende kant. Exipulumet er svartbrunt og blir rødt eller reagerer ikke når K tilføres (K+ rødt eller K–). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt og reagerer rødt når K tilføres (epihymenium K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, blir tidlig mørkebrune og måler 26-36 × 13 -16 µm.`,
+    habitatAndPrevalence: `Rhizocarpon cinereonigrum vokser på silikatstein i lavlandet og er vanlig.
+
+    `,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon cinereovirens",
+    latinName: "Rhizocarpon cinereovirens",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon cinereovirens er en gråhvit art på steinblokker i lavlandet som er lite samlet men trolig ganske vanlig. Den inneholder norstictinsyre, som gir en tydelig K+ gul til rød fargereaksjon i margen. Den kan lett forveksles med den langt vanligere blokkartlav R. euptraeum, som inneholder samme lavsyre. De to skilles på sporekarakterer, dvs. deres farge og antall rom.`,
+    characteristics: `Thallus er areolert, og blir opptil 5 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 0,5 (–0,8) mm i diameter, lyst grå til middels grå og matte. Areolene er sammenstilte, mer eller mindre runde og middels til sterkt konvekse eller delvis halvkuleformete. Margen reagerer ikke med KI (marg KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og ikke-pruinøse. Apotheciene er runde til litt kantete, vedvarende flate til litt konvekse og med en tynn og vedvarende kant. Excipulumet er brunsvart i kanten, indre del lysere brun og inneholder krystaller som løses i K. Excipulumet blir rødt når K tilføres og nåleformede krystaller felles ut (K+ rødt, utfelling av nålformede krystaller). Hypotheciet er rødbrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivengrønt til grønnsvart og blir mer klart grønt når K tilsettes (K–). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse eller blir etter hvert svakt brune og måler 15–24 × 6–9 µm. `,
+    habitatAndPrevalence: `Rhizocarpon cinereovirens vokser på silikatstein i lavlandet. Arten er sparsomt samlet, men antagelig ganske vanlig.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Polarkartlav",
+    latinName: "Rhizocarpon copelandii",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Polarkartlav er en vanlig art i fjellet i Sør-Norge og også i lavlandet i Nord-Norge og i Arktis. Den er nært beslektet med rimkartlav, som har et mer sørlig og lavereliggende tyngdepunkt. De to artene minner om gruppen av arter omkring brunsvart kartlav, men skiller seg fra denne gruppen ved å ha et grønnlig epihymenium som inneholder krystaller av lavsyrer, ikke brunt epihymenium uten krystaller. `,
+    characteristics: `Thallus er areolert, og opp til 10 cm i diameter. Hypothallus er godt utviklet, og det er svart. Areolene er opp til 1 mm i diameter, lysegrå til mørkegrå eller mørkebrune. Areolene er matte eller glinsende, spredte eller sammenstilte, runde til kantete, svakt konkave til sterkt konvekse eller blæreformete. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opp til 1,5 mm i diameter og svarte. Apotheciene er ikke pruinøse, de er mer eller mindre runde, vedvarende mer eller mindre flate og med vedvarende kant eller blir etter hvert konvekse og kantløse. Exipulumet er brunsvart i randen, indre deler er lysere brunt og inneholder krystaller som løses i K, de reagerer K+ gult eller K+ rødt (utfelling av nåleformede, røde krystaller). Hypotheciet er gulbrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivenbrunt til grønnsvart, reagerer ikke med tilførsel av K (K–), men blir mer klart grønt. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, snart mørkegrønne eller mørkebrune, 21–30 × 9–12 µm.`,
+    habitatAndPrevalence: `Arten vokser på silikatstein. Hovedsakelig i fjellet`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Glanskartlav",
+    latinName: "Rhizocarpon dinothetes",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Glanskartlav er en parasitt på slekten glanslav (Protoparmelia), særlig på vanlig glanslav P. badia, og danner små felter med gule areoler på den brune verten. Den overtar ikke vertens thallus fullstendig som andre kartlaver kan gjøre, men forblir en parasitt. Arten er sjelden i Norge, bare kjent fra noen få funn, hovedsakelig i lavalpin region i Sør-Norge.`,
+    characteristics: `Thallus er areolert, vokser i thallus til Protoparmelia-arter og blir opptil 1 cm i diameter. Hypothallus er utydelig. Areolene er opptil 1 mm i diameter, grønngule og glinsende. Areolene er spredte til sammenstilte, mer eller mindre runde, flate til konvekse og glatte. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 0,7 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og som unge med kant, men senere kantløse. Exipulumet er mørkt rødbrunt i randen, blekere i indre del og reagerer rødt når K tilføres (exipulum K+ rødt). Hypotheciet er lysebrunt til brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er rødbrunt og reagerer rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er muriforme, mørkebrune og måler 16–22 × 9–12 µm.`,
+    habitatAndPrevalence: `Glanskartlav vokser parasittisk på Protoparmelia badia og P. memnonica på silikatstein. Den finnes hovedsakelig i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Énsporekartlav",
+    latinName: "Rhizocarpon disporum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Til tross for det latinske epitetet «disporum», har énsporekartlav bare én spore i hver ascus. Navnet skyldes nok en opprinnelig sammenblanding med den svært like tvillingkartlav R. geminatum, som har to sporer i ascus. Énsporekartlav er en kontinental art som i Norden bare finnes på lysåpne, tørre berg i Østlandets indre dalfører og Drivdalen i Trøndelag.`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet, og er svart. Areolene er opptil 0,8 mm i diameter, mellomgrå og matte. Areolene er sammenstilte, runde eller delvis kantete og svakt til moderat konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med vedvarende kant. Exipulumet er brunsvart i randen, lysebrun i indre del og inneholder ofte krystaller som løses i K. Det brune pigmentet i exipulumet blir rødt mår K tilførs (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er rødbrunt, mangler krystaller og reagerer rødt når K tilføres (epihymenium K+ rødt). Det er 1 ascospore i hver ascus. Sporene er eumuriforme, snart mørkt grønnbrune og måler 48–78 × 18–33 µm.`,
+    habitatAndPrevalence: `Énsporekartlav vokser på mer eller mindre kalkrike berg på eksponerte, sør- til vestvendte lokaliteter.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon distinctum",
+    latinName: "Rhizocarpon distinctum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Denne dobbeltgjengeren til mørk kartlav må mikroskoperes for bestemmelse. Den har svakt muriforme ascosporer, ikke to-rommete. Den er mindre vanlig enn mørk kartlav, men problemene med å kjenne den i felt gjør at den kanskje er oversett. Foreløpig synes den å være mer varmekjær enn mørk kartlav, selv om den går helt til Finnmark.`,
+    characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene er opptil 0,4 mm i diameter, mørkebrune og matte. Areolene er sammenstilte eller mer sjeldent spredte, hovedsakelig kantete og flate til svakt konvekse. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
+
+    Apotheciene er opptil 0,6 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, vedvarende mer eller mindre flate og med en smal og vedvarende kant. Excipulumet er brunsvart i randen, lysere brun i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypothallus er mørkebrunt og reagerer ikke når K tilføres (hypothallus K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt og reagerer rødt når K tilføres (epihymenium K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er submuriforme, vedvarende fargeløse eller blir etter hvert noe grønbrune og måler 16–27 × 8–13 µm. `,
+    habitatAndPrevalence: `Rhizocarpon distinctum vokser på silikatberg i lavlandet. Arten er sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rosettkartlav",
+    latinName: "Rhizocarpon effiguratum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rosettkartlav er den eneste kartlaven der areolene kan radiere og gi thallus utseende av en liten rosett. Det er bare en antydning, og hos noen eksemplarer er det knapt synlig. Arten tilhører gruppen av gule kartlaver med små, to-rommete sporer. I Norge er den kjent fra noen få funn i fjellstrøk i Sør-Norge. I Mellom-Europa vokser den ofte parasittisk i thallus av klorlavarter når den er ung, men dette er ikke observert i Norge.`,
+    characteristics: `Thallus er areolert og blir opptil 2 cm i diameter. Hypothallus er godt utviklet, spesielt langs kanten og det er svart. Areolene blir opptil 0,7 mm i diameter, klart gule og matte til litt glinsende. Areolene er sammenstilte, vanligvis kantete, ofte litt langstrakte og radierende i kanten, flate til sterkt konvekse og glatte eller ru. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 0,7 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir enten svakt rødt når K tilføres eller reagerer ikke (excipulum K+ svakt rødt eller K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir svakt rød når K tilføres (K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 9–14 × 4–8 µm. `,
+    habitatAndPrevalence: `Rosettkartlav vokser på eksponerte berg i fjellet. Arten er sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon eupetraeoides",
+    latinName: "Rhizocarpon eupetraeoides",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon eupetraeoides er vanskelig å skille fra lappkartlav, og er for tiden under taksonomisk revisjon.`,
+    characteristics: `Thallus er areolert og blir vanligvis opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 1,5 mm i diameter, klart gule og matte. Areolene er sammenstilte til noe spredte, vanligvis oppsprukkete, ganske tykke, runde til kantete og flate til moderat konvekse. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
+
+    Apotheciene er opptil 1,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og med en tydelig til utydelig kant. Exicpulumet er olivengrønt i randen, lysebrunt til fargeløst i indre del og inneholder krystaller. Når K tilføres blir pigmentet i excipulumet klarere grønt og nåleformede, røde krystaller felles ut (pigment K–, krystaller K+ røde, utfelling av nåleformede krystaller). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og inneholder krystaller. Når K tilføres blir pigmentet i epihymeniet klarere grønt og nåleformede, røde krystaller felles ut (pigment K–, krystaller K+ røde, utfelling av nåleformede krystaller).  Det er 8 ascosporer i hver ascus. Sporene 1-septerte, mørkebrune og måler 18–32 × 10–15 µm. `,
+    habitatAndPrevalence: `Rhizocarpon euptraeoides vokser på silikatberg i fjellet. Arten er sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Blokkartlav",
+    latinName: "Rhizocarpon eupetraeum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Blokkartlav er en vanlig art på silikatberg i hele Norge, og er særlig karakteristisk for større steinblokker i furuskog og grov ur. Den danner konvekse, lyst grå areoler på et svart hypothallus, og inneholder norstictinsyre som gir en gul til rød fargereaksjon i margen når K tilføres (K+).`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene blir opp til 1 mm i diameter, de er lysegrå til middels grå og matte. Areolene er sammenstilte eller delvis spredte, mer eller mindre runde, svakt konvekse når de er unge og senere blir de sterkt konvekse til halvkuleformete. Margen blir sakte svakt fiolett når den tilføres KI (marg KI+ sakte svakt fiolett).
+
+    Apotheciene blir opptil 1 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, forblir mer eller mindre flate og har en vedvarende kant. Excipulumet er svartbrunt i randen, lysebrunt til fargeløst i indre del og inneholder krystaller. Når K tilføres blir det brune pigmentet rødt og nåleformede, røde krystaller felles ut (brunt pigment K+ rødt, krystaller K+ røde, utfelling av nåleformede krystaller). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller svakt grønt. Epihymeniet er brunsvart, inneholder krystaller som løses i K, og epihymeniet blir mer grønnlig når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, snart mørkebrune til svarte og måler 19–34 × 12-16 µm. `,
+    habitatAndPrevalence: `Blokkartlav vokser på silikatberg. Arten er vanlig, særlig på steinblokker i åpen barskog og i urer. Den går også opp i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon expallescens",
+    latinName: "Rhizocarpon expallescens",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon expallescens er en lite samlet art, men trolig oversett fordi den ligner andre vanligere arter som f. eks. kalkkartlav og Porpidia speirea. Ved mikroskopisk og kjemisk undersøkelse er den imidlertid lett å bestemme.`,
+    characteristics: `Thallus er oppsprukket til areolert og blir opptil 5 cm i diameter. Hypothallus er vanligvis tydelig, og er svart. Areolene er opptil 0,5 mm i diameter, gråhvite til mellomgrå og matte. Areolene er sammenstilte eller spredte, mer eller mindre kantete og flate. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende mer eller mindre flate eller blir moderat konvekse og med smal kant. Excipulumet er brunsvart i randen, lysere brunt i indre del og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er klart grønt til grønnsvart og reagerer ikke når K tilføres (epihymenium K–). Arten har parafyser med skarpt avgrenset, grønn pigmentkappe i apikalcellen. Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse og måler 14–17 × 6-9 µm.`,
+    habitatAndPrevalence: `Rhizocarpon expallescens vokser på krystallinsk skifer.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Månekartlav",
+    latinName: "Rhizocarpon ferax",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Månekartlav er en av de to norske artene der areolene omgir apotheciene som en halvmåne. Den andre er taksteinkartlav, og de to artene skilles best på kjemien. Begge inneholder det gule pigmentet rhizocarpsyre, og månekartlav inneholder i tillegg psoromsyre mens taksteinkartlav inneholder stictinsyre. Månekartlav vokser hovedsaklig på små steiner på rabber i fjellet, men den forekommer også på bergvegger i lavlandet. Det er riktignok usikkert om slike forekomster representerer samme art.`,
+    characteristics: `Thallus er areolert og består av spredte areoler eller danner et sammenhengende thallus som kan bli opptil 10 cm i diameter (men ofte er langt mindre). Hypothallus varierer fra mer eller mindre fraværende til godt utviklet og er svart. Areolene blir opptil 1 mm i diameter, klart gule og matte. Areolene er delvis halvmåneformede og omkranser apotheciene, og delvis spredte og runde. Areolene er flate til konvekse og glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 0,8 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde, flate og med vedvarende kant. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er brunsvart og reagerer ikke når K tilføres (K–). Hymeniet er svakt brunt eller grønt. Epihymeniet er olivenbrunt og blir klarere grønt når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkebrune og måler 25–40 × 14–18 µm. `,
+    habitatAndPrevalence: `Månekartlav vokser på silikatstein eller noe kalkholdig stein, hovedsakelig på småsteiner på bakken på rabber i fjellet. Den forekommer også på vertikale til overhengende bergvegger, ofte skyggefullt, i lavlandet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Grynkartlav",
+    latinName: "Rhizocarpon furfurosum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "VU",
+    description: `Grynkartlav er vår eneste ikke-gule kartlav som sprer seg vegetativt, dvs. med korte, skjøre isidier eller grove soredier. Den vokser bare på berg som inneholder jernmineraler. Apothecier er sjeldne, og den er derfor, som mange andre sterile skorpelaver, trolig noe oversett.`,
+    characteristics: `Thallus er oppsprukket til sammenhengende og noen ganger delvis areolert nær kanten. Det er opptil 5 cm diameter eller flere thalli er sammenflytende. Hypothallus er dårlig utviklet, og er svart. Areolene er opptil 1 mm i diameter, sammenstilte, brungrå til mørkegrå og matte. Areolene er hovedsakelig kantete og tett dekket av korte, skjøre isidier eller grynaktige soredier. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apothecier er ikke vanlig, men de er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende flate eller blir etter hvert svakt konvekse, med en tykk og mer eller mindre vedvarende kant og en ofte umbonat skive. Excipulumet er mørkebrunt i randen, lysebrunt i indre del og inneholder krystaller som delvis løses i K. Excipulumet blir gult når K tilføres (K+ gult). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller blekt brunt. Epihymeniet er mellombrunt og inneholder krystaller som løses i K. Epihymeniet blir gult når K tilføres (K+ gult). Det er 8 ascosporer i hver ascus. Sporene er muriforme, vedvarende fargeløse og måler 14–24 × 7–12 µm.`,
+    habitatAndPrevalence: `Arten vokser på lysåpent silikatberg rikt på jernmineraler.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Tvillingkartlav",
+    latinName: "Rhizocarpon geminatum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Tvillingkartlav tilhører den lille gruppen av kartlaver der antallet sporer i ascus er redusert fra det vanlige åtte. Tvillingkartlav inneholder to sporer i ascus, og dens nære slektning énsporekartlav har kun én. Tosporet skjoldkartlav er også nær beslektet med disse, men har annerledes, skjoldformete areoler. Alle tre arter har mørkt brune sporer i motsetning til de to øvrige norske artene med redusert sporeantall, Rhizocarpon subgeminatum og R. suomiense, som har nærmest fargeløse sporer. Tvillingkartlav er en vanlig art på tørre, solåpne silikatberg i hele landet.`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,8 mm i diameter, mellomgrå til mørkebrune og matte. Areolene er spredte til sammenstilte, runde til kantete og flate til halvkuleformede. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og med vedvarende kant. Excipulumet er brunsvart i randen, lysere brunt i indre del, inneholder vanligvis krystaller som løses i K og der brune pigmentet blir rødt når K tilføres (brunt pigment K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er rødbrunt, inneholder vanligvis krystaller som løses i K og pigmentet i epihymeniet blir rødt når K tilføres (pigment K+ rødt). Det er 2 ascosporer i hver ascus. Sporene er eumuriforme, blir snart mørkt grønbrune og måler 45–68 × 18–28 µm. `,
+    habitatAndPrevalence: `Tvillingkartlav vokser på eksponert silikatberg og kalkrike berg. Arten er vanlig i hele landet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Vanlig kartlav",
+    latinName: "Rhizocarpon geographicum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description:
+      "Vanlig kartlav vokser på berg i hele landet, helst på lysåpen, hard, kalkfattig stein. Den står ofte i mosaikk med andre skorpelaver, og sammen kan de danne mønstre som minner om fargelagte landområder på et kart - derav Linnés navn `Lichen geographicus` og det norske `kartlav`. Arten er variabel og dens avgrensing mot andre arter er uklar.",
+    characteristics: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 2,5 mm i diameter, er sterkt gule eller mer sjelden grønnlige eller grågule og er matte eller glinsende. Areolene er sammenstilte til spredte, mer eller mindre kantete, flate til konvekse eller svakt konkave og vanligvis glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene er opptil 1,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde eller kantete, flate til svakt konvekse og med en tykk til utydelig kant. Excipulumet er mørkebrunt i randen, lysere i indre del og blir vanligvis rødt når K tilføres (vanligvis K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt eller svakt brunt. Epihymeniet er lyst grønt til lyst brunt og reagerer ikke eller blir svakt rødt når K tilføres (epihymenium K– til K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 20–40 × 10–22 µm.`,
+    habitatAndPrevalence: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 2,5 mm i diameter, er sterkt gule eller mer sjelden grønnlige eller grågule og er matte eller glinsende. Areolene er sammenstilte til spredte, mer eller mindre kantete, flate til konvekse eller svakt konkave og vanligvis glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene er opptil 1,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde eller kantete, flate til svakt konvekse og med en tykk til utydelig kant. Excipulumet er mørkebrunt i randen, lysere i indre del og blir vanligvis rødt når K tilføres (vanligvis K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt eller svakt brunt. Epihymeniet er lyst grønt til lyst brunt og reagerer ikke eller blir svakt rødt når K tilføres (epihymenium K– til K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 20–40 × 10–22 µm.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon glaucescens",
+    latinName: "Rhizocarpon glaucescens",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon glaucescens er i Norge bare kjent fra noen få funn i fjellet. Den er beskrevet fra Nord-Sverige, og det foreligger ellers svært få funn av arten.`,
+    characteristics: `Thallus er areolert og usammenhengende. Hypothallus er utydelig. Areolene er opptil 0,8 mm i diameter, lyst grå og noe glinsende. Areolene er spredtstilte, runde til kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opptil 0,6 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde, flate til svakt konvekse og med en smal og tydelig kant. Excipulumet er brunsvart i randen, lysere i indre del, mangler krystaller og reagerer rødt når K tilføres (excipulum K+ rødt). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er mørkebrunt reagerer rødt når K tilføres (K+ rødt). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse og måler 9–12 × 4–6 µm. `,
+    habitatAndPrevalence: `Arten vokser på silikatstein i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Klippekartlav",
+    latinName: "Rhizocarpon grande",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Klippekartlav er en vanlig art på bergvegger i hele landet. Den minner morfologisk om blokkartlav og tvillingkartlav, men areolene er gjerne litt mindre og mer brune enn hos de to andre. At margen reagerer rødt med tilførsel av C er karakteristisk og skyldes forekomst av gyrophorsyre (C+ rød).`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,8 mm i diameter er mellombrune til mørkebrune, vanligvis med et grått anstrøk og er matte. Areolene er spredte til sammenstilte, mer eller mindre runde og konvekse til halvkuleformete. Margen blir sakt svakt fiolett i reakjson med KI (KI+ sakte svakt fiolett).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate og med smal kant når de er unge, senere sterkt konvekse og uten kant. Excipulumet er mørkebrunt i randen, lysere brunt til fargeløst i indre del og inneholder vanligvis krystaller. Excipulumet har et brunt pigment som ikke reagerer når K tilføres eller som blir svakt rødt, og krystaller som blir røde når C tilføres (brunt pigment K– eller K+ svakt rødt, krystaller C+ røde). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt, inneholder krystaller som løses i K og blir røde når C tilføres (C+ røde). Epihymeniet reagerer ikke eller blir svakt rødt når K tilføres (K– eller K+ svakt rødt). Det er 8 ascosporer i hver per ascus. Sporene er eumuriforme, blir snart mørkt grønne eller brune og måler 24–48 × 11–16 µm.`,
+    habitatAndPrevalence: `Klippekartlav vokser på silikatberg, og er vanlig både i lavlandet og i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Sildrekartlav",
+    latinName: "Rhizocarpon hochstetteri",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Sildrekartlav er vanlig på bergvegger i hele landet, særlig på litt fuktige flater. Den kan minne om brunsvart kartlav, som ofte vokser på samme steder, men har tynnere, mer sammenhengende thallus, mer skarpt avsatt apotheciekant, grønt epihymenium og fargeløse sporer.`,
+    characteristics: `Thallus er oppsprukket til areolert og blir opp til 10 cm i diameter. Hypothalluset er vanligvis dårlig utviklet og er svart. Areolene er opp til 0,5 mm i diameter, mellombrune til mørkebrune, vanligvis med et grått anstrøk og matte. Areolene er hovedsakelig sammestilte, kantete, flate til svakt konvekse og ofte tynne. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opptil 0,7 (–1,5) mm diameter, er svarte og ikke pruinøse. Apotheciene er hovedsakelig runde eller ofte med noe bølget kant, vedvarende flate og med en smal og vedvarende kant. Excipulumet er gjennomgående brunsvart eller lysere brunt i indre del, mangler krystaller og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller grønt, særlig i øvre del. Epihymeniet er mørkebrunt, inneholder noen ganger krystaller som løses i K og reagerer ikke når K tilføres (epihymenium K–). Arten har parafyser med skarpt avgrenset, mørkebrun pigmentkappe i apikalcellen Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse eller blir svakt brunlige og måler 17–28 × 9–13 µm.`,
+    habitatAndPrevalence: `Sildrekartlav er vanlig på silikatberg, særlig på fuktige eller periodisk overrislede bergvegger.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Lappkartlav",
+    latinName: "Rhizocarpon inarense",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Lappkartlav er en vanlig art i fjellet i Norge og forekommer også i lavlandet i Nord-Norge. Det er en gul art som ligner på vanlig kartlav og fjellkartlav, men kan skilles fra disse i felt ved at apotheciene er mer konvekse, runde og ofte litt hevet over thallus. Sporene er to-cellete som hos fjellkartlav, men artene er kjemisk forskjellige. Lappkartlav inneholder norstictinsyre (K+ rød) i margen, mens fjellkartlav inneholder psoromsyre (K–).`,
+    characteristics: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene blir opptil 1 mm i diameter, er grålig til grønnlig gule og matte eller av og til glinsende. Areolene er mer eller mindre sammenstilte, ganske tykke, runde til kantete og vanligvis moderat konvekse. Margen reagerer ikke med KI eller blir svakt til mørkt fiolett (KI– eller KI+ svakt til mørkt fiolett).
+
+    Apotheciene blir opptil 1,2 mm i diameter, er svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, svakt til sterkt konvekse, med vedvarende kant og de er ofte hevet over areolene. Excipulumet er mørkebrunt i randen, lysebrunt eller fargeløst i indre del og inneholder krystaller. Pigmentet i excipulumet blir mer grønt når K tilføres, mens krystallene blir røde (excipulum K–, krystaller K+ røde, dvs. løses først og deretter felles nåleformede, røde krystaller). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og inneholder krystaller. Pigmentet i epihymeniet blir mer grønt når K tilføres, mens krystallene blir røde (epihymenium K–, krystaller K+ røde, det felles nåleformede krystaller). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 21–30 × 10–12 µm. `,
+    habitatAndPrevalence: `Lappkartlav er vanlig på silikatberg eller svakt kalkholdig berg i fjellet, og i lavlandet i Nord-Norge.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Liten sildrekartlav",
+    latinName: "Rhizocarpon infernulum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon infernulum er i Norge lite samlet og dårlig forstått. Den står nær sildrekartlav, og skilles fra denne hovedsakelig ved å ha mindre sporer.`,
+    characteristics: `Thallus er oppsprukket til areolert, og blir opp til 2 cm diameter. Hypothallus er dårlig utviklet og er svart. Areolene blir opptil 0,4 mm i diameter, er mellombrune til grålige og matte. Areolene er hovedsakelig sammenstilte, kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apothecier blir opptil 0,5 mm i diameter, er svarte og ikke pruinøse. Apotheciene er hovedsakelig runde eller ofte noe kantete, vedvarende flate og med en smal og vedvarende kant. Excipulumet er gjennomgående brunsvart eller lysere brun i indre del, mangler krystaller og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er grønt, inneholder ikke krystaller og reagerer ikke når K tilføres (K–). Parafysene har en skarpt avgrenset mørkebrun kappe i apikalcellen. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse og måler 15–19 × 7–10 µm. `,
+    habitatAndPrevalence: `Liten sildrekartlav er svært sjelden samlet, og kun på Vestlandet og i Nord-Norge.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Småkartlav",
+    latinName: "Rhizocarpon intermediellum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Småkartlav er en av de små, gule artene som vokser som parasitt på andre skorpelaver når den er ung. Den kan forbli parasittisk eller bli selvstendig ved å overta vertens thallus helt. Arten er relativt lite samlet, men synes å være en pionérart, ofte på litt kalkrikt eller jernrikt berg.`,
+    characteristics: `Thallus er areolert, og blir opptil 2 cm i diameter. Småkartlav vokser som ung i thallus av ulike skorpelaver, kan senere bli selvstendig. Hypothallus er mer eller mindre utydelig og er svart. Areolene er opp til 0,7 mm i diameter, sterkt gule og matte. Areolene er sammenstilte eller delvis spredte, hovedsakelig kantete, flate til moderat konvekse og glatte eller litt ru. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 0,5 mm i diameter er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate og med ganske tykk og vedvarende kant. Excipulumet er brunsvart i randen, er lysere i indre del og reagerer ikke når K tilføres eller blir svakt rødt (excipulum K– eller K+ svakt rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til blekbrunt. Epihymeniet er brunt og reagerer rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascoporer i hver ascus. Sporene er (1–) 3-septerte til submuriforme, mørkt grønnbrune, og måler 12–21 × 6–10 µm. `,
+    habitatAndPrevalence: `Småkartlav er parasittisk, i det minste når den er ung, i thallus av gneislaver (Aspicilia), bønnelaver (Buellia), skivelaver (Lecidea), Polysporina, kartlaver (Rhizocarpon), og mønjelav (Tremolecia atrata). Arten vokser på mer eller mindre kalkrikt eller jernrikt berg i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Vrangkartlav",
+    latinName: "Rhizocarpon intersitum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Vrangkartlav er en relativt dårlig kjent art. Den synes å være mest vanlig på metallrikt berg, kanskje særlig i gamle gruveområder.`,
+    characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er godt utviklet og svart. Areolene er opptil 0,8 mm i diameter, lyst grå til mellombrune og matte. Areolene er spredte til sammenstilte, mer eller mindre kantete og flate til svakt konvekse. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse, er runde til kantete, svakt konkave til svakt konvekse, ofte umbonate eller gyrøse og med en smal og vedvarende kant. Excipulumet er mørkt rødbrunt i randen, lysere i indre del, mangler krystaller og reagerer rødt når K tilføres (excipulum K+ rødt). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet har vanligvis en blanding av mørkt rødbrune og mørkegrønne pigmenter og inneholder noen ganger krystaller som løses i K. Det brune pigment i epihymeniet blir svakt rødt når K tilsettes, mens grønne områder blir klarere grønne (epihymenium K+ svakt rødt eller K–). Det er 8 ascosporer i hver ascus. Sporene er submuriforme eller delvis 3-septerte, snart mørkegrønne til brune og måler 17–29 × 8–13 µm.`,
+    habitatAndPrevalence: `Vrangkartlav vokser på mer eller mindre jernholdig berg på lysåpne lokaliteter.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rimkartlav",
+    latinName: "Rhizocarpon jemtlandicum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rimkartlav er en vanlig art på bergflater og steinblokker i høyereliggende barskog og i fjellet. Den står nær polarkartlav, R. copelandii, og kan også forveksles med brunsvart kartlav, R. badioatrum, og dens slektninger.`,
+    characteristics: `Thallus er areolert og den blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet og er svart. Areolene blir opp til 1,5 mm i diameter, er mørkebrune, ofte med et svakt grått anstrøk (rim) og matte. Areolene er vanligvis sammenstilte, uregelmessig avrundete eller kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 1,5 mm i diameter, svarte og ikke pruinøse, runde, forblir mer eller mindre flate eller blir svakt konvekse og har en tykk og vedvarende kant. Excipulumet er brunsvart i randen, lysere i indre del, reagerer ikke når K tilføres (K–) og inneholder krystaller som løses i K. Hypotheciet er brunsvart, og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og blir mer klart grønt når K tilføres (K–). Epihymeniet inneholder krystaller som løses i K. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, snart mørkegrønne til brune, og måler 25–30 × 13–15 µm.`,
+    habitatAndPrevalence: `Rimkartlav vokser på silikatberg i åpent landskap. Arten er vanlig i fjellet, men mer sjelden i lavlandet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Bekkekartlav",
+    latinName: "Rhizocarpon lavatum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Bekkekartlav er en vanlig art som vokser på fuktige berg, ofte i spray- eller oversvømmingssoner på svaberg og steiner i bekker. Det er en stor art med grått, ofte litt rustfarget thallus og store apothecier med tykk kant.`,
+    characteristics: `Thallus er oppsprukket og blir opptil 10 cm i diameter. Hypothallus er utydelig. Areolene blir opptil 0,5 (–1) mm i diameter, er mellomgrå til lyst oker og matte. Areolene er kantete og flate. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opptil 1,5 mm i diameter er svarte og ikke pruinose, runde, svakt konkave til svakt konvekse, med en tykk og vedvarende kant og noen ganger en umbonat skive. Excipulumet er mørkebrunt i randen, lysere i indre del og reagerer ikke når K tilføres (K–). Hypotheciet er rødbrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt til olivenbrunt og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller etter hvert svakt brune og måler 30–40 × 14–18 µm.`,
+    habitatAndPrevalence: `Bekkekartlav vokser på silikatberg, hovedsakelig i oversvømmelse- og spraysoner ved bekker, elver og innsjøer.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Taksteinkartlav",
+    latinName: "Rhizocarpon lecanorinum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Taksteinkartlav er en vanlig art i lavlandet i Sør-Norge. Den vokser ofte på litt næringsrike steder i kulturlandskapet, som f.eks. på steinmurer, stabbesteiner og taksteiner. Den er kjennetegnet ved at areolene omgir apotheciene helt eller delvis.`,
+    characteristics: `Thallus er areolert,og blir vanligvis opptil 10 cm i diameter, men kan utbre seg uregelmessig. Hypothallus er mer eller mindre tydelig og det er svart. Areolene blir opptil 1,2 mm i diameter, er sterkt gule til grønngule og matte. Areolene er vanligvis sammenstilte, delvis kantete og delvis halvmåneformet til å fullstendig omslutte apotheciene. Areolene er flate til moderat konvekse og glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 1 mm i diameter, er svarte og ikke pruinøse, mer eller mindre runde, flate og med en vedvarende men vanligvis utydelig kan. Excipulumet er brunsvart i randen, fargeløst i indre del, og reagerer ikke eller blir svakt rødt når K tilføres (excipulum K– eller K+ svakt rødt). Hypotheciet er tynt, brunsvart og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er lyst olivenbrunt og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkebrune og måler 27–45 × 11–19 µm.`,
+    habitatAndPrevalence: `Taksteinkartlav er en pionerart på steinflater, ofte på steder eksponert for støv som for eksempel takstein. Den er vanlig i kulturlandskapet i lavlandet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Liten skjoldkartlav",
+    latinName: "Rhizocarpon leptolepis",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Liten skjoldkartlav har skjoldformete areoler, dvs. de brune areolene er festet i midtpartiet på undersiden og har en mer eller mindre fri, grå kant. Arten danner mindre areoler enn de to andre norske skjoldkartlavene og er kjemisk unik innen slekten da den inneholder det sjeldne stoffet confriesii-syre. Den vokser på bratte til overhengte bergvegg i høyereliggende barskog og i fjellet.`,
+    characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,5 mm i diameter, mellombrune, vanligvis noe glinsende og med en mellomgrå til mørkegrå kant. Areolene er spredtstilte til sammenstilte, mer eller mindre runde, flate til konkave og litt skjoldformede. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opptil 0,8 mm i diameter, er svarte og ikke pruinøse, runde, flate til moderat konvekse og har en smal til utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og inneholder krystaller som løses i K. Det  brune pigmentet i excipulumet reagerer rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er olivenbrunt og inneholder krystaller som løses i K. Epihymeniet blir klarere grønt når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, snart mørkt grønnbrune og måler 28–38 × 14–21 µm.`,
+    habitatAndPrevalence: `Liten skjoldkartlav vokser på bratte til overhengte, ofte litt fuktige og skyggefulle silikatbergvegger i høyereliggende barskog og i fjellet. Den er sparsom samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon macrosporum",
+    latinName: "Rhizocarpon macrosporum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon macrosporum tilhører komplekset rundt vanlig kartlav, R. geographicum, og skilles fra denne hovedsakelig ved å ha større sporer. Genetiske studier er nødvendig for å avgjøre om dette er en distinkt art.`,
+    characteristics: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opptil 1 (–1,5) mm i diameter, er grålige gule eller grønngule og matte til litt glinsende. Areolene er sammenstilte til spredtstilte, uregelmessige til runde eller kantete, flate til sterkt konvekse og glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 1 mm i diameter, de er svarte og ikke pruinøse, kantete til runde, flate til konkave eller svakt konvekse og med vanligvis vedvarende kant. Excipulumet er mørkebrunt i randen, lysere i indre del og reagerer rødt når K tilføres (excipulum K+ rødt). Hypothecium er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller svakt grønt. Epihymeniet er grønt eller brunt og reagerer ikke når K tilføres eller blir rødt (epihymenium K– eller K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkebrune og måler 30–50 × 12–22 µm.`,
+    habitatAndPrevalence: `Arten vokser på åpne steiner, særlig på steder som er eksponert for støv som i jordbrukslandskapet. Den finnes i lavlandet og er sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Parasittkartlav",
+    latinName: "Rhizocarpon malenconianum ",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon malenconianum er en parasitt på skorpelavslekten Diploschistes. Den danner ikke et eget thallus, og er kun synlig som svarte apothecier på verten. Arten forekommer i tørre områder rundt den nordlige halvkule og er i Norden kun kjent fra én lokalitet i steppelignende vegetasjon i Vågå.`,
+    characteristics: `Thallus mangler hos denne arten. Arten er ikke lichenisert og vokser i thallus til Diploschistes-arter.
+
+    Apotheciene er opp til 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til noe uregelmessige, svakt til sterkt konvekse og snart uten kant. Excipulum er dårlig utviklet. Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er blekt brunt til fargeløst. Epihymeniet er mørkt brunt og blir rødt når K tilføres (epihymenium K+ rødt). Det er noen få, spredte krystaller i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er (1–) 3-septerte (–submuriforme), mørkebrune og måler 15–22 × 7–9 µm.`,
+    habitatAndPrevalence: `Rhizocarpon malenconianum vokser parasittisk i thallus til Diploschistes-arter på kalkrik jord i åpne, eksponerte habitater. Den er svært sjelden og kun kjent fra Vågå.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Norsk kartlav",
+    latinName: "Rhizocarpon norvegicum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Norsk kartlav er en liten pionérart på skifer og jernrikt berg. Den tilhører de små, gule artene, og er ofte parasittisk på arter i familien Acarosporaceae når den er ung. Det parasittiske stadiet er imidlertid kort og uten spor på velutviklete eksemplarer. Arten er relativt vanlig i hele landet, men mest på soleksponert stein og berg i fjellet.`,
+    characteristics: `Thallus består av spredtstilte til sammenvokste grupper av areoler, hvor hver gruppe sjelden blir mer enn 1 cm i diameter. Arten ofte parasittisk som ung og blir senere selvstendig. Hypothallus varierer fra tilsynelatende fraværende til ganske godt utviklet og er svart. Areolene blir opptil 1 mm i diameter, sterkt gule og matte. Areolene er enkeltstående eller sammenstilte. De er kantete til runde, flate til halvkuleformete og glatte eller svakt ru. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 1 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir rødt når K tilsettes (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 9–15 × 6–7 µm.`,
+    habitatAndPrevalence: `Norsk kartlav vokser på soleksponerte stein med få konkurrerende lav. Som ung er den ofte parasittisk på sprekklaver (Acarospora), Polysporina og ringlaver (Rinodina) og mest vanlig på rustsprekklav (A. sinopica). Den finnes hovedsakelig i fjellet og er mest vanlig på kalkrik skifer eller jernholdig stein, fra småstein på marken til store blokker.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rustkartlav",
+    latinName: "Rhizocarpon oederi",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rustkartlav er en vanlig art på jernrike berg i hele Norge. Den danner rustfargete flekker på berg, ofte sammen med andre rustfargete arter som Lecidea silacea og Tremolecia atrata. Den ligner malmkartlav, men skiller seg fra denne i felt særlig ved å ha gyrøs apothecieskive, dvs. med folder av sterilt vev i skiven.`,
+    characteristics: `Thallus er oppsprukket til areolert og blir opp til 5 cm i diameter. Hypothallus er utydelig. Areolene blir opp til 0,2 (–0,5) mm i diameter og er rust- eller okerfargete og matte. Areolene er vanligvis kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opptil 0,5 i diameter, er svarte og ikke pruinøse. Apotheciene er kantete, vedvarende flate og med tydelig kant, med en umbonat til gyrøs skive, dvs. med navleformet til foldet sterilt vev i skiven. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt i øvre del. Epihymeniet er oliven- til grønnsvart og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er hovedsakelig 3-septerte, vedvarende fargeløse og måler 12–18 × 3–7 µm.`,
+    habitatAndPrevalence: `Rustkartlav vokser på jernrikt berg og stein, og er ganske vanlig både i lavlandet og i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon parvum",
+    latinName: "Rhizocarpon parvum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "EN",
+    description: `Rhizocarpon parvum er med sikkerhet kun kjent fra holotypen samlet i 1907 på Hardangervidda og ett nytt funn i Sør-Fron i 2018. Den tilhører de små, gule artene og vokser parasittisk på mønjelav Tremolecia atrata.`,
+    characteristics: `Thallus er areolert og blir opptil 1 cm i diameter. Den vokser parasittisk på Tremolecia atrata som ung, senere muligens selvstendig. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,2 mm i diameter, sterkt gule og svakt glinsende. Areolene er spredtstilte, kantete til runde, flate og glatte. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
+
+    Apotheciene er opptil 0,3 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med en tydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir rødt når K tilføres (epihymeniet K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkegrønne til mørkebrune og måler 9–14 × 5–7 µm. `,
+    habitatAndPrevalence: `Rhizocarpon parvum vokser på kalkskifer eller tungmetallholdig stein i fjellet. Den var lenge med sikkerhet kun kjent fra én lokalitet, Finnabubjørnen i Ullensvang, 1200 m o.h., men ble i 2018 funnet i et gammelt gruveområde i fjellet i Sør-Fron, 1130 m o.h.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Ringkartlav",
+    latinName: "Rhizocarpon petraeum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Ringkartlav er en relativt vanlig art i lavlandet i Norge. Den vokser både på kalkrike og kalkfattige berg, ofte på periodevis fuktig steinflater. Navnet refererer til apothecienes plassering, de står i mer eller mindre konsentriske ringer på thallus.`,
+    characteristics: `Thallus er oppsprukket til sammenhengende, mer sjelden delvis areolert og blir opp til 10 cm i diameter. Hypothallus er dårlig utviklet og er svart. Areolene blir opp til 0,5 mm i diameter, hvitgrå til mellomgrå og matte. Areolene er sammenstilte, hovedsakelig kantete og de er flate. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opptil 1 mm i diameter, de er svarte med en svakt til tydelig pruinøs kant og en ikke-pruinøs skive. Apotheciene er hovedsakelig runde, vedvarende flate og med tydelig kant. De er ofte gruppert i mer eller mindre konsentriske ringer. Excipulumet er brunlig eller grønnsvart i randen, indre del er lyst brun til fargeløs og inneholder krystaller som delvis løses i K. Excipulumet blir gult når K tilføres (K+ gult). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypohecium K–). Hymeniet er fargeløst. Epihymeniet er olivenbrunt og inneholder krystaller som løses i K. Epihymeniet reagerer ikke når K tilføres, mens krystallene blir gule (epihymenium K– og krystaller K+ gule). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 20–50 × 13–24 µm.`,
+    habitatAndPrevalence: `Ringkartlav vokser på silikat- eller kalkberg i lavlandet, ofte nær bekker eller på periodisk fuktige steinflater.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "",
+    latinName: "",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "",
+    description: ``,
+    characteristics: ``,
+    habitatAndPrevalence: ``,
+    similarSpecies: ``,
+  },
+  {
+    name: "Mørk kartlav",
+    latinName: "Rhizocarpon polycarpum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Mørk kartlav er en av de vanligste kartlavene i lavlandet i Norge. Den danner relativt små thalli, ofte i mosaikk med andre skorpelaver på kalkfattige steiner, på alt fra småstein på marken til store steinblokker og bergvegger.`,
+    characteristics: `Thallus er areolert og blir opp til 5 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene blir opp til 0,5 mm i diameter, mørkebrune, noen ganger med et grått anstrøk og de er matte. Areolene er sammenstilte eller spredtstilte, runde til kantete og flate til svakt konvekse. Margen blir mørk fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opp til 0,7 mm i diameter, de er svarte og ikke pruinøse. Apotheciene er runde eller kantete, vanligvis vedvarende flate og med en smal og vedvarende kant. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt eller rødbrunt og reagerer ikke eller blir rødt når K tilføres (epihymenium K– eller K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er hovedsakelig 1-septerte, vedvarende fargeløse eller blir etterhvert svakt brune og måler 17–30 × 8–11 µm.`,
+    habitatAndPrevalence: `Mørk kartlav vokser på silikatberg, hovedsakelig i lavlandet men også i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon postumum",
+    latinName: "Rhizocarpon postumum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon postumum er en lite samlet og dårlig forstått art i Norge.`,
+    characteristics: `Thallus er oppsprukket til areolert, ofte tynt og noen ganger delvis innsunket i steinen (endolittisk). Hypothallus er utydelig. Areolene blir opp til 0,2 mm i diameter, lysebrune, noen ganger med et grått anstrøk og matte. Areolene er mer eller mindre kantete og glatte. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 0,4 mm i diameter, brunsvarte til svarte og ikke pruinøse, runde, vedvarende flate og med tydelig kant. Excipulumet er olivenbrunt eller grønnsvart og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er rent brunt eller delvis olivenbrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst. Epihymeniet er mellombrunt og inneholder krystaller som løses i K. Epihymeniet reagerer ikke når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er 3-septerte til submuriforme, vedvarende fargeløse og måler 15–21 × 8–11 µm.`,
+    habitatAndPrevalence: `Arten vokser på skifer i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Dvergkartlav",
+    latinName: "Rhizocarpon pusillum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Dvergkartlav vokser parasittisk i thallus til Sporastatia testudinea. Her danner den gule, centimeterstore flekker og forblir parasittisk, i motsetning til andre kartlaver, f.eks. norsk kartlav (R. norvegicum), som kun spirer i vertsarten og etter hvert danner selvstendige thalli. Både dvergkartlav og dens vert vokser på bergvegger på eksponerte steder i fjellet.`,
+    characteristics: `Thallus er areolert og vanligvis opp til 1 cm i diameter. Arten vokser i thallus til Sporastatia testudinea. Hypothallus er utydelig eller manglende. Areolene blir opp til 0,5 mm i diameter, sterkt gule og matte til glinsende. Areolene er sammenstilte, runde til kantete, flate til moderat konvekse og glatte. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 0,7 mm i diameter, svarte og ikke pruinøse, er runde til kantete, flate til svakt konvekse og med utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir svakt rødt når K tilføres (K+ svakt rødt). Hypotheciet er mørkbrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst til svakt brunt. Epihymeniet er brunsvart og blir svakt rødt når K tilføres (epihymenium K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 9–14 × 4–6 µm.`,
+    habitatAndPrevalence: `Dvergkartlav vokser i thallus til Sporastatia testudinea på mer eller mindre loddrette, store, eksponerte bergvegger i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Malmkartlav",
+    latinName: "Rhizocarpon pycnocarpoides",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "VU",
+    description: `Malmkartlav er en sjelden samlet art som vokser på jernrike berg, særlig i gamle gruveområder men også i naturlig forekommende jernrike berg. Den er sterkt rustfarget og ligner den langt vanligere rustkartlav, R. oederi, men har større, muriforme, ikke 3-septerte ascosporer.`,
+    characteristics: `Thallus er fint areolert eller grynet, og blir opp til 5 cm i diameter. Hypothallus er svart, men er ofte dårlig utviklet. Areolene opp til 0,3 mm i diameter, rustfargete, matte, konvekse eller uregelmessige. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opp til 0,6 mm i diameter, svarte og uten pruina. De er runde, vedvarende flate og med tydelig kant, med glatt til umbonat skive. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkt olivenbrunt og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 sporer i hver ascus. Sporerene er sub- til eumuriforme, vedvarende fargeløse, og måler 22–30 × 10–16 µm.`,
+    habitatAndPrevalence: `Malmkartlav vokser på jernrikt, åpent soleksponert berg og stein. Arten er funnet både i gamle gruveområder og på naturlig forkommende jernrike berg. Den forekommer i lavlandet og opp til lavalpin region.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon reductum",
+    latinName: "Rhizocarpon reductum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Grå kartlav er en vanlig art i Norge, særlig i lavlandet. Den vokser på kalkfattig berg, ofte litt næringspåvirket som i veikanter eller i kulturlandskapet.`,
+    characteristics: `Thallus er oppsprukket til areolert og blir opp til 10 cm i diameter. Hypothallus er vanligvis tydelig og svart. Areolene blir opp til 0,5 (–1) mm i diameter, mellomgrå til mørkebrune og matte. Areolene er kantete til mer eller mindre runde og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 1 mm i diameter, er svarte og ikke pruinøse, er runde, svakt konkave til svakt konvekse, med en tykk og vedvarende kant og ofte umbonat (med navlelignende, sentralt sterilt vev) skive. Excipulumet er brunsvart i randen, noe lysere i indre del og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er rødbrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt eller olivenbrunt og reagerer ikke når K tilføres (epihymenium K–). De er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller svakt brune etter hvert og måler 20–32 × 9–15 µm.`,
+    habitatAndPrevalence: `Grå kartlav vokser på silikatberg. Arten er vanlig, særlig i lavlandet`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Havkartlav",
+    latinName: "Rhizocarpon richardii",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Havkartlav vokser på kalkfattige svaberg nær sjøen langs hele kysten fra Østfold til Finnmark. Den er nærmest beslektet med mørk kartlav, men skiller seg fra denne særlig ved å ha et lysere thallus og ved karakterer i epihymeniet.`,
+    characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene blir opp til 0,5 mm i diameter, mellombrune, vanligvis med et grått anstrøk og matte. Areolene er sammenstilte, kantete og mer eller mindre flate. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opp til 1 mm i diameter, svarte og ikke pruinøse, er mer eller mindre runde, vedvarende flate eller blir svakt konvekse og med en utydelig, men vanligvis vedvarende kant. Excipulumet er brunsvart i randen, lysere til fargeløst i indre del og inneholder krystaller som løses i K. Excipulumet reagerer ikke når K tilføres (K–). Hypotheciet er mørk rødbrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørk olivengrønt til gråsvart og inneholder krystaller som løses i K. Epihymeniet blir klarere grønt når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er hovedsakelig 1-septerte, vedvarende fargeløse eller blir svakt brune etter hvert og måler 22–27 × 11–14 µm.`,
+    habitatAndPrevalence: `Havkartlav er vanlig på strandberg langs hele kysten, særlig på silikatberg.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Pulverkartlav",
+    latinName: "Rhizocarpon ridescens",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Pulverkartlav er den eneste gule, sorediøse kartlaven i Norge. Apothecier er ikke vanlige, og arten sprer seg overveiende vegetativt. Den er sjelden, og kjent hovedsakelig fra innlandsfunn på Østlandet. Den vokser mest på bratte eller loddrette bergvegger, særlig på jernrike bergarter.`,
+    characteristics: `Thallus er areolert, og blir opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 1 mm i diameter, sterkt gule og matte. Areolene er for det meste spredtstilte, tykke, mer eller mindre runde, moderat konvekse til halvkuleformete, glatte og sprekker opp i soral. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
+
+    Apothecier er ikke vanlig, men de er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate og med vedvarende kant. Excipulumet er brunsvart i randen, lysere i indre deler og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller svakt brunt. Epihymeniet er mørkt rødbrunt og blir rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Ascosporene er dårlig utviklet, og det er opptil 8 i hver ascus. Sporene er submuriforme, mørkebrune og måler 20–30 × 12–16 µm. `,
+    habitatAndPrevalence: `Pulverkartlav vokser på solåpne silikatberg som vanligvis er rike på jernmineraler. Den finnes både i lavlandet og i fjellet. Arten er sjelden.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "",
+    latinName: "",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "",
+    description: ``,
+    characteristics: ``,
+    habitatAndPrevalence: ``,
+    similarSpecies: ``,
+  },
+  {
+    name: "Stor skjoldkartlav",
+    latinName: "Rhizocarpon rittokense",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Stor skjoldkartlav er i Norge kjent hovedsakelig fra høyereliggende barskog og fjellet i Sør-Norge samt fra noen få funn i Nord-Norge. Den vokser på bratte eller vertikale flater på store steinblokker og bergvegger. Arten er karakteristisk med sine store skjoldformede, glinsende brune og gråkantede areoler.`,
+    characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 1 mm i diameter, mellombrune, glinsende og med en mellomgrå til gråsvart kant. Areolene er spredtstilte til sammenstilte, mer eller mindre runde, flate til dypt konkave og skjoldformete. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 0,7 mm i diameter, de er svarte og ikke pruinøse. Apotheciene er runde, forblir mer eller mindre flate og har en tydelig kant. Excipulumet er brunsvart i randen som blir rødt når K tilføres (K+ rødt), lysebrunt i indre del og inneholder krystaller som løses i K. Hypotheciet er mørkebrunt og det reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller lysebrunt til lysegrønt. Epihymeniet er mørkebrunt, inneholder krystaller som løses i K og epihymeniet blir svakt rødt når K tilføres (K+ svakt rødt). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, lysebrune som unge, senere mørkebrune og måler 20–26 × 12–16 µm.`,
+    habitatAndPrevalence: `Stor skjoldkartlav vokser på silikatstein på soleksponerte bergvegger og store steinblokker, ofte i grov ur, hovedsakelig i fjellet men også i åpen barskog. Den er ganske sjelden.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Doggkartlav",
+    latinName: "Rhizocarpon roridulum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Doggkartlav er den eneste kartlaven med kraftig pruinøs (dogget) apothecieskive. Karakteren er imidlertid ikke alltid godt utviklet, og arten kan da lett forveksles eller overses. Den er sjelden samlet i Norge, og er kanskje begrenset til relativt kalkrike bergarter i fjellet.`,
+    characteristics: `Thallus er areolert, og blir opp til 5 cm i diameter. Hypothallus er utydelig. Areolene blir opp til 1,5 (–2) mm i diameter, er lysegrå eller svakt brunlig grå og matte. Areolene er sammenstilte, kantete, flate til svakt konvekse, glatte og tykke. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 1,5 mm i diameter, svarte og ofte med en hvit-pruinøs skive. Apotheciene er hovedsakelig runde, flate til svakt konvekse og med en vedvarende og vanligvis ikke-pruinøs kant. Excipulumet er brunsvart i randen, lysere brunt i indre del, mangler krystaller og blir rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt og inneholder ofte krystaller som ikke løses i K. Epihymeniet blir rødt når K tilføres (K+ rødt). Det er 8 ascosporer i hver ascus. Sporene er submuriforme, vedvarende fargeløse eller blir svakt brune etter hvert og måler 20–40 × 12–22 µm.`,
+    habitatAndPrevalence: `Doggkartlav vokser på stein i fjellet. Den er sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon rubescens",
+    latinName: "Rhizocarpon rubescens",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon rubescens er en karakteristisk art med sine sterkt muriforme, fargeløse sporer og gråbrune areoler som inneholder norstictinsyre. Allikevel er den kjent fra svært få norske funn, og er sannsynligvis oversett hos oss.`,
+    characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er utydelig og svart. Areolene er opptil 0,5 mm i diameter, mellomgrå til lyst brune og matte. Areolene er sammenstilte, runde til kantete og moderat til sterkt konvekse eller vorteformete. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apotheciene er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende flate til svakt konvekse og med en vedvarende kant. Excipulumet er brunsvart i randen, lysere i indre del og inneholder krystaller som løses i K. Pigmentet i excipulumet reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er mellombrunt og reagerer ikke når K tilføres (epihymenium K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 24–32 × 10–14 µm. `,
+    habitatAndPrevalence: `Rhizocarpon rubescens vokser på silikatberg. Arten er svært sjeldent samlet i Norge.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon saanaense",
+    latinName: "Rhizocarpon saanaense",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon saanaense tilhører komplekset rundt vanlig kartlav (R. geographicum), og skilles fra denne hovedsakelig ved å ha større sporer og svakt pruinøst thallus. Genetiske studier er nødvendig for å avgjøre om dette er en distinkt art.`,
+    characteristics: `Thallus er areolert eller oppsprukket og blir opp til 10 cm i diameter. Hypothallus er godt utviklet, særlig langs thalluskanten, det er svart og ofte svakt hvit-pruinøst. Areolene blir opp til 2 mm i diameter og de er sterkt gule og matte, og vanligvis svakt hvit-pruinøse. Areolene er sammenstilte eller sjelden delvis spredtstilte, hovedsakelig kantete og flate til noe konvekse. Margen blir mørkt fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene blir opptil 1 mm i diameter, de er svarte og ikke pruinøse. Apotheciene er runde eller kantete, flate til svakt konvekse og ofte med en tydelig kant. Excipulumet er mørkt brunt i randen, lysere brunt til fargeløst i indre del, og reagerer ikke med tilførsel av K eller blir svakt rødt (K– eller K+ svakt rødt). Hypotheciet er mørkt brunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er mellombrunt, og reagerer ikke med tilførsel av K eller blir svakt rødt (epihymenium K– eller K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 25–70 × 12–25 µm.`,
+    habitatAndPrevalence: `Arten vokser på eksponert, kalkholdig berg, hovedsakelig i fjellet. Den er sjelden samlet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Mønjekartlav",
+    latinName: "Rhizocarpon santessonii",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "VU",
+    description: `Mønjekartlav vokser parasittisk i thallus til mønjelav. Den danner grå til blekgule flekker på verten, og utvikler aldri et selvstendig thallus. Verten er vanlig på mer eller mindre jernrike bergarter i hele Norge, mens parasitten er sjelden, oftest funnet i gamle gruveområder.`,
+    characteristics: `Thallus er oppsprukket til areolert og består av spredte til sammenvokste partier i thallus til verten mønjelav (Tremolecia atrata). Enkeltpartier er vanligvis opp til 5 mm i diameter. Hypothallus er utydelig eller manglende. Areolene blir opp til 0,5 mm i diameter, mellomgrå som unge, senere grågule, og alltid matte. Areolene er uregelmessig avrundede til kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 0,7 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate eller etter hvert mer eller mindre konvekse og kantløse. Excipulumet er brunsvart og blir rødt med tilførsel av K (K+ rødt). Hypotheciet er brunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir rødt med tilførsel av K (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, forblir fargeløse eller blir ujevnt brune etter hvert, og måler 12–15 × 6–8 µm.`,
+    habitatAndPrevalence: `Mønjekartlav vokser parastitisk i thallus til mønjelav (Tremolecia atrata), hovedsakelig på jernrik stein. Den finnes i barskogsregionen og i fjellet. Arten er sparsomt samlet og ganske sjelden. De fleste funn er gjort i gamle gruveområder.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon simillimum",
+    latinName: "Rhizocarpon simillimum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon simillimum er beskrevet fra Italia, og er i Norden lite samlet og dårlig forstått.`,
+    characteristics: `Thallus er areolert og blir opp til 5 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 0,6 mm i diameter, mørkebrune, vanligvis med et lyst grått anstrøk og matte. Areolene er sammenstilte eller spredtstilte, runde til kantete, flate til svakt konvekse. Margen blir mørk fiolett med KI (KI+ mørk fiolett).
+
+    Apotheciene er opp til 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med en vedvarende eller forsvinnende kant. Excipulumet er brunsvart og det kan enten ikke reagere med tilførsel av K eller bli svakt rødlig (excipulum K– eller K+ svakt rødt). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst eller svakt brunt. Epihymeniet er brunsvart, og reagerer ikke med tilførsel av K, eller kan bli svakt rødt (epihymenium K– eller K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 14–18 × 7–9 µm.`,
+    habitatAndPrevalence: `Arten vokser på kalkskifer. Den er svært sjelden eller oversett.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon subgeminatum",
+    latinName: "Rhizocarpon subgeminatum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon subgeminatum hører til gruppen med arter med redusert antall sporer i ascus. Hos denne, og dens nære slekting R. suomiense, forblir sporene fargeløse, mens de hos de andre få-sporete artene blir tidlig mørkt brune. Arten er kjent fra spredte funn i Sør-Norge og er trolig mye oversett.`,
+    characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 1 mm i diameter, mørkt brune til mørkt grå og matte. Areolene er spredtstilte til sammenstilte, kantete til delvis runde og flate til noe konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 1 mm i diameter, de er svarte og ikke pruinøse. Apoheciene er mer eller mindre runde, flate til svakt konvekse og med en vedvarende kant. Excipulumet er brunsvart i randen, lysere brun til fargeløs i indre del og inneholder krystaller som løses i K. Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst eller svakt grønnlig. Epihymeniet er olivengrønt til rødbrunt, inneholder ikke krystaller og reagerer ikke med tilførsel av K, men blir klarere grønt eller det kan bli rødlig (epihymenium K– til K+ rødt). Det er 1 eller 2 (–4) ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller etter hvert svakt grønnlige og de måler 30–50 × 20–28 µm.`,
+    habitatAndPrevalence: `Arten vokser på silikatberg, både i lavlandet og i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "",
+    latinName: "",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "",
+    description: ``,
+    characteristics: ``,
+    habitatAndPrevalence: ``,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon sublavatum",
+    latinName: "Rhizocarpon sublavatum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon sublavatum er en nylig beskrevet art som foreløpig er kjent fra noen få funn på Sør- og Vestlandet.`,
+    characteristics: `Thallus er areolert og opp til 2 cm i diameter eller sammenflytende. Hypothallus er vanligvis godt utviklet og det er svart. Areolene er opp til 0,4 mm i diameter, gråbrune til mørkebrune og matte. Areolene er spredstilte eller sammestilte, runde til kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 0,7 mm diameter, de er svarte og ikke pruinøse. Apotheciene er runde, flate eller svakt konvekse, med vedvarende kant. Exipulumet er brunsvart og reagerer ikke med tilførsel av K (K–). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er olivenbrunt og reagerer ikke med tilførsel av K (K–). Det er ingen krystaller i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 29–40 × 11–18 µm.`,
+    habitatAndPrevalence: `Arten vokser på silikatstein og skifer, ofte på risleflater eller nær bekker. Den er sjelden samlet og muligens mye oversett.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon subpostumum",
+    latinName: "Rhizocarpon subpostumum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon subpostumum er en lite samlet og dårlig forstått art i Norge.`,
+    characteristics: `Thallus er oppsprukket til areolert, blir opp til 5 cm i diameter og tynt. Hypothallus er utydelig. Areolene er opptil 0,5 mm i diameter, lyst grå og matte. Areolene er kantete til uregelmessige. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apotheciene er opp til 0,5 mm i diameter, svarte og ikke-pruinøse. Apotheciene er runde til kantete, flate og med en tydelig kant. Excipulumet er rødbrunt i randen, lysere i indre del, inneholder ikke krystaller, og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mellombrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivenbrunt og reagerer ikke når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er 3-septerte til submuriforme, vedvarende fargeløse og måler 17–25 × 9–13 µm. `,
+    habitatAndPrevalence: `Rhizocarpon subpostumum vokser på silikatberg i lavlandet. Den er i Norge bare kjent fra et par lokaliteter, og er ikke samlet her i landet på mer enn hundre år.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon suomiense",
+    latinName: "Rhizocarpon suomiense",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon suomiense hører til gruppen med arter med redusert antall sporer i ascus. Hos denne, og dens nære slekting R. subgeminatum, forblir sporene fargeløse, mens de hos de andre få-sporete artene blir tidlig mørkt brune. Arten er kjent fra relativt få funn i lavlandet og i fjellet i det østlige Norge og er trolig mye oversett.`,
+    characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 1 mm i diameter og de er middels grå til mørkt grå, noen ganger med et brunt anstrøk og matte. Areolene er spredtstilte til sammenstilte, runde til noe kantete og svakt konvekse til halvkuleformete. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene blir opp til 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og med en vedvarende kant. Excipulumet er brunsvart i kanten, lysere brun til fargeløs i indre del og inneholder krystaller som løses i K og reagerer med å gi gul væske hvor det deretter felles ut røde krystaller (K+ gult til rødt). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst eller svakt grønnlig. Epihymeniet er olivengrønt og det inneholder ikke krystaller, og det reagerer ikke med tilførsel av K men blir heller klarere grønt (K–). Det er 1 eller 2 (–4) ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller etter hvert svakt grønnlige og måler 29–44 × 16–27 µm.`,
+    habitatAndPrevalence: `Arten vokser på silikatberg, både i lavlandet og i fjellet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon superficiale",
+    latinName: "Rhizocarpon superficiale",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Rhizocarpon superficiale (uten norsk navn) ligner i felt på vanlig kartlav (R. geographicum) og er vel derfor mye oversett i Norge. De to er imidlertid ikke nær beslektet, og arten skiller seg fra vanlig kartlav ved å ha små, to-rommete sporer og ikke-amyloid (KI–) marg. Dermed minner den om fjellkartlav (R. alpicola) og lappkartlav (R. inarense), men den er heller ikke nær beslektet med de to som begge har større areoler, apothecier og ascosporer. Arten er variabel, både kjemisk og morfologisk, og bør studeres genetisk.`,
+    characteristics: `Thallus er areolert og opp til 10 cm i diameter. Hypothallus er godt utviklet, og det er svart. Areolene er opp til 1,5 (–2,5) mm i diameter, grønngule til sterkt gule og matte. Areolene er spredtstilte til sammenstilte, kantete til runde, svakt konkave til sterkt konvekse og glatte til ru. Margen reagerer ikke med tilførsel av KI (KI–).
+
+    Apotheciene blir opp til 1 mm i diameter og de er svarte og ikke-pruinøse. Apotheciene er runde til noe kantete, flate til svakt konvekse og vanligvis med vedvarende kant. Excipulumet er brunsvart i randen, det reagerer rødt med tilførsel av K (K+ rødt), og det er lysere brunt i indre del. Excipulumet inneholder krystaller som løses i K (reagerer K+ gult, eller K+ rødt med utfelling av nålformete, røde krystaller). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og reagerer svakt rødt med tilførsel av K (K+ svakt rødt) eller delvis til helt grønnbrunt (K–). Det er ingen krystaller eller gryn i hymeniet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune, og måler 11–18 × 6–8 µm.`,
+    habitatAndPrevalence: `Arten vokser på silikatberg på eksponerte steder i fjellet (ssp. boreale) eller nær kysten (ssp. splendidum).`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon tetramerum",
+    latinName: "Rhizocarpon tetramerum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Rhizocarpon tetramerum er kun kjent fra ett funn i Norge, på jernholdig berg i en veikant nær Oslo. Den minner i felt om et lite, litt rustfarget eksemplar av den vanlige arten grå fargelav R. reductum. Arten er likevel karakteristisk ved mikrospering, med sine 4-rommete til svakt muriforme, fargeløse sporer.`,
+    characteristics: `Thallus areolert, opp til 5 cm i diameter; hypothallus tynt, svart; areoler opp til 0,3 mm i diameter, lys grå til brungrå eller okerfargete, matte, runde til kantete, flate til moderat konvekse; marg KI–. – Apothecier opp til 0,3 mm i diameter, svarte, ikke-pruinøse, runde, flate til moderat konvekse, med en vedvarende eller forsvinnende kant; excipulum grønnsvart i randen, lysere grønt til fargeløst i indre del, inneholder krystaller som løses i K, K– (krystaller K+ gule, pigmentet blir grønnere); hypothecium mellombrunt, K–; hymenium fargeløst, inneholder krystaller som løses i K; epihymenium olivengrønt, K– (krystaller K+ gule, pigmentet blir grønnere); ascosporer 8 per ascus, 3-septerte til submuriforme, vedvarende fargeløse, 15–20 × 6–9 µm. – Konidiomata ikke sett.
+
+    Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er tynt og svart. Areolene er opptil 0,3 mm i diameter, lyst grå til brungrå eller okerfargete og matte. Areolene er runde til kantete og flate til moderat konvekse. Margen reagerer ikke når KI tilføres (KI–).
+    
+    Apotheciene er opptil 0,3 mm i diameter, svarte og ikke-pruinøse. Apotheciene er runde, flate til moderat konvekse og med en vedvarende eller forsvinnende kant. Excipulumet er grønnsvart i randen, lysere grønt til fargeløst i indre del og inneholder krystaller som løses i K. Når K tilføres blir pigmentet i excipulumet grønnere mens krystallene blir gule (excipulum: krystaller K+ gule, pigment K–). Hypotheciet er mellombrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivengrønt, og når K tilføres blir pigmentet grønnere mens krystallene blir gule (epihymenium: krystaller K+ gule, pigment K–). Det er 8 ascosporer i hver ascus. Sporene er 3-septerte til submuriforme, vedvarende fargeløse og måler 15–20 × 6–9 µm`,
+    habitatAndPrevalence: `Rhizocarpon tetramerum vokser på jernholdig silikatberg i lavlandet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Strandkartlav",
+    latinName: "Rhizocarpon timdalii",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "NE",
+    description: `Strandkartlav vokser på berg ved innsjøer i lavlandet i sørøst-Norge. Den er beskrevet fra USA og kjent fra noen få funn i Norge. Arten er trolig oversett da den i felt lett kan forveksles med andre grå og brune kartlaver. `,
+    characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,5 mm i diameter, mellomgrå til mellombrune og matte. Areolene er spredtstilte til sammenstilte, runde til delvis kantete og moderat til sterkt konvekse. Margen reagerer ikke når KI tilføres (KI–).
+
+    Apotheciene er opptil 0,6 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, svakt til sterkt konvekse og med en tynn, mer eller mindre forsvinnende kant. Excipulumet er mørkt rødbrunt i randen, lysere brun i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er grønt og reagerer ikke når K tilføres (K–). Det er ingen krystaller i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, forblir fargeløse og måler 32–42 × 14–20 µm.`,
+    habitatAndPrevalence: `Strandkartlav vokser på eksponert silikatberg, ofte nær innsjøer i lavlandet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Kalkkartlav",
+    latinName: "Rhizocarpon umbilicatum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Kalkkartlav er en vanlig art på kalkrike berg i Norge, særlig i fjellet. Den danner hvite flekker på bergvegger og steinblokker, og kjennes bl.a. på de svarte apotheciene som har en tykk, hvit-pruinøs (dogget) kant og ofte lett blåhvitt-pruinøs skive. Det finnes imidlertid en dobbeltgjenger, Porpidia speirea, så mikroskopering er ofte nødvendig. Kalkkartlav har muriforme sporer mens P. speirea har encellete.`,
+    characteristics: `Thallus er sammenhengende til delvis oppsprukket og opp til 5 cm i diameter. Det er rent hvitt, matt og pruinøst (dogget). Hypothallus er vanligvis dårlig utviklet, det er svart og hvit-pruinøst. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opp til 1,5 mm i diameter og svarte. Apotheciene er hovedsakelig runde, flate eller blir etterhvert moderat konvekse, med en tykk og vanligvis vedvarende kant. Skiven til apotheciet er ikke pruinøs, men kanten er tydelig pruinøs. Excipulumet er brunsvart eller grønnsvart i randen og lysere brun til fargeløs i indre del. Excipulumet inneholder krystaller som delvis løses i K, og reagerer gult (K+ gult). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er olivenbrunt og inneholder krystaller som løses i K (krystaller K+ gule). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 20–30 × 10–16 µm.`,
+    habitatAndPrevalence: `Kalkkartlav vokser på kalkberg, hovedsakelig i fjellet, men også spredt i lavlandet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Snyltekartlav",
+    latinName: "Rhizocarpon viridiatrum",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "LC",
+    description: `Snyltekartlav lever i thallus til andre skorpelaver, særlig Aspicilia- og skivelav- (Lecidea) arter. Her danner den blekt gule flekker når den er ung, men kan etter hvert bli selvstendig. Det er en vidt utbredt, men hovedsakelig sørlig og varmekjær art som er uvanlig i Norge.`,
+    characteristics: `Thallus er areolert og vanligvis opp til 5 cm i diameter. Arten vokser i thallus av ulike skorpelaver når den er ung, men kan senere bli selvstendig. Hypothallus er utydelig. Areolene er opp til 1 mm i diameter, grønngule og matte. Areolene er sammenstilte, mer eller mindre runde, flate til sterkt konvekse og glatte. Margen reagerer ikke med KI (KI–) eller den blir svakt fiolett ved tilførsel av KI (KI+ svakt fiolett).
+
+    Apotheciene er opp til 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til sterkt konvekse, med en vanligvis forsvinnende kant. Excipulumet er brunsvart i randen, lysere i indre del og det reagerer svakt rødt ved tilførsel av K (K+ svak rødt). Hypotheciet er mørkebrunt og reagerer ikke med K (K–). Hymeniet er fargeløst til lysebrunt. Epihymeniet er brunsvart og reagerer rødt med tilførsel av K (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er muriforme, mørkebrune, og måler 19–30 × 10–14 µm.`,
+    habitatAndPrevalence: `Snyltekartlav lever parasittisk i thalluset til ulike arter av Aspicilia, skivelav (Lecidea) og mønjelav (Tremolecia), i det minste når den er ung. Den vokser på silikatberg, hovedsakelig i lavlandet, ofte i kulturlandskapet.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Parasittkartlav",
+    latinName: "Rhizocarpon vorax",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "VU",
+    description: `Parasittkartlav er en obligat parasitt på slekten vortelav Pertusaria. Den danner små brune flekker på verten, og forblir parasittisk i hele livsløpet. Arten er sjelden, i Norden bare kjent fra noen få lokaliteter i kontinentale deler av Oppland og Hedmark.`,
+    characteristics: `Thallus er sammenhengende til areolert og blir opptil 2 cm i diameter. Thallus vokser parasittisk på thalluset til Pertusaria-arter og er gråbrunt og matt. Hypothallus er utydelig. Margen reagerer ikke når KI tilføres eller blir svakt fiolett (KI– eller svakt fiolett).
+
+    Apotheciene er opp til 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til noe sammenflytende, svakt til sterkt konvekse og uten kant. Excipulumet er brunsvart i randen, mørkebrunt i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er svakt rødbrunt. Epihymeniet er mørkt rødbrunt og blir rødt når K tilføres (epihymenium K+ rødt). Det er ingen krystaller i apotheciet, men hymeniet inneholder mørkfiolette gryn. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkegrønne til mørkebrune og måler 25–34 × 15–20 µm.`,
+    habitatAndPrevalence: `Parasittkartlav vokser på thalluset av Pertusaria-arter på kalkskifer i kontinentale områder i det nordlige Hedmark og Oppland.`,
+    similarSpecies: ``,
+  },
+  {
+    name: "Rhizocarpon vulgare",
+    latinName: "Rhizocarpon vulgare",
+    classifictation: {
+      division: "Sekksporesopper",
+      class: "Kantlaver",
+      order: "Kantlavordenen",
+      family: "Rhizocarpaceae",
+      genus: "Kartlaver",
+      subgenus: "",
+    },
+    riskLevel: "",
+    description: `Rhizocarpon vulgare er en ubeskrevet art nært beslektet med brunsvart kartlav (R. badioatrum). Den har vært kjent som en varietet av R. badioatrum siden 1850-årene, og som R. badioatrum sp. 2 i Norge siden 1988. Komplekset er under aktivt studium.`,
+    characteristics: `Thallus er areolert og opp til 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og det er svart. Areolene kan bli opp til 1 mm i diameter, gråbrune til mørkt brune og matte. Areolene er vanligvis mer eller mindre sammenstilte, runde eller kantete til svakt tannete og flate til moderat konvekse. Margen reagerer ikke med KI (KI–).
+
+    Apotheciene er opp til 1 mm i diameter, og de er svarte og ikke pruinøse. Apotheciene er runde, forblir mer eller mindre flate og med vedvarende kant. Excipulumet er brunsvart, og reagerer rødt med tilførsel av K, eller reagerer ikke i det hele tatt (K+ rødt eller K–). Hypotheciet er brunt, og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymenet er mørkt brunt, og reagerer rødt med tilførsel av K (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascospores i hver ascus. Sporene er 1-septerte og blir tidlig mørkt brune, de måler 26–35 × 12–17 µm. `,
+    habitatAndPrevalence: `Arten vokser på silikatberg i åpent landskap både i lavlandet og i fjellet. Den er vanlig.`,
+    similarSpecies: ``,
+  },
 ];
