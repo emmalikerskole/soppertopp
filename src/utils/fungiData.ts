@@ -19,7 +19,7 @@ interface FungiSpecies {
 
 export const fungiData: FungiSpecies[] = [
   {
-    id: "001",
+    id: "1",
     name: "Hasselslørsopp",
     latinName: "Cortinarius cotoneus",
     classifictation: {
@@ -42,7 +42,7 @@ export const fungiData: FungiSpecies[] = [
       "En mulig forvekslingsart til hasselslørsopp er grønn slørsopp Cortinarius venetus, som er mindre kraftig, har mindre sporer og olivengult velum. Grønn slørsopp er også noe hygrofan, med relativt mørk olivengrønn til olivenbrun hatt i fuktig vær, mens den i tørke er lyst olivengul. Dessuten er den først og fremst en barskogsart, men unntaksvis funnet i ren bøkeskog i Sør-Sverige. Det er kun noen få funn av grønn slørsopp i kalklindeskog, og disse er gjort under gran.",
   },
   {
-    id: "002",
+    id: "2",
     name: "Gullskjellet slørsopp",
     latinName: "Cortinarius humicola",
     classifictation: {
@@ -67,7 +67,7 @@ export const fungiData: FungiSpecies[] = [
       "Karakterene for denne arten burde være entydige. Størst likhet måtte eventuelt være med andre okergule slørsopparter, som, i likhet med gullskjellet slørsopp, før i tiden ble klassifisert til tidligere underslekt Leprocybe; eksempelvis flammeslørsopp Cortinarius callisteus og løveslørsopp Cortinarius tofaceus.",
   },
   {
-    id: "003",
+    id: "3",
     name: "Frygiaslørsopp",
     latinName: "Cortinarius phrygianus",
     classifictation: {
@@ -92,7 +92,7 @@ export const fungiData: FungiSpecies[] = [
       "Arten tilhører underslekt Cortinarius seksjon Veneti (i gammel klassisk inndeling av slørsoppene tilhørte den underslekt Leprocybe), som er karakterisert ved sine olivenfargete fruktlegemer, som reagerer på UV-lys og avgir gul fluorescens. Frygiaslørsopp har ingen andre norske forvekslingsarter. Den arten som likner mest er Cortinarius melanotus, som i Norden bare er funnet i kalkfuruskog på Öland og Gotland, og som har mye finere og tettere skjell og mørkere, olivenbrun farge.",
   },
   {
-    id: "004",
+    id: "4",
     name: "Løveslørsopp",
     latinName: "Cortinarius tofaceus",
     classifictation: {
@@ -117,7 +117,7 @@ export const fungiData: FungiSpecies[] = [
       "Arten er karakteristisk, men har vært lite kjent, og kan forveksles med flammeslørsopp, som likner, men som har glatt til finere skjellet hatt.",
   },
   {
-    id: "005",
+    id: "5",
     name: "Elfenbensslørsopp",
     latinName: "Cortinarius barbatus",
     classifictation: {
@@ -142,7 +142,7 @@ export const fungiData: FungiSpecies[] = [
       "Det finnes arter som likner elfenbensslørsopp, men ingen av disse er foreløpig angitt fra Norge. Nærmest er Cortinarius emollitoides, med funn i Danmark og Sør-Sverige. Sistnevnte er svært svakt klebrig til nesten tørr, og smaken er bitter i hatthuden, men ofte mild i kjøttet. Hatten er høyst bare svakt hygrofan, stilken er svakt klebrig, lukten er ubetydelig og sporene er litt smalere enn hos elfenbensslørsopp.",
   },
   {
-    id: "006",
+    id: "6",
     name: "Blå bitterslørsopp",
     latinName: "Cortinarius croceocaeruleus",
     classifictation: {
@@ -168,7 +168,7 @@ export const fungiData: FungiSpecies[] = [
       "Det er ingen forvekslingsarter for blå bitterslørsopp (det måtte eventuelt være i avbleket tilstand). Den tilhører Myxacium seksjon Vibratiles, der de andre artene i seksjonen har hvit eller gul (oransjebrun) hattfarge.",
   },
   {
-    id: "007",
+    id: "7",
     name: "Ferskenslørsopp",
     latinName: "Cortinarius lustrabilis",
     classifictation: {
@@ -194,7 +194,7 @@ export const fungiData: FungiSpecies[] = [
       "Den systematiske tilhørigheten innen slørsoppene har ikke vært helt opplagt for ferskenslørsopp, men etter DNA-undersøkelser har den vist seg å høre hjemme i seksjon Vibratiles (underslekt Myxacium), som den også opprinnelig ble beskrevet under. Den assosieres likevel ikke med de andre gule til rødbrune artene i seksjonen, som oftest er både skikkelig slimet og har en sterkere bitter smak.",
   },
   {
-    id: "008",
+    id: "8",
     name: "Blå slimslørsopp",
     latinName: "Cortinarius salor",
     classifictation: {
@@ -219,7 +219,7 @@ export const fungiData: FungiSpecies[] = [
       "Denne arten er rapportert og samlet fra relativt mange lokaliteter; de aller fleste på Østlandet, men den er angitt helt nord til Grane, Nordland. Det antas imidlertid at flere av disse funnene kan dreie seg om den nærstående oliven slimslørsopp Cortinarius transiens, som kan være vanskelig å bestemme; den har mer gråfiolett farge som blekner til oker (men med olivenskjær) mye raskere enn hos blå slimslørsopp. En tredje art i dette komplekset er slank slimslørsopp Cortinarius betulinus, som er en mindre, gråfiolett art, uten olivenskjær. Alle de tre artene har svært like, rundlige sporer av tilnærmet samme størrelse.",
   },
   {
-    id: "009",
+    id: "9",
     name: "Oliven slimslørsopp",
     latinName: "Cortinarius transiens",
     classifictation: {
@@ -244,7 +244,7 @@ export const fungiData: FungiSpecies[] = [
       "Oliven slimslørsopp har et overlapp med blå slimslørsopp Cortinarius salor i sørboreal sone, og artene glir såpass mye over i hverandre i karakterer at det noen ganger er vanskelig å skille dem fra hverandre. De er da heller ikke mikroskopisk skillbare. Slank slimslørsopp Cortinarius betulinus er en mulig forvekslingsart, men er mindre, mangler olivenskjær, og vokser først og fremst i fattige skogtyper, både blåbærgranskog og tilsvarende fjellbjørkeskog.",
   },
   {
-    id: "010",
+    id: "10",
     name: "Hvit sokkelslørsopp",
     latinName: "Cortinarius albertii",
     classifictation: {
@@ -268,7 +268,7 @@ export const fungiData: FungiSpecies[] = [
     Først de seinere årene, ved hjelp av DNA-studier, har man blitt i stand til å sortere ut de ulike og svært sjeldne artene i fagerslørsopp-gruppa på en god måte. Således er de fleste ovennevnte artene nye for Norge siden 2010. De lyse artene i fagerslørsopp-gruppa er nærmere behandlet i Brandrud mfl. (2018).`,
   },
   {
-    id: "011",
+    id: "11",
     name: "Flasslørsopp",
     latinName: "Cortinarius arcifolius",
     classifictation: {
@@ -290,7 +290,7 @@ export const fungiData: FungiSpecies[] = [
     Artskomplekset omkring fibret slørsopp (Cortinarius glaucopus coll.) kan også utgjøre forvekslingsarter. Alle artene i dette komplekset kan imidlertid skilles fra flasslørsopp fordi de har grovt innvokst trådet hatt, gjerne uten velumrester, og mindre, mer ellipsoide (aldri sitronformete) sporer.`,
   },
   {
-    id: "012",
+    id: "12",
     name: "Gullslørsopp",
     latinName: "Cortinarius aureofulvus",
     classifictation: {
@@ -312,7 +312,7 @@ export const fungiData: FungiSpecies[] = [
       "Gullslørsopp forveksles særlig med svovelslørsopp Cortinarius sulfurinus. Men den sistnevnte er mer grågrønn, etter hvert jevnt okerbrun i fargene, aldri livlig gullfarget, og reagerer heller ikke rødt ved tilførsel av en dråpe KOH på hatt og knollkant. Derimot reagerer den sterkt rosarødt med KOH på det hvite mycelet (sopptrådene) på undersiden av knollen. Her har gullslørsoppen ingen reaksjon.",
   },
   {
-    id: "013",
+    id: "13",
     name: "Barbarslørsopp",
     latinName: "Cortinarius barbaricus",
     classifictation: {
@@ -333,7 +333,7 @@ export const fungiData: FungiSpecies[] = [
       "Barbarslørsopp skilles fra den svært nærstående arten tvillingslørsopp på større sporer. Det kan imidlertid være et overlapp i sporestørrelsene mellom disse (barbarslørsopp: sporer 11,5–13,5(–14) µm lange, mot tvillingslørsopp: 9,5–11,5(–12) µm lange; se Schmidt-Stohn mfl. 2017). Videre skilles tvillingslørsopp i blant på en sterkere og mer vedvarende lillafarge på stilktoppen, men denne karakteren er ikke konstant.",
   },
   {
-    id: "014",
+    id: "14",
     name: "Kalksteinslørsopp",
     latinName: "Cortinarius caesiocinctus",
     classifictation: {
@@ -356,7 +356,7 @@ export const fungiData: FungiSpecies[] = [
     For øyeblikket er disse to å betrakte som semi-kryptiske arter, det vil si arter som har forskjeller i utseende (morfologiske karakterer), men der disse karakterene overlapper, og det ikke alltid er mulig å skille dem uten en DNA-analyse (Schmidt-Stohn mfl. 2018).`,
   },
   {
-    id: "015",
+    id: "15",
     name: "Rasmarkslørsopp",
     latinName: "Cortinarius caesiocortinatus",
     classifictation: {
@@ -378,7 +378,7 @@ export const fungiData: FungiSpecies[] = [
     Osloslørsopp Cortinarius osloensis og prinsesseslørsopp Cortinarius mariekristinae (=C. aff. humolens) kan også forveksles med rasmarkslørsopp, men disse har gule skiver som unge, og har også en markert, kantet knoll.`,
   },
   {
-    id: "016",
+    id: "16",
     name: "Birislørsopp",
     latinName: "Cortinarius marklundii",
     classifictation: {
@@ -399,7 +399,7 @@ export const fungiData: FungiSpecies[] = [
       "Birislørsoppen kan forveksles med flasslørsopp Cortinarius arcifolius. Den sistnevnte kan dog skilles ut på som regel tydelige, hudaktige velumlapper på hatten og på knollkanten. Også arter i fibret slørsopp Cortinarius glaucopus-komplekset kan forveksles med birislørsopp, men disse opptrer som regel i barskog, og de har en grovt, innvokst fibret hattoverflate.",
   },
   {
-    id: "017",
+    id: "17",
     name: "Katriinaslørsopp",
     latinName: "Cortinarius catharinae",
     classifictation: {
@@ -425,7 +425,7 @@ export const fungiData: FungiSpecies[] = [
     Hvit sokkelslørsopp har en sterkt (rosa-)rød KOH-reaksjon også på hatten, men denne skilles fra katriinaslørsopp ved at den har reint hvit hattfarge som ung, og skiver som kun er svakt og forgjengelig lillagrå (mens katriinaslørsopp har vedvarende lilla skiver). Urslørsopp har også rød reaksjon med KOH, men skilles fra katriinaslørsopp ved å gjerne ha lilla toner på hatt, stilk og velum på knollkanten som ung. Dessuten er hatten gjerne hakket mer hudfarget (nesten rosabrun). Frierslørsopp har en middels sterk KOH-reaksjon på hatten; KOH gir en svakt rosagrå farge på hattkanten på denne.`,
   },
   {
-    id: "018",
+    id: "18",
     name: "Solroseslørsopp",
     latinName: "Cortinarius cisticola",
     classifictation: {
@@ -448,7 +448,7 @@ export const fungiData: FungiSpecies[] = [
     Katriinaslørsopp Cortinarius catharinae likner også (med omtrent samme KOH-reaksjon), men er lysere i hattkanten som ung. Begge forvekslingsartene har også en bredere, flatere knoll, og opptrer gjerne i organisk jord (tykt lauvstrø), mens solroseslørsopp står i tørr mineralgrus.`,
   },
   {
-    id: "019",
+    id: "19",
     name: "Koboltslørsopp",
     latinName: "Cortinarius cobaltinus",
     classifictation: {
@@ -471,7 +471,7 @@ export const fungiData: FungiSpecies[] = [
   },
 
   {
-    id: "020",
+    id: "20",
     name: "Krattslørsopp",
     latinName: "Cortinarius caerulescentium",
     classifictation: {
@@ -492,7 +492,7 @@ export const fungiData: FungiSpecies[] = [
       "Krattslørsopp og den dypblå indigoslørsoppen Cortinarius eucaeruleus kan være temmelig like når blåfargen på sistnevnte blekes av sol og regn. Se ellers Kjennetegn for sammenlikning.",
   },
   {
-    id: "021",
+    id: "21",
     name: "Ladegårdsslørsopp",
     latinName: "Cortinarius cordatae",
     classifictation: {
@@ -514,7 +514,7 @@ export const fungiData: FungiSpecies[] = [
     Ladegårdsslørsopp står også nær arter i fagerslørsopp-komplekset, som katriinaslørsopp Cortinarius catharinae og solroseslørsopp Cortinarius cisticola, som også har en sterkt rosa KOH-reaksjon på undersiden av knollen. Sistnevnte arter er imidlertid mer okergule på hatten, og helt uten lillatoner. Også arter tilhørende andre slørsoppgrupper, med helt andre mikrokarakterer (annen type hatthud, andre slags sporer) kan ha lillablå hatt. Dette gjelder særlig indigoslørsopp Cortinarius eucaeruleus​, som er dypt blåfiolett som ung, men skilles fra ladegårdslørsopp blant annet på at hattoverflaten har et mønster av innvokste tråder. Indigoslørsopp reagerer dessuten aldri rosa med KOH.`,
   },
   {
-    id: "022",
+    id: "22",
     name: "Loffslørsopp",
     latinName: "Cortinarius corrosus",
     classifictation: {
@@ -536,7 +536,7 @@ export const fungiData: FungiSpecies[] = [
       "Loffslørsopp kan være vanskelig å skille fra silurslørsopp Cortinarius dalecarlicus som den kan opptre sammen med. Men sistnevnte har en hatt som er mer okergul, og blir ganske mørkt og livlig rødbrun med alder, ofte med hvite velumlapper. Silurslørsopp har også en svak rosa-lilla fargetone i skiveeggen som ung. Som utvokste kan loffslørsopp og svovelslørsopp Cortinarius sulfurinus se svært like ut, men sistnevnte har grønngule skiver som ung.",
   },
   {
-    id: "023",
+    id: "23",
     name: "Gul vrangslørsopp",
     latinName: "Cortinarius cruentipellis",
     classifictation: {
@@ -558,7 +558,7 @@ export const fungiData: FungiSpecies[] = [
     Eldre eksemplarer av gul vrangslørsopp kan være vanskelig å skille også fra osloslørsopp Cortinarius osloensis, men sistnevnte har gule skiver som ung.`,
   },
   {
-    id: "024",
+    id: "24",
     name: "Kopperrød slørsopp",
     latinName: "Cortinarius cupreorufus",
     classifictation: {
@@ -583,7 +583,7 @@ export const fungiData: FungiSpecies[] = [
     Gotlandslørsopp Cortinarius prasinus kan også likne, men har grønnere hatt som sjelden anløper purpur, og voksested i kalklindeskog (Oslo, Asker).`,
   },
   {
-    id: "025",
+    id: "25",
     name: "Silurslørsopp",
     latinName: "Cortinarius dalecarlicus",
     classifictation: {
@@ -606,7 +606,7 @@ export const fungiData: FungiSpecies[] = [
     Silurslørsopp kan videre forveksles med rosaskiveslørsopp Cortinarius piceae, men denne har små, tiltrykte brune velumskjell på hatten og tydelig lillaskjær på (hele) skiveflaten (ikke bare i eggen), og det har ikke silurslørsopp.`,
   },
   {
-    id: "026",
+    id: "26",
     name: "Gyllenbrun slørsopp",
     latinName: "Cortinarius elegantior",
     classifictation: {
@@ -631,7 +631,7 @@ export const fungiData: FungiSpecies[] = [
     Når KOH tilføres kjøttet nederst i knollen på gyllenbrun slørsopp, blir det en vinrød reaksjon, mens svovelslørsopp reagerer negativt. Motsatt gir en dråpe KOH på det hvite mycelet på undersiden av knollen ingen reaksjon hos gyllenbrun slørsopp, mens mycelet på svovelslørsopp reagerer med en intens rosarød farge. Svovelslørsopp har også en videre mellom- og nordboreal utbredelse innover på Østlandet, og i Trøndelag nord til Nordland, noe gyllenbrun slørsopp ikke har.`,
   },
   {
-    id: "027",
+    id: "27",
     name: "Indigoslørsopp",
     latinName: "Cortinarius eucaeruleus",
     classifictation: {
@@ -651,7 +651,7 @@ export const fungiData: FungiSpecies[] = [
     Overflatisk kan indigoslørsopp også likne andre arter i kalklindeskog med lillablå hatt (som ametystslørsopp Cortinarius sodagnitus), men disse reagerer rødt ved tilførsel av en dråpe kaliumhydroksid (KOH) på hatt eller knollkant. Indigoslørsopp har ingen fargereaksjon med KOH.`,
   },
   {
-    id: "028",
+    id: "28",
     name: "Skyggeslørsopp",
     latinName: "Cortinarius flavipallens",
     classifictation: {
@@ -675,7 +675,7 @@ export const fungiData: FungiSpecies[] = [
     Kristinslørsopp Cortinarius kristinae likner også på skyggeslørsopp, og har samme sterke reaksjon med KOH på knollundersiden. Kristinslørsopp har imidlertid ikke så avflatet og skarpt kantet knoll, og vokser som regel i lågurtgranskog, ikke kalkgranskog, og er dessuten ofte funnet i yngre skog.`,
   },
   {
-    id: "029",
+    id: "29",
     name: "Gulgrønn melslørsopp",
     latinName: "Cortinarius flavovirens",
     classifictation: {
@@ -693,7 +693,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Enkelte andre arter med grønngule til voksgule skiver hos unge individer, som for eksempel osloslørsopp Cortinarius osloensis og gyllenbrun slørsopp Cortinarius elegantior, finnes i likhet med gulgrønn melslørsopp i kalklindeskog, men disse har alle en annen lukt, og dessuten betydelig større sporer.`,
   },
   {
-    id: "030",
+    id: "30",
     name: "Dueblå slørsopp",
     latinName: "Cortinarius foetens",
     classifictation: {
@@ -717,7 +717,7 @@ export const fungiData: FungiSpecies[] = [
     Kalksteinslørsopp Cortinarius caesiocinctus og koboltslørsopp Cortinarius cobaltinus er kalkgranskogsarter med lillablå farger på hatten som (helt) unge, men disse har ikke en innvokst trådet-fibret hattoverflate, og de reagerer positivt rosarødt når en dråpe KOH blir tilført hattkanten og knollen.`,
   },
   {
-    id: "031",
+    id: "31",
     name: "Frøkenslørsopp",
     latinName: "Cortinarius gracilior",
     classifictation: {
@@ -735,7 +735,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Få arter likner frøkenslørsopp i kalklindeskogen, men hvis man er litt uheldig, kan man forveksle denne med små eksemplarer av gul vrangslørsopp Cortinarius cruentipellis. Sistnevnte har liknende mikrokarakterer, men er langt mer varmt gulbrun på hatten, og anløper gjerne noe (safran)gult på stilken med alder.`,
   },
   {
-    id: "032",
+    id: "32",
     name: "Uventet slørsopp",
     latinName: "Cortinarius inexspectatus",
     classifictation: {
@@ -757,7 +757,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Når uventet slørsopp fruktifiserer i kalkgranskogen i juni, er det knapt mulig å forveksle den med noen annen. Lærslørsopp Cortinarius balteatus kan riktignok opptre så tidlig, men normalt ikke i kalkbarskog. Dessuten har lærslørsopp en fibret/filtet (ikke blank og klebrig) hattoverflate, og får en gul reaksjon når man tilfører en dråpe kalilut (10–40 % KOH; kaliumhydroksid) i kjøttet. Uventet slørsopp reagerer alltid negativt med KOH.`,
   },
   {
-    id: "033",
+    id: "33",
     name: "Perleslørsopp",
     latinName: "Cortinarius insignibulbus",
     classifictation: {
@@ -787,7 +787,7 @@ export const fungiData: FungiSpecies[] = [
     Resultater fra DNA-studier (ITS-strekkoding) indikerer at perleslørsopp er nærmere beslektet med arter med lillafarger på hatten (som ladegårdslørsopp Cortinarius cordatae, lys ametystslørsopp Cortinarius violaceipes og ringerikeslørsopp Cortinarius molochinus) enn den er med artene i fagerslørsopp-komplekset. Som eldre kan disse slektningene mangle lillatonene på hatten, og er da vanskelig å skille fra perleslørsopp.`,
   },
   {
-    id: "034",
+    id: "34",
     name: "Kristinslørsopp",
     latinName: "Cortinarius kristinae",
     classifictation: {
@@ -811,7 +811,7 @@ export const fungiData: FungiSpecies[] = [
     Tvillingslørsopp C. metarius har en like intens rosarød reaksjon med KOH som C. kristinae, men tvillingslørsopp skilles lett på de tydelig og vedvarende lilla skivene.`,
   },
   {
-    id: "035",
+    id: "35",
     name: "Prinsesseslørsopp",
     latinName: "Cortinarius mariekristinae",
     classifictation: {
@@ -843,7 +843,7 @@ export const fungiData: FungiSpecies[] = [
     Begge disse artene er karakterisert ved gule til voksgule skiver på unge eksemplarer. Når hatten er utvokst, og skivene blir (gul)brune, kan disse lett forveksles med arter i fagerslørsoppgruppen, f.eks. med lindefagerslørsopp Cortinarius sublilacinopes, som kan ha en liknende okergulbrun hatt med okergul hattkant. Prinsesseslørsopp har gjerne rikelige slørrester på stilken, som farges kraftig, mørkt kanelbrunt av de mørke sporene. Med dette kan arten som moden også påminne mye om rasmarkslørsopp C. caesiocortinatus. Men sistnevnte skilles på lyst himmelblå skiver som ung, og sporer som er nesten runde.`,
   },
   {
-    id: "036",
+    id: "36",
     name: "Kanarigul slørsopp",
     latinName: "Cortinarius meinhardii",
     classifictation: {
@@ -865,7 +865,7 @@ export const fungiData: FungiSpecies[] = [
     I kalkgranskog med hassel i Porsgrunn-Bamble står kanarigul slørsopp gjerne sammen med bananslørsopp Cortinarius nanceiensis. Som modne kan disse overflatisk likne mye, men bananslørsoppen mangler en kantet knoll, og er aldri gjennomfarget sterkt gul i kjøttet.`,
   },
   {
-    id: "037",
+    id: "37",
     name: "Tvillingslørsopp",
     latinName: "Cortinarius metarius",
     classifictation: {
@@ -889,7 +889,7 @@ export const fungiData: FungiSpecies[] = [
     Tvillingslørsopp kan også forveksles med rosaskiveslørsopp Cortinarius piceae, men sistnevnte har små, tiltrykte okerbrune skjell i hattsentrum, lysere skiver og mindre sporer.`,
   },
   {
-    id: "038",
+    id: "38",
     name: "Ringeriksslørsopp",
     latinName: "Cortinarius molochinus",
     classifictation: {
@@ -907,7 +907,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Når soppen er utvokst og blåskjæret på hatten forsvinner, kan ringeriksslørsopp minne om en rekke andre kalklindeskogsarter som tilhører fagerslørsoppgruppen (seksjon Calochroi), faktisk er det et titalls arter med lillafarge på skivene. Av artene i fagerslørsoppgruppen er det imidlertid bare fire som har lillablå farger på hatten som ung. Av disse igjen er det lett å skille ut ametystslørsopp Cortinarius sodagnitus, ringeriksslørsopp Cortinarius molochinus og ladegårdslørsopp Cortinarius cordatae. Ametystslørsopp er sterkt lillablå på hele hatten som ung. Av de gjenværende artene kan ladegårdslørsopp skilles ut på noe mer gråbrune («musegrå») hattfarger, mer intens lillablå stilk, samt på større sporer (det vil si større enn 11 µm) enn ringeriksslørsopp. Lys ametystslørsopp Cortinarius violaceipes har gjerne mer intens lillablå stilk som ung enn ringeriksslørsopp.`,
   },
   {
-    id: "039",
+    id: "39",
     name: "Vrangslørsopp",
     latinName: "Cortinarius multiformium",
     classifictation: {
@@ -927,7 +927,7 @@ export const fungiData: FungiSpecies[] = [
     I kalklindeskogen kan vrangslørsopp lett forveksles med gul vrangslørsopp Cortinarius cruentipellis, men sistnevnte er mindre, har gulere hatt, og anløper gjerne en gulaktig farge på stilken.`,
   },
   {
-    id: "040",
+    id: "40",
     name: "Stor bananslørsopp",
     latinName: "Cortinarius mussivus",
     classifictation: {
@@ -949,7 +949,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `I kalkbarskog kan stor bananslørsopp forveksles med duftslørsopp Cortinarius percomis, men sistnevnte har en helt annen lukt; den lukter behagelig, krydder- eller fruktaktig, mot stor bananslørsopps banan- og jordlukt.`,
   },
   {
-    id: "041",
+    id: "41",
     name: "Bananslørsopp",
     latinName: "Cortinarius nanceiensis",
     classifictation: {
@@ -977,7 +977,7 @@ export const fungiData: FungiSpecies[] = [
     Arten kan forveksles med søsterslørsopp Cortinarius stjernegaardii, som er nærstående og har samme KOH-reaksjon, men sistnevnte er kraftigere knollet nederst, mangler purpurbrun tone på velumrester på knollen, og er mer grønngul til olivenbrun (ikke rødbrun) på hatten.`,
   },
   {
-    id: "042",
+    id: "42",
     name: "Safranslørsopp",
     latinName: "Cortinarius olearioides",
     classifictation: {
@@ -995,7 +995,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Safranslørsopp er med sine ganske vedvarende safrangule skiver, stilk og kjøtt forholdsvis lett å identifisere, men kan nok i visse stadier forveksles med osloslørsopp Cortinarius osloensis og prinsesseslørsopp Cortinarius mariekristinae som iblant kan få safranbrune flekker, blant annet der de er sneglespiste. De sistnevnte har dog alltid lysere okergul hatt, grønngule til voksgule skiver, en støv-/jordlukt, og har større sporer (>11 µm lange) enn safranslørsopp.`,
   },
   {
-    id: "043",
+    id: "43",
     name: "Osloslørsopp",
     latinName: "Cortinarius osloensis",
     classifictation: {
@@ -1027,7 +1027,7 @@ export const fungiData: FungiSpecies[] = [
     Osloslørsopp kan også likne okergule arter i fagerslørsopp-gruppen (Cortinarius calcochrous coll.), men skilles entydig fra disse ved å ha gule skiver og negativ KOH-reaksjon.`,
   },
   {
-    id: "044",
+    id: "44",
     name: "Brun jordbærslørsopp",
     latinName: "Cortinarius osmophorus",
     classifictation: {
@@ -1049,7 +1049,7 @@ export const fungiData: FungiSpecies[] = [
     Brun jordbærslørsopp kan også likne arter i fagerslørsoppgruppen som opptrer i kalklindeskog, som for eksempel katriinaslørsopp Cortinarius catharinae, men disse har gjennomgående en sterkt rosarød reaksjon når man drypper en dråpe med kalilut (KOH; kaliumhydroksid) på hattkanten og undersiden av knollen. Brun jordbærslørsopp har en helt negativ reaksjon med KOH.`,
   },
   {
-    id: "045",
+    id: "45",
     name: "Urslørsopp",
     latinName: "Cortinarius parasuaveolens",
     classifictation: {
@@ -1077,7 +1077,7 @@ export const fungiData: FungiSpecies[] = [
     Urslørsopp likner også frierslørsopp Cortinarius subgracilis, men frierslørsoppen er funnet i et annet område av landet (Grenland), og ser ut til å ha en flatere, bredere, mer kantet knoll enn urslørsopp, og gjerne en mer tofarget hatt (blir mer okerbrun i midten). Den har også en svakere rød reaksjon med KOH.`,
   },
   {
-    id: "046",
+    id: "46",
     name: "Rosaskiveslørsopp",
     latinName: "Cortinarius piceae",
     classifictation: {
@@ -1097,7 +1097,7 @@ export const fungiData: FungiSpecies[] = [
     Rosaskiveslørsopp kan også forveksles med andre kalkbarskogsarter i fagerslørsopp-gruppen (Calochroi); for eksempel arter som silurslørsopp Cortinarius dalecarlicus og kristinslørsopp Cortinarius kristinae, men disse mangler gjerne tiltrykte, brune velumskjell på hatten, og har i tillegg gråhvite skiver.`,
   },
   {
-    id: "047",
+    id: "47",
     name: "Tyrislørsopp",
     latinName: "Cortinarius pini",
     classifictation: {
@@ -1117,7 +1117,7 @@ export const fungiData: FungiSpecies[] = [
     Dråpeslørsopp Cortinarius turmalis er en annen forvekslingsart, men denne er heller ikke innvokst trådet på hatten, og skivene er hvitaktig, aldri blå.`,
   },
   {
-    id: "048",
+    id: "48",
     name: "Kjempeslørsopp",
     latinName: "Cortinarius praestans",
     classifictation: {
@@ -1139,7 +1139,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Kjempeslørsopp er med sin store størrelse lett å kjenne igjen. Den kan muligens forveksles med eikeslørsopp Cortinarius balteatocumatilis, som også kan være veldig stor og robust, men sistnevnte har kjøtt som blir gult ved reaksjon med sterke baser (KOH; kaliumhydroksid), og den har mindre sporer og opptrer svært sjelden i kalklindeskog.`,
   },
   {
-    id: "049",
+    id: "49",
     name: "Reliktslørsopp",
     latinName: "Cortinarius prasinocyaneus",
     classifictation: {
@@ -1161,7 +1161,7 @@ export const fungiData: FungiSpecies[] = [
     Reliktslørsopp kan også minne om arter i fagerslørsoppgruppen (Cortinarius calochrous coll.) som kan ha sterkt og vedvarende lilla stilk, slik som perleslørsopp Cortinarius insignibulbus og vesterslørsopp Cortinarius vesterholtii, men disse blir enten rosarøde ved reaksjon med kaliumhydroksid (KOH) på knollbasis (perleslørsopp), eller de skilles på sporene og den markerte, kantete knollen (vesterholts slørsopp).`,
   },
   {
-    id: "050",
+    id: "50",
     name: "Gotlandsslørsopp",
     latinName: "Cortinarius prasinus",
     classifictation: {
@@ -1181,7 +1181,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Gotlandsslørsopp har, med sin grønne hatt og blågrønne skiver hos unge individer, knapt noen forvekslingsart i kalklindeskog i Norge. Kalkbarskogsarten kopperrød slørsopp Cortinarius cupreorufus kan imidlertid en sjelden gang forville seg inn i lindeskogen, hvis det står en gran eller furu i nærheten. Denne kan likne gotlandsslørsopp, men har alltid sterkt grønne skiver som ung (uten blåtone), og hatten blir purpurbrun med alder (grunnet oksidering). Denne siste karakteren gjelder også rødoliven slørsopp Cortinarius rufo-olivaceus, som som oftest har en lilla hatt som ung, helt uten grønntoner.`,
   },
   {
-    id: "051",
+    id: "51",
     name: "Lillaknollslørsopp",
     latinName: "Cortinarius pseudoglaucopus",
     classifictation: {
@@ -1205,7 +1205,7 @@ export const fungiData: FungiSpecies[] = [
     Mindre sporer har også loffslørsopp Cortinarius corrosus, som i tillegg har en lysere hatt.`,
   },
   {
-    id: "052",
+    id: "52",
     name: "Gulnende trevleslørsopp",
     latinName: "Cortinarius pseudovulpinus",
     classifictation: {
@@ -1223,7 +1223,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Med sin fibrete hatt, gulnende kjøtt, samt lukt av overmoden camembert, bør denne arten være lett å skille fra andre slørsopper i kalklindeskog.`,
   },
   {
-    id: "053",
+    id: "53",
     name: "Rødoliven slørsopp",
     latinName: "Cortinarius rufo-olivaceus",
     classifictation: {
@@ -1243,7 +1243,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Arten skilles fra gotlandslørsopp Cortinarius prasinus blant annet på den sterkt purpurrøde fargen som utvikles på hatten, og mangel på blåfarger på unge skiver. Gotlandslørsopp er dessuten også funnet i andre områder (Bygdøy, Oslo; Elnestangen, Asker).`,
   },
   {
-    id: "054",
+    id: "54",
     name: "Skrentslørsopp",
     latinName: "Cortinarius saporatus",
     classifictation: {
@@ -1265,7 +1265,7 @@ export const fungiData: FungiSpecies[] = [
     Videre skilles skrentslørsopp fra brun jordbærslørsopp Cortinarius osmophorus ved å mangle en søtlig lukt, og fra de mange lyse artene i fagerslørsoppgruppen («Cortinarius calochrous var. parvus») ved å ha en negativ reaksjon når man drypper en dråpe av sterk base (kaliumhydroksid, KOH) på hattkanten eller på undersiden av knollen.`,
   },
   {
-    id: "055",
+    id: "55",
     name: "Ametystslørsopp",
     latinName: "Cortinarius sodagnitus",
     classifictation: {
@@ -1285,7 +1285,7 @@ export const fungiData: FungiSpecies[] = [
     Ametystslørsopp forveksles iblant også med indigoslørsopp Cortinarius eucaeruleus, som også har en dypt blå hatt. Indigoslørsopp tilhører imidlertid en annen gruppe av slørsopper, med helt andre mikroskopiske karakterer (blant annet en to-sjiktet hatthud, mot ametystslørsoppens ensjiktede). På indigoslørsoppen er hattfargen blåfiolett (ikke lilla), arten har innvokste, mørke tråder på hatten, og den reagerer negativt med KOH. Indigoslørsopp forekommer dessuten også i andre deler av utbredelsesområdet for kalklindeskog i Norge (Oslo, Asker og Ringerike).`,
   },
   {
-    id: "056",
+    id: "56",
     name: "Gul giftslørsopp",
     latinName: "Cortinarius splendens",
     classifictation: {
@@ -1303,7 +1303,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Denne arten kan ikke forveksles med andre arter knyttet til kalklindeskog, men iblant opptrer barskogsarten kanarigul slørsopp Cortinarius meinhardii under en gran eller furu i kalklindeskog, og da kan det være vanskelig å skille disse artene fra hverandre. Sistnevnte har riktignok litt bredere sporer, samt en hatt som med alder gjerne anløper mørkebrunt flekket og tiltrykt skjellet i hattsentrum.`,
   },
   {
-    id: "057",
+    id: "57",
     name: "Søsterslørsopp",
     latinName: "Cortinarius stjernegaardii",
     classifictation: {
@@ -1323,7 +1323,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Søsterslørsopp er «tvillingsøsteren» til bananslørsopp Cortinarius nanceiensis. Begge er grønngule i skivene, på stilken og i kjøttet. Søsterslørsoppen skilles imidlertid på mer grønngul hattkant og mer olivenbrun i hattsentrum (mens bananslørsopp er rødbrun til purpurbrun), samt en stilk som er svakt kantet knollet nederst (mens bananslørsopp er tilnærmet sylindrisk). Velumrestene (slørrestene) nederst på knollen på bananslørsopp blir dessuten snart vinrøde, mens borden av velum hos søsterslørsopp er okerbrun til olivenbrun, aldri vinfarget.`,
   },
   {
-    id: "058",
+    id: "58",
     name: "Lilla jordbærslørsopp",
     latinName: "Cortinarius suaveolens",
     classifictation: {
@@ -1341,7 +1341,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Lilla jordbærslørsopp kan som nevnt minne om enkelte andre kalklindeskogsarter med lillaflekket hatt, som ringerikeslørsopp Cortinarius molochinus og ladegårdslørsopp Cortinarius cordatae, men skiller seg fra disse på lukten, negativ kaliumhydroksid-(KOH-)reaksjon, og på mindre skarpt kantet og avflatet knoll.`,
   },
   {
-    id: "059",
+    id: "59",
     name: "Barstrøslørsopp",
     latinName: "Cortinarius subfraudulosus",
     classifictation: {
@@ -1365,7 +1365,7 @@ export const fungiData: FungiSpecies[] = [
     Barstrøslørsopp kan også lett forveksles med hvit slørsopp Cortinarius argutus, men hvit slørsopp har tettere skiver, mindre sporer og alltid voksested under osp, gjerne i hagemarkskog på leirbakker.`,
   },
   {
-    id: "060",
+    id: "60",
     name: "Frierslørsopp",
     latinName: "Cortinarius subgracilis",
     classifictation: {
@@ -1391,7 +1391,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Frierslørsopp  er en lys art med bred knoll, som er vanskelig å skille fra andre lyse arter i fagerslørsopp-komplekset i kalklindeskog, som hvit sokkelslørsopp Cortinarius albertii, katriinaslørsopp Cortinarius catharinae, perleslørsopp Cortinarius insignibulbus og urslørsopp Cortinarius parasuaveolens. Alle disse artene blir sterkt rosa når man drypper KOH på knollundersiden, men drypper man en dråpe KOH på hattkanten av frierslørsopp blir denne svakt, ureint rosarød til rødbrun, mens hvit sokkelslørsopp og katriinaslørsopp (som finnes i det samme Frierflaugene-området) har en sterkt rosarød til blodrød reaksjon på hatten. Urslørsopp har også en svakere, rosagrå reaksjon på hatten, men denne er bare funnet på Ringerike.`,
   },
   {
-    id: "061",
+    id: "61",
     name: "Gul fagerslørsopp",
     latinName: "Cortinarius sublilacinopes",
     classifictation: {
@@ -1413,7 +1413,7 @@ export const fungiData: FungiSpecies[] = [
     Også rosaskiveslørsopp Cortinarius piceae kan opptre i kalklindeskog, selv om den er knyttet til gran, men denne skilles fra gul fagerslørsopp på at den har små, tiltrykte brune skjell i hattsentrum og reagerer rødbrunt med KOH på hattkanten, og negativt på knollundersiden.`,
   },
   {
-    id: "062",
+    id: "62",
     name: "Svovelslørsopp",
     latinName: "Cortinarius sulfurinus",
     classifictation: {
@@ -1439,7 +1439,7 @@ export const fungiData: FungiSpecies[] = [
     Svovelslørsopp kan også forveksles med gullslørsopp Cortinarius aureofulvus, men sistnevnte blir også rød i hattkanten ved reaksjon med KOH. Når fruktlegemene av svovelslørsopp begynner å bli modne, er det ikke lengre så lett å se at skivene har vært gule, og da kan den lett forveksles med arter der unge skiver er gråhvite, for eksempel loffslørsopp Cortinarius corrosus. Loffslørsopp kan imidlertid skilles fra svovelslørsopp på mindre sporer.`,
   },
   {
-    id: "063",
+    id: "63",
     name: "Lindeslørsopp",
     latinName: "Cortinarius tiliae",
     classifictation: {
@@ -1457,7 +1457,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Blant kalklindeskog­soppene finnes det knapt forvekslingsarter for lindeslørsopp, men den kan i andre naturtyper forveksles med for eksempel kransslørsopp Cortinarius triumphans (ikke-innvokst trådet hatt, tykke, markerte okerbrune kranser på stilken) og klumpslørsopp Cortinarius varius (sterkere lillablå skiver, helt glatt stilk uten slørbelter/skjell). Felles for alle disse er imidlertid at de har ganske sære mykorrhiza-forhold (symbiose); lindeslørsopp danner kun mykorrhiza med lind, kransslørsopp kun med bjørk, og klumpslørsopp kun med gran. Kransslørsopp kan iblant opptre i kalklindeskog under bjørk.`,
   },
   {
-    id: "064",
+    id: "64",
     name: "Gubbeslørsopp",
     latinName: "Cortinarius adustorimosus",
     classifictation: {
@@ -1483,7 +1483,7 @@ export const fungiData: FungiSpecies[] = [
     Arter innen kuslørsoppgruppen Cortinarius bovinus, seksjon Bovini, har også større sporer og dessuten lysere eksikater. Fyldig omtale av arten er gitt hos Niskanen et al. (2009).`,
   },
   {
-    id: "065",
+    id: "65",
     name: "Anisslørsopp",
     latinName: "Cortinarius anisatus",
     classifictation: {
@@ -1511,7 +1511,7 @@ export const fungiData: FungiSpecies[] = [
     Beskrivelsen av anisslørsopp på denne siden er hovedsakelig hentet fra Kytövuori et al. (2005), der arten ble beskrevet for første gang.`,
   },
   {
-    id: "066",
+    id: "66",
     name: "Anne-maritslørsopp",
     latinName: "Cortinarius annae-maritae",
     classifictation: {
@@ -1535,7 +1535,7 @@ export const fungiData: FungiSpecies[] = [
     Arten er også vel definert genetisk. Det store økologiske og geografiske spennet mellom de to funnene indikerer at arten bør kunne ha en vid utbredelse; kanskje noe liknende som andre bøk- og bjørkeassosierte arter vi kjenner, som stråleslørsopp Cortinarius balaustinus og nektarslørsopp C. talus.`,
   },
   {
-    id: "067",
+    id: "67",
     name: "Villsvinslørsopp",
     latinName: "Cortinarius aprinus",
     classifictation: {
@@ -1565,7 +1565,7 @@ export const fungiData: FungiSpecies[] = [
     I 2015 ble det funnet en ny art i denne gruppa i Norge; finfibret villsvinslørsopp Cortinarius sordescens, men denne ser ut til å ha en mørkere, og fint innvokst trådet hatt fra begynnelsen av.`,
   },
   {
-    id: "068",
+    id: "68",
     name: "Gyllenkantslørsopp",
     latinName: "Cortinarius flammeouraceus",
     classifictation: {
@@ -1589,7 +1589,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Gyllenkantslørsopp er karakteristisk med sine spesielle farger. Den kan minne om svartnende slørsopp Cortinarius uraceus, som har liknende økologi, og disse to artene er observert voksende sammen. Sistnevnte art mangler imidlertid det oransje pigmentet, og den har ofte et olivenaktig skjær, spesielt i stilktoppen, noe gyllenkantslørsopp ikke har. Velumet hos svartnende slørsopp er dessuten grålig, ofte med et grønnskjær, og lukten er ubetydelig.`,
   },
   {
-    id: "069",
+    id: "69",
     name: "Eremittslørsopp",
     latinName: "Cortinarius badiolaevis",
     classifictation: {
@@ -1613,7 +1613,7 @@ export const fungiData: FungiSpecies[] = [
     Funn av en slik anonym Telamonia-art i kalkbarskog kan vekke mistanke om denne arten på rent økologisk grunnlag. Det er usikkert om arten kun er begrenset til kalkskog ettersom det er gjort såpass få funn av den. Den økologiske angivelsen «blåbærgranskog» fra et av de svenske funnene indikerer i alle fall at det har vært en del blåbær på lokaliteten, som antyder noe fattigere grunn, og det er derfor neppe kun ren kalkskog denne arten trives i.`,
   },
   {
-    id: "070",
+    id: "70",
     name: "Fiolslørsopp",
     latinName: "Cortinarius boreasensis",
     classifictation: {
@@ -1631,7 +1631,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Det er en lang rekke mulige forvekslingsarter for fiolslørsopp. Lukten er imidlertid entydig. Artens habitus; det vil si kombinasjonen av ytre karakterer samt økologi, gjør at man, etter å ha støtt på den noen ganger, raskt får mistanke om fiolslørsopp, tar soppen opp og lar lukten avsløre den.`,
   },
   {
-    id: "071",
+    id: "71",
     name: "Kuslørsopp",
     latinName: "Cortinarius bovinus",
     classifictation: {
@@ -1653,7 +1653,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i kuslørsoppgruppen er meget like hverandre, men har samlet sett et relativt karakteristisk utseende. Det finnes likevel flere muligheter for å forveksle noen av disse artene med andre slørsopparter. Ulveslørsopp Cortinarius malachius kan likne spesielt de gråbrune artene, med sin størrelse, form og ofte tofargete hatt, men er likevel klart lysere. Søskenslørsopp Cortinarius disjungendus og liknende arter i seksjonene Brunnei og Uracei har nærmest svarte eksikater (tørkete fruktlegemer). Mørk moslørsopp Cortinarius suberi har sterkt fibrøs hatt og mindre sporer enn kuslørsoppene.`,
   },
   {
-    id: "072",
+    id: "72",
     name: "Tofargeslørsopp",
     latinName: "Cortinarius cagei",
     classifictation: {
@@ -1679,7 +1679,7 @@ export const fungiData: FungiSpecies[] = [
     De noe liknende artene kjellerslørsopp Cortinarius cinnamomeoviolaceus (=C.imbutus) og Cortinarius mattiae er barskogsarter, med fiolett stilktopp og smalere sporer enn tofargeslørsopp.`,
   },
   {
-    id: "073",
+    id: "73",
     name: "Liten billeslørsopp",
     latinName: "Cortinarius carabus",
     classifictation: {
@@ -1703,7 +1703,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `De to artene som er mest nærliggende å forveksle med liten billeslørsopp er billeslørsopp Cortinarius coleoptera og Cortinarius cicindela. Billeslørsopp er mer rødbrun og har mindre og rundaktige sporer enn liten billeslørsopp. Cortinarius cicindela har noe bredere, og sterkt vortete sporer, og dens typiske økologi er i torvmoser i furumyrskog eller gransumpskog, eller i lokale fuktige forsenkninger i ellers tørrere barskog. Tyttebærslørsopp Cortinarius glandicolor er både større og har større og annerledes sporer enn C. carabus. Opplysningene på denne siden er hentet fra blant annet Niskanen et al. (2009).`,
   },
   {
-    id: "074",
+    id: "74",
     name: "Middelhavsslørsopp",
     latinName: "Cortinarius chevassutii",
     classifictation: {
@@ -1721,7 +1721,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Middelhavsslørsopp har med sitt karakteristiske utseende, knapt noen forvekslingsarter i Norden. Men hvis den kantete knollen nederst på stilken av en eller annen grunn skulle mangle, kan denne blandes med både sølvslørsopp Cortinarius urbicus, villsvinslørsopp Cortinarius aprinus og glatt villsvinslørsopp Cortinarius hillieri.`,
   },
   {
-    id: "075",
+    id: "75",
     name: "Sinoberslørsopp",
     latinName: "Cortinarius cinnabarinus",
     classifictation: {
@@ -1743,7 +1743,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `I form og størrelse, og med sine sterkt røde skiver, kan sinoberslørsopp minne en del om kanelslørsoppene (gikk tidligere under navnet Dermocybe sp.), som den tidligere også ble regnet til, men den skiller seg fra disse med sin tydelig hygrofane hatt. Kanelslørsoppen som likner mest på sinoberslørsopp er blodrød kanelslørsopp, som altså er blodrød og vokser i barskog.`,
   },
   {
-    id: "076",
+    id: "76",
     name: "Marmorslørsopp",
     latinName: "Cortinarius conterminus",
     classifictation: {
@@ -1767,7 +1767,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Marmorslørsopp likner altså på arter av kuslørsopp Cortinarius bovinus-gruppen, men skiller seg fra sistnevnte ved å ha purpurbrune fargetoner som ung og på de små sporene. Den har også affinitet til de kanskje enda mer anonyme Cortinarius sordidemaculatus, som mangler purpurtoner og har litt større sporer, anisslørsopp Cortinarius anisatus, som er mer gråbrun og lukter anis og Cortinarius neofurvolaesus, som er mer rødbrun. Marmorslørsopp er også diskutert av Brandrud et al. (2015).`,
   },
   {
-    id: "077",
+    id: "77",
     name: "Ravneslørsopp",
     latinName: "Cortinarius coracis",
     classifictation: {
@@ -1789,7 +1789,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Bortsett fra den mer overflatiske likheten med arter i gruppen omkring mørkebrun slørsopp Cortinarius brunneus er den mest nærliggende forvekslingsarten den nærstående svartnende slørsopp Cortinarius uraceus; som morfologisk skiller seg fra Cortinarius coracis ved å være spinklere, gjennomskinnelig stripet helt inn til omtrent en tredel av hatten, ha middels tette skiver, mangle reddiklukt og viktigst; den har klart mindre sporer, som er mindre sterkt vortet. Informasjonen på denne siden er delvis hentet fra Liimatainen (2014a), hvor arten er formelt beskrevet.`,
   },
   {
-    id: "078",
+    id: "78",
     name: "Karstslørsopp",
     latinName: "Cortinarius diosmus",
     classifictation: {
@@ -1815,7 +1815,7 @@ export const fungiData: FungiSpecies[] = [
     Ellers står silkeslørsopp Cortinarius turgidus også nær karstslørsoppen, men silkeslørsopp skiller seg ut på blant annet mangel på lukt og på noe større sporer, og den kan også ha blåskjær øverst på stilken. Det er ikke helt klart om denne arten er funnet i Norge. Lauvskogsartene snøballslørsopp Cortinarius niveoglobosus og snøslørsopp Cortinarius alboglobosus skiller seg fra karstslørsopp ved å ha glatt og ikke-hygrofan hatt.`,
   },
   {
-    id: "079",
+    id: "79",
     name: "Dysterslørsopp",
     latinName: "Cortinarius ectypus",
     classifictation: {
@@ -1839,7 +1839,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `De dystre, mørkebrune fargene, som er årsak til artsnavnet, den skjellete hatten og de små, rundaktige sporene gjør dysterslørsopp til en karakteristisk art, selv om den kan minne om både mørkebrun slørsopp Cortinarius brunneus og flere andre arter, som alle har glattere hatt og større sporer.`,
   },
   {
-    id: "080",
+    id: "80",
     name: "Daddelslørsopp",
     latinName: "Cortinarius fragrantior",
     classifictation: {
@@ -1861,7 +1861,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Forvekslingsmuligheter for daddelslørsopp er først og fremst store arter nær (eller former av) jodslørsopp Cortinarius obtusus, på grunn av liknende lukt og farger. En annen forvekslingsart er voksslørsopp Cortinarius acetosus, som også har rimet hattoverflate, fast stilk og vokser i klynger; den kan muligens være noe mer fargeglad som fuktig, men en sikker skillekarakter er uansett markert større og mye sterkere vortete sporer hos voksslørsopp enn hos daddelslørsopp. Voksslørsopp er for øvrig en lauvskogsart.`,
   },
   {
-    id: "081",
+    id: "81",
     name: "Sotbelteslørsopp",
     latinName: "Cortinarius fuscoperonatus",
     classifictation: {
@@ -1883,7 +1883,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Genetisk sett virker denne arten å være relativt isolert, og danner sin egen seksjon; Fuscoperonati. Den kan ellers minne om enkelte slørsopparter med rødlige velumbelter, men velumet hos sotbelteslørsopp er altså gråbrunt til svartbrunt, og helt uten rødskjær.`,
   },
   {
-    id: "082",
+    id: "82",
     name: "Svartbrun edelslørsopp",
     latinName: "Cortinarius fuscoumbrinus",
     classifictation: {
@@ -1905,7 +1905,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Svartbrun edelslørsopp Cortinarius fuscoumbrinus minner kanskje mest om små arter i kuslørsopp-(Bovini-)gruppa, og har også fellestrekk med mørkende- og grå edelslørsopp (C. subbulliardioides og C. aff. phaeosmus). De førstnevnte opptrer imidlertid i barskog, og de sistnevnte har større sporer. Fylogenetisk sett synes C. fuscoumbrinus å være relativt isolert fra andre arter, men er kanskje nærmest noen grupper av små Telamonia-arter.`,
   },
   {
-    id: "083",
+    id: "83",
     name: "Glatt villsvinslørsopp",
     latinName: "Cortinarius hillieri",
     classifictation: {
@@ -1929,7 +1929,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i villsvinslørsoppgruppen er i Norge knyttet til kalklindeskog (og kalkhasselskog). Fire arter er så langt kjent, og denne er kanskje av de mer anonyme. Glatt villsvinslørsopp kan imidlertid normalt gjenkjennes som ung på blåtoner i hatt, skiver og øverst i stilk. Dessuten er hatten nokså glatt, ikke tykt hvittrådet av velum som den ekte villsvinslørsoppen, og ofte litt hygrofan-flekket til fint innvokst trådet-marmorert. Denne hattstrukturen kan minne om marmorert villsvinslørsopp (C. strenuisporus), men denne har større sporer og er gjerne noe lysere, mer okerbrun.`,
   },
   {
-    id: "084",
+    id: "84",
     name: "Falsk stripeslørsopp",
     latinName: "Cortinarius intempestivus",
     classifictation: {
@@ -1953,7 +1953,7 @@ export const fungiData: FungiSpecies[] = [
     Stripeslørsopp Cortinarius puellaris har gjennomgående mindre og litt bredere sporer enn falsk stripeslørsopp. Kryptisk stripeslørsopp Cortinarius subpuellaris har enda litt mindre og bredt ellipseformete sporer, mens mjøsslørsopp Cortinarius biriensis har sporestørrelse nærmere falsk stripeslørsopp, men sporene er litt svakere vortet. Fra henholdsvis Mellom-Europa og Mexico er ytterligere to arter i denne gruppa identifisert; foreløpig kun basert på DNA-analyse av mykorrhiza. Førstnevnte er nylig også påvist i Norge, slik at vi nå (2021) har 5 arter i komplekset. Arter som er såpass vanskelige å skille på morfologiske karakterer, men der det faktisk er funnet karakterer som til en viss grad skiller dem, kaller vi for semikryptiske arter (litteratur: Brandrud et al. 2015, Brandrud et al. 2017).`,
   },
   {
-    id: "085",
+    id: "85",
     name: "Huldreslørsopp",
     latinName: "Cortinarius ionophyllus",
     classifictation: {
@@ -1979,7 +1979,7 @@ export const fungiData: FungiSpecies[] = [
     Særlig Cortinarius ultimiionophyllus er skilt fra huldreslørsopp kun ved noen svært små forskjeller i DNA, og ut fra beskrivelsen må disse tre anses som kryptiske arter, ettersom det er vanskelig å trekke ut noen konkrete morfologiske forskjeller mellom dem. Det betyr også at til nå rapporterte og innsamlete funn av huldreslørsopp teoretisk sett kan være hvilken som helst av de tre artene, og at herbariebelegg bør undersøkes på nytt med DNA-analyse for å finne ut hvilken art hvert belegg tilhører.`,
   },
   {
-    id: "086",
+    id: "86",
     name: "Liten sandslørsopp",
     latinName: "Cortinarius laetus",
     classifictation: {
@@ -2001,7 +2001,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Liten sandslørsopp Cortinarius laetus (tidligere kalt C. bayeri) tilhører seksjon Fulvescentes, der det er mange arter som likner den; de fleste har rosa til rødlig velumfarge og er knyttet til fuktigere og mer moserike barskoger. Morfologisk er den mest liknende arten trolig messingslørsopp Cortinarius detonsus, som også er en liten art. Den har en hatt på opptil 5 cm og har også gult velum, men mangler skjell på hatten og vokser i granskog.`,
   },
   {
-    id: "087",
+    id: "87",
     name: "Gulbeltet stråleslørsopp",
     latinName: "Cortinarius microglobisporus",
     classifictation: {
@@ -2025,7 +2025,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Med det klart gulfargete velumet skulle det ikke være noen problematiske forvekslingsarter for denne arten. Stråleslørsopp Cortinarius balaustinus likner både makroskopisk og mikroskopisk ved at den er en av de andre få Telamonia-artene med rundaktige sporer, men stråleslørsopp har hvitt velum, og vokser under bjørk (inkludert i fjellbjørkeskog) og bøk. Ifølge DNA-analyser står Cortinarius microglobisporus nærmest rundsporeslørsopp Cortinarius illuminus (Peintner et al. (2014); en vanlig og sterkt hygrofan, mørkt rødbrun art med ørlite større, men også rundaktige sporer, som typisk vokser i blåbærgranskog.`,
   },
   {
-    id: "088",
+    id: "88",
     name: "Oliven rådyrslørsopp",
     latinName: "Cortinarius milvinicolor",
     classifictation: {
@@ -2043,7 +2043,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i rådyrslørsoppgruppen er i Norge knyttet mest til kalklindeskog og kalkhasselskog. To arter er tatt med her; oliven rådyrslørsopp Cortinarius milvinicolor og rådyrslørsopp Cortinarius parhonestus. Flere arter går an å skille ut, basert på DNA-sekvensering, men foreløpig er ikke disse fullstendig utredet, og de virker til dels vanskelig å skille fra hverandre basert på utseende og mikroskop-karakterer. Generelt ser det imidlertid ut til at oliven rådyrslørsopp kan greit skilles fra de andre artene på grunn av sin mørkt olivenbrunsvarte hatt og mørkt gråoliven farge på unge skiver.`,
   },
   {
-    id: "089",
+    id: "89",
     name: "Skiferslørsopp",
     latinName: "Cortinarius nefastus",
     classifictation: {
@@ -2071,7 +2071,7 @@ export const fungiData: FungiSpecies[] = [
     Genetisk skiller skiferslørsopp seg klart ut fra de andre nevnte artene. Skiferslørsopp er nylig identifisert til det vitenskapelige navnet Cortinarius nefastus ved hjelp av DNA-analyse. Den er i ulike sammenhenger (blant annet i rapporter og rødlister) blitt kalt Cortinarius holophaeus i Norge gjennom noen år.`,
   },
   {
-    id: "090",
+    id: "90",
     name: "Mørknende sandslørsopp",
     latinName: "Cortinarius neofurvolaesus",
     classifictation: {
@@ -2097,7 +2097,7 @@ export const fungiData: FungiSpecies[] = [
     Fra arter i seksjon Brunnei, som mørkebrun slørsopp Cortinarius brunneus og mørknende anisslørsopp Cortinarius clarobrunneus, skiller mørknende sandslørsopp seg blant annet ut på at tørkete fruktlegemer blir mørkt brune, aldri svarte, slik som artene i Brunnei. Artene i seksjon Bovini har bredere sporer, og er ellers typiske rikskogsarter. Informasjon om denne arten er hovedsakelig hentet fra Kytövuori et al. (2005), der arten ble formelt beskrevet.`,
   },
   {
-    id: "091",
+    id: "91",
     name: "Svartnende løvslørsopp",
     latinName: "Cortinarius nodosisporus",
     classifictation: {
@@ -2115,7 +2115,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Svartnende løvslørsopp kan forveksles med barskogsartene svartnende slørsopp Cortinarius uraceus og ravneslørsopp Cortinarius coracis, som også har svake grønnoliven toner som unge, og som svartner med alder. Svartnende løvslørsopp er kun beskrevet i kortversjon i forbindelse med publiseringen som ny art i Index Fungorum (Liimatainen 2014b) – uten noen diskusjon av skillekarakterer mot nærstående arter. Detaljert sammenlikning av karakterer mot beskrivelsen av C. uraceus finnes imidlertid hos Dima et al. (2014). Den viktigste skillekarakteren mot C. uraceus og C. coracis er at sporene hos svartnende løvslørsopp er sterkere ornamenterte, dvs. de er sterkt vortete til grovt piggete. Videre er sporene hos svartnende løvslørsopp noe større enn sporene hos C. uraceus, og mindre enn sporene hos C. coracis. Svartnende løvslørsopp har nok også gjennomgående noe mer oliventoner enn C. uraceus og C. coracis, og fruktlegemene virker noe kraftigere enn hos C. uraceus. Artene skilles også på voksested (lind-hasselskog versus barskog), men ravneslørsopp C. coracis er en gang funnet under furu i kalklindeskog, og når disse opptrer sammen, kan spore-ornamenteringen være eneste, sikre skillekarakter.`,
   },
   {
-    id: "092",
+    id: "92",
     name: "Rådyrslørsopp",
     latinName: "Cortinarius parhonestus",
     classifictation: {
@@ -2133,7 +2133,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i rådyrslørsoppgruppen er i Norge knyttet mest til kalklindeskog og kalkhasselskog. To arter er tatt med her; oliven rådyrslørsopp Cortinarius milvinicolor og rådyrslørsopp Cortinarius parhonestus. Flere arter går an å skille ut, basert på DNA-sekvensering, men foreløpig er ikke disse fullstendig utredet, og de virker til dels vanskelig å skille fra hverandre basert på utseende og mikroskop-karakterer. Siden disse ser ut til bare å kunne skilles genetisk, kan de betegnes som kryptiske arter.`,
   },
   {
-    id: "093",
+    id: "93",
     name: "Grå edelslørsopp",
     latinName: "Cortinarius phaeosmus",
     classifictation: {
@@ -2161,7 +2161,7 @@ export const fungiData: FungiSpecies[] = [
     Villsvinslørsoppene Cortinarius aprinus mørkner også, og kan også likne grå edelslørsopp, men disse er alle større, mer kjøttfulle, og har gjerne en ikke-hygrofan hatt (som ikke skifter farge i tørt og fuktig vær). Grå edelslørsopp har også en mørkere hatt enn villsvinslørsoppene.`,
   },
   {
-    id: "094",
+    id: "94",
     name: "Småskjellet slørsopp",
     latinName: "Cortinarius psammocephalus",
     classifictation: {
@@ -2183,7 +2183,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Det finnes flere slørsopparter som likner småskjellet slørsopp, men som vokser under vier (Salix sp.) i fjellet. I lavlandet er det bare én art som likner, som også er kjennetegnet ved rikelig gulbrunt velum og ellers liknende habitus. Det er okerskjellet slørsopp Cortinarius angelesianus, som imidlertid vokser i sure gran- og furuskoger, noe småskjellet slørsopp altså ikke gjør. Okerskjellet slørsopp er også noe kraftigere og har ikke fullt så fjernstilte skiver.`,
   },
   {
-    id: "095",
+    id: "95",
     name: "Blå krageslørsopp",
     latinName: "Cortinarius pseudofallax",
     classifictation: {
@@ -2205,7 +2205,7 @@ export const fungiData: FungiSpecies[] = [
     Artene kan til en viss grad skilles fra hverandre på hattfarge (noen, som Cortinarius parvannulatus s.str., er mer rødbrune). Andre skillekarakterer er i hvor stor grad velumet danner en ring i øvre del av stilken og om stilken har fiolettskjær. Artene synes jevnt over å være knyttet til lauvtrær. Se ellers omtale og diskusjon hos Esteve-Raventos (2013) og Brandrud et al. (2015).`,
   },
   {
-    id: "096",
+    id: "96",
     name: "Stripeslørsopp",
     latinName: "Cortinarius puellaris",
     classifictation: {
@@ -2229,7 +2229,7 @@ export const fungiData: FungiSpecies[] = [
     Stripeslørsopp har gjennomgående mindre, og litt bredere sporer enn falsk stripeslørsopp Cortinarius intempestivus. Kryptisk stripeslørsopp Cortinarius subpuellaris har enda litt mindre og bredt ellipseformete sporer, mens mjøsslørsopp Cortinarius biriensis har sporestørrelse nærmere falsk stripeslørsopp, men litt svakere vortet. Fra henholdsvis Mellom-Europa og Mexico er ytterligere to arter i denne gruppa identifisert; foreløpig kun basert på DNA-analyse av mykorrhiza. Nylig er førstnevnte også påvist i Norge. Arter som er såpass vanskelige å skille på morfologiske karakterer, men der det faktisk er funnet karakterer som til en viss grad skiller dem, kaller vi for semikryptiske arter (Litteratur: Brandrud et al. 2015, Brandrud et al. 2017).`,
   },
   {
-    id: "097",
+    id: "97",
     name: "Eventyrslørsopp",
     latinName: "Cortinarius rubrovioleipes",
     classifictation: {
@@ -2251,7 +2251,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Denne arten viser seg å stå svært nær den nordamerikanske Cortinarius boulderensis, som er regnet som en endemisme (finnes bare der), med de fleste funn fra vernet skog, trolig urskog. Bare fire basepar skiller dem i DNA-markøren man har undersøkt. Genetisk står de to artene ikke i nærheten av seksjon Armillati (med blant annet rødbelteslørsopp C. armillatus), selv om det er nærliggende å tro (ut fra at alle har røde stilkbelter av antrakinonpigmenter, som kunne tilsi en slik tilhørighet). Den fiolette stilken og hygrofane hatten til eventyrslørsopp er morfologiske karakterer man ikke finner i seksjon Armillati. For mer informasjon om denne arten, se Bendiksen & Bendiksen (1993) og Niskanen et al. (2006).`,
   },
   {
-    id: "098",
+    id: "98",
     name: "Sivslørsopp",
     latinName: "Cortinarius salicticola",
     classifictation: {
@@ -2273,7 +2273,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Sivslørsopp minner først og fremst om jordslørsopp Cortinarius umbrinolens, men mangler jordslørsoppens karakteristiske jordaktige lukt, og har mer mandelformete sporer. Genetisk sett ser de ikke ut til å ha noe spesielt nært slektskap.`,
   },
   {
-    id: "099",
+    id: "99",
     name: "Edelslørsopp",
     latinName: "Cortinarius serratissimus",
     classifictation: {
