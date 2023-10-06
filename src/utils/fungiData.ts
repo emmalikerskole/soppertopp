@@ -4677,8 +4677,8 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
   },
   {
     id: "224",
-    name: "Elfenbenshette",
-    latinName: "Atheniella flavoalba",
+    name: "Prakthette",
+    latinName: "Atheniella floridula",
     classifictation: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
