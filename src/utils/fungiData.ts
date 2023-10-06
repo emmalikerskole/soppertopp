@@ -1,4 +1,5 @@
 interface FungiSpecies {
+  id: string;
   name: string;
   latinName: string;
   classifictation: {
@@ -18,6 +19,7 @@ interface FungiSpecies {
 
 export const fungiData: FungiSpecies[] = [
   {
+    id: "001",
     name: "Hasselslørsopp",
     latinName: "Cortinarius cotoneus",
     classifictation: {
@@ -40,6 +42,7 @@ export const fungiData: FungiSpecies[] = [
       "En mulig forvekslingsart til hasselslørsopp er grønn slørsopp Cortinarius venetus, som er mindre kraftig, har mindre sporer og olivengult velum. Grønn slørsopp er også noe hygrofan, med relativt mørk olivengrønn til olivenbrun hatt i fuktig vær, mens den i tørke er lyst olivengul. Dessuten er den først og fremst en barskogsart, men unntaksvis funnet i ren bøkeskog i Sør-Sverige. Det er kun noen få funn av grønn slørsopp i kalklindeskog, og disse er gjort under gran.",
   },
   {
+    id: "002",
     name: "Gullskjellet slørsopp",
     latinName: "Cortinarius humicola",
     classifictation: {
@@ -64,6 +67,7 @@ export const fungiData: FungiSpecies[] = [
       "Karakterene for denne arten burde være entydige. Størst likhet måtte eventuelt være med andre okergule slørsopparter, som, i likhet med gullskjellet slørsopp, før i tiden ble klassifisert til tidligere underslekt Leprocybe; eksempelvis flammeslørsopp Cortinarius callisteus og løveslørsopp Cortinarius tofaceus.",
   },
   {
+    id: "003",
     name: "Frygiaslørsopp",
     latinName: "Cortinarius phrygianus",
     classifictation: {
@@ -88,6 +92,7 @@ export const fungiData: FungiSpecies[] = [
       "Arten tilhører underslekt Cortinarius seksjon Veneti (i gammel klassisk inndeling av slørsoppene tilhørte den underslekt Leprocybe), som er karakterisert ved sine olivenfargete fruktlegemer, som reagerer på UV-lys og avgir gul fluorescens. Frygiaslørsopp har ingen andre norske forvekslingsarter. Den arten som likner mest er Cortinarius melanotus, som i Norden bare er funnet i kalkfuruskog på Öland og Gotland, og som har mye finere og tettere skjell og mørkere, olivenbrun farge.",
   },
   {
+    id: "004",
     name: "Løveslørsopp",
     latinName: "Cortinarius tofaceus",
     classifictation: {
@@ -112,6 +117,7 @@ export const fungiData: FungiSpecies[] = [
       "Arten er karakteristisk, men har vært lite kjent, og kan forveksles med flammeslørsopp, som likner, men som har glatt til finere skjellet hatt.",
   },
   {
+    id: "005",
     name: "Elfenbensslørsopp",
     latinName: "Cortinarius barbatus",
     classifictation: {
@@ -136,6 +142,7 @@ export const fungiData: FungiSpecies[] = [
       "Det finnes arter som likner elfenbensslørsopp, men ingen av disse er foreløpig angitt fra Norge. Nærmest er Cortinarius emollitoides, med funn i Danmark og Sør-Sverige. Sistnevnte er svært svakt klebrig til nesten tørr, og smaken er bitter i hatthuden, men ofte mild i kjøttet. Hatten er høyst bare svakt hygrofan, stilken er svakt klebrig, lukten er ubetydelig og sporene er litt smalere enn hos elfenbensslørsopp.",
   },
   {
+    id: "006",
     name: "Blå bitterslørsopp",
     latinName: "Cortinarius croceocaeruleus",
     classifictation: {
@@ -161,6 +168,7 @@ export const fungiData: FungiSpecies[] = [
       "Det er ingen forvekslingsarter for blå bitterslørsopp (det måtte eventuelt være i avbleket tilstand). Den tilhører Myxacium seksjon Vibratiles, der de andre artene i seksjonen har hvit eller gul (oransjebrun) hattfarge.",
   },
   {
+    id: "007",
     name: "Ferskenslørsopp",
     latinName: "Cortinarius lustrabilis",
     classifictation: {
@@ -186,6 +194,7 @@ export const fungiData: FungiSpecies[] = [
       "Den systematiske tilhørigheten innen slørsoppene har ikke vært helt opplagt for ferskenslørsopp, men etter DNA-undersøkelser har den vist seg å høre hjemme i seksjon Vibratiles (underslekt Myxacium), som den også opprinnelig ble beskrevet under. Den assosieres likevel ikke med de andre gule til rødbrune artene i seksjonen, som oftest er både skikkelig slimet og har en sterkere bitter smak.",
   },
   {
+    id: "008",
     name: "Blå slimslørsopp",
     latinName: "Cortinarius salor",
     classifictation: {
@@ -210,6 +219,7 @@ export const fungiData: FungiSpecies[] = [
       "Denne arten er rapportert og samlet fra relativt mange lokaliteter; de aller fleste på Østlandet, men den er angitt helt nord til Grane, Nordland. Det antas imidlertid at flere av disse funnene kan dreie seg om den nærstående oliven slimslørsopp Cortinarius transiens, som kan være vanskelig å bestemme; den har mer gråfiolett farge som blekner til oker (men med olivenskjær) mye raskere enn hos blå slimslørsopp. En tredje art i dette komplekset er slank slimslørsopp Cortinarius betulinus, som er en mindre, gråfiolett art, uten olivenskjær. Alle de tre artene har svært like, rundlige sporer av tilnærmet samme størrelse.",
   },
   {
+    id: "009",
     name: "Oliven slimslørsopp",
     latinName: "Cortinarius transiens",
     classifictation: {
@@ -234,6 +244,7 @@ export const fungiData: FungiSpecies[] = [
       "Oliven slimslørsopp har et overlapp med blå slimslørsopp Cortinarius salor i sørboreal sone, og artene glir såpass mye over i hverandre i karakterer at det noen ganger er vanskelig å skille dem fra hverandre. De er da heller ikke mikroskopisk skillbare. Slank slimslørsopp Cortinarius betulinus er en mulig forvekslingsart, men er mindre, mangler olivenskjær, og vokser først og fremst i fattige skogtyper, både blåbærgranskog og tilsvarende fjellbjørkeskog.",
   },
   {
+    id: "010",
     name: "Hvit sokkelslørsopp",
     latinName: "Cortinarius albertii",
     classifictation: {
@@ -257,6 +268,7 @@ export const fungiData: FungiSpecies[] = [
     Først de seinere årene, ved hjelp av DNA-studier, har man blitt i stand til å sortere ut de ulike og svært sjeldne artene i fagerslørsopp-gruppa på en god måte. Således er de fleste ovennevnte artene nye for Norge siden 2010. De lyse artene i fagerslørsopp-gruppa er nærmere behandlet i Brandrud mfl. (2018).`,
   },
   {
+    id: "011",
     name: "Flasslørsopp",
     latinName: "Cortinarius arcifolius",
     classifictation: {
@@ -278,6 +290,7 @@ export const fungiData: FungiSpecies[] = [
     Artskomplekset omkring fibret slørsopp (Cortinarius glaucopus coll.) kan også utgjøre forvekslingsarter. Alle artene i dette komplekset kan imidlertid skilles fra flasslørsopp fordi de har grovt innvokst trådet hatt, gjerne uten velumrester, og mindre, mer ellipsoide (aldri sitronformete) sporer.`,
   },
   {
+    id: "012",
     name: "Gullslørsopp",
     latinName: "Cortinarius aureofulvus",
     classifictation: {
@@ -299,6 +312,7 @@ export const fungiData: FungiSpecies[] = [
       "Gullslørsopp forveksles særlig med svovelslørsopp Cortinarius sulfurinus. Men den sistnevnte er mer grågrønn, etter hvert jevnt okerbrun i fargene, aldri livlig gullfarget, og reagerer heller ikke rødt ved tilførsel av en dråpe KOH på hatt og knollkant. Derimot reagerer den sterkt rosarødt med KOH på det hvite mycelet (sopptrådene) på undersiden av knollen. Her har gullslørsoppen ingen reaksjon.",
   },
   {
+    id: "013",
     name: "Barbarslørsopp",
     latinName: "Cortinarius barbaricus",
     classifictation: {
@@ -319,6 +333,7 @@ export const fungiData: FungiSpecies[] = [
       "Barbarslørsopp skilles fra den svært nærstående arten tvillingslørsopp på større sporer. Det kan imidlertid være et overlapp i sporestørrelsene mellom disse (barbarslørsopp: sporer 11,5–13,5(–14) µm lange, mot tvillingslørsopp: 9,5–11,5(–12) µm lange; se Schmidt-Stohn mfl. 2017). Videre skilles tvillingslørsopp i blant på en sterkere og mer vedvarende lillafarge på stilktoppen, men denne karakteren er ikke konstant.",
   },
   {
+    id: "014",
     name: "Kalksteinslørsopp",
     latinName: "Cortinarius caesiocinctus",
     classifictation: {
@@ -341,6 +356,7 @@ export const fungiData: FungiSpecies[] = [
     For øyeblikket er disse to å betrakte som semi-kryptiske arter, det vil si arter som har forskjeller i utseende (morfologiske karakterer), men der disse karakterene overlapper, og det ikke alltid er mulig å skille dem uten en DNA-analyse (Schmidt-Stohn mfl. 2018).`,
   },
   {
+    id: "015",
     name: "Rasmarkslørsopp",
     latinName: "Cortinarius caesiocortinatus",
     classifictation: {
@@ -362,6 +378,7 @@ export const fungiData: FungiSpecies[] = [
     Osloslørsopp Cortinarius osloensis og prinsesseslørsopp Cortinarius mariekristinae (=C. aff. humolens) kan også forveksles med rasmarkslørsopp, men disse har gule skiver som unge, og har også en markert, kantet knoll.`,
   },
   {
+    id: "016",
     name: "Birislørsopp",
     latinName: "Cortinarius marklundii",
     classifictation: {
@@ -382,6 +399,7 @@ export const fungiData: FungiSpecies[] = [
       "Birislørsoppen kan forveksles med flasslørsopp Cortinarius arcifolius. Den sistnevnte kan dog skilles ut på som regel tydelige, hudaktige velumlapper på hatten og på knollkanten. Også arter i fibret slørsopp Cortinarius glaucopus-komplekset kan forveksles med birislørsopp, men disse opptrer som regel i barskog, og de har en grovt, innvokst fibret hattoverflate.",
   },
   {
+    id: "017",
     name: "Katriinaslørsopp",
     latinName: "Cortinarius catharinae",
     classifictation: {
@@ -407,6 +425,7 @@ export const fungiData: FungiSpecies[] = [
     Hvit sokkelslørsopp har en sterkt (rosa-)rød KOH-reaksjon også på hatten, men denne skilles fra katriinaslørsopp ved at den har reint hvit hattfarge som ung, og skiver som kun er svakt og forgjengelig lillagrå (mens katriinaslørsopp har vedvarende lilla skiver). Urslørsopp har også rød reaksjon med KOH, men skilles fra katriinaslørsopp ved å gjerne ha lilla toner på hatt, stilk og velum på knollkanten som ung. Dessuten er hatten gjerne hakket mer hudfarget (nesten rosabrun). Frierslørsopp har en middels sterk KOH-reaksjon på hatten; KOH gir en svakt rosagrå farge på hattkanten på denne.`,
   },
   {
+    id: "018",
     name: "Solroseslørsopp",
     latinName: "Cortinarius cisticola",
     classifictation: {
@@ -429,6 +448,7 @@ export const fungiData: FungiSpecies[] = [
     Katriinaslørsopp Cortinarius catharinae likner også (med omtrent samme KOH-reaksjon), men er lysere i hattkanten som ung. Begge forvekslingsartene har også en bredere, flatere knoll, og opptrer gjerne i organisk jord (tykt lauvstrø), mens solroseslørsopp står i tørr mineralgrus.`,
   },
   {
+    id: "019",
     name: "Koboltslørsopp",
     latinName: "Cortinarius cobaltinus",
     classifictation: {
@@ -451,6 +471,7 @@ export const fungiData: FungiSpecies[] = [
   },
 
   {
+    id: "020",
     name: "Krattslørsopp",
     latinName: "Cortinarius caerulescentium",
     classifictation: {
@@ -471,6 +492,7 @@ export const fungiData: FungiSpecies[] = [
       "Krattslørsopp og den dypblå indigoslørsoppen Cortinarius eucaeruleus kan være temmelig like når blåfargen på sistnevnte blekes av sol og regn. Se ellers Kjennetegn for sammenlikning.",
   },
   {
+    id: "021",
     name: "Ladegårdsslørsopp",
     latinName: "Cortinarius cordatae",
     classifictation: {
@@ -492,6 +514,7 @@ export const fungiData: FungiSpecies[] = [
     Ladegårdsslørsopp står også nær arter i fagerslørsopp-komplekset, som katriinaslørsopp Cortinarius catharinae og solroseslørsopp Cortinarius cisticola, som også har en sterkt rosa KOH-reaksjon på undersiden av knollen. Sistnevnte arter er imidlertid mer okergule på hatten, og helt uten lillatoner. Også arter tilhørende andre slørsoppgrupper, med helt andre mikrokarakterer (annen type hatthud, andre slags sporer) kan ha lillablå hatt. Dette gjelder særlig indigoslørsopp Cortinarius eucaeruleus​, som er dypt blåfiolett som ung, men skilles fra ladegårdslørsopp blant annet på at hattoverflaten har et mønster av innvokste tråder. Indigoslørsopp reagerer dessuten aldri rosa med KOH.`,
   },
   {
+    id: "022",
     name: "Loffslørsopp",
     latinName: "Cortinarius corrosus",
     classifictation: {
@@ -513,6 +536,7 @@ export const fungiData: FungiSpecies[] = [
       "Loffslørsopp kan være vanskelig å skille fra silurslørsopp Cortinarius dalecarlicus som den kan opptre sammen med. Men sistnevnte har en hatt som er mer okergul, og blir ganske mørkt og livlig rødbrun med alder, ofte med hvite velumlapper. Silurslørsopp har også en svak rosa-lilla fargetone i skiveeggen som ung. Som utvokste kan loffslørsopp og svovelslørsopp Cortinarius sulfurinus se svært like ut, men sistnevnte har grønngule skiver som ung.",
   },
   {
+    id: "023",
     name: "Gul vrangslørsopp",
     latinName: "Cortinarius cruentipellis",
     classifictation: {
@@ -534,6 +558,7 @@ export const fungiData: FungiSpecies[] = [
     Eldre eksemplarer av gul vrangslørsopp kan være vanskelig å skille også fra osloslørsopp Cortinarius osloensis, men sistnevnte har gule skiver som ung.`,
   },
   {
+    id: "024",
     name: "Kopperrød slørsopp",
     latinName: "Cortinarius cupreorufus",
     classifictation: {
@@ -558,6 +583,7 @@ export const fungiData: FungiSpecies[] = [
     Gotlandslørsopp Cortinarius prasinus kan også likne, men har grønnere hatt som sjelden anløper purpur, og voksested i kalklindeskog (Oslo, Asker).`,
   },
   {
+    id: "025",
     name: "Silurslørsopp",
     latinName: "Cortinarius dalecarlicus",
     classifictation: {
@@ -580,6 +606,7 @@ export const fungiData: FungiSpecies[] = [
     Silurslørsopp kan videre forveksles med rosaskiveslørsopp Cortinarius piceae, men denne har små, tiltrykte brune velumskjell på hatten og tydelig lillaskjær på (hele) skiveflaten (ikke bare i eggen), og det har ikke silurslørsopp.`,
   },
   {
+    id: "026",
     name: "Gyllenbrun slørsopp",
     latinName: "Cortinarius elegantior",
     classifictation: {
@@ -604,6 +631,7 @@ export const fungiData: FungiSpecies[] = [
     Når KOH tilføres kjøttet nederst i knollen på gyllenbrun slørsopp, blir det en vinrød reaksjon, mens svovelslørsopp reagerer negativt. Motsatt gir en dråpe KOH på det hvite mycelet på undersiden av knollen ingen reaksjon hos gyllenbrun slørsopp, mens mycelet på svovelslørsopp reagerer med en intens rosarød farge. Svovelslørsopp har også en videre mellom- og nordboreal utbredelse innover på Østlandet, og i Trøndelag nord til Nordland, noe gyllenbrun slørsopp ikke har.`,
   },
   {
+    id: "027",
     name: "Indigoslørsopp",
     latinName: "Cortinarius eucaeruleus",
     classifictation: {
@@ -623,6 +651,7 @@ export const fungiData: FungiSpecies[] = [
     Overflatisk kan indigoslørsopp også likne andre arter i kalklindeskog med lillablå hatt (som ametystslørsopp Cortinarius sodagnitus), men disse reagerer rødt ved tilførsel av en dråpe kaliumhydroksid (KOH) på hatt eller knollkant. Indigoslørsopp har ingen fargereaksjon med KOH.`,
   },
   {
+    id: "028",
     name: "Skyggeslørsopp",
     latinName: "Cortinarius flavipallens",
     classifictation: {
@@ -646,6 +675,7 @@ export const fungiData: FungiSpecies[] = [
     Kristinslørsopp Cortinarius kristinae likner også på skyggeslørsopp, og har samme sterke reaksjon med KOH på knollundersiden. Kristinslørsopp har imidlertid ikke så avflatet og skarpt kantet knoll, og vokser som regel i lågurtgranskog, ikke kalkgranskog, og er dessuten ofte funnet i yngre skog.`,
   },
   {
+    id: "029",
     name: "Gulgrønn melslørsopp",
     latinName: "Cortinarius flavovirens",
     classifictation: {
@@ -663,6 +693,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Enkelte andre arter med grønngule til voksgule skiver hos unge individer, som for eksempel osloslørsopp Cortinarius osloensis og gyllenbrun slørsopp Cortinarius elegantior, finnes i likhet med gulgrønn melslørsopp i kalklindeskog, men disse har alle en annen lukt, og dessuten betydelig større sporer.`,
   },
   {
+    id: "030",
     name: "Dueblå slørsopp",
     latinName: "Cortinarius foetens",
     classifictation: {
@@ -686,6 +717,7 @@ export const fungiData: FungiSpecies[] = [
     Kalksteinslørsopp Cortinarius caesiocinctus og koboltslørsopp Cortinarius cobaltinus er kalkgranskogsarter med lillablå farger på hatten som (helt) unge, men disse har ikke en innvokst trådet-fibret hattoverflate, og de reagerer positivt rosarødt når en dråpe KOH blir tilført hattkanten og knollen.`,
   },
   {
+    id: "031",
     name: "Frøkenslørsopp",
     latinName: "Cortinarius gracilior",
     classifictation: {
@@ -703,6 +735,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Få arter likner frøkenslørsopp i kalklindeskogen, men hvis man er litt uheldig, kan man forveksle denne med små eksemplarer av gul vrangslørsopp Cortinarius cruentipellis. Sistnevnte har liknende mikrokarakterer, men er langt mer varmt gulbrun på hatten, og anløper gjerne noe (safran)gult på stilken med alder.`,
   },
   {
+    id: "032",
     name: "Uventet slørsopp",
     latinName: "Cortinarius inexspectatus",
     classifictation: {
@@ -724,6 +757,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Når uventet slørsopp fruktifiserer i kalkgranskogen i juni, er det knapt mulig å forveksle den med noen annen. Lærslørsopp Cortinarius balteatus kan riktignok opptre så tidlig, men normalt ikke i kalkbarskog. Dessuten har lærslørsopp en fibret/filtet (ikke blank og klebrig) hattoverflate, og får en gul reaksjon når man tilfører en dråpe kalilut (10–40 % KOH; kaliumhydroksid) i kjøttet. Uventet slørsopp reagerer alltid negativt med KOH.`,
   },
   {
+    id: "033",
     name: "Perleslørsopp",
     latinName: "Cortinarius insignibulbus",
     classifictation: {
@@ -753,6 +787,7 @@ export const fungiData: FungiSpecies[] = [
     Resultater fra DNA-studier (ITS-strekkoding) indikerer at perleslørsopp er nærmere beslektet med arter med lillafarger på hatten (som ladegårdslørsopp Cortinarius cordatae, lys ametystslørsopp Cortinarius violaceipes og ringerikeslørsopp Cortinarius molochinus) enn den er med artene i fagerslørsopp-komplekset. Som eldre kan disse slektningene mangle lillatonene på hatten, og er da vanskelig å skille fra perleslørsopp.`,
   },
   {
+    id: "034",
     name: "Kristinslørsopp",
     latinName: "Cortinarius kristinae",
     classifictation: {
@@ -776,6 +811,7 @@ export const fungiData: FungiSpecies[] = [
     Tvillingslørsopp C. metarius har en like intens rosarød reaksjon med KOH som C. kristinae, men tvillingslørsopp skilles lett på de tydelig og vedvarende lilla skivene.`,
   },
   {
+    id: "035",
     name: "Prinsesseslørsopp",
     latinName: "Cortinarius mariekristinae",
     classifictation: {
@@ -807,6 +843,7 @@ export const fungiData: FungiSpecies[] = [
     Begge disse artene er karakterisert ved gule til voksgule skiver på unge eksemplarer. Når hatten er utvokst, og skivene blir (gul)brune, kan disse lett forveksles med arter i fagerslørsoppgruppen, f.eks. med lindefagerslørsopp Cortinarius sublilacinopes, som kan ha en liknende okergulbrun hatt med okergul hattkant. Prinsesseslørsopp har gjerne rikelige slørrester på stilken, som farges kraftig, mørkt kanelbrunt av de mørke sporene. Med dette kan arten som moden også påminne mye om rasmarkslørsopp C. caesiocortinatus. Men sistnevnte skilles på lyst himmelblå skiver som ung, og sporer som er nesten runde.`,
   },
   {
+    id: "036",
     name: "Kanarigul slørsopp",
     latinName: "Cortinarius meinhardii",
     classifictation: {
@@ -828,6 +865,7 @@ export const fungiData: FungiSpecies[] = [
     I kalkgranskog med hassel i Porsgrunn-Bamble står kanarigul slørsopp gjerne sammen med bananslørsopp Cortinarius nanceiensis. Som modne kan disse overflatisk likne mye, men bananslørsoppen mangler en kantet knoll, og er aldri gjennomfarget sterkt gul i kjøttet.`,
   },
   {
+    id: "037",
     name: "Tvillingslørsopp",
     latinName: "Cortinarius metarius",
     classifictation: {
@@ -851,6 +889,7 @@ export const fungiData: FungiSpecies[] = [
     Tvillingslørsopp kan også forveksles med rosaskiveslørsopp Cortinarius piceae, men sistnevnte har små, tiltrykte okerbrune skjell i hattsentrum, lysere skiver og mindre sporer.`,
   },
   {
+    id: "038",
     name: "Ringeriksslørsopp",
     latinName: "Cortinarius molochinus",
     classifictation: {
@@ -868,6 +907,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Når soppen er utvokst og blåskjæret på hatten forsvinner, kan ringeriksslørsopp minne om en rekke andre kalklindeskogsarter som tilhører fagerslørsoppgruppen (seksjon Calochroi), faktisk er det et titalls arter med lillafarge på skivene. Av artene i fagerslørsoppgruppen er det imidlertid bare fire som har lillablå farger på hatten som ung. Av disse igjen er det lett å skille ut ametystslørsopp Cortinarius sodagnitus, ringeriksslørsopp Cortinarius molochinus og ladegårdslørsopp Cortinarius cordatae. Ametystslørsopp er sterkt lillablå på hele hatten som ung. Av de gjenværende artene kan ladegårdslørsopp skilles ut på noe mer gråbrune («musegrå») hattfarger, mer intens lillablå stilk, samt på større sporer (det vil si større enn 11 µm) enn ringeriksslørsopp. Lys ametystslørsopp Cortinarius violaceipes har gjerne mer intens lillablå stilk som ung enn ringeriksslørsopp.`,
   },
   {
+    id: "039",
     name: "Vrangslørsopp",
     latinName: "Cortinarius multiformium",
     classifictation: {
@@ -887,6 +927,7 @@ export const fungiData: FungiSpecies[] = [
     I kalklindeskogen kan vrangslørsopp lett forveksles med gul vrangslørsopp Cortinarius cruentipellis, men sistnevnte er mindre, har gulere hatt, og anløper gjerne en gulaktig farge på stilken.`,
   },
   {
+    id: "040",
     name: "Stor bananslørsopp",
     latinName: "Cortinarius mussivus",
     classifictation: {
@@ -908,6 +949,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `I kalkbarskog kan stor bananslørsopp forveksles med duftslørsopp Cortinarius percomis, men sistnevnte har en helt annen lukt; den lukter behagelig, krydder- eller fruktaktig, mot stor bananslørsopps banan- og jordlukt.`,
   },
   {
+    id: "041",
     name: "Bananslørsopp",
     latinName: "Cortinarius nanceiensis",
     classifictation: {
@@ -935,6 +977,7 @@ export const fungiData: FungiSpecies[] = [
     Arten kan forveksles med søsterslørsopp Cortinarius stjernegaardii, som er nærstående og har samme KOH-reaksjon, men sistnevnte er kraftigere knollet nederst, mangler purpurbrun tone på velumrester på knollen, og er mer grønngul til olivenbrun (ikke rødbrun) på hatten.`,
   },
   {
+    id: "042",
     name: "Safranslørsopp",
     latinName: "Cortinarius olearioides",
     classifictation: {
@@ -952,6 +995,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Safranslørsopp er med sine ganske vedvarende safrangule skiver, stilk og kjøtt forholdsvis lett å identifisere, men kan nok i visse stadier forveksles med osloslørsopp Cortinarius osloensis og prinsesseslørsopp Cortinarius mariekristinae som iblant kan få safranbrune flekker, blant annet der de er sneglespiste. De sistnevnte har dog alltid lysere okergul hatt, grønngule til voksgule skiver, en støv-/jordlukt, og har større sporer (>11 µm lange) enn safranslørsopp.`,
   },
   {
+    id: "043",
     name: "Osloslørsopp",
     latinName: "Cortinarius osloensis",
     classifictation: {
@@ -983,6 +1027,7 @@ export const fungiData: FungiSpecies[] = [
     Osloslørsopp kan også likne okergule arter i fagerslørsopp-gruppen (Cortinarius calcochrous coll.), men skilles entydig fra disse ved å ha gule skiver og negativ KOH-reaksjon.`,
   },
   {
+    id: "044",
     name: "Brun jordbærslørsopp",
     latinName: "Cortinarius osmophorus",
     classifictation: {
@@ -1004,6 +1049,7 @@ export const fungiData: FungiSpecies[] = [
     Brun jordbærslørsopp kan også likne arter i fagerslørsoppgruppen som opptrer i kalklindeskog, som for eksempel katriinaslørsopp Cortinarius catharinae, men disse har gjennomgående en sterkt rosarød reaksjon når man drypper en dråpe med kalilut (KOH; kaliumhydroksid) på hattkanten og undersiden av knollen. Brun jordbærslørsopp har en helt negativ reaksjon med KOH.`,
   },
   {
+    id: "045",
     name: "Urslørsopp",
     latinName: "Cortinarius parasuaveolens",
     classifictation: {
@@ -1031,6 +1077,7 @@ export const fungiData: FungiSpecies[] = [
     Urslørsopp likner også frierslørsopp Cortinarius subgracilis, men frierslørsoppen er funnet i et annet område av landet (Grenland), og ser ut til å ha en flatere, bredere, mer kantet knoll enn urslørsopp, og gjerne en mer tofarget hatt (blir mer okerbrun i midten). Den har også en svakere rød reaksjon med KOH.`,
   },
   {
+    id: "046",
     name: "Rosaskiveslørsopp",
     latinName: "Cortinarius piceae",
     classifictation: {
@@ -1050,6 +1097,7 @@ export const fungiData: FungiSpecies[] = [
     Rosaskiveslørsopp kan også forveksles med andre kalkbarskogsarter i fagerslørsopp-gruppen (Calochroi); for eksempel arter som silurslørsopp Cortinarius dalecarlicus og kristinslørsopp Cortinarius kristinae, men disse mangler gjerne tiltrykte, brune velumskjell på hatten, og har i tillegg gråhvite skiver.`,
   },
   {
+    id: "047",
     name: "Tyrislørsopp",
     latinName: "Cortinarius pini",
     classifictation: {
@@ -1069,6 +1117,7 @@ export const fungiData: FungiSpecies[] = [
     Dråpeslørsopp Cortinarius turmalis er en annen forvekslingsart, men denne er heller ikke innvokst trådet på hatten, og skivene er hvitaktig, aldri blå.`,
   },
   {
+    id: "048",
     name: "Kjempeslørsopp",
     latinName: "Cortinarius praestans",
     classifictation: {
@@ -1090,6 +1139,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Kjempeslørsopp er med sin store størrelse lett å kjenne igjen. Den kan muligens forveksles med eikeslørsopp Cortinarius balteatocumatilis, som også kan være veldig stor og robust, men sistnevnte har kjøtt som blir gult ved reaksjon med sterke baser (KOH; kaliumhydroksid), og den har mindre sporer og opptrer svært sjelden i kalklindeskog.`,
   },
   {
+    id: "049",
     name: "Reliktslørsopp",
     latinName: "Cortinarius prasinocyaneus",
     classifictation: {
@@ -1111,6 +1161,7 @@ export const fungiData: FungiSpecies[] = [
     Reliktslørsopp kan også minne om arter i fagerslørsoppgruppen (Cortinarius calochrous coll.) som kan ha sterkt og vedvarende lilla stilk, slik som perleslørsopp Cortinarius insignibulbus og vesterslørsopp Cortinarius vesterholtii, men disse blir enten rosarøde ved reaksjon med kaliumhydroksid (KOH) på knollbasis (perleslørsopp), eller de skilles på sporene og den markerte, kantete knollen (vesterholts slørsopp).`,
   },
   {
+    id: "050",
     name: "Gotlandsslørsopp",
     latinName: "Cortinarius prasinus",
     classifictation: {
@@ -1130,6 +1181,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Gotlandsslørsopp har, med sin grønne hatt og blågrønne skiver hos unge individer, knapt noen forvekslingsart i kalklindeskog i Norge. Kalkbarskogsarten kopperrød slørsopp Cortinarius cupreorufus kan imidlertid en sjelden gang forville seg inn i lindeskogen, hvis det står en gran eller furu i nærheten. Denne kan likne gotlandsslørsopp, men har alltid sterkt grønne skiver som ung (uten blåtone), og hatten blir purpurbrun med alder (grunnet oksidering). Denne siste karakteren gjelder også rødoliven slørsopp Cortinarius rufo-olivaceus, som som oftest har en lilla hatt som ung, helt uten grønntoner.`,
   },
   {
+    id: "051",
     name: "Lillaknollslørsopp",
     latinName: "Cortinarius pseudoglaucopus",
     classifictation: {
@@ -1153,6 +1205,7 @@ export const fungiData: FungiSpecies[] = [
     Mindre sporer har også loffslørsopp Cortinarius corrosus, som i tillegg har en lysere hatt.`,
   },
   {
+    id: "052",
     name: "Gulnende trevleslørsopp",
     latinName: "Cortinarius pseudovulpinus",
     classifictation: {
@@ -1170,6 +1223,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Med sin fibrete hatt, gulnende kjøtt, samt lukt av overmoden camembert, bør denne arten være lett å skille fra andre slørsopper i kalklindeskog.`,
   },
   {
+    id: "053",
     name: "Rødoliven slørsopp",
     latinName: "Cortinarius rufo-olivaceus",
     classifictation: {
@@ -1189,6 +1243,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Arten skilles fra gotlandslørsopp Cortinarius prasinus blant annet på den sterkt purpurrøde fargen som utvikles på hatten, og mangel på blåfarger på unge skiver. Gotlandslørsopp er dessuten også funnet i andre områder (Bygdøy, Oslo; Elnestangen, Asker).`,
   },
   {
+    id: "054",
     name: "Skrentslørsopp",
     latinName: "Cortinarius saporatus",
     classifictation: {
@@ -1210,6 +1265,7 @@ export const fungiData: FungiSpecies[] = [
     Videre skilles skrentslørsopp fra brun jordbærslørsopp Cortinarius osmophorus ved å mangle en søtlig lukt, og fra de mange lyse artene i fagerslørsoppgruppen («Cortinarius calochrous var. parvus») ved å ha en negativ reaksjon når man drypper en dråpe av sterk base (kaliumhydroksid, KOH) på hattkanten eller på undersiden av knollen.`,
   },
   {
+    id: "055",
     name: "Ametystslørsopp",
     latinName: "Cortinarius sodagnitus",
     classifictation: {
@@ -1229,6 +1285,7 @@ export const fungiData: FungiSpecies[] = [
     Ametystslørsopp forveksles iblant også med indigoslørsopp Cortinarius eucaeruleus, som også har en dypt blå hatt. Indigoslørsopp tilhører imidlertid en annen gruppe av slørsopper, med helt andre mikroskopiske karakterer (blant annet en to-sjiktet hatthud, mot ametystslørsoppens ensjiktede). På indigoslørsoppen er hattfargen blåfiolett (ikke lilla), arten har innvokste, mørke tråder på hatten, og den reagerer negativt med KOH. Indigoslørsopp forekommer dessuten også i andre deler av utbredelsesområdet for kalklindeskog i Norge (Oslo, Asker og Ringerike).`,
   },
   {
+    id: "056",
     name: "Gul giftslørsopp",
     latinName: "Cortinarius splendens",
     classifictation: {
@@ -1246,6 +1303,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Denne arten kan ikke forveksles med andre arter knyttet til kalklindeskog, men iblant opptrer barskogsarten kanarigul slørsopp Cortinarius meinhardii under en gran eller furu i kalklindeskog, og da kan det være vanskelig å skille disse artene fra hverandre. Sistnevnte har riktignok litt bredere sporer, samt en hatt som med alder gjerne anløper mørkebrunt flekket og tiltrykt skjellet i hattsentrum.`,
   },
   {
+    id: "057",
     name: "Søsterslørsopp",
     latinName: "Cortinarius stjernegaardii",
     classifictation: {
@@ -1265,6 +1323,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Søsterslørsopp er «tvillingsøsteren» til bananslørsopp Cortinarius nanceiensis. Begge er grønngule i skivene, på stilken og i kjøttet. Søsterslørsoppen skilles imidlertid på mer grønngul hattkant og mer olivenbrun i hattsentrum (mens bananslørsopp er rødbrun til purpurbrun), samt en stilk som er svakt kantet knollet nederst (mens bananslørsopp er tilnærmet sylindrisk). Velumrestene (slørrestene) nederst på knollen på bananslørsopp blir dessuten snart vinrøde, mens borden av velum hos søsterslørsopp er okerbrun til olivenbrun, aldri vinfarget.`,
   },
   {
+    id: "058",
     name: "Lilla jordbærslørsopp",
     latinName: "Cortinarius suaveolens",
     classifictation: {
@@ -1282,6 +1341,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Lilla jordbærslørsopp kan som nevnt minne om enkelte andre kalklindeskogsarter med lillaflekket hatt, som ringerikeslørsopp Cortinarius molochinus og ladegårdslørsopp Cortinarius cordatae, men skiller seg fra disse på lukten, negativ kaliumhydroksid-(KOH-)reaksjon, og på mindre skarpt kantet og avflatet knoll.`,
   },
   {
+    id: "059",
     name: "Barstrøslørsopp",
     latinName: "Cortinarius subfraudulosus",
     classifictation: {
@@ -1305,6 +1365,7 @@ export const fungiData: FungiSpecies[] = [
     Barstrøslørsopp kan også lett forveksles med hvit slørsopp Cortinarius argutus, men hvit slørsopp har tettere skiver, mindre sporer og alltid voksested under osp, gjerne i hagemarkskog på leirbakker.`,
   },
   {
+    id: "060",
     name: "Frierslørsopp",
     latinName: "Cortinarius subgracilis",
     classifictation: {
@@ -1330,6 +1391,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Frierslørsopp  er en lys art med bred knoll, som er vanskelig å skille fra andre lyse arter i fagerslørsopp-komplekset i kalklindeskog, som hvit sokkelslørsopp Cortinarius albertii, katriinaslørsopp Cortinarius catharinae, perleslørsopp Cortinarius insignibulbus og urslørsopp Cortinarius parasuaveolens. Alle disse artene blir sterkt rosa når man drypper KOH på knollundersiden, men drypper man en dråpe KOH på hattkanten av frierslørsopp blir denne svakt, ureint rosarød til rødbrun, mens hvit sokkelslørsopp og katriinaslørsopp (som finnes i det samme Frierflaugene-området) har en sterkt rosarød til blodrød reaksjon på hatten. Urslørsopp har også en svakere, rosagrå reaksjon på hatten, men denne er bare funnet på Ringerike.`,
   },
   {
+    id: "061",
     name: "Gul fagerslørsopp",
     latinName: "Cortinarius sublilacinopes",
     classifictation: {
@@ -1351,6 +1413,7 @@ export const fungiData: FungiSpecies[] = [
     Også rosaskiveslørsopp Cortinarius piceae kan opptre i kalklindeskog, selv om den er knyttet til gran, men denne skilles fra gul fagerslørsopp på at den har små, tiltrykte brune skjell i hattsentrum og reagerer rødbrunt med KOH på hattkanten, og negativt på knollundersiden.`,
   },
   {
+    id: "062",
     name: "Svovelslørsopp",
     latinName: "Cortinarius sulfurinus",
     classifictation: {
@@ -1376,6 +1439,7 @@ export const fungiData: FungiSpecies[] = [
     Svovelslørsopp kan også forveksles med gullslørsopp Cortinarius aureofulvus, men sistnevnte blir også rød i hattkanten ved reaksjon med KOH. Når fruktlegemene av svovelslørsopp begynner å bli modne, er det ikke lengre så lett å se at skivene har vært gule, og da kan den lett forveksles med arter der unge skiver er gråhvite, for eksempel loffslørsopp Cortinarius corrosus. Loffslørsopp kan imidlertid skilles fra svovelslørsopp på mindre sporer.`,
   },
   {
+    id: "063",
     name: "Lindeslørsopp",
     latinName: "Cortinarius tiliae",
     classifictation: {
@@ -1393,6 +1457,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Blant kalklindeskog­soppene finnes det knapt forvekslingsarter for lindeslørsopp, men den kan i andre naturtyper forveksles med for eksempel kransslørsopp Cortinarius triumphans (ikke-innvokst trådet hatt, tykke, markerte okerbrune kranser på stilken) og klumpslørsopp Cortinarius varius (sterkere lillablå skiver, helt glatt stilk uten slørbelter/skjell). Felles for alle disse er imidlertid at de har ganske sære mykorrhiza-forhold (symbiose); lindeslørsopp danner kun mykorrhiza med lind, kransslørsopp kun med bjørk, og klumpslørsopp kun med gran. Kransslørsopp kan iblant opptre i kalklindeskog under bjørk.`,
   },
   {
+    id: "064",
     name: "Gubbeslørsopp",
     latinName: "Cortinarius adustorimosus",
     classifictation: {
@@ -1418,6 +1483,7 @@ export const fungiData: FungiSpecies[] = [
     Arter innen kuslørsoppgruppen Cortinarius bovinus, seksjon Bovini, har også større sporer og dessuten lysere eksikater. Fyldig omtale av arten er gitt hos Niskanen et al. (2009).`,
   },
   {
+    id: "065",
     name: "Anisslørsopp",
     latinName: "Cortinarius anisatus",
     classifictation: {
@@ -1445,6 +1511,7 @@ export const fungiData: FungiSpecies[] = [
     Beskrivelsen av anisslørsopp på denne siden er hovedsakelig hentet fra Kytövuori et al. (2005), der arten ble beskrevet for første gang.`,
   },
   {
+    id: "066",
     name: "Anne-maritslørsopp",
     latinName: "Cortinarius annae-maritae",
     classifictation: {
@@ -1468,6 +1535,7 @@ export const fungiData: FungiSpecies[] = [
     Arten er også vel definert genetisk. Det store økologiske og geografiske spennet mellom de to funnene indikerer at arten bør kunne ha en vid utbredelse; kanskje noe liknende som andre bøk- og bjørkeassosierte arter vi kjenner, som stråleslørsopp Cortinarius balaustinus og nektarslørsopp C. talus.`,
   },
   {
+    id: "067",
     name: "Villsvinslørsopp",
     latinName: "Cortinarius aprinus",
     classifictation: {
@@ -1497,6 +1565,7 @@ export const fungiData: FungiSpecies[] = [
     I 2015 ble det funnet en ny art i denne gruppa i Norge; finfibret villsvinslørsopp Cortinarius sordescens, men denne ser ut til å ha en mørkere, og fint innvokst trådet hatt fra begynnelsen av.`,
   },
   {
+    id: "068",
     name: "Gyllenkantslørsopp",
     latinName: "Cortinarius flammeouraceus",
     classifictation: {
@@ -1520,6 +1589,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Gyllenkantslørsopp er karakteristisk med sine spesielle farger. Den kan minne om svartnende slørsopp Cortinarius uraceus, som har liknende økologi, og disse to artene er observert voksende sammen. Sistnevnte art mangler imidlertid det oransje pigmentet, og den har ofte et olivenaktig skjær, spesielt i stilktoppen, noe gyllenkantslørsopp ikke har. Velumet hos svartnende slørsopp er dessuten grålig, ofte med et grønnskjær, og lukten er ubetydelig.`,
   },
   {
+    id: "069",
     name: "Eremittslørsopp",
     latinName: "Cortinarius badiolaevis",
     classifictation: {
@@ -1543,6 +1613,7 @@ export const fungiData: FungiSpecies[] = [
     Funn av en slik anonym Telamonia-art i kalkbarskog kan vekke mistanke om denne arten på rent økologisk grunnlag. Det er usikkert om arten kun er begrenset til kalkskog ettersom det er gjort såpass få funn av den. Den økologiske angivelsen «blåbærgranskog» fra et av de svenske funnene indikerer i alle fall at det har vært en del blåbær på lokaliteten, som antyder noe fattigere grunn, og det er derfor neppe kun ren kalkskog denne arten trives i.`,
   },
   {
+    id: "070",
     name: "Fiolslørsopp",
     latinName: "Cortinarius boreasensis",
     classifictation: {
@@ -1560,6 +1631,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Det er en lang rekke mulige forvekslingsarter for fiolslørsopp. Lukten er imidlertid entydig. Artens habitus; det vil si kombinasjonen av ytre karakterer samt økologi, gjør at man, etter å ha støtt på den noen ganger, raskt får mistanke om fiolslørsopp, tar soppen opp og lar lukten avsløre den.`,
   },
   {
+    id: "071",
     name: "Kuslørsopp",
     latinName: "Cortinarius bovinus",
     classifictation: {
@@ -1581,6 +1653,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i kuslørsoppgruppen er meget like hverandre, men har samlet sett et relativt karakteristisk utseende. Det finnes likevel flere muligheter for å forveksle noen av disse artene med andre slørsopparter. Ulveslørsopp Cortinarius malachius kan likne spesielt de gråbrune artene, med sin størrelse, form og ofte tofargete hatt, men er likevel klart lysere. Søskenslørsopp Cortinarius disjungendus og liknende arter i seksjonene Brunnei og Uracei har nærmest svarte eksikater (tørkete fruktlegemer). Mørk moslørsopp Cortinarius suberi har sterkt fibrøs hatt og mindre sporer enn kuslørsoppene.`,
   },
   {
+    id: "072",
     name: "Tofargeslørsopp",
     latinName: "Cortinarius cagei",
     classifictation: {
@@ -1606,6 +1679,7 @@ export const fungiData: FungiSpecies[] = [
     De noe liknende artene kjellerslørsopp Cortinarius cinnamomeoviolaceus (=C.imbutus) og Cortinarius mattiae er barskogsarter, med fiolett stilktopp og smalere sporer enn tofargeslørsopp.`,
   },
   {
+    id: "073",
     name: "Liten billeslørsopp",
     latinName: "Cortinarius carabus",
     classifictation: {
@@ -1629,6 +1703,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `De to artene som er mest nærliggende å forveksle med liten billeslørsopp er billeslørsopp Cortinarius coleoptera og Cortinarius cicindela. Billeslørsopp er mer rødbrun og har mindre og rundaktige sporer enn liten billeslørsopp. Cortinarius cicindela har noe bredere, og sterkt vortete sporer, og dens typiske økologi er i torvmoser i furumyrskog eller gransumpskog, eller i lokale fuktige forsenkninger i ellers tørrere barskog. Tyttebærslørsopp Cortinarius glandicolor er både større og har større og annerledes sporer enn C. carabus. Opplysningene på denne siden er hentet fra blant annet Niskanen et al. (2009).`,
   },
   {
+    id: "074",
     name: "Middelhavsslørsopp",
     latinName: "Cortinarius chevassutii",
     classifictation: {
@@ -1646,6 +1721,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Middelhavsslørsopp har med sitt karakteristiske utseende, knapt noen forvekslingsarter i Norden. Men hvis den kantete knollen nederst på stilken av en eller annen grunn skulle mangle, kan denne blandes med både sølvslørsopp Cortinarius urbicus, villsvinslørsopp Cortinarius aprinus og glatt villsvinslørsopp Cortinarius hillieri.`,
   },
   {
+    id: "075",
     name: "Sinoberslørsopp",
     latinName: "Cortinarius cinnabarinus",
     classifictation: {
@@ -1667,6 +1743,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `I form og størrelse, og med sine sterkt røde skiver, kan sinoberslørsopp minne en del om kanelslørsoppene (gikk tidligere under navnet Dermocybe sp.), som den tidligere også ble regnet til, men den skiller seg fra disse med sin tydelig hygrofane hatt. Kanelslørsoppen som likner mest på sinoberslørsopp er blodrød kanelslørsopp, som altså er blodrød og vokser i barskog.`,
   },
   {
+    id: "076",
     name: "Marmorslørsopp",
     latinName: "Cortinarius conterminus",
     classifictation: {
@@ -1690,6 +1767,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Marmorslørsopp likner altså på arter av kuslørsopp Cortinarius bovinus-gruppen, men skiller seg fra sistnevnte ved å ha purpurbrune fargetoner som ung og på de små sporene. Den har også affinitet til de kanskje enda mer anonyme Cortinarius sordidemaculatus, som mangler purpurtoner og har litt større sporer, anisslørsopp Cortinarius anisatus, som er mer gråbrun og lukter anis og Cortinarius neofurvolaesus, som er mer rødbrun. Marmorslørsopp er også diskutert av Brandrud et al. (2015).`,
   },
   {
+    id: "077",
     name: "Ravneslørsopp",
     latinName: "Cortinarius coracis",
     classifictation: {
@@ -1711,6 +1789,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Bortsett fra den mer overflatiske likheten med arter i gruppen omkring mørkebrun slørsopp Cortinarius brunneus er den mest nærliggende forvekslingsarten den nærstående svartnende slørsopp Cortinarius uraceus; som morfologisk skiller seg fra Cortinarius coracis ved å være spinklere, gjennomskinnelig stripet helt inn til omtrent en tredel av hatten, ha middels tette skiver, mangle reddiklukt og viktigst; den har klart mindre sporer, som er mindre sterkt vortet. Informasjonen på denne siden er delvis hentet fra Liimatainen (2014a), hvor arten er formelt beskrevet.`,
   },
   {
+    id: "078",
     name: "Karstslørsopp",
     latinName: "Cortinarius diosmus",
     classifictation: {
@@ -1736,6 +1815,7 @@ export const fungiData: FungiSpecies[] = [
     Ellers står silkeslørsopp Cortinarius turgidus også nær karstslørsoppen, men silkeslørsopp skiller seg ut på blant annet mangel på lukt og på noe større sporer, og den kan også ha blåskjær øverst på stilken. Det er ikke helt klart om denne arten er funnet i Norge. Lauvskogsartene snøballslørsopp Cortinarius niveoglobosus og snøslørsopp Cortinarius alboglobosus skiller seg fra karstslørsopp ved å ha glatt og ikke-hygrofan hatt.`,
   },
   {
+    id: "079",
     name: "Dysterslørsopp",
     latinName: "Cortinarius ectypus",
     classifictation: {
@@ -1759,6 +1839,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `De dystre, mørkebrune fargene, som er årsak til artsnavnet, den skjellete hatten og de små, rundaktige sporene gjør dysterslørsopp til en karakteristisk art, selv om den kan minne om både mørkebrun slørsopp Cortinarius brunneus og flere andre arter, som alle har glattere hatt og større sporer.`,
   },
   {
+    id: "080",
     name: "Daddelslørsopp",
     latinName: "Cortinarius fragrantior",
     classifictation: {
@@ -1780,6 +1861,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Forvekslingsmuligheter for daddelslørsopp er først og fremst store arter nær (eller former av) jodslørsopp Cortinarius obtusus, på grunn av liknende lukt og farger. En annen forvekslingsart er voksslørsopp Cortinarius acetosus, som også har rimet hattoverflate, fast stilk og vokser i klynger; den kan muligens være noe mer fargeglad som fuktig, men en sikker skillekarakter er uansett markert større og mye sterkere vortete sporer hos voksslørsopp enn hos daddelslørsopp. Voksslørsopp er for øvrig en lauvskogsart.`,
   },
   {
+    id: "081",
     name: "Sotbelteslørsopp",
     latinName: "Cortinarius fuscoperonatus",
     classifictation: {
@@ -1801,6 +1883,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Genetisk sett virker denne arten å være relativt isolert, og danner sin egen seksjon; Fuscoperonati. Den kan ellers minne om enkelte slørsopparter med rødlige velumbelter, men velumet hos sotbelteslørsopp er altså gråbrunt til svartbrunt, og helt uten rødskjær.`,
   },
   {
+    id: "082",
     name: "Svartbrun edelslørsopp",
     latinName: "Cortinarius fuscoumbrinus",
     classifictation: {
@@ -1822,6 +1905,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Svartbrun edelslørsopp Cortinarius fuscoumbrinus minner kanskje mest om små arter i kuslørsopp-(Bovini-)gruppa, og har også fellestrekk med mørkende- og grå edelslørsopp (C. subbulliardioides og C. aff. phaeosmus). De førstnevnte opptrer imidlertid i barskog, og de sistnevnte har større sporer. Fylogenetisk sett synes C. fuscoumbrinus å være relativt isolert fra andre arter, men er kanskje nærmest noen grupper av små Telamonia-arter.`,
   },
   {
+    id: "083",
     name: "Glatt villsvinslørsopp",
     latinName: "Cortinarius hillieri",
     classifictation: {
@@ -1845,6 +1929,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i villsvinslørsoppgruppen er i Norge knyttet til kalklindeskog (og kalkhasselskog). Fire arter er så langt kjent, og denne er kanskje av de mer anonyme. Glatt villsvinslørsopp kan imidlertid normalt gjenkjennes som ung på blåtoner i hatt, skiver og øverst i stilk. Dessuten er hatten nokså glatt, ikke tykt hvittrådet av velum som den ekte villsvinslørsoppen, og ofte litt hygrofan-flekket til fint innvokst trådet-marmorert. Denne hattstrukturen kan minne om marmorert villsvinslørsopp (C. strenuisporus), men denne har større sporer og er gjerne noe lysere, mer okerbrun.`,
   },
   {
+    id: "084",
     name: "Falsk stripeslørsopp",
     latinName: "Cortinarius intempestivus",
     classifictation: {
@@ -1868,6 +1953,7 @@ export const fungiData: FungiSpecies[] = [
     Stripeslørsopp Cortinarius puellaris har gjennomgående mindre og litt bredere sporer enn falsk stripeslørsopp. Kryptisk stripeslørsopp Cortinarius subpuellaris har enda litt mindre og bredt ellipseformete sporer, mens mjøsslørsopp Cortinarius biriensis har sporestørrelse nærmere falsk stripeslørsopp, men sporene er litt svakere vortet. Fra henholdsvis Mellom-Europa og Mexico er ytterligere to arter i denne gruppa identifisert; foreløpig kun basert på DNA-analyse av mykorrhiza. Førstnevnte er nylig også påvist i Norge, slik at vi nå (2021) har 5 arter i komplekset. Arter som er såpass vanskelige å skille på morfologiske karakterer, men der det faktisk er funnet karakterer som til en viss grad skiller dem, kaller vi for semikryptiske arter (litteratur: Brandrud et al. 2015, Brandrud et al. 2017).`,
   },
   {
+    id: "085",
     name: "Huldreslørsopp",
     latinName: "Cortinarius ionophyllus",
     classifictation: {
@@ -1893,6 +1979,7 @@ export const fungiData: FungiSpecies[] = [
     Særlig Cortinarius ultimiionophyllus er skilt fra huldreslørsopp kun ved noen svært små forskjeller i DNA, og ut fra beskrivelsen må disse tre anses som kryptiske arter, ettersom det er vanskelig å trekke ut noen konkrete morfologiske forskjeller mellom dem. Det betyr også at til nå rapporterte og innsamlete funn av huldreslørsopp teoretisk sett kan være hvilken som helst av de tre artene, og at herbariebelegg bør undersøkes på nytt med DNA-analyse for å finne ut hvilken art hvert belegg tilhører.`,
   },
   {
+    id: "086",
     name: "Liten sandslørsopp",
     latinName: "Cortinarius laetus",
     classifictation: {
@@ -1914,6 +2001,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Liten sandslørsopp Cortinarius laetus (tidligere kalt C. bayeri) tilhører seksjon Fulvescentes, der det er mange arter som likner den; de fleste har rosa til rødlig velumfarge og er knyttet til fuktigere og mer moserike barskoger. Morfologisk er den mest liknende arten trolig messingslørsopp Cortinarius detonsus, som også er en liten art. Den har en hatt på opptil 5 cm og har også gult velum, men mangler skjell på hatten og vokser i granskog.`,
   },
   {
+    id: "087",
     name: "Gulbeltet stråleslørsopp",
     latinName: "Cortinarius microglobisporus",
     classifictation: {
@@ -1937,6 +2025,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Med det klart gulfargete velumet skulle det ikke være noen problematiske forvekslingsarter for denne arten. Stråleslørsopp Cortinarius balaustinus likner både makroskopisk og mikroskopisk ved at den er en av de andre få Telamonia-artene med rundaktige sporer, men stråleslørsopp har hvitt velum, og vokser under bjørk (inkludert i fjellbjørkeskog) og bøk. Ifølge DNA-analyser står Cortinarius microglobisporus nærmest rundsporeslørsopp Cortinarius illuminus (Peintner et al. (2014); en vanlig og sterkt hygrofan, mørkt rødbrun art med ørlite større, men også rundaktige sporer, som typisk vokser i blåbærgranskog.`,
   },
   {
+    id: "088",
     name: "Oliven rådyrslørsopp",
     latinName: "Cortinarius milvinicolor",
     classifictation: {
@@ -1954,6 +2043,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i rådyrslørsoppgruppen er i Norge knyttet mest til kalklindeskog og kalkhasselskog. To arter er tatt med her; oliven rådyrslørsopp Cortinarius milvinicolor og rådyrslørsopp Cortinarius parhonestus. Flere arter går an å skille ut, basert på DNA-sekvensering, men foreløpig er ikke disse fullstendig utredet, og de virker til dels vanskelig å skille fra hverandre basert på utseende og mikroskop-karakterer. Generelt ser det imidlertid ut til at oliven rådyrslørsopp kan greit skilles fra de andre artene på grunn av sin mørkt olivenbrunsvarte hatt og mørkt gråoliven farge på unge skiver.`,
   },
   {
+    id: "089",
     name: "Skiferslørsopp",
     latinName: "Cortinarius nefastus",
     classifictation: {
@@ -1981,6 +2071,7 @@ export const fungiData: FungiSpecies[] = [
     Genetisk skiller skiferslørsopp seg klart ut fra de andre nevnte artene. Skiferslørsopp er nylig identifisert til det vitenskapelige navnet Cortinarius nefastus ved hjelp av DNA-analyse. Den er i ulike sammenhenger (blant annet i rapporter og rødlister) blitt kalt Cortinarius holophaeus i Norge gjennom noen år.`,
   },
   {
+    id: "090",
     name: "Mørknende sandslørsopp",
     latinName: "Cortinarius neofurvolaesus",
     classifictation: {
@@ -2002,10 +2093,11 @@ export const fungiData: FungiSpecies[] = [
 
     De norske funnene per 2021 er fra Elverum og Vågå. Dette er en vanskelig art å bestemme, men ut fra funnene som er gjort i Sverige og Finland er det sannsynlig at den kan ha en videre utbredelse i våre sandfuruskogsområder i Sør-Norge. I Finland er den angitt som vanlig, men sandfuruskog er da også svært utbredt der. Det er derfor usikkert i hvor stor grad den kan vokse i grunnlendte skogtyper. Arten er lokalt vanlig i sandfuruskog i Sibir, og har trolig en vid utbredelse i Fennoskandia og Russland. Den er for øvrig angitt også fra Estland.`,
     similarSpecies: `Dette er en relativt anonym art, med mange mulige forvekslingsarter. Spesielt skal nevnes luktløse eksemplarer av anisslørsopp Cortinarius anisatus og Cortinarius sordidemaculatus, begge opptrer imidlertid med mer rent brun hattfarge, ikke dypt rødbrun som mørknende sandslørsopp. Cortinarius sordidemaculatus er også en mer robust art, som vokser i granskog.
-
+    
     Fra arter i seksjon Brunnei, som mørkebrun slørsopp Cortinarius brunneus og mørknende anisslørsopp Cortinarius clarobrunneus, skiller mørknende sandslørsopp seg blant annet ut på at tørkete fruktlegemer blir mørkt brune, aldri svarte, slik som artene i Brunnei. Artene i seksjon Bovini har bredere sporer, og er ellers typiske rikskogsarter. Informasjon om denne arten er hovedsakelig hentet fra Kytövuori et al. (2005), der arten ble formelt beskrevet.`,
   },
   {
+    id: "091",
     name: "Svartnende løvslørsopp",
     latinName: "Cortinarius nodosisporus",
     classifictation: {
@@ -2023,6 +2115,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Svartnende løvslørsopp kan forveksles med barskogsartene svartnende slørsopp Cortinarius uraceus og ravneslørsopp Cortinarius coracis, som også har svake grønnoliven toner som unge, og som svartner med alder. Svartnende løvslørsopp er kun beskrevet i kortversjon i forbindelse med publiseringen som ny art i Index Fungorum (Liimatainen 2014b) – uten noen diskusjon av skillekarakterer mot nærstående arter. Detaljert sammenlikning av karakterer mot beskrivelsen av C. uraceus finnes imidlertid hos Dima et al. (2014). Den viktigste skillekarakteren mot C. uraceus og C. coracis er at sporene hos svartnende løvslørsopp er sterkere ornamenterte, dvs. de er sterkt vortete til grovt piggete. Videre er sporene hos svartnende løvslørsopp noe større enn sporene hos C. uraceus, og mindre enn sporene hos C. coracis. Svartnende løvslørsopp har nok også gjennomgående noe mer oliventoner enn C. uraceus og C. coracis, og fruktlegemene virker noe kraftigere enn hos C. uraceus. Artene skilles også på voksested (lind-hasselskog versus barskog), men ravneslørsopp C. coracis er en gang funnet under furu i kalklindeskog, og når disse opptrer sammen, kan spore-ornamenteringen være eneste, sikre skillekarakter.`,
   },
   {
+    id: "092",
     name: "Rådyrslørsopp",
     latinName: "Cortinarius parhonestus",
     classifictation: {
@@ -2040,6 +2133,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Artene i rådyrslørsoppgruppen er i Norge knyttet mest til kalklindeskog og kalkhasselskog. To arter er tatt med her; oliven rådyrslørsopp Cortinarius milvinicolor og rådyrslørsopp Cortinarius parhonestus. Flere arter går an å skille ut, basert på DNA-sekvensering, men foreløpig er ikke disse fullstendig utredet, og de virker til dels vanskelig å skille fra hverandre basert på utseende og mikroskop-karakterer. Siden disse ser ut til bare å kunne skilles genetisk, kan de betegnes som kryptiske arter.`,
   },
   {
+    id: "093",
     name: "Grå edelslørsopp",
     latinName: "Cortinarius phaeosmus",
     classifictation: {
@@ -2067,6 +2161,7 @@ export const fungiData: FungiSpecies[] = [
     Villsvinslørsoppene Cortinarius aprinus mørkner også, og kan også likne grå edelslørsopp, men disse er alle større, mer kjøttfulle, og har gjerne en ikke-hygrofan hatt (som ikke skifter farge i tørt og fuktig vær). Grå edelslørsopp har også en mørkere hatt enn villsvinslørsoppene.`,
   },
   {
+    id: "094",
     name: "Småskjellet slørsopp",
     latinName: "Cortinarius psammocephalus",
     classifictation: {
@@ -2088,6 +2183,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Det finnes flere slørsopparter som likner småskjellet slørsopp, men som vokser under vier (Salix sp.) i fjellet. I lavlandet er det bare én art som likner, som også er kjennetegnet ved rikelig gulbrunt velum og ellers liknende habitus. Det er okerskjellet slørsopp Cortinarius angelesianus, som imidlertid vokser i sure gran- og furuskoger, noe småskjellet slørsopp altså ikke gjør. Okerskjellet slørsopp er også noe kraftigere og har ikke fullt så fjernstilte skiver.`,
   },
   {
+    id: "095",
     name: "Blå krageslørsopp",
     latinName: "Cortinarius pseudofallax",
     classifictation: {
@@ -2109,6 +2205,7 @@ export const fungiData: FungiSpecies[] = [
     Artene kan til en viss grad skilles fra hverandre på hattfarge (noen, som Cortinarius parvannulatus s.str., er mer rødbrune). Andre skillekarakterer er i hvor stor grad velumet danner en ring i øvre del av stilken og om stilken har fiolettskjær. Artene synes jevnt over å være knyttet til lauvtrær. Se ellers omtale og diskusjon hos Esteve-Raventos (2013) og Brandrud et al. (2015).`,
   },
   {
+    id: "096",
     name: "Stripeslørsopp",
     latinName: "Cortinarius puellaris",
     classifictation: {
@@ -2132,6 +2229,7 @@ export const fungiData: FungiSpecies[] = [
     Stripeslørsopp har gjennomgående mindre, og litt bredere sporer enn falsk stripeslørsopp Cortinarius intempestivus. Kryptisk stripeslørsopp Cortinarius subpuellaris har enda litt mindre og bredt ellipseformete sporer, mens mjøsslørsopp Cortinarius biriensis har sporestørrelse nærmere falsk stripeslørsopp, men litt svakere vortet. Fra henholdsvis Mellom-Europa og Mexico er ytterligere to arter i denne gruppa identifisert; foreløpig kun basert på DNA-analyse av mykorrhiza. Nylig er førstnevnte også påvist i Norge. Arter som er såpass vanskelige å skille på morfologiske karakterer, men der det faktisk er funnet karakterer som til en viss grad skiller dem, kaller vi for semikryptiske arter (Litteratur: Brandrud et al. 2015, Brandrud et al. 2017).`,
   },
   {
+    id: "097",
     name: "Eventyrslørsopp",
     latinName: "Cortinarius rubrovioleipes",
     classifictation: {
@@ -2153,6 +2251,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Denne arten viser seg å stå svært nær den nordamerikanske Cortinarius boulderensis, som er regnet som en endemisme (finnes bare der), med de fleste funn fra vernet skog, trolig urskog. Bare fire basepar skiller dem i DNA-markøren man har undersøkt. Genetisk står de to artene ikke i nærheten av seksjon Armillati (med blant annet rødbelteslørsopp C. armillatus), selv om det er nærliggende å tro (ut fra at alle har røde stilkbelter av antrakinonpigmenter, som kunne tilsi en slik tilhørighet). Den fiolette stilken og hygrofane hatten til eventyrslørsopp er morfologiske karakterer man ikke finner i seksjon Armillati. For mer informasjon om denne arten, se Bendiksen & Bendiksen (1993) og Niskanen et al. (2006).`,
   },
   {
+    id: "098",
     name: "Sivslørsopp",
     latinName: "Cortinarius salicticola",
     classifictation: {
@@ -2174,6 +2273,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Sivslørsopp minner først og fremst om jordslørsopp Cortinarius umbrinolens, men mangler jordslørsoppens karakteristiske jordaktige lukt, og har mer mandelformete sporer. Genetisk sett ser de ikke ut til å ha noe spesielt nært slektskap.`,
   },
   {
+    id: "099",
     name: "Edelslørsopp",
     latinName: "Cortinarius serratissimus",
     classifictation: {
@@ -2193,6 +2293,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Forvekslingsfaren er trolig størst med ikke-kalklindeskogsarter av slørsopp som har «forvillet» seg inn i kalklindeskogen. Blant annet kan nok edelslørsopp blandes med brunfiolett slørsopp Cortinarius saturninus, men sistnevnte opptrer ofte i påfallende store knipper, har langt mindre sporer, og er knyttet mest til selje og bjørk (men kan også i sjeldnere tilfeller ha mykorrhiza med hassel).`,
   },
   {
+    id: "100",
     name: "Finfibret villsvinslørsopp",
     latinName: "Cortinarius sordescens",
     classifictation: {
@@ -2214,6 +2315,7 @@ export const fungiData: FungiSpecies[] = [
     Finfibret villsvinslørsopp skilles fra glatt villsvinslørsopp Cortinarius hillieri ved at sistnevnte har blåtoner på skiver og stilktopp som ung.`,
   },
   {
+    id: "101",
     name: "Marmorert villsvinslørsopp",
     latinName: "Cortinarius strenuisporus",
     classifictation: {
@@ -2241,6 +2343,7 @@ export const fungiData: FungiSpecies[] = [
     Den marmorerte villsvinslørsoppen er også generelt noe mer okergulbrun enn sine søstre. Med sine farger og innvokst trådete struktur kan denne også minne litt om tobelteslørsopp Cortinarius bivelus, men denne er knyttet til bjørk, og anløper ikke mørkebrunt i knollbasis.`,
   },
   {
+    id: "102",
     name: "Mørknende edelslørsopp",
     latinName: "Cortinarius subbulliardioides",
     classifictation: {
@@ -2262,6 +2365,7 @@ export const fungiData: FungiSpecies[] = [
     Villsvinslørsoppene mørkner, og kan likne, men disse er alle større, mer kjøttfulle, og gjerne med en ikke-hygrofan hatt.`,
   },
   {
+    id: "103",
     name: "Pusleslørsopp",
     latinName: "Cortinarius subtilis",
     classifictation: {
@@ -2287,6 +2391,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Med hensyn til størrelse, farge og voksested, er nok klart nærmeste forvekslingsmulighet for denne arten stripeslørsopp-gruppen (Cortinarius puellaris-gruppen). Disse har imidlertid en mer utpreget mørknende stilk og mye sterkere vortete, nesten piggete sporer. Det er også en viss likhet med artene i gruppene omkring hjorteslørsopp og rådyrslørsopp, men dette er som regel klart større arter enn pusleslørsopp.`,
   },
   {
+    id: "104",
     name: "Dvergvinslørsopp",
     latinName: "Cortinarius umbrinobellus",
     classifictation: {
@@ -2306,6 +2411,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Med så få funn av arten totalt har vi foreløpig begrenset erfaring med dens karakterer og variasjon, men den arten som kan virke å være nærmest i utseende er Cortinarius praestigiosus, som har purpurfarget stilktopp og rødfarget velum.`,
   },
   {
+    id: "105",
     name: "Svartnende slørsopp",
     latinName: "Cortinarius uraceus",
     classifictation: {
@@ -2329,6 +2435,7 @@ export const fungiData: FungiSpecies[] = [
     En annen svært nærstående og kanskje ikke morfologisk skillbar art er Cortinarius rigidipes, som hittil ikke er funnet i Norden. Morfologisk nært står også den nylig beskrevne svartnende løvslørsopp Cortinarius nodosisporus, som vokser i edellauvskog og ellers skilles på sporekarakterer.`,
   },
   {
+    id: "106",
     name: "Sølvslørsopp",
     latinName: "Cortinarius urbicus",
     classifictation: {
@@ -2348,6 +2455,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Sølvslørsoppen kan minne om villsvinslørsopp Cortinarius aprinus, som også er hvit som ung. Men sistnevnte er mer fibret (på grunn av tykt velum/slørrester), og når disse overflatefibrene forsvinner blir hatten mørkebrun. Villsvinslørsopp er også mørkere brun i kjøttet, blir flekkvis svartbrun på stilken, og har dessuten større sporer.`,
   },
   {
+    id: "107",
     name: "Fiolett stislørsopp",
     latinName: "Cortinarius violilamellatus",
     classifictation: {
@@ -2369,6 +2477,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Cortinarius flexipes-gruppen, som denne arten tilhører, er vanskelig å dele opp i distinkte enheter (alle fruktlegemene er små og brune), og den er dermed ikke fullt utredet. Mange arter har pelargoniumlukt. Fiolett stislørsopp har lange, smale sporer, men dét er en karakter som deles med mange andre slørsopper i fattig furuskog. Kanskje mest lik og med liknende sporer er Cortinarius diasemospermus var. leptosporus, men denne har nesten glatt hatt.`,
   },
   {
+    id: "108",
     name: "Broket korallsopp",
     latinName: "Ramaria bataillei",
     classifictation: {
@@ -2390,6 +2499,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Broket korallsopp er karakteristisk med sin rosarøde sone med flekker og sterkt mørknende kjøtt. Denne sistnevnte karakteren er også typisk for mørknende korallsopp, dens nærmeste slektning. Begge artene har rikelig med basalmycel i fotbasis, som en stor mengde strø og mose fester seg til. Mørknende korallsopp skilles likevel lett fra broket korallsopp på farger og økologi og at førstnevnte er en barskogsart.`,
   },
   {
+    id: "109",
     name: "Kjempekorallsopp",
     latinName: "Ramaria boreimaxima",
     classifictation: {
@@ -2413,6 +2523,7 @@ export const fungiData: FungiSpecies[] = [
     Kjempekorallsopp har også (særlig i svensk litteratur) blitt kalt Ramaria magnipes, men dette navnet tilhører en amerikansk art i R. flava-gruppen. Kjempekorallsopp synes å ha en genetisk isolert posisjon blant de mykorrhiza-dannende korallsoppene.`,
   },
   {
+    id: "110",
     name: "Rødtuppsopp",
     latinName: "Ramaria botrytis",
     classifictation: {
@@ -2434,6 +2545,7 @@ export const fungiData: FungiSpecies[] = [
     Det fins enda en sjelden, nylig beskrevet korallsoppart i Norge; Ramaria parabotrytis, på norsk kalt «granrødtuppsopp». Arten kalles R. rubrievanescens i Christans Ramaria-monografi fra 2008. Denne har hittil blitt påvist fra Østlandsområdet; Hadeland og Nedre Buskerud, i kalkgranskog, ved hjelp av DNA-resultater. Foreløpig vet vi for lite om mulige morfologiske forskjeller mellom denne og R. botrytis «coniferous».`,
   },
   {
+    id: "111",
     name: "Taigarødtuppsopp",
     latinName: "Ramaria botrytis",
     classifictation: {
@@ -2453,10 +2565,11 @@ export const fungiData: FungiSpecies[] = [
 
     Natur i Norge (kartleggingsenheter): T4-C-3, T4-C-4, T4-C-7, T4-C-8. Arten synes å være knyttet til kalkskog (T4-C-4 og T4-C-8) i Sør-Norge.`,
     similarSpecies: `Økologisk skilles denne arten fra Ramaria botrytis s.str. på at Ramaria botrytis «coniferous» er strengt knyttet til barskog og har en mer nordlig, kontinental utbredelse. Morfologisk skiller den seg ut ved sine bredere og kortere sporer, som har mer avrundet endeparti, svakere ornamentering og mer spiralisert striping enn hos R. botrytis s.str. Ribbene er lavere, smalere og tettere. Ramaria rubripermanens sensu Christan skiller seg fra barskogs-rødtuppsoppen ved å ha mye smalere og mindre sporer.
-
+    
     Det fins enda en sjelden, nylig beskrevet korallsoppart i Norge; Ramaria parabotrytis, på norsk kalt «granrødtuppsopp». Arten kalles R. rubrievanescens i Christans Ramaria-monografi fra 2008. Denne har hittil blitt påvist fra Østlandsområdet, Hadeland og Nedre Buskerud i kalkgranskog, ved hjelp av DNA-analyser. Foreløpig vet vi for lite om morfologiske forskjeller mellom denne og R. botrytis «coniferous».`,
   },
   {
+    id: "112",
     name: "Gullkorallsopp",
     latinName: "Ramaria brunneicontusa",
     classifictation: {
@@ -2474,10 +2587,11 @@ export const fungiData: FungiSpecies[] = [
     Sporene er 12–14,5 x 4,8–5,7 μm, smalt ellipsoide til boletoide, grovt vortete, og vortene sitter ikke i rader. Hyfene har bøyler. Basalmycelhyfene er for det meste uten bøyler og uten slim eller krystaller, men man ser ofte små slimdråper rundt hyfene. Helt i fotbasis finnes også noen hyfer som er dekket av store krystaller.`,
     habitatAndPrevalence: `De aller fleste funnene av gullkorallsopp er gjort i Oslofeltet. Arten viser liknende utbredelse som fiolgubbe Gomphus clavatus, men den framtrer som noe mindre kalkkrevende enn denne og arter som Ramaria fennica og R. cf. subtilis. Den er nesten bare funnet i gammel granskog som ikke er resultat av moderne flatehogst. I et mindre område på Hadelands østås i Lunner, der flere populasjoner er fulgt gjennom 30 år, er det registrert en markant nedgang etter hvert som de fleste gammelskoger er blitt flatehogd. Funn på sørlandskysten representerer en sørlig utpost. I Sverige er arten utbredt i sørlige/sentrale kalkområder, mens den fortsatt ikke er funnet i Finland.`,
     similarSpecies: `Arten er lett gjenkjennelig, iallfall som ung, på farge, størrelse/vekstform og store og grovt ornamenterte sporer, samt tilstedeværelse av bøyler. Den har vært kjent i en lengre periode – delvis under navnet «aurea», et svært beskrivende navn – og dels under navnet Ramaria largentii (jf. Petersen 1997). Navnet R. aurea går helt tilbake til Schaeffer (1763), som samlet eksemplarer i Regensburg-området i Bayern. Det er sannsynlig at Fries´ sanksjonerte beskrivelse av R. aurea representerer denne lauvskogsarten, siden noen liknende art i lauvskog ikke er funnet i Norden.
-
+    
     Navnet Ramaria brunneicontusa representerer utvilsomt den aktuelle arten (jf. DNA-studier, Helsinki), og vi har derfor valgt å bruke dette navnet. Ramaria largentii, derimot, er en amerikansk art som representerer et annet, men nærstående (utseendemessig og genetisk) takson.`,
   },
   {
+    id: "113",
     name: "Sandkorallsopp",
     latinName: "Ramaria eosanguinea",
     classifictation: {
@@ -2494,11 +2608,12 @@ export const fungiData: FungiSpecies[] = [
 
     Sporene er 9,5–11,8 x 4–4,5 μm, avlange til sylindriske og svakt ornamenterte med svært lave, noe utdratte vorter i uklare rader (sett i overflateperspektiv), som virker nesten glatte i profil. Hyfene har bøyler. Basalmycelet er delvis dekket av tynne krystaller, de fleste skillevegger er uten bøyler. Hyfeendene er ofte spydspiss-aktig oppsvulmet.`,
     habitatAndPrevalence: `Sandkorallsopp er typisk i relativt næringsfattige sandfuruskoger, men også i lågurt- og kalkfuruskog og i lågurtgranskog. Den er vidt utbredt i hele Fennoskandia, men sjelden i de sørligste delene av Norge og Sverige. Den synes å ha størst økologisk spennvidde i våre naboland. Arten ser ut til å være sjelden i Mellom-Europa (skjønt den er opprinnelig beskrevet fra Sveits), og synes altså å ha sitt tyngdepunkt i det boreale Nord-Europa.
-
+    
     Natur i Norge (kartleggingsenheter): T4-C-2, T4-C-3, T4-C-4, T4-C-6.T4-C-7, T4-C-8, T4-C-10, T4-C-11, T4-C-12 og muligens også T4-C-5 og T4-C-9. Det vil si at arten finnes i de fleste grunntyper i gran- og furuskog.`,
     similarSpecies: `Arten er relativt enkel å identifisere til Ramaria flava-gruppen ved de avlange, sylindriske, svakt vortete sporene og ved flate krystaller på basalmycelhyfene. Norske arter i flava-gruppen har i tillegg karakteristisk lukt og marmorert kjøtt. Fra gul korallsopp skiller sandkorallsopp seg ut med sin mer nordlige utbredelse og bredere økologi. I det overlappende utbredelsesområdet mellom artene i lavere/sørligere høydesoner er imidlertid artsbestemmelse vanskeligere. Vanligvis er sporene til sandkorallsopp mindre, smalere og svakere ornamenterte enn hos gul korallsopp, og basalmycelet har færre krystaller. Sammen med sitronkorallsopp er disse artene dem som trolig oftest har vært kalt R. flava i nordisk litteratur. Unge individer av sandkorallsopp kan, som nevnt, minne om sitronkorallsopp i fargen.`,
   },
   {
+    id: "114",
     name: "Lakserosa korallsopp",
     latinName: "Ramaria fagetorum",
     classifictation: {
@@ -2518,6 +2633,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Når rødfargene blekner og forsvinner, kan lakserosa korallsopp minne om giftkorallsopp, som er blekt lakserosa, og som opptrer i samme habitat. Sporene på lakserosa korallsopp er imidlertid mindre og smalere enn på giftkorallsopp, og fruktlegemene er også mindre. Christan (2008) bruker navnet R. subbotrytis på vår lakserosa korallsopp, for morfologien stemmer, men holotypen for R. subbotrytis er amerikansk (fra North Carolina – DNA-sekvensering av denne ble mislykket), og bare noen få arter fra østlige Nord-Amerika har vist seg å være genetisk identiske eller svært nærstående med europeiske Ramaria-arter. Dermed er det usikkert om navnet R. subbotrytis kan brukes på arten vi kaller R. fagetorum. Lakserosa korallsopp ble først rapportert fra Norge av Dahl (1999) og Brandrud m. fl. (2000).`,
   },
   {
+    id: "115",
     name: "Fiolkorallsopp",
     latinName: "Ramaria fennica",
     classifictation: {
@@ -2537,10 +2653,11 @@ export const fungiData: FungiSpecies[] = [
 
     Natur i Norge (kartleggingsenheter): T4-C-4, T4-C-8 og muligens T4-C-12. Det vil si at arten finnes i kalklågurtskog med gran og også i skog med både gran og furu.`,
     similarSpecies: `Fiolkorallsopp er karakteristisk med sin spesielle fiolettfarge som ung. Den kan vanskelig forveksles med noen annen art i barskog, men har en dobbeltgjenger i eik- og bøkeskog, Ramaria fumigata sensu auct. eur. (se denne), som har enda sterkere lilla-fiolette farger som helt ung og noe lengre/smalere sporer. De to artene er genetisk klart atskilt. Fiolkorallsopp har merkelig nok vært blandet sammen med mørknende korallsopp i Mellom-Europa (jf. Christan som forklarer dette i sin Ramaria-monografi 2008), men sistnevnte har svært annerledes karakterer. Det er beskrevet flere varieteter under navnet R. fennica fra Mellom- og Sør-Europa, og noen av disse kan vise seg å være gode arter.
-
+    
     Fiolkorallsopp ble først funnet i Norge i Gran i 1997. En angivelse fra Ringerike (Brandrud 1997) synes å være basert på gammelt og feilbestemt materiale. Arten ble første gang korrekt publisert i rødlistesammenheng (Brandrud m.fl. 2010a), noe som også gjelder for de fleste andre korallsopparter.`,
   },
   {
+    id: "116",
     name: "Stor korallsopp",
     latinName: "Ramaria flavescens",
     classifictation: {
@@ -2562,6 +2679,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Likhetspunkter kan gå i flere retninger; for det første mot middels store til store arter av korallsopper karakterisert ved sterkt oransje farger som unge, men som blekner med alder, for det andre mot den svært robuste kjempekorallsopp, som imidlertid avviker i farge, og som har annerledes, svakt vortete sporer og dessuten relativt brede hyfer og rikelig med store bøyler i basalmycelet. Gul korallsopp er fargemessig den arten som likner mest på stor korallsopp, men den har kileformet, glatt fot, karakteristisk lukt og sporer med lav ornamentering, samt basalmycel dekket med flate krystaller. Stor korallsopp ble funnet allerede på 1800-tallet av M.N. Blytt, og har nok tidligere blitt inkludert i den store samlesekken «Ramaria flava».`,
   },
   {
+    id: "117",
     name: "Solkorallsopp",
     latinName: "Ramaria flavobrunnescens",
     classifictation: {
@@ -2581,6 +2699,7 @@ export const fungiData: FungiSpecies[] = [
     similarSpecies: `Solkorallsopp er karakteristisk, og kan knapt forveksles med andre arter i sitt typiske habitat, lågurteikeskog eller rasmarklindeskog. Den har heller ingen genetisk svært nære slektninger i Nord-Europa. Stor korallsopp kan likne, men er mindre livlig gul og langt mer kraftig og kjøttfull. Kruskorallsopp har mer sprikende greiner og tupper og klebrig og gelatinøst kjøtt. Ramaria krieglsteineri kan også ha livlige gul(oransje)-farger, men skiller seg i forgreiningsmønsteret og på betydelig større (mer langsmale) sporer. De to sistnevnte har dessuten hyfer uten bøyler. Holotypen for R. flavobrunnescens er amerikansk (fra North Carolina – DNA-sekvensering av denne ble mislykket), men morfologien til vår europeiske art stemmer med denne. I Norge ble vi først kjent med solkorallsopp etter at den ble påvist av Ilkka Kytövuori under feltarbeid i Hardanger i 2005, og første norske angivelse er i Rødlista for arter fra 2010 (Brandrud m.fl. 2010a). Alt tidligere innsamlet materiale av arten har ligget under andre navn i herbariet (R. aurea, R. flava, m.m.).`,
   },
   {
+    id: "118",
     name: "Giftkorallsopp",
     latinName: "Ramaria formosa",
     classifictation: {
@@ -2602,6 +2721,7 @@ export const fungiData: FungiSpecies[] = [
 Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). Eldre bruk av dette navnet i Norge/Norden dekker et større antall av noe bittersmakende arter. Ifølge eldre nordiske soppbøker skal denne arten være giftig, derav det norske navnet, men dette synes ikke å være dokumentert (derimot virker det generelt som eldre, svakt bitre fruktlegemer av korallsopper kan gi magetrøbbel).`,
   },
   {
+    id: "119",
     name: "Sørlig fiolkorallsopp",
     latinName: "Ramaria fumigata",
     classifictation: {
@@ -2623,6 +2743,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Norske funn av denne arten har tidligere blitt plassert under navnet Ramaria fumigata (Peck) Corner, og står derfor under denne overskriften også her, men per 2019 velger man å heller kalle arten "Ramaria fumigata sensu auct. eur.". Dette er et arbeidsnavn, og betyr noe sånt som «Ramaria fumigata slik europeiske forskere tolker den». Det er fortsatt usikkert hva som er det rette navnet for arten vi har her i Europa. Holotypen for R. fumigata er amerikansk (fra New York) og det har vært problemer med å få analysert DNA-sekvenser fra den. Liknende problemer har det vært med DNA-undersøkelser til den europeiske typen for Ramaria versatilis. Det trengs derfor videre undersøkelser for å få etablert «riktig» navn på vår nordiske art.`,
   },
   {
+    id: "120",
     name: "Flammekorallsopp",
     latinName: "Ramaria ignicolor",
     classifictation: {
@@ -2645,6 +2766,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: `Denne barskogsarten er svært karakteristisk med fargen, de hule fruktlegemene, størrelsen og de nevnte sporekarakterene. Det har imidlertid vist seg at det finnes en liknende art med sørligere, ofte kystbunden utbredelse og med de fleste norske funn knyttet til lauvskog. Den er blant annet spinklere, blekere og har en annerledes forgreining, som begynner helt nederst ved fotbasis. Det er nokså sannsynlig at det vitenskapelige navnet Ramaria ignicolor heller hører til dette taksonet (DNA-sekvensering av typen har ikke vært vellykket) enn til flammekorallsoppen som er beskrevet her. Denne andre arten er funnet også i Sverige og Finland. I Mellom-Europa er det kjent ytterligere et par arter som hører til denne gruppen.`,
   },
   {
+    id: "121",
     name: "Dyster korallsopp",
     latinName: "Ramaria karstenii",
     classifictation: {
@@ -2666,6 +2788,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Når fruktlegemene blir eldre og ikke minst misfarget av sporer, kan dyster korallsopp være vanskelig å skille fra blek korallsopp, som den likner i form og størrelse og også på sporene. For skillekarakterer, se beskrivelsen av blek korallsopp. Ellers er de eneste sikre forskjeller mellom artene knyttet til mikrokarakterer i basalmycelet. Første innsamling av dyster korallsopp er fra Trøndelag i 1998.`,
   },
   {
+    id: "122",
     name: "Lindekorallsopp",
     latinName: "Ramaria krieglsteineri",
     classifictation: {
@@ -2689,6 +2812,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Ramaria krieglsteineri ser ut til å ha et (sør)vestlig tyngdepunkt i Norden, og arten er funnet både i Sør-Sverige og Danmark (I. Kytövuori, herbarierevisjon), der den tidligere antakelig har vært noe oversett. Utenfor Norden ser det ut til at R. krieglsteineri kun er kjent fra typelokaliteten (Sveits; jfr. Christan 2008), samt nylig bekreftede funn fra et fåtall lokaliteter i Nederland. Kanskje kan et nordvestlig tyngdepunkt i Europa forklares ved artens sterke tilknytning til lind og hassel, men det er også mulig at denne dårlig kjente arten i Mellom-Europa ”skjuler seg” under andre navn. Ramaria krieglsteineri ble rapportert for Norge første gang i forbindelse med den XIX Nordiske mykologiske kongress i Steinkjer (Brandrud m. fl. 2010b). Eldre materiale av arten har ligget i herbariet under navnet R. flava før en revisjon ble foretatt av Ilkka Kytövuori.`,
   },
   {
+    id: "123",
     name: "Kruskorallsopp",
     latinName: "Ramaria lutea",
     classifictation: {
@@ -2706,12 +2830,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Sporene er 7,5–8,5(–9) x 3,5–4(–4,5) μm, ellipsoide og tydelig vortete. Hyfene mangler bøyler.`,
     habitatAndPrevalence: `Kruskorallsopp er hovedsakelig knyttet til eik, primært i rik lågurteikeskog, men er også funnet i kalklind- og eikeskog, lågurtfuruskog med eik, samt i blandingsskog med eik og bøk (sett i kalkbøkeskog i Tyskland) og i ren barskog med furu. Barskogsforekomster er også kjent fra Finland. Arten har en sørlig kystutbredelse, men vokser også i varme dalstrøk på Østlandet (Telemark, Buskerud) der det forekommer eike-blandingsskog. Den synes å være lokalt vanlig på egnete steder i Arendal- og Grimstadområdet (Aust-Agder), men er sjelden på vestkysten.`,
     similarSpecies: `Kruskorallsopp er genetisk og morfologisk nærstående granskogsarten i Ramaria flavoides-gruppen. Disse artene er som gruppe godt karakterisert ved sine ”rotete” fruktlegemer nesten uten stamme og med sprikende greiner, pudret gult overflatepigment, klebrig kjøtt og sin ofte tydelige reddiklukt. Kruskorallsopp og R. flavoides (norsk granart) er vanskelig å skille på ytre karakterer (gulfargen hos R. flavoides er vanligvis dypere og varmere, men fargen er veldig aldersbetinget). Sporene er imidlertid tydelig mindre og smalere på kruskorallsopp, og økologien og utbredelsen til de to artene er forskjellig.
-
+    
     De små sporene har kruskorallsopp felles med den ofte samlokaliserte solkorallsopp, men førstnevnte skiller seg ut ved annerledes forgreining, det pudderaktige gule pigmentet (kun i overflaten), det klebrige kjøttet og hyfer uten bøyler. Stor korallsopp har større, kraftigere fruktlegemer og større sporer.
     
     Kruskorallsopp ble angitt fra Norge av Weholt allerede i 1990 (det. Weholt, confirm. Schild), men dette viste seg å være en feilbestemmelse. Arten var derfor å regne som ny for Norge da den ble oppdaget under Artsprosjektet på korallsopper.`,
   },
   {
+    id: "124",
     name: "Aurorakorallsopp",
     latinName: "Ramaria neoformosa",
     classifictation: {
@@ -2729,10 +2854,11 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Sporene er 8,5–11,5 x 3,5–4,5 µm, smale, sylindriske og svakt vortet med tendens til at vortene sitter i rader. Hyfene er mest uten bøyler, men noen bøyler ved basidiebasis kan finnes. Basalmycelhyfer mangler også bøyler. De er dekket av et tynt slimlag, noen har også krystaller.`,
     habitatAndPrevalence: `Denne arten vokser i barskog; de norske funnene er fra lågurtgranskog og kalkfuruskog, mens i Sverige er arten ikke uvanlig å finne i sandfuruskog i nordlige halvdel av landet. Den finnes også spredt i sandfuruskog i Finland.`,
     similarSpecies: `Ramaria neoformosa sensu Schild likner gul korallsopp og jodkorallsopp, men har rundere fotbasis, rent hvitt kjøtt i foten, annerledes lukt, mindre sporer, skillevegger uten bøyler og annerledes basalmycel. Den er også mer laksefarget enn jodkorallsopp. Den skilles fra kruskorallsopp og R. primulina ved å ha sterkere farger, kraftigere greiner med ikke-gelatinøst kjøtt, kraftigere fot og smalere sporer.
-
+    
     Basert på DNA-analyse har man funnet at det er tre arter som hører til denne korallsoppgruppen i Fennoskandia, og to av disse er funnet i Norge. Beskrivelsen her gjelder den mest kontinentale av dem; med bare få og tilfeldige forekomster hos oss, men som er vanligere i våre naboland i øst. Den andre norske arten virker å ha en mer sørvestlig utbredelse. Foreløpig vet vi for lite om eventuelle morfologiske forskjeller mellom dem.`,
   },
   {
+    id: "125",
     name: "Blek korallsopp",
     latinName: "Ramaria pallida",
     classifictation: {
@@ -2750,7 +2876,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Sporene er 10–12 x 4,5–6 μm, avlange til ellipsoide med tydelige, relativt store og langaktige vorter med tendens til rader. Hyfene, inkludert basalmycelet, mangler bøyler og har ikke krystaller, men kjennetegnes av et tykt slimlag.`,
     habitatAndPrevalence: `Blek korallsopp vokser hovedsakelig i rik, eldre barskog fra Indre Oslofjord til Mjøsdistriktet, men arten er også funnet i edellauvskog med eik/lind/hassel på Telemarkskysten. I Vest-Norge og Midt-Norge er den sjelden. Arten framtrer som noe mindre kalkkrevende enn dyster korallsopp Ramaria karstenii og fiolkorallsopp R. fennica og har også en del funn utenom den rikeste kalkskogen. I Sør-Sverige vokser den også i bøkeskog og er ellers observert et stykke nordover Østersjøkysten. I Finland er den spredt i sørlige deler av landet.`,
     similarSpecies: `Som ung er dette en av de lettest kjennelige artene, med sin bleke farge og lillagrått skjær. Mest liknende i farge er arter som svensk korallsopp Ramaria suecica og duftkorallsopp R. gracilis, men disse er spinklere, vokser saprotrofisk og har andre sporekarakterer. Eldre fruktlegemer hos blek korallsopp blir som nevnt okerfarget på grunn av sporene og kan da være vanskelig å skille spesielt fra dyster korallsopp, med liknende sporer og dels samme vekstform. Sistnevnte har en karakteristisk gråokerfarget mycelfilt i fotbasis. Sikreste skillekarakter er imidlertid knyttet til mikrokarakterer i basalmycelet; hyfene har tykt slimlag hos blek korallsopp, mens de er glatte/uten slimlag hos dyster korallsopp.
-
+    
     Nesten alle funnene av blek korallsopp fra rik barskog i Sørøst-Norge er funnet sammen med jordbærkantarell Aphroditeola olida, trolig som følge av parasittisme eller mutualisme (egen observasjon).
     
     Navnet Ramaria pallida er her brukt slik tradisjonen har vært de siste hundre år; basert på Bresadolas oppfatning. Hva Schaeffer (1763) refererte til med sin plansje og korte beskrivelse; en art som synes å gå i gule-oransje fargetoner (om det er unge fruktlegemer som er representert er uklart), er egentlig umulig å få vite. To navn fra omkring 1930, som også er en del brukt og som trolig representerer samme art, er R. paludosa og R. mairei. Blek korallsopp er i Norge samlet både av M.N. Blytt og N.G. Moe allerede på 1800-tallet, men er først på plass i litteraturen i «Norske soppnavn» (1985).
@@ -2758,6 +2884,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     Franchi & Marchetti (2017) har, ved å definere en lektotype av Ramaria pallida, definert hvordan navnet skal tolkes, basert på både opprinnelig (skjønt mangelfull) beskrivelse og hvordan navnet er brukt tradisjonelt.`,
   },
   {
+    id: "126",
     name: "Mokorallsopp",
     latinName: "Ramaria primulina",
     classifictation: {
@@ -2771,14 +2898,15 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "DD",
     description: `Ramaria primulina er en blekgul art med rudimentære greiner nederst og gelatinøst kjøtt. Sporestørrelsen ligger mellom den til kruskorallsopp og R. flavoides-gruppen, som står nærmest i karakterer. Når R. primulina vokser som mest typisk i sandfuruskog, kan man imidlertid stort sett utelukke de to andre.`,
     characteristics: `Fruktlegemene er middels store, tett greinete med noe krusete greinspisser, en liten fot og gelatinøst kjøtt. Fargen er blekt sitrongul, men når soppen er tørket er den nesten hvit.
-
+    
     Sporene er 8,8–11,5 x 4,3–5,5 μm, eggformete–sylindriske–tåreformete til skjevt pæreformete og relativt sterkt vortete. Vortene er brede og relativt lave og sitter ikke i rader. Hyfene mangler for det meste bøyler. Tramahyfene i greinene sees for det meste med olivengrønne korn eller oljedråper. Basalmycelhyfene mangler bøyler og er dekket av et ganske tynt gelatinøst lag.`,
     habitatAndPrevalence: `Arten vokser mest i tørre sandfuruskoger, men også på kalkrike lokaliteter; det siste er tilfelle for de ganske få norske funnene, som er fra de sørøstlige delene av landet. Arten vokser spredt, men er mer vanlig i Sverige og Finland; i Sverige er den utbredt særlig i de nordlige landsdelene.`,
     similarSpecies: `Ramaria primulina skiller seg fra de fleste andre fennoskandiske korallsopparter ved sin blekgule farge, sine relativt tynne, tette og krusete greiner, den lille foten, gelatinøst kjøtt, samt sporeformen og vorter som ikke er ordnet i rader. Kruskorallsopp likner, men er ofte noe mindre, mindre kruset, med mindre sporer og voksested, og med de fleste funn under edle lauvtrær. Arter i R. flavoides-gruppen har livligere farger, større sporer og annerledes økologi.
-
+    
     Ramaria primulina er beskrevet fra Nord-Amerika (Canada: Nova Scotia), er stadfestet ved DNA-studier, og er en av få arter blant mykorrhiza-dannende korallsopper som er felles for Nord-Amerika og Europa.`,
   },
   {
+    id: "127",
     name: "Sørlig rødtuppsopp",
     latinName: "Ramaria rubripermanens",
     classifictation: {
@@ -2792,12 +2920,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NT",
     description: `Arten beskrevet her ble tidligere plassert under navnet rødtuppsopp Ramaria botrytis. Dette har imidlertid vist seg å være et kompleks av flere arter, som sikrest skilles ved spore- og basalmycelkarakterer. Som gruppe er rødtuppsoppene karakteristiske med sine gråbleke fruktlegemer med purpurfargete til rosa greinspisser i ung tilstand, og med de ribbete sporene sine.`,
     characteristics: `Fruktlegemene er middels store til store, ofte med tilspisset fot. Forgreiningene er regelmessige og kandelaberliknende (minner om begerfingersopp Artomyces pyxidatus). Hos unge individer har greinendene og ofte de ytre smågreinene en purpurrød til vinrød farge, men denne fargen blekner etter hvert og fargen blir gråblek over det hele. Noen greiner kan ha mer vedvarende vinrøde flekker ved skade. Fotkjøttet er amyloid, det vil si at det har en blåfiolett reaksjon med Melzers reagens.
-
+    
     Sporene er 10–13 x 4–4.8 μm og stripet på grunn av langsgående, spiraliserte ribber og avlange vorter. Både fruktkjøttvev (trama) og basalmycelhyfene har bøyler. Basalmycelet er dekket av et tydelig gelatinøst lag/slimlag.`,
     habitatAndPrevalence: `De norske funnene av denne arten er hovedsakelig fra grunnlendt lågurteikeskog, men også fra bøkeskog og kystnær kalkfuruskog i sørlige landsdeler. I Sverige er arten funnet spredt, fra bøkeskog i Skåne i sør og nordover helt til Dalarna. I Finland vokser den nordover helt til Koillismaa. De fleste funn fra våre naboland er fra næringsrike grandominerte skoger med lauvinnblanding.`,
     similarSpecies: `Denne arten kjennes lett igjen på kombinasjonen av bleke fruktlegemer med purpurrøde greinender, og smale og tydelig stripete sporer. Rødfargen er noe sterkere og mer vedvarende enn hos Ramaria botrytis. De andre to artene som er beskrevet her i rødtuppsopp-gruppen (R. botrytis og R. botrytis «coniferous») har mye større og bredere sporer. Ramaria rubripermanens er opprinnelig beskrevet fra Nord-Amerika (Washington), men viser seg å være noe annet og klart genetisk forskjellig fra arten som er beskrevet her (jf. DNA-undersøkelser). Ramaria rubripermanens må derfor anses som et arbeidsnavn på arten i Europa.`,
   },
   {
+    id: "128",
     name: "Bruntuppkorallsopp",
     latinName: "Ramaria rufescens",
     classifictation: {
@@ -2811,12 +2940,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "VU",
     description: `Dette er en stor og utseendemessig ganske spektakulær art, med sprikende greiner og gulfarge bare som helt ung, før fargen blir gråblek. Allerede tidlig i voksestadiet utvikles de karakteristiske rødbrune greinspissene.`,
     characteristics: `Fruktlegemene er store til svært store og blomkål-liknende. Foten er kraftig, av og til tilspisset, med skjell og rudimentære greiner. Utvokste greiner er ofte sprikende og med de tynnere delene tilbakebøyd og likner derfor en rikt forgreinet, gammel eik i miniatyr. Soppen er aller først blekgul, kan hende med lakserødt skjær på foten, deretter blir den gråhvit til blek med brunlig skjær. Allerede tidlig i voksestadiet får greinspissene en rødbrun farge, som er særlig utpreget når soppen vokser i åpent lende. Kjøttet er hvitt, og noe marmorert.
-
+    
     Sporene er 8,5–10,7 x 3,5–4 μm og sylindriske med fine vorter, som har tendens til å opptre i rader. Hyfene, inkludert basalmycelet, mangler bøyler. Mange av hyfene i basalmycelet er sterkt dekket med krystaller og har for det meste et tynt og utydelig slimlag.`,
     habitatAndPrevalence: `Bruntuppkorallsopp vokser i kalkbarskog, og har en sørøstlig utbredelse i Norge, med tre kjerneområder: kalkgranskog i området rundt Hadeland og Toten (ofte med fiolgubbe Gomphus clavatus), samt Nedre Buskerud og i kalkfuruskog i Grenland, Telemark (ofte med glatt storpigg Sarcodon leucopus; se Brandrud (2010c)). I Sverige er arten funnet på Gotland, i Stockholmstraktene, nordlige Uppland og Jemtland. Den er ikke funnet i Finland.`,
     similarSpecies: `Ramaria rufescens synes å være morfologisk isolert; den likner ikke så mye på andre korallsopper. Den kan først og fremst likne arter fra R. botrytis-gruppa, særlig R. botrytis «coniferous», som også har en svært grov fot (men uten skjell/abortive greiner) og dessuten liknende økologi. Disse har imidlertid alltid vinrøde pigmenter i greinspissene som unge, noe bruntuppkorallsopp ikke har, og dessuten sporer som ser helt annerledes ut. Blek korallsopp har annerledes vekstform og sporer. Bruntuppkorallsopp er også diskutert hos Nitare og Brandrud (2012), der de norske funnene er angitt.`,
   },
   {
+    id: "129",
     name: "Gul korallsopp",
     latinName: "Ramaria safraniolens",
     classifictation: {
@@ -2830,12 +2960,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "",
     description: `Denne arten er gul og tilsynelatende anonym, men sammen med jodkorallsopp deler den viktige diagnostiske karakterer, som tilspisset, glatt fot, sterk og karakteristisk lukt og hygrofant/marmorert kjøtt. Typisk for gul korallsopp er også det lakserosa skjæret på greinene og egg-gule greinspisser hos ferske, utvokste fruktlegemer.`,
     characteristics: `Fruktlegemene er middels store og vokser i vifteformete klynger. Foten er glatt og tilspisset mot basis. Fargen er variabelt gul, etter hvert noe varmere gul til eggeplommegul i greinspissene, og ofte med tydelig lakserosa skjær et stykke nedover greinene før fargen blekner til okergul. Kjøttet er hygrofant/marmorert og først skittent grågult (iallfall i foten), aldri rent hvitt. Noen ganger blir kjøttet grålig med alder. Lukten er karakteristisk, og særlig sterk i foten, og er foreslått assosiert med safran, medisin, jodoform eller jordkjeller.
-
+    
     Sporene er 10,7–12,5 x 4,3–5 μm, sylindriske til smalt avlange, mandelformete og med lave, brutte ribber i rader. Hyfene har bøyler, men bøyler mangler stort sett i basalmycelet, som har hyfer med tiltrykte krystaller. Hyfeendene er ofte spydspiss-aktig oppsvulmet.`,
     habitatAndPrevalence: `Gul korallsopp vokser i næringsrike gran- og furuskoger, inkludert på yngre plantefelt, og danner ofte store hekseringer. Den er en vanlig art i næringsrike områder i Sørøst-Norge. Utbredelsen ellers er lite kjent på grunn av forveksling med sandkorallsopp Ramaria eosanguinea, men gul korallsopp synes å kunne være en relativt sørlig art. Den svenske utbredelsen er uklar, men den er funnet nord til Jemtland. I Finland er den hittil bare identifisert fra Åland.`,
     similarSpecies: `Gul korallsopp ble omtalt som Ramaria flava var. scandinavica hos Bendiksen et al. (2013). Den nært beslektede sandkorallsopp har en mer sitrongul farge enn gul korallsopp, og sjelden laksefarget skjær. Sporene hos sandkorallsopp er også litt kortere og smalere, og basalmycelhyfene har vanligvis færre tynne krystaller (som er typiske for hele R. flava-gruppen) enn gul korallsopp. Formen og lukten er lik for de to artene. Begge har tidligere blitt plassert under en vid R. flava-etikett, som viser seg å være et kompleks av flere arter, der det er funnet et par arter til i Sverige, inkludert en sørlig art som er neotypifisert til R. flava.`,
   },
   {
+    id: "130",
     name: "Blodflekkorallsopp",
     latinName: "Ramaria sanguinea",
     classifictation: {
@@ -2849,12 +2980,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "VU",
     description: `Med sin sitron- til svovelgule farge og sine blodrøde flekker, er blodflekkorallsopp en svært karakteristisk art.`,
     characteristics: `Fruktlegemene er middels store og ganske kompakte, med tette, opprette greiner. Foten er noe tilspisset. Fargen er vakker sitron- til svovelgul hos unge individer, og med svært karakteristiske vin- til blodrøde (mørkt purpurfargete) flekker, spesielt på foten og tykkere greinpartier. Disse flekkene er ikke resultat av at kjøttet berøres eller brytes. Kjøttet er hvitt og lukten er svak og behagelig.
-
+    
     Sporene er 9–10,5 x 4,3–5 μm, ellipsoide til avlange, middels sterkt vortete, med vorter som har tendens til å ligge i rader. Hyfene mangler bøyler og basalmycelhyfene har ikke krystaller, men kjennetegnes av et tykt slimlag.`,
     habitatAndPrevalence: `Blodflekkorallsopp er først og fremst en kalkart, med kjerneområder i kalkfuruskog og kalkgranskog i de kalkrike kambrosilurområdene i Oslofeltet og i kalkfuruskog i indre fjordstrøk på Nordvestlandet. Den vokser også i Sør-Sverige og er i Skåne angitt fra bøkeskog. Den er ikke kjent fra Finland. Arten er blant dem i gruppen som fruktifiserer seinest (det vil si i september/oktober).`,
     similarSpecies: `Arten er svært karakteristisk og enkel å gjenkjenne på ytre karakterer med sin farge og lett kjennbare flekker. Under mikroskopet er den mulig å kjenne på relativt brede, langaktige sporer og mangel på bøyler, og dessuten har basalmycelhyfene et tykt slimlag. Likevel er blodflekkorallsoppens identitet i Norge blitt avklart først i de seinere år.`,
   },
   {
+    id: "131",
     name: "Sitronkorallsopp",
     latinName: "Ramaria gypsea",
     classifictation: {
@@ -2868,14 +3000,15 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `En sitron- til svovelgul (til blek) farge, karakteristisk lukt, særlig i fotbasis, og ikke minst sekundære grårosa flekker karakteriserer denne relativt vanlige arten. Den kommer tidlig og er vanligst i mellomrik granskog. Dette er også den eneste mykorrhiza-dannende korallsoppen med helt glatte sporer.`,
     characteristics: `Fruktlegemene er middels store, typisk med en karakteristisk finoppdelt forgreining ytterst. Foten er glatt med tilspisset basis. Fargen er variabel, typisk sitron- til svovelgul, men kan bli nesten helt blek. Kjøttet og overflaten får grårosa til lillagrå flekker ved trykk og aldring. Sitronkorallsopp har karakteristisk lukt; som er foreslått assosiert med safran, medisin, jodoform eller jordkjeller. Smaken er litt bitter i greinendene.
-
+    
     Sporene er 12–15 x 4–4,5 μm, sylindriske, ofte noe uregelmessige/tykkere i midtre del, og helt glatte. Hyfene har bøyler. Basalmycelhyfene er ganske brede og har for det meste bøyler, mangler slimlag. De opptrer stort sett uten krystaller, men noen krystalldekkede basalmycelhyfer forekommer.`,
     habitatAndPrevalence: `Sitronkorallsopp er vanlig både i Sørøst-Norge og i Trøndelag og Nordland. Den er trolig vår vanligste store korallsopp i barskog, nest etter mørknende korallsopp Ramaria testaceoflava. Sitronkorallsopp synes knyttet til middels rike og ofte litt fuktige granskoger, mens den stort sett mangler i de rikeste kalkskogene. Det virker som den har et klart vestlig tyngdepunkt i Norden. I Sverige framtrer den langt sjeldnere. I Finland har den bare få, spredte funn i sør. Den synes imidlertid å være en av de vanligste store korallsopper i Mellom-Europa.`,
     similarSpecies: `Arten er karakteristisk og vanligvis lett å identifisere makroskopisk på farge, finoppdeling av ytre greiner, fargeforandring ved trykk og aldring, og på lukt. Lukten og den tilspissete foten er felleskarakterer med gul korallsopp og sandkorallsopp. Ellers er de lange og helt glatte sporene hos sitronkorallsopp helt entydige.
-
+    
     Sitronkorallsopp har tidligere vært inkludert i et vidt Ramaria flava-begrep; i Nordic Macromycetes (Petersen 1997) er arten feilaktig kalt/inkludert i R. obtusissima. Navnet R. schildii ble først brukt for skandinavisk materiale av Petersen (1999), og var i bruk i Norden i mange år (bl.a. hos Bendiksen et al. 2013), inntil det viste seg å være et synonym til (representerte samme art som) det litt eldre navnet R. gypsea.`,
   },
   {
+    id: "132",
     name: "Kyllingkorallsopp",
     latinName: "Ramaria subtilis",
     classifictation: {
@@ -2889,14 +3022,15 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NT",
     description: `Dette er en liten og, som ung, oransjegul kalkskogsart, som sikrest skilles fra liknende korallsopparter ved å se på mikroskopiske karakterer.`,
     characteristics: `Fruktlegemene er små med opprette greiner, som først er livlig-gule til oransjegule, men som raskt blekner og ender opp som blekt okergule. Arten har pudderliknende, klart sitrongule flekker på øvre del av foten og på nedre deler av hovedgreinene (gult «magebelte»), som har mer vedvarende farge. Kjøttet er hvitt, unntatt på yttergreinene, som har okerskjær.
-
+    
     Sporene er 10–12,5 x 4,5–5 μm og smalt ellipsoide til sylindriske eller smalt boletoide. De er middels til sterkt vortete, og vortene sitter for det meste ikke i rader. Hyfene, inkludert basalmycelhyfer, mangler bøyler. Basalmycelhyfene mangler krystaller, men er dekket av små slimballer/-dråper.`,
     habitatAndPrevalence: `Med få unntak vokser denne arten i kalkgran(-furuskoger), ofte i unge plantefelt. Den er hovedsakelig kjent fra de kalkrike kambrosilurområdene i Oslofeltet (særlig Hadeland og Toten) og tilsvarende i Midt-Norge med søndre del av Nordland. Arten er vidt utbredt i Finland og også registrert fra Sverige, der den er kjent nord til Norrbotten.`,
     similarSpecies: `Dette er en lite kjent og trolig oversett art. Den kjennes best på at den har små fruktlegemer med livlige farger som ung, kombinert med blant annet relativt sterkt ornamenterte sporer og manglende bøyler. Mest lik er kanskje lauvskogsarten Ramaria krieglsteineri, som også mangler bøyler, men som har større, fusiforme sporer og en helt annen økologi. En annen forvekslingsart, gullkorallsopp, har større fruktlegemer, sterkt oransje greinspisser som ung, større sporer og den har bøyler. Det finnes også en liknende, liten, ubeskrevet barskogsart med bøyler og annerledes sporer.
-
+    
     Navnet Ramaria subtilis er amerikansk, og det 90 år gamle typematerialet har vært DNA-analysert, men uten vellykket resultat. Nyere amerikansk materiale, som passer den opprinnelige artsbeskrivelsen, er testet genetisk, og det finnes iallfall én art som er svært nærstående, men ikke identisk. De få norske funnene som er gjort før denne undersøkelsen (første funn er muligens fra 1953) har vært ført under andre navn og er bestemt til Ramaria aff. subtilis (kalt «kyllingkorallsopp») i ettertid. Kalkbarskogstypene der arten har flest funn, er rødlistede naturtyper.`,
   },
   {
+    id: "133",
     name: "Mørknende korallsopp",
     latinName: "Ramaria testaceoflava",
     classifictation: {
@@ -2910,12 +3044,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Denne vanlige, først gule arten kjennetegnes særlig ved at fruktlegemene endrer farge til mørk grå- til vinbrun eller purpurbrun farge ved håndtering eller brudd. Mørkning skjer også etter hvert nedenfra med alderen.`,
     characteristics: `Fruktlegemene har greiner som først er gule, siden tofargete, med okergule greinspisser og røykgråbrune farger nedover greinene. Soppen endrer farge til mørk grå- til vinbrun eller purpurbrun ved håndtering eller brudd. Etter hvert får den relativt parallelt opprette greiner med butte greinspisser. Smaken er bitter.
-
+    
     Sporene er 10–13,5 x 4,5–5,5 μm, sylindriske og med smale, men relativt høye vorter, som ikke sitter i rader. Basidier og sporer får gulaktig, kornet innhold ved reaksjon med Melzers reagens. Hyfene har bøyler. Basalmycelet, helt i basis, er dekket av nåleformete krystaller og har bøyler.`,
     habitatAndPrevalence: `Arten er vanlig og vidt utbredt i lågurtgranskog, også svak lågurtgranskog dominert av blåbær, men sjelden i lågurtfuruskog. Den er vidt utbredt i mesteparten av Fennoskandia.`,
     similarSpecies: `Mørknende korallsopp er den vanligste, videst utbredte og kanskje mest velkjente av de gule store korallsoppene i Fennoskandia. Den er lett å kjenne igjen blant barskogs-korallsoppene med fargene sine, kjøttet som forandrer farge til mørk grå- til vinbrunt eller purpurbrunt, de spesielle sporene og de rikelige nåleformete krystallene på basalhyfene. I tillegg til fargeforandringen kjennetegnes mørknende korallsopp og dens nærmeste slektning, broket korallsopp, også på det rikelige basalmycelet i fotbasis, som en stor mengde strø og mose fester seg til. Sistnevnte art skilles lett fra mørknende korallsopp på farger og økologi (den er en lauvskogsart).`,
   },
   {
+    id: "134",
     name: "Alvekorallsopp",
     latinName: "Ramaria tridentina",
     classifictation: {
@@ -2929,16 +3064,17 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "EN",
     description: `Dette er en middels stor, vakker, oransjefarget art, som blekner raskt, og fruktlegemene er påfallende kortlivete.`,
     characteristics: `Fruktlegemene er små til middels store med opprette greiner, ofte løst samlet i en klynge. Foten er hvit og glatt og smalt klubbeformet med rund fotbasis. Fruktlegemene er, som unge, utpreget oransjefargete, med oransjerosa til lakserosa greiner og med gule greinspisser i kontrast til den hvite fargen lenger ned (gult «magebelte» mangler). Etter kort tid blekner soppen og blir til slutt beigeaktig. Fruktlegemene visner bokstavelig talt bort etter kort tid. De har ikke noen spesiell lukt eller smak.
-
+    
     Sporene er 11–15 x 4,5–6,5 μm og smalt ellipsoide til boletoide, middels til sterkt vortete, og tramahyfene mangler bøyler.`,
     habitatAndPrevalence: `Denne arten synes å være svært sjelden i både Norge og Sverige, som også er de to landene den er kjent fra i Norden. I Norge er det til nå gjort to funn av arten, begge på kalkrik grunn i Oslofeltet; det første i Lunner i 2010, det andre i Jevnaker i 2017. Dette er en barskogsart, som er funnet under både gran og furu på næringsrik grunn. I Sverige er den funnet på tilsvarende voksesteder i Värmland, Uppland, Dalarna og Medelpad.`,
     similarSpecies: `Dette er en sjelden, lite kjent og trolig oversett art som kan forveksles med flere oransjefargete arter som gullkorallsopp og Ramaria krieglsteineri. Sistnevnte, som er en lauvskogsart, mangler også bøyler og har som regel smalere, fusiforme sporer og annen økologi enn R. tridentina. Gullkorallsopp har større fruktlegemer og sterkt oransje greinspisser som ung og gult «magebelte» øverst på foten, og i tillegg har den bøyler.
-
+    
     Det finnes også en liknende, liten, ubeskrevet barskogsart med bøyler og annerledes sporer enn Ramaria tridentina.
     
     Ramaria tridentina er beskrevet basert på materiale fra Italia, i Trento-traktene. Arten ble oppdaget i Norge under et nordisk korallsopp-prosjekt (Artsdatabanken: Artsprosjektet) i forbindelse med DNA-sjekk av europeiske korallsopptyper.`,
   },
   {
+    id: "135",
     name: "Pudderhette",
     latinName: "Mycena tenerrima",
     classifictation: {
@@ -2956,6 +3092,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "136",
     name: "Hvit sokkelhette",
     latinName: "Mycena mucor",
     classifictation: {
@@ -2973,6 +3110,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "137",
     name: "Stjernesokkelhette",
     latinName: "Mycena stylobates",
     classifictation: {
@@ -2990,6 +3128,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "138",
     name: "Sivsokkelhette",
     latinName: "Mycena bulbosa",
     classifictation: {
@@ -3007,6 +3146,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "139",
     name: "Grå sokkelhette",
     latinName: "Mycena clavularis",
     classifictation: {
@@ -3024,6 +3164,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "140",
     name: "Hårsokkelhette",
     latinName: "Mycena aciculata",
     classifictation: {
@@ -3041,6 +3182,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "141",
     name: "Blåfothette",
     latinName: "Mycena cyanorhiza",
     classifictation: {
@@ -3058,6 +3200,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "142",
     name: "Irishette",
     latinName: "Mycena amicta",
     classifictation: {
@@ -3075,6 +3218,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "143",
     name: "Einerbarkhette",
     latinName: "Mycena juniperina",
     classifictation: {
@@ -3092,6 +3236,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "144",
     name: "Barkhette",
     latinName: "Mycena meliigena",
     classifictation: {
@@ -3109,6 +3254,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "145",
     name: "Blå barkhette",
     latinName: "Mycena pseudocorticola",
     classifictation: {
@@ -3126,6 +3272,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "146",
     name: "Brun barkhette",
     latinName: "Mycena supina",
     classifictation: {
@@ -3143,6 +3290,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "147",
     name: "Okerhette",
     latinName: "Mycena alexandri",
     classifictation: {
@@ -3160,6 +3308,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "148",
     name: "Jodoformhette",
     latinName: "Mycena arcangeliana",
     classifictation: {
@@ -3177,6 +3326,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "149",
     name: "Gulgrønn hette",
     latinName: "Mycena chlorantha",
     classifictation: {
@@ -3194,6 +3344,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "150",
     name: "Stripehette",
     latinName: "Mycena filopes",
     classifictation: {
@@ -3211,6 +3362,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "151",
     name: "Potethette",
     latinName: "Mycena flavescens",
     classifictation: {
@@ -3228,6 +3380,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "152",
     name: "Frosthette",
     latinName: "Mycena metata",
     classifictation: {
@@ -3245,6 +3398,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "153",
     name: "Småhette",
     latinName: "Mycena mirata",
     classifictation: {
@@ -3262,6 +3416,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "154",
     name: "Nepehette",
     latinName: "Mycena rapiolens",
     classifictation: {
@@ -3279,6 +3434,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "155",
     name: "Blåbærhette",
     latinName: "Mycena septentrionalis",
     classifictation: {
@@ -3296,6 +3452,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "156",
     name: "Gråfiolett hette",
     latinName: "Mycena urania",
     classifictation: {
@@ -3313,6 +3470,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "157",
     name: "Kremhette",
     latinName: "Mycena xantholeuca",
     classifictation: {
@@ -3330,6 +3488,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "158",
     name: "Sylinderhette",
     latinName: "Mycena picta",
     classifictation: {
@@ -3347,6 +3506,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "159",
     name: "Einerhette",
     latinName: "Mycena citrinovirens",
     classifictation: {
@@ -3364,6 +3524,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "160",
     name: "Bøkebladhette",
     latinName: "Mycena fagetorum",
     classifictation: {
@@ -3381,6 +3542,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "161",
     name: "Rynkehette",
     latinName: "Mycena galericulata",
     classifictation: {
@@ -3398,6 +3560,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "162",
     name: "Eikehette",
     latinName: "Mycena inclinata",
     classifictation: {
@@ -3415,6 +3578,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "163",
     name: "Flekkskivehette",
     latinName: "Mycena maculata",
     classifictation: {
@@ -3432,6 +3596,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "164",
     name: "Myrhette",
     latinName: "Mycena megaspora",
     classifictation: {
@@ -3449,6 +3614,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "165",
     name: "Vinterhette",
     latinName: "Vinterhette",
     classifictation: {
@@ -3466,6 +3632,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "166",
     name: "Gullkanthette",
     latinName: "Mycena aurantiomarginata",
     classifictation: {
@@ -3483,6 +3650,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "167",
     name: "Rosehette",
     latinName: "Mycena rosella",
     classifictation: {
@@ -3500,6 +3668,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "168",
     name: "Bregnehette",
     latinName: "Mycena pterigena",
     classifictation: {
@@ -3517,6 +3686,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "169",
     name: "Bladhette",
     latinName: "Mycena capillaris",
     classifictation: {
@@ -3534,6 +3704,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "170",
     name: "Vierbladhette",
     latinName: "Mycena exilis",
     classifictation: {
@@ -3551,6 +3722,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "171",
     name: "Groshette",
     latinName: "Mycena guldeniana",
     classifictation: {
@@ -3568,6 +3740,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "172",
     name: "Tuet bregnehette",
     latinName: "Mycena lohwagii",
     classifictation: {
@@ -3585,6 +3758,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "173",
     name: "Eikebladhette",
     latinName: "Mycena polyadelpha",
     classifictation: {
@@ -3602,6 +3776,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "174",
     name: "Starrhette",
     latinName: "Mycena riparia",
     classifictation: {
@@ -3619,6 +3794,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "175",
     name: "Grårosa bladhette",
     latinName: "Mycena smithiana",
     classifictation: {
@@ -3636,6 +3812,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "176",
     name: "Seljebladhette",
     latinName: "Mycena terena",
     classifictation: {
@@ -3653,6 +3830,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "177",
     name: "Rosa sumphette",
     latinName: "Mycena tubarioides",
     classifictation: {
@@ -3670,6 +3848,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "178",
     name: "Melhette",
     latinName: "Mycena cinerella",
     classifictation: {
@@ -3687,6 +3866,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "179",
     name: "Furuhette",
     latinName: "Mycena clavicularis",
     classifictation: {
@@ -3704,6 +3884,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "180",
     name: "Høstmyrhette",
     latinName: "Mycena concolor",
     classifictation: {
@@ -3721,6 +3902,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "181",
     name: "Falsk melhette",
     latinName: "Mycena pseudopicta",
     classifictation: {
@@ -3738,6 +3920,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "182",
     name: "Alvehette",
     latinName: "Mycena latifolia",
     classifictation: {
@@ -3755,6 +3938,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "183",
     name: "Svelthette",
     latinName: "Mycena oligophylla",
     classifictation: {
@@ -3772,6 +3956,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "184",
     name: "Prikkskivehette",
     latinName: "Mycena capillaripes",
     classifictation: {
@@ -3789,6 +3974,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "185",
     name: "Brunkanthette",
     latinName: "Mycena olivaceomarginata",
     classifictation: {
@@ -3806,6 +3992,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "186",
     name: "Fiolettkanthette",
     latinName: "Mycena purpureofusca",
     classifictation: {
@@ -3823,6 +4010,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "187",
     name: "Prydhette",
     latinName: "Mycena renati",
     classifictation: {
@@ -3840,6 +4028,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "188",
     name: "Rødkanthette",
     latinName: "Mycena rubromarginata",
     classifictation: {
@@ -3857,6 +4046,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "189",
     name: "Sommerhette",
     latinName: "Mycena abramsii",
     classifictation: {
@@ -3874,6 +4064,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "190",
     name: "Gråhette",
     latinName: "Mycena aetites",
     classifictation: {
@@ -3891,6 +4082,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "191",
     name: "Mørk stubbehette",
     latinName: "Mycena algeriensis",
     classifictation: {
@@ -3908,6 +4100,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "192",
     name: "Dysterhette",
     latinName: "Mycena austera",
     classifictation: {
@@ -3925,6 +4118,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "193",
     name: "Gulhette",
     latinName: "Mycena citrinomarginata",
     classifictation: {
@@ -3942,6 +4136,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "194",
     name: "Rimet luthette",
     latinName: "Mycena cretata",
     classifictation: {
@@ -3959,6 +4154,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "195",
     name: "Bruskhette",
     latinName: "Mycena laevigata",
     classifictation: {
@@ -3976,6 +4172,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "196",
     name: "Liten luthette",
     latinName: "Mycena leptocephala",
     classifictation: {
@@ -3993,6 +4190,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "197",
     name: "Vårhette",
     latinName: "Mycena niveipes",
     classifictation: {
@@ -4010,6 +4208,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "198",
     name: "Mørk luthette",
     latinName: "Mycena parca",
     classifictation: {
@@ -4027,6 +4226,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "199",
     name: "Konglehette",
     latinName: "Mycena plumipes",
     classifictation: {
@@ -4044,6 +4244,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "200",
     name: "Sølvhette",
     latinName: "Mycena polygramma",
     classifictation: {
@@ -4061,6 +4262,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "201",
     name: "Raggsokkhette",
     latinName: "Mycena scirpicola",
     classifictation: {
@@ -4078,6 +4280,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "202",
     name: "Vårluthette",
     latinName: "Mycena silvae-nigrae",
     classifictation: {
@@ -4095,6 +4298,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "203",
     name: "Knippeluthette",
     latinName: "Mycena stipata",
     classifictation: {
@@ -4112,6 +4316,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "204",
     name: "Svarthette",
     latinName: "Mycena ustalis",
     classifictation: {
@@ -4129,6 +4334,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "205",
     name: "Olivenbrun luthette",
     latinName: "Mycena viridimarginata",
     classifictation: {
@@ -4146,6 +4352,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "206",
     name: "Blankstilkhette",
     latinName: "Mycena vitilis",
     classifictation: {
@@ -4163,6 +4370,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "207",
     name: "Flekkhette",
     latinName: "Mycena zephirus",
     classifictation: {
@@ -4180,6 +4388,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "208",
     name: "Gallehette",
     latinName: "Mycena erubescens",
     classifictation: {
@@ -4197,6 +4406,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "209",
     name: "Melkehette",
     latinName: "Mycena galopus",
     classifictation: {
@@ -4214,6 +4424,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "210",
     name: "Kantblodhette",
     latinName: "Mycena sanguinolenta",
     classifictation: {
@@ -4231,6 +4442,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "211",
     name: "Blodhette",
     latinName: "Mycena haematopus",
     classifictation: {
@@ -4248,6 +4460,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "212",
     name: "Safranhette",
     latinName: "Mycena crocata",
     classifictation: {
@@ -4265,6 +4478,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "213",
     name: "Flåhette",
     latinName: "Mycena epipterygia",
     classifictation: {
@@ -4282,6 +4496,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "214",
     name: "Tjømehette",
     latinName: "Mycena agrestis",
     classifictation: {
@@ -4299,6 +4514,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "215",
     name: "Klisterhette",
     latinName: "Mycena vulgaris",
     classifictation: {
@@ -4316,6 +4532,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "216",
     name: "Mørkskivereddikhette",
     latinName: "Mycena diosma",
     classifictation: {
@@ -4333,6 +4550,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "217",
     name: "Bøkereddikhette",
     latinName: "Mycena kuehneriana",
     classifictation: {
@@ -4350,6 +4568,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "218",
     name: "Sumpreddikhette",
     latinName: "Mycena pearsoniana",
     classifictation: {
@@ -4367,6 +4586,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "219",
     name: "Lundreddikhette",
     latinName: "Mycena pelianthina",
     classifictation: {
@@ -4384,6 +4604,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "220",
     name: "Reddikhette",
     latinName: "Mycena pura",
     classifictation: {
@@ -4401,6 +4622,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "221",
     name: "Blekrosa reddikhette",
     latinName: "Mycena rosea",
     classifictation: {
@@ -4418,6 +4640,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "222",
     name: "Fagerhette",
     latinName: "Atheniella adonis",
     classifictation: {
@@ -4435,6 +4658,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "223",
     name: "Elfenbenshette",
     latinName: "Atheniella flavoalba",
     classifictation: {
@@ -4452,6 +4676,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "224",
     name: "Elfenbenshette",
     latinName: "Atheniella flavoalba",
     classifictation: {
@@ -4469,6 +4694,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "225",
     name: "Aprikoshette",
     latinName: "Atheniella leptophylla",
     classifictation: {
@@ -4486,6 +4712,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "226",
     name: "Rød gulfothette",
     latinName: "Mycena acicula",
     classifictation: {
@@ -4503,6 +4730,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "227",
     name: "Kromgul bregnehette",
     latinName: "Mycena oregonensis",
     classifictation: {
@@ -4520,6 +4748,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "228",
     name: "Krembarkhette",
     latinName: "Phloeomana alba",
     classifictation: {
@@ -4539,6 +4768,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
   {
     name: "Svartpukkelhette",
     latinName: "Phloeomana atropapillata",
+    id: "229",
     classifictation: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
@@ -4554,6 +4784,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "230",
     name: "Barkvisthette",
     latinName: "Phloeomana clavata",
     classifictation: {
@@ -4571,6 +4802,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "231",
     name: "Blek barkhette",
     latinName: "Phloeomana hiemalis",
     classifictation: {
@@ -4588,6 +4820,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "232",
     name: "Gipshette",
     latinName: "Phloeomana minutula",
     classifictation: {
@@ -4605,6 +4838,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "233",
     name: "Kvisthette",
     latinName: "Phloeomana speirea",
     classifictation: {
@@ -4622,6 +4856,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "234",
     name: "Fjellkartlav",
     latinName: "Rhizocarpon alpicola",
     classifictation: {
@@ -4635,12 +4870,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Fjellkartlav er en vanlig art på stein i fjellet, og kan, sammen med vanlig kartlav, gi hele fjellsider et gult preg. Arten er synlig på lang avstand. Fjellkartlav gjenkjennes på de store, gule areolene, men for sikker bestemmelse må man kontrollere at den også har store, to-rommete (én tverrvegg mellom) sporer, og at den ikke reagerer ved tilførsel av kalilutløsning (K–).`,
     characteristics: `Fjellkartlav har et areolert thallus som er opptil 20 cm i diameter. Prothalluset er godt utviklet, svart, og noen ganger svakt pruinøst. Areolene er 1,5–3 mm i diameter, sterkt gule (svært sjelden er de blekt grå), og matte. De er sammenstilte til vidt spredte, vanligvis oppsprukne, og ganske tykke. Videre er areolene runde til kantete eller irregulære, flate til moderat konvekse, og glatte eller sjeldent svakt ru. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1,5 mm i diameter, svarte, og ikke pruinøse. De er runde til kantete, flate til svakt konvekse, og med utydelig kant. Excipulumet er rødbrunt, og reagerer rødt med tilførsel av K (K+ rødt), mens hypotheciet er mørkebrunt, og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst, og epihymeniet er lyst brunt eller delvis mørkebrunt, og reagerer svakt rødt med tilførsel av K (K+ svakt rødt). Fjellkartlav har ingen krystaller eller gryn i apotheciene. I hver ascus er det 8 ascosporer, som er 1-septerte, mørkebrune, og 18–32 × 9–15 µm. `,
     habitatAndPrevalence: `Fjellkartlav er vanlig på silikatstein i fjellet, og er også spredt i lavlandet. Den forekommer fra eksponerte rabber og topper til snøleier.`,
     similarSpecies: ``,
   },
   {
+    id: "235",
     name: "Elvekartlav",
     latinName: "Rhizocarpon amphibium",
     classifictation: {
@@ -4654,12 +4890,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Elvekartlav vokser på svaberg og steiner langs elver og innsjøer i hele landet. Den er ganske vanlig, selv om den er relativt lite samlet. Arten kjennes i felt på grå areoler som vokser jevnhøyt med apothecieskiven og delvis litt innover den.`,
     characteristics: `Thallus er areolert til oppsprukket og opp til 5 cm i diameter. Prothallus er ofte dårlig utviklet, svart og vanligvis svakt pruinøst. Areolene er opp til 0,5 mm i diameter, mellomgrå og matte. Areolene er sammenhengende, kantete, flate til svakt konvekse eller ofte vorteformete. Margen reagerer ikke med KI (KI–). Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse.
-
+    
     Apotheciene er ofte nedsenket mellom areolene, de er runde til kantete, holder seg mer eller mindre flate og er vanligvis med utydelig kant. Excipulumet er smalt og brunlig, eller delvis grønnsvart i randen og innvendig noen ganger lysere brunt. Excipulumet reagerer ikke med tilførsel av K (K–). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er grønnlig til rødbrunt og reagerer enten ikke med tilførsel av K, eller det blir svakt rødt (K– eller K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Ascosporene er muriforme, vedvarende fargeløse eller svakt brune når de blir gamle, 25–32 × 11–16 µm. `,
     habitatAndPrevalence: `Arten vokser på silikatberg i sprøyte- og oversvømmelsesonene ved bekker og innsjøer. Den er sparsomt samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "236",
     name: "Rhizocarpon anaperum",
     latinName: "Rhizocarpon anaperum",
     classifictation: {
@@ -4673,12 +4910,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon anaperum er en lite kjent art som må studeres nærmere. Den er beskrevet fra Finland og er ellers kjent fra spredte funn i Nordvest-Europa og Nord-Amerika. Det norske materialet er med noe tvil bestemt til arten.`,
     characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er tynt, svart og delvis manglende. Areolene er dårlig utviklet, flate eller svakt konvekse og danner en tynn, grynet og sammenhengende skorpe. Areolene er blekt brune eller blekt grå, matte og ikke pruinøse. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apotheciene er opp til 0,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, flate til svakt konvekse og med en vedvarende kant. Excipulumet er mørkt olivenbrunt i randen, blekt til fargeløst i indre del og inneholder spredte krystaller som løses i K. Excipulumet reagerer ikke når K tilføres (K–). Hypotheciet er middels brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder ingen krystaller. Epihymeniet er olivenbrunt og reagerer ikke når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 31–39 × 14–17 µm.`,
     habitatAndPrevalence: `Rhizocarpon anaperum vokser på silikatstein.`,
     similarSpecies: ``,
   },
   {
+    id: "237",
     name: "Rhizocarpon atroflavescens",
     latinName: "Rhizocarpon atroflavescens",
     classifictation: {
@@ -4692,12 +4930,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon atroflavescens tilhører komplekset rundt vanlig kartlav (R. geographicum), og skilles fra denne hovedsakelig ved å ha pruinøst hypothallus og noe mindre sporer. Den vokser på kalkrik stein, noe som kan forklare forekomsten av pruina, som er utskilt kalsiumoksalat. Genetiske studier er nødvendige for å avgjøre om dette er en distinkt art.`,
     characteristics: `Thallus er areolert eller delvis oppsprukket og blir opp til 3 cm i diameter eller flere thalli er sammenvokst. Prothallus er godt utviklet, er svart og vanligvis hvit-pruinøst. Areolene er opptil 1,2 mm i diameter, sterk gule, matte og vanligvis svakt hvit-pruinøse. Areolene er sammenstilte, tykke, kantete, flate til moderat konvekse og glatte. Margen blir mørk fiolett med tilførsel av KI (KI+ mørk fiolett).
-
+    
     Apotheciene er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konkave og med tynn kant. Excipulumet er bruntsvart og blir rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mellombrunt og blir rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er (1–) 3-septerte til submuriforme, ofte med uregelmessig størrelse og form, mørkt grønnbrune og måler 10–24 × 6–10 µm.`,
     habitatAndPrevalence: `Rhizocarpon atroflavescens vokser på kalkrikt berg i fjellet. Arten er sparsomt samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "238",
     name: "Brunsvart kartlav",
     latinName: "Rhizocarpon badioatrum",
     classifictation: {
@@ -4711,12 +4950,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Brunsvart kartlav er en vanlig art på stein i Norge, både i lavlandet og i fjellet. Den vokser ofte på litt fuktige steder, som ved bekker eller innsjøstrender. Den tilhører en liten gruppe arter som har store, brune, to-rommete sporer og rødbrunt epihymenium som ikke inneholder krystaller. Blant disse artene, kjennes brunsvart kartlav på mangel på lavsyrer i thallus. Gruppen er under revisjon, og taksonomien som presenteres her er midlertidig.`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 2 mm i diameter, mellombrune til mørkebrune, noen ganger delvis gråbrune og de er matte. Areolene er sammenhengende, tykke, vanligvis kantete eller tannete og mer eller mindre flate. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og uten pruina. Apotheciene er runde til kantete, forblir mer eller mindre flate og har kant. Excipulumet er brunsvart i randen, rødbrunt i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet rødbrunt og blir rødt når K tilføres (K+ rødt). Epihymeniet kan inneholde små, røde gryn som løses i K. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, blir snart mørkebrune og måler 27–38 × 13–19 µm.`,
     habitatAndPrevalence: `Brunsvart kartlav vokser på silikatberg, ofte på fuktige steder eller nær innsjøer og elver, både i lavlandet og i fjellet. Arten er vanlig.`,
     similarSpecies: ``,
   },
   {
+    id: "239",
     name: "Tosporet skjoldkartlav",
     latinName: "Rhizocarpon bolanderi",
     classifictation: {
@@ -4730,12 +4970,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "CR",
     description: `Tosporet skjoldkartlav er en overveiende Nord-Amerikansk art som i Europa bare er kjent fra en eneste lokalitet, på svabergene ved Hallandsfossen i Valle. Her ble den oppdaget i 1955, og bestanden er fortsatt tilstede. Arten er lett å kjenne på de store, skjoldformede, brune areolene med grå kant og ved at den har bare to sporer i hver ascus. Våre to andre skjoldkartlaver har åtte sporer i ascus.`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet, og er svart. Areolene er opptil 1,2 mm i diameter, mellombrune og matte til glinsende, med en grå til svart og noe buktet kant. Areolene er spredtstilte til sammenstilte, mer eller mindre runde, flate til dypt konkave og skjoldformede. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, forblir mer eller mindre flate og har en distinkt kant. Excipulumet er lysebrunt i indre del og inneholder krystaller som løses i K. Randen er brunsvart og reagerer rødt når K tilføres (K+ rød). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mellombrunt, inneholder krystaller som løses i K og blir rødt når K tilføres (epihymenium K+ rødt). Det er 2 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 40–50 × 18–32 µm.`,
     habitatAndPrevalence: `Tosporet skjoldkartlav vokser på surt, eksponert, hellende berg nær elv. I Norge (og Europa) er arten kun kjent fra én lokalitet, Hallandsfoss i Valle i Aust-Agder, hvor den ble oppdaget i 1955.`,
     similarSpecies: ``,
   },
   {
+    id: "240",
     name: "Rhizocarpon caeruleoalbum",
     latinName: "Rhizocarpon caeruleoalbum",
     classifictation: {
@@ -4749,12 +4990,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon caeruleoalbum er en kritthvit art på kalkrik stein som i Norge bare er kjent fra noen få funn i Nord-Norge. Den er antagelig mye oversett da den er morfologisk svært lik langt vanligere arter i samme habitat, særlig kalkkartlav R. umbilicatum, snøkartlav R. chioneum og Porpidia speirea. Ved mikroskopisk og kjemisk undersøkelse er den imidlertid lett å bestemme.`,
     characteristics: `Thallus er areolert eller oppsprukket til delvis sammenhengende og blir opptil 5 cm i diameter. Hypothallus er dårlig utviklet eller fraværende, svart, og hvit-pruinøst. Areolene er opp til 1,5 mm i diameter, rent hvite til gråhvite, matte og pruinøse. Areolene er hovedsakelig kantete, flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1,5 mm i diameter og svarte. Apotheciene er hovedsakelig runde, flate til svakt konvekse, med en tykk, vedvarende og vanligvis tydelig pruinøs kant og med en ikke-pruinøs eller mer sjelden svakt pruinøs skive. Excipulumet er mørkt grønnbrunt i randen, innvendig lysebrunt til fargeløst, inneholder krystaller som delvis løses i K og excipulumet reagerer gult når K tilføres (excipulum K+ gult). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypthecium K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og inneholder krystaller som løses i K. Epihymeniet blir klarere grønt når K tilføres og krystallene blir gule (epihymenium K– krystaller K+ gule). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse eller blir etter hvert svakt grønne og måler 16–20 × 8–10 µm`,
     habitatAndPrevalence: `Rhizocarpon caeruleoalbum vokser på kalkrikt berg.`,
     similarSpecies: ``,
   },
   {
+    id: "241",
     name: "Snøkartlav",
     latinName: "Rhizocarpon chioneum",
     classifictation: {
@@ -4768,12 +5010,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Snøkartlav er en relativt sjelden art som finnes på kalkrik grunn i fjellet i Sør-Norge og også i lavlandet i Nord-Norge. Den danner små, snøhvite flekker, mest under en centimeter i diameter, gjerne på litt fuktige bergvegger. I mikroskopet er den kjennetegnet ved rødbrunt epihymenium og to-cellete, fargeløse sporer.`,
     characteristics: `Thallus er sammenhenende til oppsprukket og kan bli opptil 1 cm i diameter eller flere thalli er sammenflytende. Thallus er rent hvitt, pruinøst og matt. Hypothallus er utydelig. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte med pruinøs kant og vanligvis ikke-pruinøs skive. Apotheciene er runde, forblir mer eller mindre flate og med kant. Excipulumet er mørkebrunt i randen, innvendig lysere brunt og inneholder krystaller som løses i K. Pigmentet i excipulumet blir rødt og krystallene løses til gul væske når K tilføres (pigment K+ rødt, krystaller K+ gule). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til blekt brunt og inneholder krystaller som i det minste delvis løses i K. Epihymeniet er rødbrunt og reagerer rødt når K tilføres (K+ rødt). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, forblir lenge fargeløse, senere vanligvis ujevnt grønne eller brune og måler 12–16 × 6–10 µm. `,
     habitatAndPrevalence: `Snøkartlav vokser på kalkrikt berg. I Sør-Norge vokser den i fjellet, mens i Nord-Norge også i lavlandet. Arten er relativt sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "242",
     name: "Rhizocarpon cinereonigrum",
     latinName: "Rhizocarpon cinereonigrum",
     classifictation: {
@@ -4787,14 +5030,15 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon cinereonigrum tilhører komplekset omkring brunsvart kartlav R. badioatrum, som for tiden er under revisjon. Den aksepteres her kun midlertidig.`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 1 mm i diameter, gråbrune til mørkebrune og matte. Areolene er vanligvis mer eller mindre sammenstilte, runde eller kantete til svakt tannete og flate til middels konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1 mm diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende mer eller mindre flate og med vedvarende kant. Exipulumet er svartbrunt og blir rødt eller reagerer ikke når K tilføres (K+ rødt eller K–). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt og reagerer rødt når K tilføres (epihymenium K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, blir tidlig mørkebrune og måler 26-36 × 13 -16 µm.`,
     habitatAndPrevalence: `Rhizocarpon cinereonigrum vokser på silikatstein i lavlandet og er vanlig.
-
+    
     `,
     similarSpecies: ``,
   },
   {
+    id: "243",
     name: "Rhizocarpon cinereovirens",
     latinName: "Rhizocarpon cinereovirens",
     classifictation: {
@@ -4808,12 +5052,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon cinereovirens er en gråhvit art på steinblokker i lavlandet som er lite samlet men trolig ganske vanlig. Den inneholder norstictinsyre, som gir en tydelig K+ gul til rød fargereaksjon i margen. Den kan lett forveksles med den langt vanligere blokkartlav R. euptraeum, som inneholder samme lavsyre. De to skilles på sporekarakterer, dvs. deres farge og antall rom.`,
     characteristics: `Thallus er areolert, og blir opptil 5 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 0,5 (–0,8) mm i diameter, lyst grå til middels grå og matte. Areolene er sammenstilte, mer eller mindre runde og middels til sterkt konvekse eller delvis halvkuleformete. Margen reagerer ikke med KI (marg KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og ikke-pruinøse. Apotheciene er runde til litt kantete, vedvarende flate til litt konvekse og med en tynn og vedvarende kant. Excipulumet er brunsvart i kanten, indre del lysere brun og inneholder krystaller som løses i K. Excipulumet blir rødt når K tilføres og nåleformede krystaller felles ut (K+ rødt, utfelling av nålformede krystaller). Hypotheciet er rødbrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivengrønt til grønnsvart og blir mer klart grønt når K tilsettes (K–). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse eller blir etter hvert svakt brune og måler 15–24 × 6–9 µm. `,
     habitatAndPrevalence: `Rhizocarpon cinereovirens vokser på silikatstein i lavlandet. Arten er sparsomt samlet, men antagelig ganske vanlig.`,
     similarSpecies: ``,
   },
   {
+    id: "244",
     name: "Polarkartlav",
     latinName: "Rhizocarpon copelandii",
     classifictation: {
@@ -4827,12 +5072,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Polarkartlav er en vanlig art i fjellet i Sør-Norge og også i lavlandet i Nord-Norge og i Arktis. Den er nært beslektet med rimkartlav, som har et mer sørlig og lavereliggende tyngdepunkt. De to artene minner om gruppen av arter omkring brunsvart kartlav, men skiller seg fra denne gruppen ved å ha et grønnlig epihymenium som inneholder krystaller av lavsyrer, ikke brunt epihymenium uten krystaller. `,
     characteristics: `Thallus er areolert, og opp til 10 cm i diameter. Hypothallus er godt utviklet, og det er svart. Areolene er opp til 1 mm i diameter, lysegrå til mørkegrå eller mørkebrune. Areolene er matte eller glinsende, spredte eller sammenstilte, runde til kantete, svakt konkave til sterkt konvekse eller blæreformete. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opp til 1,5 mm i diameter og svarte. Apotheciene er ikke pruinøse, de er mer eller mindre runde, vedvarende mer eller mindre flate og med vedvarende kant eller blir etter hvert konvekse og kantløse. Exipulumet er brunsvart i randen, indre deler er lysere brunt og inneholder krystaller som løses i K, de reagerer K+ gult eller K+ rødt (utfelling av nåleformede, røde krystaller). Hypotheciet er gulbrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivenbrunt til grønnsvart, reagerer ikke med tilførsel av K (K–), men blir mer klart grønt. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, snart mørkegrønne eller mørkebrune, 21–30 × 9–12 µm.`,
     habitatAndPrevalence: `Arten vokser på silikatstein. Hovedsakelig i fjellet`,
     similarSpecies: ``,
   },
   {
+    id: "245",
     name: "Glanskartlav",
     latinName: "Rhizocarpon dinothetes",
     classifictation: {
@@ -4846,12 +5092,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Glanskartlav er en parasitt på slekten glanslav (Protoparmelia), særlig på vanlig glanslav P. badia, og danner små felter med gule areoler på den brune verten. Den overtar ikke vertens thallus fullstendig som andre kartlaver kan gjøre, men forblir en parasitt. Arten er sjelden i Norge, bare kjent fra noen få funn, hovedsakelig i lavalpin region i Sør-Norge.`,
     characteristics: `Thallus er areolert, vokser i thallus til Protoparmelia-arter og blir opptil 1 cm i diameter. Hypothallus er utydelig. Areolene er opptil 1 mm i diameter, grønngule og glinsende. Areolene er spredte til sammenstilte, mer eller mindre runde, flate til konvekse og glatte. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 0,7 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og som unge med kant, men senere kantløse. Exipulumet er mørkt rødbrunt i randen, blekere i indre del og reagerer rødt når K tilføres (exipulum K+ rødt). Hypotheciet er lysebrunt til brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er rødbrunt og reagerer rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er muriforme, mørkebrune og måler 16–22 × 9–12 µm.`,
     habitatAndPrevalence: `Glanskartlav vokser parasittisk på Protoparmelia badia og P. memnonica på silikatstein. Den finnes hovedsakelig i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "246",
     name: "Énsporekartlav",
     latinName: "Rhizocarpon disporum",
     classifictation: {
@@ -4865,12 +5112,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Til tross for det latinske epitetet «disporum», har énsporekartlav bare én spore i hver ascus. Navnet skyldes nok en opprinnelig sammenblanding med den svært like tvillingkartlav R. geminatum, som har to sporer i ascus. Énsporekartlav er en kontinental art som i Norden bare finnes på lysåpne, tørre berg i Østlandets indre dalfører og Drivdalen i Trøndelag.`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet, og er svart. Areolene er opptil 0,8 mm i diameter, mellomgrå og matte. Areolene er sammenstilte, runde eller delvis kantete og svakt til moderat konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med vedvarende kant. Exipulumet er brunsvart i randen, lysebrun i indre del og inneholder ofte krystaller som løses i K. Det brune pigmentet i exipulumet blir rødt mår K tilførs (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er rødbrunt, mangler krystaller og reagerer rødt når K tilføres (epihymenium K+ rødt). Det er 1 ascospore i hver ascus. Sporene er eumuriforme, snart mørkt grønnbrune og måler 48–78 × 18–33 µm.`,
     habitatAndPrevalence: `Énsporekartlav vokser på mer eller mindre kalkrike berg på eksponerte, sør- til vestvendte lokaliteter.`,
     similarSpecies: ``,
   },
   {
+    id: "247",
     name: "Rhizocarpon distinctum",
     latinName: "Rhizocarpon distinctum",
     classifictation: {
@@ -4884,12 +5132,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Denne dobbeltgjengeren til mørk kartlav må mikroskoperes for bestemmelse. Den har svakt muriforme ascosporer, ikke to-rommete. Den er mindre vanlig enn mørk kartlav, men problemene med å kjenne den i felt gjør at den kanskje er oversett. Foreløpig synes den å være mer varmekjær enn mørk kartlav, selv om den går helt til Finnmark.`,
     characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene er opptil 0,4 mm i diameter, mørkebrune og matte. Areolene er sammenstilte eller mer sjeldent spredte, hovedsakelig kantete og flate til svakt konvekse. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
-
+    
     Apotheciene er opptil 0,6 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, vedvarende mer eller mindre flate og med en smal og vedvarende kant. Excipulumet er brunsvart i randen, lysere brun i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypothallus er mørkebrunt og reagerer ikke når K tilføres (hypothallus K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt og reagerer rødt når K tilføres (epihymenium K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er submuriforme, vedvarende fargeløse eller blir etter hvert noe grønbrune og måler 16–27 × 8–13 µm. `,
     habitatAndPrevalence: `Rhizocarpon distinctum vokser på silikatberg i lavlandet. Arten er sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "248",
     name: "Rosettkartlav",
     latinName: "Rhizocarpon effiguratum",
     classifictation: {
@@ -4903,12 +5152,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rosettkartlav er den eneste kartlaven der areolene kan radiere og gi thallus utseende av en liten rosett. Det er bare en antydning, og hos noen eksemplarer er det knapt synlig. Arten tilhører gruppen av gule kartlaver med små, to-rommete sporer. I Norge er den kjent fra noen få funn i fjellstrøk i Sør-Norge. I Mellom-Europa vokser den ofte parasittisk i thallus av klorlavarter når den er ung, men dette er ikke observert i Norge.`,
     characteristics: `Thallus er areolert og blir opptil 2 cm i diameter. Hypothallus er godt utviklet, spesielt langs kanten og det er svart. Areolene blir opptil 0,7 mm i diameter, klart gule og matte til litt glinsende. Areolene er sammenstilte, vanligvis kantete, ofte litt langstrakte og radierende i kanten, flate til sterkt konvekse og glatte eller ru. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 0,7 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir enten svakt rødt når K tilføres eller reagerer ikke (excipulum K+ svakt rødt eller K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir svakt rød når K tilføres (K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 9–14 × 4–8 µm. `,
     habitatAndPrevalence: `Rosettkartlav vokser på eksponerte berg i fjellet. Arten er sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "249",
     name: "Rhizocarpon eupetraeoides",
     latinName: "Rhizocarpon eupetraeoides",
     classifictation: {
@@ -4922,12 +5172,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon eupetraeoides er vanskelig å skille fra lappkartlav, og er for tiden under taksonomisk revisjon.`,
     characteristics: `Thallus er areolert og blir vanligvis opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 1,5 mm i diameter, klart gule og matte. Areolene er sammenstilte til noe spredte, vanligvis oppsprukkete, ganske tykke, runde til kantete og flate til moderat konvekse. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
-
+    
     Apotheciene er opptil 1,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og med en tydelig til utydelig kant. Exicpulumet er olivengrønt i randen, lysebrunt til fargeløst i indre del og inneholder krystaller. Når K tilføres blir pigmentet i excipulumet klarere grønt og nåleformede, røde krystaller felles ut (pigment K–, krystaller K+ røde, utfelling av nåleformede krystaller). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og inneholder krystaller. Når K tilføres blir pigmentet i epihymeniet klarere grønt og nåleformede, røde krystaller felles ut (pigment K–, krystaller K+ røde, utfelling av nåleformede krystaller).  Det er 8 ascosporer i hver ascus. Sporene 1-septerte, mørkebrune og måler 18–32 × 10–15 µm. `,
     habitatAndPrevalence: `Rhizocarpon euptraeoides vokser på silikatberg i fjellet. Arten er sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "250",
     name: "Blokkartlav",
     latinName: "Rhizocarpon eupetraeum",
     classifictation: {
@@ -4941,12 +5192,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Blokkartlav er en vanlig art på silikatberg i hele Norge, og er særlig karakteristisk for større steinblokker i furuskog og grov ur. Den danner konvekse, lyst grå areoler på et svart hypothallus, og inneholder norstictinsyre som gir en gul til rød fargereaksjon i margen når K tilføres (K+).`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene blir opp til 1 mm i diameter, de er lysegrå til middels grå og matte. Areolene er sammenstilte eller delvis spredte, mer eller mindre runde, svakt konvekse når de er unge og senere blir de sterkt konvekse til halvkuleformete. Margen blir sakte svakt fiolett når den tilføres KI (marg KI+ sakte svakt fiolett).
-
+    
     Apotheciene blir opptil 1 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, forblir mer eller mindre flate og har en vedvarende kant. Excipulumet er svartbrunt i randen, lysebrunt til fargeløst i indre del og inneholder krystaller. Når K tilføres blir det brune pigmentet rødt og nåleformede, røde krystaller felles ut (brunt pigment K+ rødt, krystaller K+ røde, utfelling av nåleformede krystaller). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller svakt grønt. Epihymeniet er brunsvart, inneholder krystaller som løses i K, og epihymeniet blir mer grønnlig når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, snart mørkebrune til svarte og måler 19–34 × 12-16 µm. `,
     habitatAndPrevalence: `Blokkartlav vokser på silikatberg. Arten er vanlig, særlig på steinblokker i åpen barskog og i urer. Den går også opp i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "251",
     name: "Rhizocarpon expallescens",
     latinName: "Rhizocarpon expallescens",
     classifictation: {
@@ -4960,12 +5212,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon expallescens er en lite samlet art, men trolig oversett fordi den ligner andre vanligere arter som f. eks. kalkkartlav og Porpidia speirea. Ved mikroskopisk og kjemisk undersøkelse er den imidlertid lett å bestemme.`,
     characteristics: `Thallus er oppsprukket til areolert og blir opptil 5 cm i diameter. Hypothallus er vanligvis tydelig, og er svart. Areolene er opptil 0,5 mm i diameter, gråhvite til mellomgrå og matte. Areolene er sammenstilte eller spredte, mer eller mindre kantete og flate. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende mer eller mindre flate eller blir moderat konvekse og med smal kant. Excipulumet er brunsvart i randen, lysere brunt i indre del og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er klart grønt til grønnsvart og reagerer ikke når K tilføres (epihymenium K–). Arten har parafyser med skarpt avgrenset, grønn pigmentkappe i apikalcellen. Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse og måler 14–17 × 6-9 µm.`,
     habitatAndPrevalence: `Rhizocarpon expallescens vokser på krystallinsk skifer.`,
     similarSpecies: ``,
   },
   {
+    id: "252",
     name: "Månekartlav",
     latinName: "Rhizocarpon ferax",
     classifictation: {
@@ -4979,12 +5232,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Månekartlav er en av de to norske artene der areolene omgir apotheciene som en halvmåne. Den andre er taksteinkartlav, og de to artene skilles best på kjemien. Begge inneholder det gule pigmentet rhizocarpsyre, og månekartlav inneholder i tillegg psoromsyre mens taksteinkartlav inneholder stictinsyre. Månekartlav vokser hovedsaklig på små steiner på rabber i fjellet, men den forekommer også på bergvegger i lavlandet. Det er riktignok usikkert om slike forekomster representerer samme art.`,
     characteristics: `Thallus er areolert og består av spredte areoler eller danner et sammenhengende thallus som kan bli opptil 10 cm i diameter (men ofte er langt mindre). Hypothallus varierer fra mer eller mindre fraværende til godt utviklet og er svart. Areolene blir opptil 1 mm i diameter, klart gule og matte. Areolene er delvis halvmåneformede og omkranser apotheciene, og delvis spredte og runde. Areolene er flate til konvekse og glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 0,8 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde, flate og med vedvarende kant. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er brunsvart og reagerer ikke når K tilføres (K–). Hymeniet er svakt brunt eller grønt. Epihymeniet er olivenbrunt og blir klarere grønt når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkebrune og måler 25–40 × 14–18 µm. `,
     habitatAndPrevalence: `Månekartlav vokser på silikatstein eller noe kalkholdig stein, hovedsakelig på småsteiner på bakken på rabber i fjellet. Den forekommer også på vertikale til overhengende bergvegger, ofte skyggefullt, i lavlandet.`,
     similarSpecies: ``,
   },
   {
+    id: "253",
     name: "Grynkartlav",
     latinName: "Rhizocarpon furfurosum",
     classifictation: {
@@ -4998,12 +5252,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "VU",
     description: `Grynkartlav er vår eneste ikke-gule kartlav som sprer seg vegetativt, dvs. med korte, skjøre isidier eller grove soredier. Den vokser bare på berg som inneholder jernmineraler. Apothecier er sjeldne, og den er derfor, som mange andre sterile skorpelaver, trolig noe oversett.`,
     characteristics: `Thallus er oppsprukket til sammenhengende og noen ganger delvis areolert nær kanten. Det er opptil 5 cm diameter eller flere thalli er sammenflytende. Hypothallus er dårlig utviklet, og er svart. Areolene er opptil 1 mm i diameter, sammenstilte, brungrå til mørkegrå og matte. Areolene er hovedsakelig kantete og tett dekket av korte, skjøre isidier eller grynaktige soredier. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apothecier er ikke vanlig, men de er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende flate eller blir etter hvert svakt konvekse, med en tykk og mer eller mindre vedvarende kant og en ofte umbonat skive. Excipulumet er mørkebrunt i randen, lysebrunt i indre del og inneholder krystaller som delvis løses i K. Excipulumet blir gult når K tilføres (K+ gult). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller blekt brunt. Epihymeniet er mellombrunt og inneholder krystaller som løses i K. Epihymeniet blir gult når K tilføres (K+ gult). Det er 8 ascosporer i hver ascus. Sporene er muriforme, vedvarende fargeløse og måler 14–24 × 7–12 µm.`,
     habitatAndPrevalence: `Arten vokser på lysåpent silikatberg rikt på jernmineraler.`,
     similarSpecies: ``,
   },
   {
+    id: "254",
     name: "Tvillingkartlav",
     latinName: "Rhizocarpon geminatum",
     classifictation: {
@@ -5017,12 +5272,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Tvillingkartlav tilhører den lille gruppen av kartlaver der antallet sporer i ascus er redusert fra det vanlige åtte. Tvillingkartlav inneholder to sporer i ascus, og dens nære slektning énsporekartlav har kun én. Tosporet skjoldkartlav er også nær beslektet med disse, men har annerledes, skjoldformete areoler. Alle tre arter har mørkt brune sporer i motsetning til de to øvrige norske artene med redusert sporeantall, Rhizocarpon subgeminatum og R. suomiense, som har nærmest fargeløse sporer. Tvillingkartlav er en vanlig art på tørre, solåpne silikatberg i hele landet.`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,8 mm i diameter, mellomgrå til mørkebrune og matte. Areolene er spredte til sammenstilte, runde til kantete og flate til halvkuleformede. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og med vedvarende kant. Excipulumet er brunsvart i randen, lysere brunt i indre del, inneholder vanligvis krystaller som løses i K og der brune pigmentet blir rødt når K tilføres (brunt pigment K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er rødbrunt, inneholder vanligvis krystaller som løses i K og pigmentet i epihymeniet blir rødt når K tilføres (pigment K+ rødt). Det er 2 ascosporer i hver ascus. Sporene er eumuriforme, blir snart mørkt grønbrune og måler 45–68 × 18–28 µm. `,
     habitatAndPrevalence: `Tvillingkartlav vokser på eksponert silikatberg og kalkrike berg. Arten er vanlig i hele landet.`,
     similarSpecies: ``,
   },
   {
+    id: "255",
     name: "Vanlig kartlav",
     latinName: "Rhizocarpon geographicum",
     classifictation: {
@@ -5037,14 +5293,15 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     description:
       "Vanlig kartlav vokser på berg i hele landet, helst på lysåpen, hard, kalkfattig stein. Den står ofte i mosaikk med andre skorpelaver, og sammen kan de danne mønstre som minner om fargelagte landområder på et kart - derav Linnés navn `Lichen geographicus` og det norske `kartlav`. Arten er variabel og dens avgrensing mot andre arter er uklar.",
     characteristics: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 2,5 mm i diameter, er sterkt gule eller mer sjelden grønnlige eller grågule og er matte eller glinsende. Areolene er sammenstilte til spredte, mer eller mindre kantete, flate til konvekse eller svakt konkave og vanligvis glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene er opptil 1,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde eller kantete, flate til svakt konvekse og med en tykk til utydelig kant. Excipulumet er mørkebrunt i randen, lysere i indre del og blir vanligvis rødt når K tilføres (vanligvis K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt eller svakt brunt. Epihymeniet er lyst grønt til lyst brunt og reagerer ikke eller blir svakt rødt når K tilføres (epihymenium K– til K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 20–40 × 10–22 µm.`,
     habitatAndPrevalence: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er vanligvis godt utviklet, og er svart. Areolene er opptil 2,5 mm i diameter, er sterkt gule eller mer sjelden grønnlige eller grågule og er matte eller glinsende. Areolene er sammenstilte til spredte, mer eller mindre kantete, flate til konvekse eller svakt konkave og vanligvis glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene er opptil 1,5 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde eller kantete, flate til svakt konvekse og med en tykk til utydelig kant. Excipulumet er mørkebrunt i randen, lysere i indre del og blir vanligvis rødt når K tilføres (vanligvis K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt eller svakt brunt. Epihymeniet er lyst grønt til lyst brunt og reagerer ikke eller blir svakt rødt når K tilføres (epihymenium K– til K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 20–40 × 10–22 µm.`,
     similarSpecies: ``,
   },
   {
+    id: "256",
     name: "Rhizocarpon glaucescens",
     latinName: "Rhizocarpon glaucescens",
     classifictation: {
@@ -5058,12 +5315,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon glaucescens er i Norge bare kjent fra noen få funn i fjellet. Den er beskrevet fra Nord-Sverige, og det foreligger ellers svært få funn av arten.`,
     characteristics: `Thallus er areolert og usammenhengende. Hypothallus er utydelig. Areolene er opptil 0,8 mm i diameter, lyst grå og noe glinsende. Areolene er spredtstilte, runde til kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opptil 0,6 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde, flate til svakt konvekse og med en smal og tydelig kant. Excipulumet er brunsvart i randen, lysere i indre del, mangler krystaller og reagerer rødt når K tilføres (excipulum K+ rødt). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er mørkebrunt reagerer rødt når K tilføres (K+ rødt). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse og måler 9–12 × 4–6 µm. `,
     habitatAndPrevalence: `Arten vokser på silikatstein i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "257",
     name: "Klippekartlav",
     latinName: "Rhizocarpon grande",
     classifictation: {
@@ -5077,12 +5335,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Klippekartlav er en vanlig art på bergvegger i hele landet. Den minner morfologisk om blokkartlav og tvillingkartlav, men areolene er gjerne litt mindre og mer brune enn hos de to andre. At margen reagerer rødt med tilførsel av C er karakteristisk og skyldes forekomst av gyrophorsyre (C+ rød).`,
     characteristics: `Thallus er areolert og blir opptil 10 cm diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,8 mm i diameter er mellombrune til mørkebrune, vanligvis med et grått anstrøk og er matte. Areolene er spredte til sammenstilte, mer eller mindre runde og konvekse til halvkuleformete. Margen blir sakt svakt fiolett i reakjson med KI (KI+ sakte svakt fiolett).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate og med smal kant når de er unge, senere sterkt konvekse og uten kant. Excipulumet er mørkebrunt i randen, lysere brunt til fargeløst i indre del og inneholder vanligvis krystaller. Excipulumet har et brunt pigment som ikke reagerer når K tilføres eller som blir svakt rødt, og krystaller som blir røde når C tilføres (brunt pigment K– eller K+ svakt rødt, krystaller C+ røde). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt, inneholder krystaller som løses i K og blir røde når C tilføres (C+ røde). Epihymeniet reagerer ikke eller blir svakt rødt når K tilføres (K– eller K+ svakt rødt). Det er 8 ascosporer i hver per ascus. Sporene er eumuriforme, blir snart mørkt grønne eller brune og måler 24–48 × 11–16 µm.`,
     habitatAndPrevalence: `Klippekartlav vokser på silikatberg, og er vanlig både i lavlandet og i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "258",
     name: "Sildrekartlav",
     latinName: "Rhizocarpon hochstetteri",
     classifictation: {
@@ -5096,12 +5355,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Sildrekartlav er vanlig på bergvegger i hele landet, særlig på litt fuktige flater. Den kan minne om brunsvart kartlav, som ofte vokser på samme steder, men har tynnere, mer sammenhengende thallus, mer skarpt avsatt apotheciekant, grønt epihymenium og fargeløse sporer.`,
     characteristics: `Thallus er oppsprukket til areolert og blir opp til 10 cm i diameter. Hypothalluset er vanligvis dårlig utviklet og er svart. Areolene er opp til 0,5 mm i diameter, mellombrune til mørkebrune, vanligvis med et grått anstrøk og matte. Areolene er hovedsakelig sammestilte, kantete, flate til svakt konvekse og ofte tynne. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opptil 0,7 (–1,5) mm diameter, er svarte og ikke pruinøse. Apotheciene er hovedsakelig runde eller ofte med noe bølget kant, vedvarende flate og med en smal og vedvarende kant. Excipulumet er gjennomgående brunsvart eller lysere brunt i indre del, mangler krystaller og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller grønt, særlig i øvre del. Epihymeniet er mørkebrunt, inneholder noen ganger krystaller som løses i K og reagerer ikke når K tilføres (epihymenium K–). Arten har parafyser med skarpt avgrenset, mørkebrun pigmentkappe i apikalcellen Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse eller blir svakt brunlige og måler 17–28 × 9–13 µm.`,
     habitatAndPrevalence: `Sildrekartlav er vanlig på silikatberg, særlig på fuktige eller periodisk overrislede bergvegger.`,
     similarSpecies: ``,
   },
   {
+    id: "259",
     name: "Lappkartlav",
     latinName: "Rhizocarpon inarense",
     classifictation: {
@@ -5115,12 +5375,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Lappkartlav er en vanlig art i fjellet i Norge og forekommer også i lavlandet i Nord-Norge. Det er en gul art som ligner på vanlig kartlav og fjellkartlav, men kan skilles fra disse i felt ved at apotheciene er mer konvekse, runde og ofte litt hevet over thallus. Sporene er to-cellete som hos fjellkartlav, men artene er kjemisk forskjellige. Lappkartlav inneholder norstictinsyre (K+ rød) i margen, mens fjellkartlav inneholder psoromsyre (K–).`,
     characteristics: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene blir opptil 1 mm i diameter, er grålig til grønnlig gule og matte eller av og til glinsende. Areolene er mer eller mindre sammenstilte, ganske tykke, runde til kantete og vanligvis moderat konvekse. Margen reagerer ikke med KI eller blir svakt til mørkt fiolett (KI– eller KI+ svakt til mørkt fiolett).
-
+    
     Apotheciene blir opptil 1,2 mm i diameter, er svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, svakt til sterkt konvekse, med vedvarende kant og de er ofte hevet over areolene. Excipulumet er mørkebrunt i randen, lysebrunt eller fargeløst i indre del og inneholder krystaller. Pigmentet i excipulumet blir mer grønt når K tilføres, mens krystallene blir røde (excipulum K–, krystaller K+ røde, dvs. løses først og deretter felles nåleformede, røde krystaller). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og inneholder krystaller. Pigmentet i epihymeniet blir mer grønt når K tilføres, mens krystallene blir røde (epihymenium K–, krystaller K+ røde, det felles nåleformede krystaller). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 21–30 × 10–12 µm. `,
     habitatAndPrevalence: `Lappkartlav er vanlig på silikatberg eller svakt kalkholdig berg i fjellet, og i lavlandet i Nord-Norge.`,
     similarSpecies: ``,
   },
   {
+    id: "260",
     name: "Liten sildrekartlav",
     latinName: "Rhizocarpon infernulum",
     classifictation: {
@@ -5134,12 +5395,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon infernulum er i Norge lite samlet og dårlig forstått. Den står nær sildrekartlav, og skilles fra denne hovedsakelig ved å ha mindre sporer.`,
     characteristics: `Thallus er oppsprukket til areolert, og blir opp til 2 cm diameter. Hypothallus er dårlig utviklet og er svart. Areolene blir opptil 0,4 mm i diameter, er mellombrune til grålige og matte. Areolene er hovedsakelig sammenstilte, kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apothecier blir opptil 0,5 mm i diameter, er svarte og ikke pruinøse. Apotheciene er hovedsakelig runde eller ofte noe kantete, vedvarende flate og med en smal og vedvarende kant. Excipulumet er gjennomgående brunsvart eller lysere brun i indre del, mangler krystaller og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er grønt, inneholder ikke krystaller og reagerer ikke når K tilføres (K–). Parafysene har en skarpt avgrenset mørkebrun kappe i apikalcellen. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, vedvarende fargeløse og måler 15–19 × 7–10 µm. `,
     habitatAndPrevalence: `Liten sildrekartlav er svært sjelden samlet, og kun på Vestlandet og i Nord-Norge.`,
     similarSpecies: ``,
   },
   {
+    id: "261",
     name: "Småkartlav",
     latinName: "Rhizocarpon intermediellum",
     classifictation: {
@@ -5153,12 +5415,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Småkartlav er en av de små, gule artene som vokser som parasitt på andre skorpelaver når den er ung. Den kan forbli parasittisk eller bli selvstendig ved å overta vertens thallus helt. Arten er relativt lite samlet, men synes å være en pionérart, ofte på litt kalkrikt eller jernrikt berg.`,
     characteristics: `Thallus er areolert, og blir opptil 2 cm i diameter. Småkartlav vokser som ung i thallus av ulike skorpelaver, kan senere bli selvstendig. Hypothallus er mer eller mindre utydelig og er svart. Areolene er opp til 0,7 mm i diameter, sterkt gule og matte. Areolene er sammenstilte eller delvis spredte, hovedsakelig kantete, flate til moderat konvekse og glatte eller litt ru. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 0,5 mm i diameter er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate og med ganske tykk og vedvarende kant. Excipulumet er brunsvart i randen, er lysere i indre del og reagerer ikke når K tilføres eller blir svakt rødt (excipulum K– eller K+ svakt rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til blekbrunt. Epihymeniet er brunt og reagerer rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascoporer i hver ascus. Sporene er (1–) 3-septerte til submuriforme, mørkt grønnbrune, og måler 12–21 × 6–10 µm. `,
     habitatAndPrevalence: `Småkartlav er parasittisk, i det minste når den er ung, i thallus av gneislaver (Aspicilia), bønnelaver (Buellia), skivelaver (Lecidea), Polysporina, kartlaver (Rhizocarpon), og mønjelav (Tremolecia atrata). Arten vokser på mer eller mindre kalkrikt eller jernrikt berg i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "262",
     name: "Vrangkartlav",
     latinName: "Rhizocarpon intersitum",
     classifictation: {
@@ -5172,12 +5435,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Vrangkartlav er en relativt dårlig kjent art. Den synes å være mest vanlig på metallrikt berg, kanskje særlig i gamle gruveområder.`,
     characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er godt utviklet og svart. Areolene er opptil 0,8 mm i diameter, lyst grå til mellombrune og matte. Areolene er spredte til sammenstilte, mer eller mindre kantete og flate til svakt konvekse. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apotheciene er opptil 1 mm i diameter, svarte og ikke pruinøse, er runde til kantete, svakt konkave til svakt konvekse, ofte umbonate eller gyrøse og med en smal og vedvarende kant. Excipulumet er mørkt rødbrunt i randen, lysere i indre del, mangler krystaller og reagerer rødt når K tilføres (excipulum K+ rødt). Hypotheciet er brunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet har vanligvis en blanding av mørkt rødbrune og mørkegrønne pigmenter og inneholder noen ganger krystaller som løses i K. Det brune pigment i epihymeniet blir svakt rødt når K tilsettes, mens grønne områder blir klarere grønne (epihymenium K+ svakt rødt eller K–). Det er 8 ascosporer i hver ascus. Sporene er submuriforme eller delvis 3-septerte, snart mørkegrønne til brune og måler 17–29 × 8–13 µm.`,
     habitatAndPrevalence: `Vrangkartlav vokser på mer eller mindre jernholdig berg på lysåpne lokaliteter.`,
     similarSpecies: ``,
   },
   {
+    id: "263",
     name: "Rimkartlav",
     latinName: "Rhizocarpon jemtlandicum",
     classifictation: {
@@ -5191,12 +5455,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rimkartlav er en vanlig art på bergflater og steinblokker i høyereliggende barskog og i fjellet. Den står nær polarkartlav, R. copelandii, og kan også forveksles med brunsvart kartlav, R. badioatrum, og dens slektninger.`,
     characteristics: `Thallus er areolert og den blir opptil 10 cm i diameter. Hypothallus er vanligvis godt utviklet og er svart. Areolene blir opp til 1,5 mm i diameter, er mørkebrune, ofte med et svakt grått anstrøk (rim) og matte. Areolene er vanligvis sammenstilte, uregelmessig avrundete eller kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 1,5 mm i diameter, svarte og ikke pruinøse, runde, forblir mer eller mindre flate eller blir svakt konvekse og har en tykk og vedvarende kant. Excipulumet er brunsvart i randen, lysere i indre del, reagerer ikke når K tilføres (K–) og inneholder krystaller som løses i K. Hypotheciet er brunsvart, og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt og blir mer klart grønt når K tilføres (K–). Epihymeniet inneholder krystaller som løses i K. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, snart mørkegrønne til brune, og måler 25–30 × 13–15 µm.`,
     habitatAndPrevalence: `Rimkartlav vokser på silikatberg i åpent landskap. Arten er vanlig i fjellet, men mer sjelden i lavlandet.`,
     similarSpecies: ``,
   },
   {
+    id: "264",
     name: "Bekkekartlav",
     latinName: "Rhizocarpon lavatum",
     classifictation: {
@@ -5210,12 +5475,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Bekkekartlav er en vanlig art som vokser på fuktige berg, ofte i spray- eller oversvømmingssoner på svaberg og steiner i bekker. Det er en stor art med grått, ofte litt rustfarget thallus og store apothecier med tykk kant.`,
     characteristics: `Thallus er oppsprukket og blir opptil 10 cm i diameter. Hypothallus er utydelig. Areolene blir opptil 0,5 (–1) mm i diameter, er mellomgrå til lyst oker og matte. Areolene er kantete og flate. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opptil 1,5 mm i diameter er svarte og ikke pruinose, runde, svakt konkave til svakt konvekse, med en tykk og vedvarende kant og noen ganger en umbonat skive. Excipulumet er mørkebrunt i randen, lysere i indre del og reagerer ikke når K tilføres (K–). Hypotheciet er rødbrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt til olivenbrunt og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller etter hvert svakt brune og måler 30–40 × 14–18 µm.`,
     habitatAndPrevalence: `Bekkekartlav vokser på silikatberg, hovedsakelig i oversvømmelse- og spraysoner ved bekker, elver og innsjøer.`,
     similarSpecies: ``,
   },
   {
+    id: "265",
     name: "Taksteinkartlav",
     latinName: "Rhizocarpon lecanorinum",
     classifictation: {
@@ -5229,12 +5495,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Taksteinkartlav er en vanlig art i lavlandet i Sør-Norge. Den vokser ofte på litt næringsrike steder i kulturlandskapet, som f.eks. på steinmurer, stabbesteiner og taksteiner. Den er kjennetegnet ved at areolene omgir apotheciene helt eller delvis.`,
     characteristics: `Thallus er areolert,og blir vanligvis opptil 10 cm i diameter, men kan utbre seg uregelmessig. Hypothallus er mer eller mindre tydelig og det er svart. Areolene blir opptil 1,2 mm i diameter, er sterkt gule til grønngule og matte. Areolene er vanligvis sammenstilte, delvis kantete og delvis halvmåneformet til å fullstendig omslutte apotheciene. Areolene er flate til moderat konvekse og glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 1 mm i diameter, er svarte og ikke pruinøse, mer eller mindre runde, flate og med en vedvarende men vanligvis utydelig kan. Excipulumet er brunsvart i randen, fargeløst i indre del, og reagerer ikke eller blir svakt rødt når K tilføres (excipulum K– eller K+ svakt rødt). Hypotheciet er tynt, brunsvart og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er lyst olivenbrunt og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkebrune og måler 27–45 × 11–19 µm.`,
     habitatAndPrevalence: `Taksteinkartlav er en pionerart på steinflater, ofte på steder eksponert for støv som for eksempel takstein. Den er vanlig i kulturlandskapet i lavlandet.`,
     similarSpecies: ``,
   },
   {
+    id: "266",
     name: "Liten skjoldkartlav",
     latinName: "Rhizocarpon leptolepis",
     classifictation: {
@@ -5248,12 +5515,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Liten skjoldkartlav har skjoldformete areoler, dvs. de brune areolene er festet i midtpartiet på undersiden og har en mer eller mindre fri, grå kant. Arten danner mindre areoler enn de to andre norske skjoldkartlavene og er kjemisk unik innen slekten da den inneholder det sjeldne stoffet confriesii-syre. Den vokser på bratte til overhengte bergvegg i høyereliggende barskog og i fjellet.`,
     characteristics: `Thallus er areolert og blir opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,5 mm i diameter, mellombrune, vanligvis noe glinsende og med en mellomgrå til mørkegrå kant. Areolene er spredtstilte til sammenstilte, mer eller mindre runde, flate til konkave og litt skjoldformede. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opptil 0,8 mm i diameter, er svarte og ikke pruinøse, runde, flate til moderat konvekse og har en smal til utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og inneholder krystaller som løses i K. Det  brune pigmentet i excipulumet reagerer rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er olivenbrunt og inneholder krystaller som løses i K. Epihymeniet blir klarere grønt når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, snart mørkt grønnbrune og måler 28–38 × 14–21 µm.`,
     habitatAndPrevalence: `Liten skjoldkartlav vokser på bratte til overhengte, ofte litt fuktige og skyggefulle silikatbergvegger i høyereliggende barskog og i fjellet. Den er sparsom samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "267",
     name: "Rhizocarpon macrosporum",
     latinName: "Rhizocarpon macrosporum",
     classifictation: {
@@ -5267,12 +5535,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon macrosporum tilhører komplekset rundt vanlig kartlav, R. geographicum, og skilles fra denne hovedsakelig ved å ha større sporer. Genetiske studier er nødvendig for å avgjøre om dette er en distinkt art.`,
     characteristics: `Thallus er areolert og blir opptil 15 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opptil 1 (–1,5) mm i diameter, er grålige gule eller grønngule og matte til litt glinsende. Areolene er sammenstilte til spredtstilte, uregelmessige til runde eller kantete, flate til sterkt konvekse og glatte. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 1 mm i diameter, de er svarte og ikke pruinøse, kantete til runde, flate til konkave eller svakt konvekse og med vanligvis vedvarende kant. Excipulumet er mørkebrunt i randen, lysere i indre del og reagerer rødt når K tilføres (excipulum K+ rødt). Hypothecium er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller svakt grønt. Epihymeniet er grønt eller brunt og reagerer ikke når K tilføres eller blir rødt (epihymenium K– eller K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkebrune og måler 30–50 × 12–22 µm.`,
     habitatAndPrevalence: `Arten vokser på åpne steiner, særlig på steder som er eksponert for støv som i jordbrukslandskapet. Den finnes i lavlandet og er sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "268",
     name: "Parasittkartlav",
     latinName: "Rhizocarpon malenconianum ",
     classifictation: {
@@ -5286,12 +5555,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon malenconianum er en parasitt på skorpelavslekten Diploschistes. Den danner ikke et eget thallus, og er kun synlig som svarte apothecier på verten. Arten forekommer i tørre områder rundt den nordlige halvkule og er i Norden kun kjent fra én lokalitet i steppelignende vegetasjon i Vågå.`,
     characteristics: `Thallus mangler hos denne arten. Arten er ikke lichenisert og vokser i thallus til Diploschistes-arter.
-
+    
     Apotheciene er opp til 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til noe uregelmessige, svakt til sterkt konvekse og snart uten kant. Excipulum er dårlig utviklet. Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er blekt brunt til fargeløst. Epihymeniet er mørkt brunt og blir rødt når K tilføres (epihymenium K+ rødt). Det er noen få, spredte krystaller i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er (1–) 3-septerte (–submuriforme), mørkebrune og måler 15–22 × 7–9 µm.`,
     habitatAndPrevalence: `Rhizocarpon malenconianum vokser parasittisk i thallus til Diploschistes-arter på kalkrik jord i åpne, eksponerte habitater. Den er svært sjelden og kun kjent fra Vågå.`,
     similarSpecies: ``,
   },
   {
+    id: "269",
     name: "Norsk kartlav",
     latinName: "Rhizocarpon norvegicum",
     classifictation: {
@@ -5305,12 +5575,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Norsk kartlav er en liten pionérart på skifer og jernrikt berg. Den tilhører de små, gule artene, og er ofte parasittisk på arter i familien Acarosporaceae når den er ung. Det parasittiske stadiet er imidlertid kort og uten spor på velutviklete eksemplarer. Arten er relativt vanlig i hele landet, men mest på soleksponert stein og berg i fjellet.`,
     characteristics: `Thallus består av spredtstilte til sammenvokste grupper av areoler, hvor hver gruppe sjelden blir mer enn 1 cm i diameter. Arten ofte parasittisk som ung og blir senere selvstendig. Hypothallus varierer fra tilsynelatende fraværende til ganske godt utviklet og er svart. Areolene blir opptil 1 mm i diameter, sterkt gule og matte. Areolene er enkeltstående eller sammenstilte. De er kantete til runde, flate til halvkuleformete og glatte eller svakt ru. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 1 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir rødt når K tilsettes (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 9–15 × 6–7 µm.`,
     habitatAndPrevalence: `Norsk kartlav vokser på soleksponerte stein med få konkurrerende lav. Som ung er den ofte parasittisk på sprekklaver (Acarospora), Polysporina og ringlaver (Rinodina) og mest vanlig på rustsprekklav (A. sinopica). Den finnes hovedsakelig i fjellet og er mest vanlig på kalkrik skifer eller jernholdig stein, fra småstein på marken til store blokker.`,
     similarSpecies: ``,
   },
   {
+    id: "270",
     name: "Rustkartlav",
     latinName: "Rhizocarpon oederi",
     classifictation: {
@@ -5324,12 +5595,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rustkartlav er en vanlig art på jernrike berg i hele Norge. Den danner rustfargete flekker på berg, ofte sammen med andre rustfargete arter som Lecidea silacea og Tremolecia atrata. Den ligner malmkartlav, men skiller seg fra denne i felt særlig ved å ha gyrøs apothecieskive, dvs. med folder av sterilt vev i skiven.`,
     characteristics: `Thallus er oppsprukket til areolert og blir opp til 5 cm i diameter. Hypothallus er utydelig. Areolene blir opp til 0,2 (–0,5) mm i diameter og er rust- eller okerfargete og matte. Areolene er vanligvis kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opptil 0,5 i diameter, er svarte og ikke pruinøse. Apotheciene er kantete, vedvarende flate og med tydelig kant, med en umbonat til gyrøs skive, dvs. med navleformet til foldet sterilt vev i skiven. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst til svakt grønt i øvre del. Epihymeniet er oliven- til grønnsvart og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er hovedsakelig 3-septerte, vedvarende fargeløse og måler 12–18 × 3–7 µm.`,
     habitatAndPrevalence: `Rustkartlav vokser på jernrikt berg og stein, og er ganske vanlig både i lavlandet og i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "271",
     name: "Rhizocarpon parvum",
     latinName: "Rhizocarpon parvum",
     classifictation: {
@@ -5343,12 +5615,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "EN",
     description: `Rhizocarpon parvum er med sikkerhet kun kjent fra holotypen samlet i 1907 på Hardangervidda og ett nytt funn i Sør-Fron i 2018. Den tilhører de små, gule artene og vokser parasittisk på mønjelav Tremolecia atrata.`,
     characteristics: `Thallus er areolert og blir opptil 1 cm i diameter. Den vokser parasittisk på Tremolecia atrata som ung, senere muligens selvstendig. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,2 mm i diameter, sterkt gule og svakt glinsende. Areolene er spredtstilte, kantete til runde, flate og glatte. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
-
+    
     Apotheciene er opptil 0,3 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med en tydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir rødt når K tilføres (epihymeniet K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkegrønne til mørkebrune og måler 9–14 × 5–7 µm. `,
     habitatAndPrevalence: `Rhizocarpon parvum vokser på kalkskifer eller tungmetallholdig stein i fjellet. Den var lenge med sikkerhet kun kjent fra én lokalitet, Finnabubjørnen i Ullensvang, 1200 m o.h., men ble i 2018 funnet i et gammelt gruveområde i fjellet i Sør-Fron, 1130 m o.h.`,
     similarSpecies: ``,
   },
   {
+    id: "272",
     name: "Ringkartlav",
     latinName: "Rhizocarpon petraeum",
     classifictation: {
@@ -5362,29 +5635,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Ringkartlav er en relativt vanlig art i lavlandet i Norge. Den vokser både på kalkrike og kalkfattige berg, ofte på periodevis fuktig steinflater. Navnet refererer til apothecienes plassering, de står i mer eller mindre konsentriske ringer på thallus.`,
     characteristics: `Thallus er oppsprukket til sammenhengende, mer sjelden delvis areolert og blir opp til 10 cm i diameter. Hypothallus er dårlig utviklet og er svart. Areolene blir opp til 0,5 mm i diameter, hvitgrå til mellomgrå og matte. Areolene er sammenstilte, hovedsakelig kantete og de er flate. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opptil 1 mm i diameter, de er svarte med en svakt til tydelig pruinøs kant og en ikke-pruinøs skive. Apotheciene er hovedsakelig runde, vedvarende flate og med tydelig kant. De er ofte gruppert i mer eller mindre konsentriske ringer. Excipulumet er brunlig eller grønnsvart i randen, indre del er lyst brun til fargeløs og inneholder krystaller som delvis løses i K. Excipulumet blir gult når K tilføres (K+ gult). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypohecium K–). Hymeniet er fargeløst. Epihymeniet er olivenbrunt og inneholder krystaller som løses i K. Epihymeniet reagerer ikke når K tilføres, mens krystallene blir gule (epihymenium K– og krystaller K+ gule). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 20–50 × 13–24 µm.`,
     habitatAndPrevalence: `Ringkartlav vokser på silikat- eller kalkberg i lavlandet, ofte nær bekker eller på periodisk fuktige steinflater.`,
     similarSpecies: ``,
   },
   {
-    name: "",
-    latinName: "",
-    classifictation: {
-      division: "Sekksporesopper",
-      class: "Kantlaver",
-      order: "Kantlavordenen",
-      family: "Rhizocarpaceae",
-      genus: "Kartlaver",
-      subgenus: "",
-    },
-    riskLevel: "",
-    description: ``,
-    characteristics: ``,
-    habitatAndPrevalence: ``,
-    similarSpecies: ``,
-  },
-  {
+    id: "273",
     name: "Mørk kartlav",
     latinName: "Rhizocarpon polycarpum",
     classifictation: {
@@ -5398,12 +5655,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Mørk kartlav er en av de vanligste kartlavene i lavlandet i Norge. Den danner relativt små thalli, ofte i mosaikk med andre skorpelaver på kalkfattige steiner, på alt fra småstein på marken til store steinblokker og bergvegger.`,
     characteristics: `Thallus er areolert og blir opp til 5 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene blir opp til 0,5 mm i diameter, mørkebrune, noen ganger med et grått anstrøk og de er matte. Areolene er sammenstilte eller spredtstilte, runde til kantete og flate til svakt konvekse. Margen blir mørk fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opp til 0,7 mm i diameter, de er svarte og ikke pruinøse. Apotheciene er runde eller kantete, vanligvis vedvarende flate og med en smal og vedvarende kant. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt eller rødbrunt og reagerer ikke eller blir rødt når K tilføres (epihymenium K– eller K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er hovedsakelig 1-septerte, vedvarende fargeløse eller blir etterhvert svakt brune og måler 17–30 × 8–11 µm.`,
     habitatAndPrevalence: `Mørk kartlav vokser på silikatberg, hovedsakelig i lavlandet men også i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "274",
     name: "Rhizocarpon postumum",
     latinName: "Rhizocarpon postumum",
     classifictation: {
@@ -5417,12 +5675,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon postumum er en lite samlet og dårlig forstått art i Norge.`,
     characteristics: `Thallus er oppsprukket til areolert, ofte tynt og noen ganger delvis innsunket i steinen (endolittisk). Hypothallus er utydelig. Areolene blir opp til 0,2 mm i diameter, lysebrune, noen ganger med et grått anstrøk og matte. Areolene er mer eller mindre kantete og glatte. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 0,4 mm i diameter, brunsvarte til svarte og ikke pruinøse, runde, vedvarende flate og med tydelig kant. Excipulumet er olivenbrunt eller grønnsvart og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er rent brunt eller delvis olivenbrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst. Epihymeniet er mellombrunt og inneholder krystaller som løses i K. Epihymeniet reagerer ikke når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er 3-septerte til submuriforme, vedvarende fargeløse og måler 15–21 × 8–11 µm.`,
     habitatAndPrevalence: `Arten vokser på skifer i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "275",
     name: "Dvergkartlav",
     latinName: "Rhizocarpon pusillum",
     classifictation: {
@@ -5436,12 +5695,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Dvergkartlav vokser parasittisk i thallus til Sporastatia testudinea. Her danner den gule, centimeterstore flekker og forblir parasittisk, i motsetning til andre kartlaver, f.eks. norsk kartlav (R. norvegicum), som kun spirer i vertsarten og etter hvert danner selvstendige thalli. Både dvergkartlav og dens vert vokser på bergvegger på eksponerte steder i fjellet.`,
     characteristics: `Thallus er areolert og vanligvis opp til 1 cm i diameter. Arten vokser i thallus til Sporastatia testudinea. Hypothallus er utydelig eller manglende. Areolene blir opp til 0,5 mm i diameter, sterkt gule og matte til glinsende. Areolene er sammenstilte, runde til kantete, flate til moderat konvekse og glatte. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 0,7 mm i diameter, svarte og ikke pruinøse, er runde til kantete, flate til svakt konvekse og med utydelig kant. Excipulumet er brunsvart i randen, lysere i indre del og blir svakt rødt når K tilføres (K+ svakt rødt). Hypotheciet er mørkbrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst til svakt brunt. Epihymeniet er brunsvart og blir svakt rødt når K tilføres (epihymenium K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 9–14 × 4–6 µm.`,
     habitatAndPrevalence: `Dvergkartlav vokser i thallus til Sporastatia testudinea på mer eller mindre loddrette, store, eksponerte bergvegger i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "276",
     name: "Malmkartlav",
     latinName: "Rhizocarpon pycnocarpoides",
     classifictation: {
@@ -5455,12 +5715,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "VU",
     description: `Malmkartlav er en sjelden samlet art som vokser på jernrike berg, særlig i gamle gruveområder men også i naturlig forekommende jernrike berg. Den er sterkt rustfarget og ligner den langt vanligere rustkartlav, R. oederi, men har større, muriforme, ikke 3-septerte ascosporer.`,
     characteristics: `Thallus er fint areolert eller grynet, og blir opp til 5 cm i diameter. Hypothallus er svart, men er ofte dårlig utviklet. Areolene opp til 0,3 mm i diameter, rustfargete, matte, konvekse eller uregelmessige. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opp til 0,6 mm i diameter, svarte og uten pruina. De er runde, vedvarende flate og med tydelig kant, med glatt til umbonat skive. Excipulumet er brunsvart og reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkt olivenbrunt og reagerer ikke når K tilføres (K–). Det er ingen krystaller eller gryn i apotheciet. Det er 8 sporer i hver ascus. Sporerene er sub- til eumuriforme, vedvarende fargeløse, og måler 22–30 × 10–16 µm.`,
     habitatAndPrevalence: `Malmkartlav vokser på jernrikt, åpent soleksponert berg og stein. Arten er funnet både i gamle gruveområder og på naturlig forkommende jernrike berg. Den forekommer i lavlandet og opp til lavalpin region.`,
     similarSpecies: ``,
   },
   {
+    id: "277",
     name: "Rhizocarpon reductum",
     latinName: "Rhizocarpon reductum",
     classifictation: {
@@ -5474,12 +5735,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Grå kartlav er en vanlig art i Norge, særlig i lavlandet. Den vokser på kalkfattig berg, ofte litt næringspåvirket som i veikanter eller i kulturlandskapet.`,
     characteristics: `Thallus er oppsprukket til areolert og blir opp til 10 cm i diameter. Hypothallus er vanligvis tydelig og svart. Areolene blir opp til 0,5 (–1) mm i diameter, mellomgrå til mørkebrune og matte. Areolene er kantete til mer eller mindre runde og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 1 mm i diameter, er svarte og ikke pruinøse, er runde, svakt konkave til svakt konvekse, med en tykk og vedvarende kant og ofte umbonat (med navlelignende, sentralt sterilt vev) skive. Excipulumet er brunsvart i randen, noe lysere i indre del og reagerer ikke når K tilføres (excipulum K–). Hypotheciet er rødbrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst. Epihymeniet er olivengrønt eller olivenbrunt og reagerer ikke når K tilføres (epihymenium K–). De er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller svakt brune etter hvert og måler 20–32 × 9–15 µm.`,
     habitatAndPrevalence: `Grå kartlav vokser på silikatberg. Arten er vanlig, særlig i lavlandet`,
     similarSpecies: ``,
   },
   {
+    id: "278",
     name: "Havkartlav",
     latinName: "Rhizocarpon richardii",
     classifictation: {
@@ -5493,12 +5755,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Havkartlav vokser på kalkfattige svaberg nær sjøen langs hele kysten fra Østfold til Finnmark. Den er nærmest beslektet med mørk kartlav, men skiller seg fra denne særlig ved å ha et lysere thallus og ved karakterer i epihymeniet.`,
     characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene blir opp til 0,5 mm i diameter, mellombrune, vanligvis med et grått anstrøk og matte. Areolene er sammenstilte, kantete og mer eller mindre flate. Margen reagerer mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opp til 1 mm i diameter, svarte og ikke pruinøse, er mer eller mindre runde, vedvarende flate eller blir svakt konvekse og med en utydelig, men vanligvis vedvarende kant. Excipulumet er brunsvart i randen, lysere til fargeløst i indre del og inneholder krystaller som løses i K. Excipulumet reagerer ikke når K tilføres (K–). Hypotheciet er mørk rødbrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørk olivengrønt til gråsvart og inneholder krystaller som løses i K. Epihymeniet blir klarere grønt når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er hovedsakelig 1-septerte, vedvarende fargeløse eller blir svakt brune etter hvert og måler 22–27 × 11–14 µm.`,
     habitatAndPrevalence: `Havkartlav er vanlig på strandberg langs hele kysten, særlig på silikatberg.`,
     similarSpecies: ``,
   },
   {
+    id: "279",
     name: "Pulverkartlav",
     latinName: "Rhizocarpon ridescens",
     classifictation: {
@@ -5512,29 +5775,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Pulverkartlav er den eneste gule, sorediøse kartlaven i Norge. Apothecier er ikke vanlige, og arten sprer seg overveiende vegetativt. Den er sjelden, og kjent hovedsakelig fra innlandsfunn på Østlandet. Den vokser mest på bratte eller loddrette bergvegger, særlig på jernrike bergarter.`,
     characteristics: `Thallus er areolert, og blir opptil 10 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 1 mm i diameter, sterkt gule og matte. Areolene er for det meste spredtstilte, tykke, mer eller mindre runde, moderat konvekse til halvkuleformete, glatte og sprekker opp i soral. Margen blir mørk fiolett når KI tilføres (KI+ mørk fiolett).
-
+    
     Apothecier er ikke vanlig, men de er opptil 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate og med vedvarende kant. Excipulumet er brunsvart i randen, lysere i indre deler og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller svakt brunt. Epihymeniet er mørkt rødbrunt og blir rødt når K tilføres (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Ascosporene er dårlig utviklet, og det er opptil 8 i hver ascus. Sporene er submuriforme, mørkebrune og måler 20–30 × 12–16 µm. `,
     habitatAndPrevalence: `Pulverkartlav vokser på solåpne silikatberg som vanligvis er rike på jernmineraler. Den finnes både i lavlandet og i fjellet. Arten er sjelden.`,
     similarSpecies: ``,
   },
   {
-    name: "",
-    latinName: "",
-    classifictation: {
-      division: "Sekksporesopper",
-      class: "Kantlaver",
-      order: "Kantlavordenen",
-      family: "Rhizocarpaceae",
-      genus: "Kartlaver",
-      subgenus: "",
-    },
-    riskLevel: "",
-    description: ``,
-    characteristics: ``,
-    habitatAndPrevalence: ``,
-    similarSpecies: ``,
-  },
-  {
+    id: "280",
     name: "Stor skjoldkartlav",
     latinName: "Rhizocarpon rittokense",
     classifictation: {
@@ -5548,12 +5795,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Stor skjoldkartlav er i Norge kjent hovedsakelig fra høyereliggende barskog og fjellet i Sør-Norge samt fra noen få funn i Nord-Norge. Den vokser på bratte eller vertikale flater på store steinblokker og bergvegger. Arten er karakteristisk med sine store skjoldformede, glinsende brune og gråkantede areoler.`,
     characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 1 mm i diameter, mellombrune, glinsende og med en mellomgrå til gråsvart kant. Areolene er spredtstilte til sammenstilte, mer eller mindre runde, flate til dypt konkave og skjoldformete. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 0,7 mm i diameter, de er svarte og ikke pruinøse. Apotheciene er runde, forblir mer eller mindre flate og har en tydelig kant. Excipulumet er brunsvart i randen som blir rødt når K tilføres (K+ rødt), lysebrunt i indre del og inneholder krystaller som løses i K. Hypotheciet er mørkebrunt og det reagerer ikke når K tilføres (K–). Hymeniet er fargeløst eller lysebrunt til lysegrønt. Epihymeniet er mørkebrunt, inneholder krystaller som løses i K og epihymeniet blir svakt rødt når K tilføres (K+ svakt rødt). Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, lysebrune som unge, senere mørkebrune og måler 20–26 × 12–16 µm.`,
     habitatAndPrevalence: `Stor skjoldkartlav vokser på silikatstein på soleksponerte bergvegger og store steinblokker, ofte i grov ur, hovedsakelig i fjellet men også i åpen barskog. Den er ganske sjelden.`,
     similarSpecies: ``,
   },
   {
+    id: "281",
     name: "Doggkartlav",
     latinName: "Rhizocarpon roridulum",
     classifictation: {
@@ -5567,12 +5815,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Doggkartlav er den eneste kartlaven med kraftig pruinøs (dogget) apothecieskive. Karakteren er imidlertid ikke alltid godt utviklet, og arten kan da lett forveksles eller overses. Den er sjelden samlet i Norge, og er kanskje begrenset til relativt kalkrike bergarter i fjellet.`,
     characteristics: `Thallus er areolert, og blir opp til 5 cm i diameter. Hypothallus er utydelig. Areolene blir opp til 1,5 (–2) mm i diameter, er lysegrå eller svakt brunlig grå og matte. Areolene er sammenstilte, kantete, flate til svakt konvekse, glatte og tykke. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 1,5 mm i diameter, svarte og ofte med en hvit-pruinøs skive. Apotheciene er hovedsakelig runde, flate til svakt konvekse og med en vedvarende og vanligvis ikke-pruinøs kant. Excipulumet er brunsvart i randen, lysere brunt i indre del, mangler krystaller og blir rødt når K tilføres (K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er mørkebrunt og inneholder ofte krystaller som ikke løses i K. Epihymeniet blir rødt når K tilføres (K+ rødt). Det er 8 ascosporer i hver ascus. Sporene er submuriforme, vedvarende fargeløse eller blir svakt brune etter hvert og måler 20–40 × 12–22 µm.`,
     habitatAndPrevalence: `Doggkartlav vokser på stein i fjellet. Den er sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "282",
     name: "Rhizocarpon rubescens",
     latinName: "Rhizocarpon rubescens",
     classifictation: {
@@ -5586,12 +5835,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon rubescens er en karakteristisk art med sine sterkt muriforme, fargeløse sporer og gråbrune areoler som inneholder norstictinsyre. Allikevel er den kjent fra svært få norske funn, og er sannsynligvis oversett hos oss.`,
     characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er utydelig og svart. Areolene er opptil 0,5 mm i diameter, mellomgrå til lyst brune og matte. Areolene er sammenstilte, runde til kantete og moderat til sterkt konvekse eller vorteformete. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apotheciene er opptil 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde, vedvarende flate til svakt konvekse og med en vedvarende kant. Excipulumet er brunsvart i randen, lysere i indre del og inneholder krystaller som løses i K. Pigmentet i excipulumet reagerer ikke når K tilføres (K–). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (hypothecium K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er mellombrunt og reagerer ikke når K tilføres (epihymenium K–). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 24–32 × 10–14 µm. `,
     habitatAndPrevalence: `Rhizocarpon rubescens vokser på silikatberg. Arten er svært sjeldent samlet i Norge.`,
     similarSpecies: ``,
   },
   {
+    id: "283",
     name: "Rhizocarpon saanaense",
     latinName: "Rhizocarpon saanaense",
     classifictation: {
@@ -5605,12 +5855,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon saanaense tilhører komplekset rundt vanlig kartlav (R. geographicum), og skilles fra denne hovedsakelig ved å ha større sporer og svakt pruinøst thallus. Genetiske studier er nødvendig for å avgjøre om dette er en distinkt art.`,
     characteristics: `Thallus er areolert eller oppsprukket og blir opp til 10 cm i diameter. Hypothallus er godt utviklet, særlig langs thalluskanten, det er svart og ofte svakt hvit-pruinøst. Areolene blir opp til 2 mm i diameter og de er sterkt gule og matte, og vanligvis svakt hvit-pruinøse. Areolene er sammenstilte eller sjelden delvis spredtstilte, hovedsakelig kantete og flate til noe konvekse. Margen blir mørkt fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene blir opptil 1 mm i diameter, de er svarte og ikke pruinøse. Apotheciene er runde eller kantete, flate til svakt konvekse og ofte med en tydelig kant. Excipulumet er mørkt brunt i randen, lysere brunt til fargeløst i indre del, og reagerer ikke med tilførsel av K eller blir svakt rødt (K– eller K+ svakt rødt). Hypotheciet er mørkt brunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst til svakt grønt. Epihymeniet er mellombrunt, og reagerer ikke med tilførsel av K eller blir svakt rødt (epihymenium K– eller K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkt grønnbrune og måler 25–70 × 12–25 µm.`,
     habitatAndPrevalence: `Arten vokser på eksponert, kalkholdig berg, hovedsakelig i fjellet. Den er sjelden samlet.`,
     similarSpecies: ``,
   },
   {
+    id: "284",
     name: "Mønjekartlav",
     latinName: "Rhizocarpon santessonii",
     classifictation: {
@@ -5624,12 +5875,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "VU",
     description: `Mønjekartlav vokser parasittisk i thallus til mønjelav. Den danner grå til blekgule flekker på verten, og utvikler aldri et selvstendig thallus. Verten er vanlig på mer eller mindre jernrike bergarter i hele Norge, mens parasitten er sjelden, oftest funnet i gamle gruveområder.`,
     characteristics: `Thallus er oppsprukket til areolert og består av spredte til sammenvokste partier i thallus til verten mønjelav (Tremolecia atrata). Enkeltpartier er vanligvis opp til 5 mm i diameter. Hypothallus er utydelig eller manglende. Areolene blir opp til 0,5 mm i diameter, mellomgrå som unge, senere grågule, og alltid matte. Areolene er uregelmessig avrundede til kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 0,7 mm i diameter, er svarte og ikke pruinøse. Apotheciene er runde til kantete, flate eller etter hvert mer eller mindre konvekse og kantløse. Excipulumet er brunsvart og blir rødt med tilførsel av K (K+ rødt). Hypotheciet er brunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og blir rødt med tilførsel av K (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, forblir fargeløse eller blir ujevnt brune etter hvert, og måler 12–15 × 6–8 µm.`,
     habitatAndPrevalence: `Mønjekartlav vokser parastitisk i thallus til mønjelav (Tremolecia atrata), hovedsakelig på jernrik stein. Den finnes i barskogsregionen og i fjellet. Arten er sparsomt samlet og ganske sjelden. De fleste funn er gjort i gamle gruveområder.`,
     similarSpecies: ``,
   },
   {
+    id: "285",
     name: "Rhizocarpon simillimum",
     latinName: "Rhizocarpon simillimum",
     classifictation: {
@@ -5643,12 +5895,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon simillimum er beskrevet fra Italia, og er i Norden lite samlet og dårlig forstått.`,
     characteristics: `Thallus er areolert og blir opp til 5 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 0,6 mm i diameter, mørkebrune, vanligvis med et lyst grått anstrøk og matte. Areolene er sammenstilte eller spredtstilte, runde til kantete, flate til svakt konvekse. Margen blir mørk fiolett med KI (KI+ mørk fiolett).
-
+    
     Apotheciene er opp til 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til kantete, flate til svakt konvekse og med en vedvarende eller forsvinnende kant. Excipulumet er brunsvart og det kan enten ikke reagere med tilførsel av K eller bli svakt rødlig (excipulum K– eller K+ svakt rødt). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst eller svakt brunt. Epihymeniet er brunsvart, og reagerer ikke med tilførsel av K, eller kan bli svakt rødt (epihymenium K– eller K+ svakt rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune og måler 14–18 × 7–9 µm.`,
     habitatAndPrevalence: `Arten vokser på kalkskifer. Den er svært sjelden eller oversett.`,
     similarSpecies: ``,
   },
   {
+    id: "286",
     name: "Rhizocarpon subgeminatum",
     latinName: "Rhizocarpon subgeminatum",
     classifictation: {
@@ -5662,29 +5915,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon subgeminatum hører til gruppen med arter med redusert antall sporer i ascus. Hos denne, og dens nære slekting R. suomiense, forblir sporene fargeløse, mens de hos de andre få-sporete artene blir tidlig mørkt brune. Arten er kjent fra spredte funn i Sør-Norge og er trolig mye oversett.`,
     characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 1 mm i diameter, mørkt brune til mørkt grå og matte. Areolene er spredtstilte til sammenstilte, kantete til delvis runde og flate til noe konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 1 mm i diameter, de er svarte og ikke pruinøse. Apoheciene er mer eller mindre runde, flate til svakt konvekse og med en vedvarende kant. Excipulumet er brunsvart i randen, lysere brun til fargeløs i indre del og inneholder krystaller som løses i K. Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst eller svakt grønnlig. Epihymeniet er olivengrønt til rødbrunt, inneholder ikke krystaller og reagerer ikke med tilførsel av K, men blir klarere grønt eller det kan bli rødlig (epihymenium K– til K+ rødt). Det er 1 eller 2 (–4) ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller etter hvert svakt grønnlige og de måler 30–50 × 20–28 µm.`,
     habitatAndPrevalence: `Arten vokser på silikatberg, både i lavlandet og i fjellet.`,
     similarSpecies: ``,
   },
   {
-    name: "",
-    latinName: "",
-    classifictation: {
-      division: "Sekksporesopper",
-      class: "Kantlaver",
-      order: "Kantlavordenen",
-      family: "Rhizocarpaceae",
-      genus: "Kartlaver",
-      subgenus: "",
-    },
-    riskLevel: "",
-    description: ``,
-    characteristics: ``,
-    habitatAndPrevalence: ``,
-    similarSpecies: ``,
-  },
-  {
+    id: "287",
     name: "Rhizocarpon sublavatum",
     latinName: "Rhizocarpon sublavatum",
     classifictation: {
@@ -5698,12 +5935,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon sublavatum er en nylig beskrevet art som foreløpig er kjent fra noen få funn på Sør- og Vestlandet.`,
     characteristics: `Thallus er areolert og opp til 2 cm i diameter eller sammenflytende. Hypothallus er vanligvis godt utviklet og det er svart. Areolene er opp til 0,4 mm i diameter, gråbrune til mørkebrune og matte. Areolene er spredstilte eller sammestilte, runde til kantete og flate til svakt konvekse. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 0,7 mm diameter, de er svarte og ikke pruinøse. Apotheciene er runde, flate eller svakt konvekse, med vedvarende kant. Exipulumet er brunsvart og reagerer ikke med tilførsel av K (K–). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er olivenbrunt og reagerer ikke med tilførsel av K (K–). Det er ingen krystaller i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 29–40 × 11–18 µm.`,
     habitatAndPrevalence: `Arten vokser på silikatstein og skifer, ofte på risleflater eller nær bekker. Den er sjelden samlet og muligens mye oversett.`,
     similarSpecies: ``,
   },
   {
+    id: "288",
     name: "Rhizocarpon subpostumum",
     latinName: "Rhizocarpon subpostumum",
     classifictation: {
@@ -5717,12 +5955,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon subpostumum er en lite samlet og dårlig forstått art i Norge.`,
     characteristics: `Thallus er oppsprukket til areolert, blir opp til 5 cm i diameter og tynt. Hypothallus er utydelig. Areolene er opptil 0,5 mm i diameter, lyst grå og matte. Areolene er kantete til uregelmessige. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apotheciene er opp til 0,5 mm i diameter, svarte og ikke-pruinøse. Apotheciene er runde til kantete, flate og med en tydelig kant. Excipulumet er rødbrunt i randen, lysere i indre del, inneholder ikke krystaller, og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mellombrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivenbrunt og reagerer ikke når K tilføres (K–). Det er 8 ascosporer i hver ascus. Sporene er 3-septerte til submuriforme, vedvarende fargeløse og måler 17–25 × 9–13 µm. `,
     habitatAndPrevalence: `Rhizocarpon subpostumum vokser på silikatberg i lavlandet. Den er i Norge bare kjent fra et par lokaliteter, og er ikke samlet her i landet på mer enn hundre år.`,
     similarSpecies: ``,
   },
   {
+    id: "289",
     name: "Rhizocarpon suomiense",
     latinName: "Rhizocarpon suomiense",
     classifictation: {
@@ -5736,12 +5975,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon suomiense hører til gruppen med arter med redusert antall sporer i ascus. Hos denne, og dens nære slekting R. subgeminatum, forblir sporene fargeløse, mens de hos de andre få-sporete artene blir tidlig mørkt brune. Arten er kjent fra relativt få funn i lavlandet og i fjellet i det østlige Norge og er trolig mye oversett.`,
     characteristics: `Thallus er areolert og blir opp til 10 cm i diameter. Hypothallus er godt utviklet og det er svart. Areolene blir opp til 1 mm i diameter og de er middels grå til mørkt grå, noen ganger med et brunt anstrøk og matte. Areolene er spredtstilte til sammenstilte, runde til noe kantete og svakt konvekse til halvkuleformete. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene blir opp til 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til svakt konvekse og med en vedvarende kant. Excipulumet er brunsvart i kanten, lysere brun til fargeløs i indre del og inneholder krystaller som løses i K og reagerer med å gi gul væske hvor det deretter felles ut røde krystaller (K+ gult til rødt). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst eller svakt grønnlig. Epihymeniet er olivengrønt og det inneholder ikke krystaller, og det reagerer ikke med tilførsel av K men blir heller klarere grønt (K–). Det er 1 eller 2 (–4) ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse eller etter hvert svakt grønnlige og måler 29–44 × 16–27 µm.`,
     habitatAndPrevalence: `Arten vokser på silikatberg, både i lavlandet og i fjellet.`,
     similarSpecies: ``,
   },
   {
+    id: "290",
     name: "Rhizocarpon superficiale",
     latinName: "Rhizocarpon superficiale",
     classifictation: {
@@ -5755,12 +5995,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Rhizocarpon superficiale (uten norsk navn) ligner i felt på vanlig kartlav (R. geographicum) og er vel derfor mye oversett i Norge. De to er imidlertid ikke nær beslektet, og arten skiller seg fra vanlig kartlav ved å ha små, to-rommete sporer og ikke-amyloid (KI–) marg. Dermed minner den om fjellkartlav (R. alpicola) og lappkartlav (R. inarense), men den er heller ikke nær beslektet med de to som begge har større areoler, apothecier og ascosporer. Arten er variabel, både kjemisk og morfologisk, og bør studeres genetisk.`,
     characteristics: `Thallus er areolert og opp til 10 cm i diameter. Hypothallus er godt utviklet, og det er svart. Areolene er opp til 1,5 (–2,5) mm i diameter, grønngule til sterkt gule og matte. Areolene er spredtstilte til sammenstilte, kantete til runde, svakt konkave til sterkt konvekse og glatte til ru. Margen reagerer ikke med tilførsel av KI (KI–).
-
+    
     Apotheciene blir opp til 1 mm i diameter og de er svarte og ikke-pruinøse. Apotheciene er runde til noe kantete, flate til svakt konvekse og vanligvis med vedvarende kant. Excipulumet er brunsvart i randen, det reagerer rødt med tilførsel av K (K+ rødt), og det er lysere brunt i indre del. Excipulumet inneholder krystaller som løses i K (reagerer K+ gult, eller K+ rødt med utfelling av nålformete, røde krystaller). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er brunsvart og reagerer svakt rødt med tilførsel av K (K+ svakt rødt) eller delvis til helt grønnbrunt (K–). Det er ingen krystaller eller gryn i hymeniet. Det er 8 ascosporer i hver ascus. Sporene er 1-septerte, mørkebrune, og måler 11–18 × 6–8 µm.`,
     habitatAndPrevalence: `Arten vokser på silikatberg på eksponerte steder i fjellet (ssp. boreale) eller nær kysten (ssp. splendidum).`,
     similarSpecies: ``,
   },
   {
+    id: "291",
     name: "Rhizocarpon tetramerum",
     latinName: "Rhizocarpon tetramerum",
     classifictation: {
@@ -5774,7 +6015,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Rhizocarpon tetramerum er kun kjent fra ett funn i Norge, på jernholdig berg i en veikant nær Oslo. Den minner i felt om et lite, litt rustfarget eksemplar av den vanlige arten grå fargelav R. reductum. Arten er likevel karakteristisk ved mikrospering, med sine 4-rommete til svakt muriforme, fargeløse sporer.`,
     characteristics: `Thallus areolert, opp til 5 cm i diameter; hypothallus tynt, svart; areoler opp til 0,3 mm i diameter, lys grå til brungrå eller okerfargete, matte, runde til kantete, flate til moderat konvekse; marg KI–. – Apothecier opp til 0,3 mm i diameter, svarte, ikke-pruinøse, runde, flate til moderat konvekse, med en vedvarende eller forsvinnende kant; excipulum grønnsvart i randen, lysere grønt til fargeløst i indre del, inneholder krystaller som løses i K, K– (krystaller K+ gule, pigmentet blir grønnere); hypothecium mellombrunt, K–; hymenium fargeløst, inneholder krystaller som løses i K; epihymenium olivengrønt, K– (krystaller K+ gule, pigmentet blir grønnere); ascosporer 8 per ascus, 3-septerte til submuriforme, vedvarende fargeløse, 15–20 × 6–9 µm. – Konidiomata ikke sett.
-
+    
     Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er tynt og svart. Areolene er opptil 0,3 mm i diameter, lyst grå til brungrå eller okerfargete og matte. Areolene er runde til kantete og flate til moderat konvekse. Margen reagerer ikke når KI tilføres (KI–).
     
     Apotheciene er opptil 0,3 mm i diameter, svarte og ikke-pruinøse. Apotheciene er runde, flate til moderat konvekse og med en vedvarende eller forsvinnende kant. Excipulumet er grønnsvart i randen, lysere grønt til fargeløst i indre del og inneholder krystaller som løses i K. Når K tilføres blir pigmentet i excipulumet grønnere mens krystallene blir gule (excipulum: krystaller K+ gule, pigment K–). Hypotheciet er mellombrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst og inneholder krystaller som løses i K. Epihymeniet er olivengrønt, og når K tilføres blir pigmentet grønnere mens krystallene blir gule (epihymenium: krystaller K+ gule, pigment K–). Det er 8 ascosporer i hver ascus. Sporene er 3-septerte til submuriforme, vedvarende fargeløse og måler 15–20 × 6–9 µm`,
@@ -5782,6 +6023,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     similarSpecies: ``,
   },
   {
+    id: "292",
     name: "Strandkartlav",
     latinName: "Rhizocarpon timdalii",
     classifictation: {
@@ -5795,12 +6037,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "NE",
     description: `Strandkartlav vokser på berg ved innsjøer i lavlandet i sørøst-Norge. Den er beskrevet fra USA og kjent fra noen få funn i Norge. Arten er trolig oversett da den i felt lett kan forveksles med andre grå og brune kartlaver. `,
     characteristics: `Thallus er areolert og blir opptil 5 cm i diameter. Hypothallus er godt utviklet og er svart. Areolene er opptil 0,5 mm i diameter, mellomgrå til mellombrune og matte. Areolene er spredtstilte til sammenstilte, runde til delvis kantete og moderat til sterkt konvekse. Margen reagerer ikke når KI tilføres (KI–).
-
+    
     Apotheciene er opptil 0,6 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, svakt til sterkt konvekse og med en tynn, mer eller mindre forsvinnende kant. Excipulumet er mørkt rødbrunt i randen, lysere brun i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er fargeløst. Epihymeniet er grønt og reagerer ikke når K tilføres (K–). Det er ingen krystaller i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, forblir fargeløse og måler 32–42 × 14–20 µm.`,
     habitatAndPrevalence: `Strandkartlav vokser på eksponert silikatberg, ofte nær innsjøer i lavlandet.`,
     similarSpecies: ``,
   },
   {
+    id: "293",
     name: "Kalkkartlav",
     latinName: "Rhizocarpon umbilicatum",
     classifictation: {
@@ -5814,12 +6057,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Kalkkartlav er en vanlig art på kalkrike berg i Norge, særlig i fjellet. Den danner hvite flekker på bergvegger og steinblokker, og kjennes bl.a. på de svarte apotheciene som har en tykk, hvit-pruinøs (dogget) kant og ofte lett blåhvitt-pruinøs skive. Det finnes imidlertid en dobbeltgjenger, Porpidia speirea, så mikroskopering er ofte nødvendig. Kalkkartlav har muriforme sporer mens P. speirea har encellete.`,
     characteristics: `Thallus er sammenhengende til delvis oppsprukket og opp til 5 cm i diameter. Det er rent hvitt, matt og pruinøst (dogget). Hypothallus er vanligvis dårlig utviklet, det er svart og hvit-pruinøst. Margen reagerer ikke med KI (KI–).
-
+    
     Apotheciene er opp til 1,5 mm i diameter og svarte. Apotheciene er hovedsakelig runde, flate eller blir etterhvert moderat konvekse, med en tykk og vanligvis vedvarende kant. Skiven til apotheciet er ikke pruinøs, men kanten er tydelig pruinøs. Excipulumet er brunsvart eller grønnsvart i randen og lysere brun til fargeløs i indre del. Excipulumet inneholder krystaller som delvis løses i K, og reagerer gult (K+ gult). Hypotheciet er mørkebrunt og reagerer ikke med tilførsel av K (K–). Hymeniet er fargeløst. Epihymeniet er olivenbrunt og inneholder krystaller som løses i K (krystaller K+ gule). Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, vedvarende fargeløse og måler 20–30 × 10–16 µm.`,
     habitatAndPrevalence: `Kalkkartlav vokser på kalkberg, hovedsakelig i fjellet, men også spredt i lavlandet.`,
     similarSpecies: ``,
   },
   {
+    id: "294",
     name: "Snyltekartlav",
     latinName: "Rhizocarpon viridiatrum",
     classifictation: {
@@ -5833,12 +6077,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "LC",
     description: `Snyltekartlav lever i thallus til andre skorpelaver, særlig Aspicilia- og skivelav- (Lecidea) arter. Her danner den blekt gule flekker når den er ung, men kan etter hvert bli selvstendig. Det er en vidt utbredt, men hovedsakelig sørlig og varmekjær art som er uvanlig i Norge.`,
     characteristics: `Thallus er areolert og vanligvis opp til 5 cm i diameter. Arten vokser i thallus av ulike skorpelaver når den er ung, men kan senere bli selvstendig. Hypothallus er utydelig. Areolene er opp til 1 mm i diameter, grønngule og matte. Areolene er sammenstilte, mer eller mindre runde, flate til sterkt konvekse og glatte. Margen reagerer ikke med KI (KI–) eller den blir svakt fiolett ved tilførsel av KI (KI+ svakt fiolett).
-
+    
     Apotheciene er opp til 1 mm i diameter, svarte og ikke pruinøse. Apotheciene er mer eller mindre runde, flate til sterkt konvekse, med en vanligvis forsvinnende kant. Excipulumet er brunsvart i randen, lysere i indre del og det reagerer svakt rødt ved tilførsel av K (K+ svak rødt). Hypotheciet er mørkebrunt og reagerer ikke med K (K–). Hymeniet er fargeløst til lysebrunt. Epihymeniet er brunsvart og reagerer rødt med tilførsel av K (K+ rødt). Det er ingen krystaller eller gryn i apotheciet. Det er 8 ascosporer i hver ascus. Sporene er muriforme, mørkebrune, og måler 19–30 × 10–14 µm.`,
     habitatAndPrevalence: `Snyltekartlav lever parasittisk i thalluset til ulike arter av Aspicilia, skivelav (Lecidea) og mønjelav (Tremolecia), i det minste når den er ung. Den vokser på silikatberg, hovedsakelig i lavlandet, ofte i kulturlandskapet.`,
     similarSpecies: ``,
   },
   {
+    id: "295",
     name: "Parasittkartlav",
     latinName: "Rhizocarpon vorax",
     classifictation: {
@@ -5852,12 +6097,13 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     riskLevel: "VU",
     description: `Parasittkartlav er en obligat parasitt på slekten vortelav Pertusaria. Den danner små brune flekker på verten, og forblir parasittisk i hele livsløpet. Arten er sjelden, i Norden bare kjent fra noen få lokaliteter i kontinentale deler av Oppland og Hedmark.`,
     characteristics: `Thallus er sammenhengende til areolert og blir opptil 2 cm i diameter. Thallus vokser parasittisk på thalluset til Pertusaria-arter og er gråbrunt og matt. Hypothallus er utydelig. Margen reagerer ikke når KI tilføres eller blir svakt fiolett (KI– eller svakt fiolett).
-
+    
     Apotheciene er opp til 0,8 mm i diameter, svarte og ikke pruinøse. Apotheciene er runde til noe sammenflytende, svakt til sterkt konvekse og uten kant. Excipulumet er brunsvart i randen, mørkebrunt i indre del og blir rødt når K tilføres (excipulum K+ rødt). Hypotheciet er mørkebrunt og reagerer ikke når K tilføres (K–). Hymeniet er svakt rødbrunt. Epihymeniet er mørkt rødbrunt og blir rødt når K tilføres (epihymenium K+ rødt). Det er ingen krystaller i apotheciet, men hymeniet inneholder mørkfiolette gryn. Det er 8 ascosporer i hver ascus. Sporene er eumuriforme, mørkegrønne til mørkebrune og måler 25–34 × 15–20 µm.`,
     habitatAndPrevalence: `Parasittkartlav vokser på thalluset av Pertusaria-arter på kalkskifer i kontinentale områder i det nordlige Hedmark og Oppland.`,
     similarSpecies: ``,
   },
   {
+    id: "296",
     name: "Rhizocarpon vulgare",
     latinName: "Rhizocarpon vulgare",
     classifictation: {
