@@ -1,15 +1,70 @@
-import NavBar from "../components/NavBar.tsx";
+import { Box, Typography } from "@mui/material";
+import { blackOlive } from "../utils/colorPalette";
+import { SearchBar } from "../components/SearchBar";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 /**
- * The page for displaying details of each mushroom
+ * A React functional component for the Landing page of the mushroom website
  *
- * @returns a page for displaying details of each mushroom
+ * Contains a logo, introductory information, and a searchbar.
+ *
+ * @returns A styled and responsive React functional component for the Landing page of the mushroom
+ * website
  */
 export const Error = () => {
+  const { isScreenMinimumMedium, isScreenMinimumLarge } =
+    useScreenBreakPoints();
+
   return (
-    <>
-      <NavBar />
-      <h1>Error</h1>
-    </>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <img width={"70px"} src="/logo.svg" alt="Logo" />
+      <Box
+        sx={{
+          p: "25px",
+          borderRadius: "15px",
+          mx: "auto",
+          width: isScreenMinimumLarge
+            ? "50%"
+            : isScreenMinimumMedium
+            ? "70%"
+            : "90%",
+          color: blackOlive,
+        }}
+      >
+        <Typography
+          variant={isScreenMinimumMedium ? "h4" : "h5"}
+          fontFamily={"Times New Roman, serif"}
+          sx={{ paddingBottom: "25px" }}
+        >
+          Ops... Denne siden finnes ikke
+        </Typography>
+        <Typography
+          variant={isScreenMinimumMedium ? "body1" : "body2"}
+          sx={{ mb: "40px" }}
+        >
+          Her har det skjedd en feil, eller du prøver å besøker en side som ikke
+          finnes. Gjør gjerne et nytt søk så prøver vi å lede deg tilbake dit du
+          ønsket.
+        </Typography>
+        <SearchBar />
+        <Typography
+          variant="body2"
+          sx={{
+            pt: "20px",
+            pb: "10px",
+          }}
+        >
+          Søk etter en spesifikk sopp, eller klikk "Se alle" for å se hele
+          katalogen
+        </Typography>
+      </Box>
+    </Box>
   );
 };
