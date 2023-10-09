@@ -1,4 +1,4 @@
-interface FungiSpecies {
+export interface FungiSpecies {
   id: string;
   name: string;
   latinName: string;
