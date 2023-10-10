@@ -4,6 +4,7 @@ import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
 import { Navigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
+import { useEffect, useState } from "react";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -14,10 +15,25 @@ export default function FungiInfo(props: { fungiId: string }) {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
 
   const fungus = fungiData.filter((fungus) => fungus.id === props.fungiId)[0];
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
 
   if (fungus === undefined) {
     return <Navigate replace to="/error" />;
   }
+
+  const loadImage = (url: string) => {
+    const img = new Image();
+    img.src = url;
+
+    img.onload = () => {
+      setImageUrl(url);
+    };
+  };
+
+  // Load the image when the component mounts
+  useEffect(() => {
+    loadImage(`/images/${fungus.id}.jpg`);
+  }, [fungus]);
 
   return (
     <>
@@ -45,7 +61,7 @@ export default function FungiInfo(props: { fungiId: string }) {
             >
               <img
                 alt={"Bilde av " + fungus.name}
-                src={"/images/" + fungus.id + ".jpeg"}
+                src={imageUrl || "/images/default.jpg"}
                 width={isScreenMinimumMedium ? "400px" : "300px"}
                 height="auto"
               />
