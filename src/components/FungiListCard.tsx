@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { blackOlive, flame } from "../utils/colorPalette";
 import IconButton from "@mui/material/IconButton";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useEffect } from "react";
 
 interface FungiCardProps {
   fungus: FungiSpecies;
@@ -36,14 +37,8 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
   };
 
   // Load the image when the component mounts
-  React.useEffect(() => {
-    // List of possible image extensions that should be tried
-    const imageExtensions = ["jpeg", "jpg", "png"];
-
-    for (const extension of imageExtensions) {
-      const potentialImageUrl = `/images/${fungus.id}.${extension}`;
-      loadImage(potentialImageUrl);
-    }
+  useEffect(() => {
+    loadImage(`/images/${fungus.id}.jpg`);
   }, [fungus]);
 
   return (
@@ -61,7 +56,7 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
             component="img"
             width={"345px"}
             height={isScreenMinimumSmall ? "240px" : "150px"}
-            image={imageUrl || "/images/default.png"}
+            image={imageUrl || "/images/default.jpg"}
             alt={fungus.name}
           />
           <CardContent
