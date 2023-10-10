@@ -40,14 +40,15 @@ export const SearchBar = () => {
    * The current implementation is TEMPORARY, and will be modified to use HTTP requests to a
    * database.
    */
-  const searchByKeyWord = () => {
+  const searchByKeyWord = (keyWord?: string) => {
     navigate("/fungi");
     setVisibleCars(24);
+    const keyWordToUse = keyWord === "" ? keyWord : searchBarValue;
     if (searchBarValue.length > 0) {
       const newList = fungiData.filter(
         (fungi) =>
-          fungi.name.toLowerCase().includes(searchBarValue.toLowerCase()) ||
-          fungi.latinName.toLowerCase().includes(searchBarValue.toLowerCase()),
+          fungi.name.toLowerCase().includes(keyWordToUse.toLowerCase()) ||
+          fungi.latinName.toLowerCase().includes(keyWordToUse.toLowerCase()),
       );
       setFungiListState(newList);
     } else {
@@ -85,7 +86,7 @@ export const SearchBar = () => {
                 <Button
                   onClick={() => {
                     setSearchBarValue("");
-                    searchByKeyWord();
+                    searchByKeyWord("");
                   }}
                 >
                   <ClearIcon />
