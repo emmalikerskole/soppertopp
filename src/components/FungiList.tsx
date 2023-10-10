@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
 import { useRecoilState, useRecoilValue } from "recoil";
 import { fungiListState, visibleCardsState } from "../states/fungiListState";
@@ -35,6 +35,11 @@ export default function FungiList() {
       </Box>
       {visibleCards < fungiList.length && (
         <CustomButton label="Last flere" onClick={loadMoreCards} />
+      )}
+      {fungiList.length < 1 && (
+        <Typography sx={{ mt: 5 }} variant="h5">
+          Søket ga ingen treff
+        </Typography>
       )}
     </Box>
   );
