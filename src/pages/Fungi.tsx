@@ -1,36 +1,15 @@
 import { Box } from "@mui/material";
-import FungiList from "../components/FungiList";
 import NavBar from "../components/NavBar";
+import { ObservationList } from "../components/ObservationList";
+import { useParams } from "react-router-dom";
 
-/**
- * The page for displaying search results
- * 
- * @returns a page for displaying search results
- */
 export const Fungi = () => {
+  const { id } = useParams();
 
   return (
-    <>
+    <Box sx={{ width: "100%" }}>
       <NavBar />
-      <Box
-      sx={{
-        minWidth: "100%",
-        width: "100%",
-        minHeight: "95vh",
-        display: "flex",
-      }} >
-        <Box
-          sx={{
-            marginTop: "75px",
-            maxWidth: "1300px",
-            minHeight: "100%",
-            flex: "1", 
-          }}
-          >
-          <FungiList />
-        </Box>
-      </Box>
-    </>
-    
+      <ObservationList fungiId={id} />
+    </Box>
   );
 };
