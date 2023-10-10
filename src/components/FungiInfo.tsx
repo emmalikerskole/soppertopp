@@ -35,6 +35,8 @@ export default function FungiInfo(props: { fungiId: string }) {
     loadImage(`/images/${fungus.id}.jpg`);
   }, [fungus]);
 
+  useEffect(() => window.scrollTo({ top: 0 }), []);
+
   return (
     <>
       <Container
