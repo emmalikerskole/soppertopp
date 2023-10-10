@@ -3,75 +3,85 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
-  Divider,
   IconButton,
-  List,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
   Typography,
 } from "@mui/material";
 import { UserObservation } from "../utils/userObservationsData";
-import { useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { flame } from "../utils/colorPalette";
+import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 interface Props {
   observation: UserObservation;
+  displayVisible: boolean;
+  setDisplayVisible: (a: boolean) => void;
 }
 
-export const ObservationDisplay = ({ observation }: Props) => {
-  const [expandedInfoOpen, setExpandedInfoOpen] = useState(false);
+export const ObservationDisplay = ({
+  observation,
+  displayVisible,
+  setDisplayVisible,
+}: Props) => {
+  const coordinates = {
+    lat: parseFloat(observation.coordinates.lat),
+    lng: parseFloat(observation.coordinates.long),
+  };
+  const { isScreenMinimumSmall } = useScreenBreakPoints();
 
   return (
-    <Box>
-      <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
-        <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-          <ListItemText
-            primary={observation.date}
-            secondary={observation.authorName}
-          />
-          <ListItemIcon>{observation.county}</ListItemIcon>
-        </ListItemButton>
-        <Divider />
-      </List>
-      <Dialog
-        open={expandedInfoOpen}
-        onClose={() => setExpandedInfoOpen(false)}
-        fullWidth={true}
+    <Dialog
+      open={displayVisible}
+      onClose={() => setDisplayVisible(false)}
+      fullWidth={true}
+    >
+      <DialogTitle>Observasjon av {observation.speciesName}</DialogTitle>
+      <IconButton
+        aria-label="close"
+        onClick={() => setDisplayVisible(false)}
+        sx={{
+          position: "absolute",
+          right: 8,
+          top: 8,
+          color: (theme) => theme.palette.grey[500],
+        }}
       >
-        <DialogTitle>Observasjon av {observation.speciesName}</DialogTitle>
-        <IconButton
-          aria-label="close"
-          onClick={() => setExpandedInfoOpen(false)}
-          sx={{
-            position: "absolute",
-            right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500],
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-        <DialogContent>
-          <Typography color={flame} variant="body2">
-            {observation.authorName}, {observation.date}
-          </Typography>
-        </DialogContent>
-        <DialogContent dividers>
-          <Typography variant="body2">{observation.description}</Typography>
-        </DialogContent>
+        <CloseIcon />
+      </IconButton>
+      <DialogContent>
+        <Typography color={flame} variant="body2">
+          {observation.authorName}, {observation.date}
+        </Typography>
+      </DialogContent>
+      <DialogContent dividers sx={{ py: 5 }}>
+        <Typography variant="body2">{observation.description}</Typography>
+      </DialogContent>
+      <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
         <img
-          src={`/images/${observation.fungiId}.jpg`}
+          src={`/observationImages/${observation.observationId}.jpg`}
           alt="Bilde av observasjonen"
           style={{
             objectFit: "cover",
-            width: "250px",
+            width: isScreenMinimumSmall ? "50%" : "100%",
             height: "200px",
-            padding: "10px",
           }}
         />
-      </Dialog>
-    </Box>
+        <MapContainer
+          center={coordinates}
+          zoom={10}
+          style={{
+            width: isScreenMinimumSmall ? "50%" : "100%",
+            height: "200px",
+          }} // Add explicit width and height
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <Marker position={coordinates}></Marker>
+        </MapContainer>
+      </Box>
+    </Dialog>
   );
 };

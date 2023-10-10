@@ -1,6 +1,6 @@
 import { Box, IconButton, Typography } from "@mui/material";
 import { userObservations } from "../utils/userObservationsData";
-import { ObservationDisplay } from "./ObservationDisplay";
+import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 
 interface Props {
@@ -44,7 +44,7 @@ export const ObservationList = ({ fungiId }: Props) => {
       >
         {observationsToShow.length > 0 ? (
           observationsToShow.map((observation) => (
-            <ObservationDisplay
+            <ObservationListItem
               key={`Observation-${observation.observationId}`}
               observation={observation}
             />
