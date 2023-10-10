@@ -1,10 +1,8 @@
-import { Box } from '@mui/material';
-import { FungiCard } from './FungiListCard';
-import { useRecoilValue } from 'recoil';
-import { fungiListState } from '../states/fungiListState'; 
-import { useState } from 'react';
-import { CustomButton } from './CustomButton';
-
+import { Box, Typography } from "@mui/material";
+import { FungiCard } from "./FungiListCard";
+import { useRecoilState, useRecoilValue } from "recoil";
+import { fungiListState, visibleCardsState } from "../states/fungiListState";
+import { CustomButton } from "./CustomButton";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -13,10 +11,10 @@ import { CustomButton } from './CustomButton';
  */
 export default function FungiList() {
   const fungiList = useRecoilValue(fungiListState);
-  const [visibleCards, setVisibleCards] = useState(6); // Initial number of visible cards
+  const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
 
   const loadMoreCards = () => {
-    const newVisibleCards = visibleCards + 6; // Increase the number of visible cards
+    const newVisibleCards = visibleCards + 24; // Increase the number of visible cards
     setVisibleCards(newVisibleCards);
   };
 
@@ -24,22 +22,25 @@ export default function FungiList() {
     <Box>
       <Box
         sx={{
-          display: 'flex',
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          width: '100%',
+          display: "flex",
+          flexDirection: "row",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          width: "100%",
         }}
       >
         {fungiList.slice(0, visibleCards).map((fungus, index) => (
           <FungiCard key={index} fungus={fungus} />
-          ))}
-
+        ))}
       </Box>
       {visibleCards < fungiList.length && (
         <CustomButton label="Last flere" onClick={loadMoreCards} />
       )}
-
+      {fungiList.length < 1 && (
+        <Typography sx={{ mt: 5 }} variant="h5">
+          Søket ga ingen treff
+        </Typography>
+      )}
     </Box>
   );
 }

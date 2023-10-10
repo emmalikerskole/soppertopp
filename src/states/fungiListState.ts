@@ -1,12 +1,14 @@
 // recoilState.ts
-import { atom } from 'recoil';
-import { FungiSpecies } from '../utils/fungiData';
-import { fungiData } from '../utils/fungiData'; 
-
-// Slice the data to only include the first 30 species
-const initialFungiData: FungiSpecies[] = fungiData.slice(0, 30);
+import { atom } from "recoil";
+import { FungiSpecies } from "../utils/fungiData";
+import { fungiData } from "../utils/fungiData";
 
 export const fungiListState = atom<FungiSpecies[]>({
-  key: 'fungiListState',
-  default: initialFungiData, 
+  key: "fungiListState",
+  default: fungiData,
+});
+
+export const visibleCardsState = atom<number>({
+  key: "visibleCardsState",
+  default: 24,
 });
