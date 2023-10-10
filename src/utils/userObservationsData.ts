@@ -34,8 +34,8 @@ export const userObservations: UserObservation[] = [
     date: "10.10.2023",
     county: "Trøndelag",
     coordinates: {
-      lat: "20",
-      long: "20",
+      lat: "63.413126",
+      long: "10.305924",
     },
   },
   {
@@ -48,8 +48,8 @@ export const userObservations: UserObservation[] = [
     date: "08.10.2023",
     county: "Viken",
     coordinates: {
-      lat: "20",
-      long: "20",
+      lat: "60.8629300",
+      long: "8.5533700",
     },
   },
   {
@@ -62,8 +62,8 @@ export const userObservations: UserObservation[] = [
     date: "11.10.2023",
     county: "Agder",
     coordinates: {
-      lat: "20",
-      long: "20",
+      lat: "58.707654",
+      long: "8.127935",
     },
   },
   {
@@ -76,8 +76,8 @@ export const userObservations: UserObservation[] = [
     date: "11.10.2023",
     county: "Nordland",
     coordinates: {
-      lat: "20",
-      long: "20",
+      lat: "67.969279",
+      long: "15.115209",
     },
   },
 ];
