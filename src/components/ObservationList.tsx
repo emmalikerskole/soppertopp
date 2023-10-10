@@ -7,6 +7,13 @@ interface Props {
   fungiId: string | undefined;
 }
 
+/**
+ * A React functional component for a list of observations for a particular fungi species
+ *
+ * @param fungiId The ID of the fungi species to display observations for
+ *
+ * @returns A React functional component
+ */
 export const ObservationList = ({ fungiId }: Props) => {
   const observationsToShow = userObservations.filter(
     (o) => o.fungiId === fungiId,

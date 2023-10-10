@@ -23,6 +23,9 @@ export interface UserObservation {
   };
 }
 
+/**
+ * Temporary array of user object. This will be added to a database at a later stage.
+ */
 export const userObservations: UserObservation[] = [
   {
     observationId: "1",

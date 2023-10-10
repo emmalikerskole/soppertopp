@@ -19,6 +19,16 @@ interface Props {
   setDisplayVisible: (a: boolean) => void;
 }
 
+/**
+ * A React functional component for a dialog box displaying a user observtion of a fungi.
+ * Displays basic information, an image, and a Leaflet map with the location of the observation.
+ *
+ * @param observation A UserObservation object
+ * @param displayVisible A boolean denoting whether the dialog box should be visible or not
+ * @param setDisplayVisible A callback function setting the displayVisible boolean
+ *
+ * @returns A React functional component
+ */
 export const ObservationDisplay = ({
   observation,
   displayVisible,
@@ -67,13 +77,14 @@ export const ObservationDisplay = ({
             height: "200px",
           }}
         />
+        {/* Leaflet map */}
         <MapContainer
           center={coordinates}
           zoom={10}
           style={{
             width: isScreenMinimumSmall ? "50%" : "100%",
             height: "200px",
-          }} // Add explicit width and height
+          }}
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

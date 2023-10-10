@@ -15,6 +15,13 @@ interface Props {
   observation: UserObservation;
 }
 
+/**
+ * A React functional component for a user observation object, displayed as a list element.
+ *
+ * @param observation The UserObservation object to display
+ *
+ * @returns A React functional component
+ */
 export const ObservationListItem = ({ observation }: Props) => {
   const [expandedInfoOpen, setExpandedInfoOpen] = useState(false);
 
