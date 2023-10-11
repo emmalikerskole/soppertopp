@@ -3,19 +3,20 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
-import { Box, Button, CardActionArea, CardActions, Tooltip } from "@mui/material";
+import { Box, Button, CardActionArea, CardActions, Modal, Tooltip } from "@mui/material";
 import { FungiSpecies } from "../utils/fungiData";
 import { Link } from "react-router-dom";
 import { blackOlive, flame } from "../utils/colorPalette";
 import IconButton from "@mui/material/IconButton";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect } from "react";
+import RiskModalContent from "./RiskModalContent";
 
 interface FungiCardProps {
   fungus: FungiSpecies;
 }
 
-// Get custom tooltips based on the fungus' risk level
+// Get a tooltip based on the fungus' risk level
 const getRiskLevelTooltip = (riskLevel: string) => {
   switch (riskLevel) {
     case "EX":
@@ -35,7 +36,7 @@ const getRiskLevelTooltip = (riskLevel: string) => {
     case "NE":
       return "NE = Ikke evaluert (Not evaluated)";
     default:
-      return "NE = Ikke evaluert (Not evaluated)";
+      return "DD = Mangelfullt datagrunnlag (Data deficient)";
   }
 };
 
@@ -44,6 +45,9 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
   const [riskIconUrl, setRiskIconUrl] = React.useState<string | null>(null);
   const [riskToolTip, setRiskToolTip] = React.useState<string | null>(null);
   const { isScreenMinimumSmall } = useScreenBreakPoints();
+  const [open, setOpen] = React.useState(false);
+  const handleOpenRiskModal = () => setOpen(true);
+  const handleCloseRiskModal = () => setOpen(false);
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -84,7 +88,7 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
             component="img"
             width={"345px"}
             height={isScreenMinimumSmall ? "240px" : "150px"}
-            image={imageUrl || "/images/default.jpg"}
+            image={imageUrl ?? "/images/default.jpg"}
             alt={fungus.name}
           />
           <CardContent
@@ -126,22 +130,29 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
         </Box>
       </CardActions>
       <Tooltip title={riskToolTip}>
-        <IconButton
+        <IconButton 
+          onClick={handleOpenRiskModal}
           aria-label="riskLevel"
           style={{
             position: "relative",
-            bottom: "148px",
+            bottom: "150px",
             left: "120px",
           }}
         >
           <img
-            src={riskIconUrl || "src/icons/risk_NE_base.png"}
+            src={riskIconUrl ?? "src/icons/risk_DD_base.png"}
             height={50}
             width={50}
             alt="Risk level icon"
           />
-        </IconButton>
-      </Tooltip>
+          </IconButton>
+        </Tooltip>
+        <Modal
+          open={open}
+          onClose={handleCloseRiskModal}
+        >
+          <RiskModalContent fungusName={fungus.name} riskLevel={fungus.riskLevel} />
+        </Modal>
     </Card>
   );
 };
