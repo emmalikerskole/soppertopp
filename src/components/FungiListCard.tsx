@@ -3,7 +3,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
-import { Box, Button, CardActionArea, CardActions } from "@mui/material";
+import { Box, Button, CardActionArea, CardActions, Tooltip } from "@mui/material";
 import { FungiSpecies } from "../utils/fungiData";
 import { Link } from "react-router-dom";
 import { blackOlive, flame } from "../utils/colorPalette";
@@ -15,9 +15,34 @@ interface FungiCardProps {
   fungus: FungiSpecies;
 }
 
+// Get custom tooltips based on the fungus' risk level
+const getRiskLevelTooltip = (riskLevel: string) => {
+  switch (riskLevel) {
+    case "EX":
+      return "EX = Utryddet (Extinct)";
+    case "CR":
+      return "CR = Kritisk truet (Critically Endangered)";
+    case "EN":
+      return "EN = Sterkt truet (Endangered)";
+    case "VU":
+      return "VU = Sårbar (Vulnerable)";
+    case "NT":
+      return "NT = Nær truet (Near Threatened)";
+    case "LC":
+      return "LC = Livskraftig (Least concern)";
+    case "DD":
+      return "DD = Mangelfullt datagrunnlag (Data deficient)";
+    case "NE":
+      return "NE = Ikke evaluert (Not evaluated)";
+    default:
+      return "NE = Ikke evaluert (Not evaluated)";
+  }
+};
+
 export const FungiCard = ({ fungus }: FungiCardProps) => {
   const [imageUrl, setImageUrl] = React.useState<string | null>(null);
   const [riskIconUrl, setRiskIconUrl] = React.useState<string | null>(null);
+  const [riskToolTip, setRiskToolTip] = React.useState<string | null>(null);
   const { isScreenMinimumSmall } = useScreenBreakPoints();
 
   const loadImage = (url: string) => {
@@ -41,6 +66,7 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
   useEffect(() => {
     loadImage(`/images/${fungus.id}.jpg`);
     loadRiskIcon(`src/icons/risk_${fungus.riskLevel}_base.png`);
+    setRiskToolTip(getRiskLevelTooltip(fungus.riskLevel));
   }, [fungus]);
 
   return (
@@ -99,20 +125,23 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
           </Button>
         </Box>
       </CardActions>
-      <IconButton
-        aria-label="riskLevel"
-        style={{
-          position: "relative",
-          bottom: "148px",
-          left: "120px",
-        }}
-      >
-        <img 
-          src={riskIconUrl || "src/icons/risk_DD_base.png"} 
-            
-          height={50} width={50} alt="Risk level icon" 
-        />
-      </IconButton>
+      <Tooltip title={riskToolTip}>
+        <IconButton
+          aria-label="riskLevel"
+          style={{
+            position: "relative",
+            bottom: "148px",
+            left: "120px",
+          }}
+        >
+          <img
+            src={riskIconUrl || "src/icons/risk_NE_base.png"}
+            height={50}
+            width={50}
+            alt="Risk level icon"
+          />
+        </IconButton>
+      </Tooltip>
     </Card>
   );
 };
