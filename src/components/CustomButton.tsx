@@ -1,9 +1,10 @@
-import { Button, Typography, styled } from "@mui/material";
+import { Button, SxProps, Theme, Typography, styled } from "@mui/material";
 import { blackOlive, flame } from "../utils/colorPalette";
 
 interface Props {
   label: string;
   onClick: () => void;
+  sx?: SxProps<Theme>;
 }
 
 const StyledButton = styled(Button)({
@@ -33,16 +34,9 @@ const StyledButton = styled(Button)({
  *
  * @returns A styled React functional component for a button
  */
-export const CustomButton = ({ label, onClick }: Props) => {
+export const CustomButton = ({ label, onClick, sx }: Props) => {
   return (
-    <StyledButton
-      variant="contained"
-      onClick={onClick}
-      sx={{
-        px: "20px",
-        ml: "10px",
-      }}
-    >
+    <StyledButton variant="contained" onClick={onClick} sx={sx}>
       <Typography variant="body2">{label}</Typography>
     </StyledButton>
   );

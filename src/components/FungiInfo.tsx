@@ -5,6 +5,7 @@ import Typography from "@mui/material/Typography";
 import { Navigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 import { useEffect, useState } from "react";
+import { ObservationList } from "./ObservationList.tsx";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -67,6 +68,12 @@ export default function FungiInfo(props: { fungiId: string }) {
                 width={isScreenMinimumMedium ? "400px" : "300px"}
                 height="auto"
               />
+
+              {isScreenMinimumMedium && (
+                <Box sx={{ px: 2 }}>
+                  <ObservationList fungiId={fungus.id} />
+                </Box>
+              )}
             </Box>
           </Grid>
           <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
@@ -74,7 +81,7 @@ export default function FungiInfo(props: { fungiId: string }) {
               variant="h2"
               color={blackOlive}
               sx={{
-                pt: 3,
+                pt: 1,
                 pb: 1,
                 fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
                 fontWeight: "600",
@@ -125,6 +132,7 @@ export default function FungiInfo(props: { fungiId: string }) {
             )}
           </Grid>
         </Grid>
+        {!isScreenMinimumMedium && <ObservationList fungiId={fungus.id} />}
       </Container>
     </>
   );

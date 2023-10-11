@@ -1,4 +1,10 @@
-import { Box, Button, InputAdornment, TextField, styled } from "@mui/material";
+import {
+  Box,
+  IconButton,
+  InputAdornment,
+  TextField,
+  styled,
+} from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
 import { flame } from "../utils/colorPalette";
 import { CustomButton } from "./CustomButton";
@@ -41,7 +47,7 @@ export const SearchBar = () => {
    * database.
    */
   const searchByKeyWord = (keyWord?: string) => {
-    navigate("/fungi");
+    navigate("/searchresults");
     setVisibleCars(24);
     const keyWordToUse = keyWord === "" ? keyWord : searchBarValue;
     if (searchBarValue.length > 0) {
@@ -83,14 +89,14 @@ export const SearchBar = () => {
           endAdornment: (
             <InputAdornment position="end">
               {searchBarValue && (
-                <Button
+                <IconButton
                   onClick={() => {
                     setSearchBarValue("");
                     searchByKeyWord("");
                   }}
                 >
                   <ClearIcon />
-                </Button>
+                </IconButton>
               )}
             </InputAdornment>
           ),
@@ -100,6 +106,10 @@ export const SearchBar = () => {
         label={searchBarValue.length === 0 ? "Se alle" : "Søk"}
         onClick={() => {
           searchByKeyWord();
+        }}
+        sx={{
+          px: "20px",
+          ml: "10px",
         }}
       />
     </Box>
