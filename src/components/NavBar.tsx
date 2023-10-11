@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { flame } from "../utils/colorPalette";
 
-
 /**
  * A navigation bar
  *
@@ -15,7 +14,7 @@ const NavBar = () => {
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="fixed"elevation={0} sx={{ backgroundColor: "#FFFF" }}>
+      <AppBar position="fixed" elevation={0} sx={{ backgroundColor: "#FFFF" }}>
         <Toolbar sx={{ paddingRight: "16px", paddingY: "10px" }}>
           <Link to="/">
             <img
@@ -27,14 +26,12 @@ const NavBar = () => {
           {isScreenMinimumSmall && (
             <Typography
               variant="h5"
-              component={Link}
-              to="/"
-              fontFamily={"Times New Roman, serif"}
               sx={{
                 display: "flex",
                 alignItems: "center",
                 flexGrow: 1,
                 textDecoration: "none",
+                fontWeight: 1000,
                 color: flame,
                 "&:hover": {
                   color: flame,
