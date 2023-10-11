@@ -1,4 +1,15 @@
-# React + TypeScript + Vite
+# Prosjekt 2
+
+## To run locally:
+Clone repo and run in terminal from root folder:
+
+```
+npm i
+```
+
+```
+npm run dev
+```
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
