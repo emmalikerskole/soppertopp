@@ -81,7 +81,7 @@ export default function FungiInfo(props: { fungiId: string }) {
               variant="h2"
               color={blackOlive}
               sx={{
-                pt: 3,
+                pt: 1,
                 pb: 1,
                 fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
                 fontWeight: "600",
