@@ -18,7 +18,7 @@ const FilterCheckbox = () => {
   return (
     <div className='sidebar'>
       <div>
-        <FormLabel component="filter">
+        <FormLabel>
           <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
             Genus
           </Typography>
