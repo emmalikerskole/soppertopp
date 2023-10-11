@@ -1,4 +1,4 @@
-import { Typography, Checkbox, FormControlLabel } from '@mui/material';
+import { Typography, Checkbox, FormControlLabel, FormLabel, FormGroup } from '@mui/material';
 import { useRecoilState } from 'recoil';
 import { blackOlive } from '../utils/colorPalette';
 import { fungiData } from '../utils/fungiData';
@@ -18,9 +18,12 @@ const FilterCheckbox = () => {
   return (
     <div className='sidebar'>
       <div>
-        <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
-          <label>Genus</label>
-        </Typography>
+        <FormLabel component="filter">
+          <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
+            Genus
+          </Typography>
+        </FormLabel>
+        <FormGroup>
         {fungiData
           .map((fungus) => fungus.classification.genus)
           .filter((genus, id, self) => self.indexOf(genus) === id)
@@ -29,8 +32,9 @@ const FilterCheckbox = () => {
               <FormControlLabel
                 control={
                   <Checkbox
-                    checked={checkboxValues[genus] || false}
-                    onChange={() => handleCheckboxChange(genus)}
+                  id={`genusCheckbox_${genus}`} 
+                  checked={checkboxValues[genus] || false}
+                  onChange={() => handleCheckboxChange(genus)}
                   />
                 }
                 label={
@@ -38,9 +42,10 @@ const FilterCheckbox = () => {
                     {genus}
                   </Typography>
                 }
-              />
+                />
             </div>
           ))}
+        </FormGroup>
       </div>
     </div>
   );
