@@ -2,6 +2,7 @@ import { Box, IconButton, Typography } from "@mui/material";
 import { userObservations } from "../utils/userObservationsData";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
+import { battleshipGray } from "../utils/colorPalette";
 
 interface Props {
   fungiId: string | undefined;
@@ -57,8 +58,8 @@ export const ObservationList = ({ fungiId }: Props) => {
             />
           ))
         ) : (
-          <Typography>
-            Det er enda ikke lagt inn noen observasjoner for denne arten
+          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+            Det er enda ikke lagt inn noen observasjoner for denne arten.
           </Typography>
         )}
       </Box>
