@@ -2,7 +2,7 @@ export interface FungiSpecies {
   id: string;
   name: string;
   latinName: string;
-  classifictation: {
+  classification: {
     division: string;
     class: string;
     order: string;
@@ -22,7 +22,7 @@ export const fungiData: FungiSpecies[] = [
     id: "1",
     name: "Hasselslørsopp",
     latinName: "Cortinarius cotoneus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -45,7 +45,7 @@ export const fungiData: FungiSpecies[] = [
     id: "2",
     name: "Gullskjellet slørsopp",
     latinName: "Cortinarius humicola",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -70,7 +70,7 @@ export const fungiData: FungiSpecies[] = [
     id: "3",
     name: "Frygiaslørsopp",
     latinName: "Cortinarius phrygianus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -95,7 +95,7 @@ export const fungiData: FungiSpecies[] = [
     id: "4",
     name: "Løveslørsopp",
     latinName: "Cortinarius tofaceus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -120,7 +120,7 @@ export const fungiData: FungiSpecies[] = [
     id: "5",
     name: "Elfenbensslørsopp",
     latinName: "Cortinarius barbatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -145,7 +145,7 @@ export const fungiData: FungiSpecies[] = [
     id: "6",
     name: "Blå bitterslørsopp",
     latinName: "Cortinarius croceocaeruleus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -171,7 +171,7 @@ export const fungiData: FungiSpecies[] = [
     id: "7",
     name: "Ferskenslørsopp",
     latinName: "Cortinarius lustrabilis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -197,7 +197,7 @@ export const fungiData: FungiSpecies[] = [
     id: "8",
     name: "Blå slimslørsopp",
     latinName: "Cortinarius salor",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -222,7 +222,7 @@ export const fungiData: FungiSpecies[] = [
     id: "9",
     name: "Oliven slimslørsopp",
     latinName: "Cortinarius transiens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -247,7 +247,7 @@ export const fungiData: FungiSpecies[] = [
     id: "10",
     name: "Hvit sokkelslørsopp",
     latinName: "Cortinarius albertii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -271,7 +271,7 @@ export const fungiData: FungiSpecies[] = [
     id: "11",
     name: "Flasslørsopp",
     latinName: "Cortinarius arcifolius",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -293,7 +293,7 @@ export const fungiData: FungiSpecies[] = [
     id: "12",
     name: "Gullslørsopp",
     latinName: "Cortinarius aureofulvus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -315,7 +315,7 @@ export const fungiData: FungiSpecies[] = [
     id: "13",
     name: "Barbarslørsopp",
     latinName: "Cortinarius barbaricus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -336,7 +336,7 @@ export const fungiData: FungiSpecies[] = [
     id: "14",
     name: "Kalksteinslørsopp",
     latinName: "Cortinarius caesiocinctus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -359,7 +359,7 @@ export const fungiData: FungiSpecies[] = [
     id: "15",
     name: "Rasmarkslørsopp",
     latinName: "Cortinarius caesiocortinatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -381,7 +381,7 @@ export const fungiData: FungiSpecies[] = [
     id: "16",
     name: "Birislørsopp",
     latinName: "Cortinarius marklundii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -402,7 +402,7 @@ export const fungiData: FungiSpecies[] = [
     id: "17",
     name: "Katriinaslørsopp",
     latinName: "Cortinarius catharinae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -428,7 +428,7 @@ export const fungiData: FungiSpecies[] = [
     id: "18",
     name: "Solroseslørsopp",
     latinName: "Cortinarius cisticola",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -451,7 +451,7 @@ export const fungiData: FungiSpecies[] = [
     id: "19",
     name: "Koboltslørsopp",
     latinName: "Cortinarius cobaltinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -474,7 +474,7 @@ export const fungiData: FungiSpecies[] = [
     id: "20",
     name: "Krattslørsopp",
     latinName: "Cortinarius caerulescentium",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -495,7 +495,7 @@ export const fungiData: FungiSpecies[] = [
     id: "21",
     name: "Ladegårdsslørsopp",
     latinName: "Cortinarius cordatae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -517,7 +517,7 @@ export const fungiData: FungiSpecies[] = [
     id: "22",
     name: "Loffslørsopp",
     latinName: "Cortinarius corrosus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -539,7 +539,7 @@ export const fungiData: FungiSpecies[] = [
     id: "23",
     name: "Gul vrangslørsopp",
     latinName: "Cortinarius cruentipellis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -561,7 +561,7 @@ export const fungiData: FungiSpecies[] = [
     id: "24",
     name: "Kopperrød slørsopp",
     latinName: "Cortinarius cupreorufus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -586,7 +586,7 @@ export const fungiData: FungiSpecies[] = [
     id: "25",
     name: "Silurslørsopp",
     latinName: "Cortinarius dalecarlicus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -609,7 +609,7 @@ export const fungiData: FungiSpecies[] = [
     id: "26",
     name: "Gyllenbrun slørsopp",
     latinName: "Cortinarius elegantior",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -634,7 +634,7 @@ export const fungiData: FungiSpecies[] = [
     id: "27",
     name: "Indigoslørsopp",
     latinName: "Cortinarius eucaeruleus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -654,7 +654,7 @@ export const fungiData: FungiSpecies[] = [
     id: "28",
     name: "Skyggeslørsopp",
     latinName: "Cortinarius flavipallens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -678,7 +678,7 @@ export const fungiData: FungiSpecies[] = [
     id: "29",
     name: "Gulgrønn melslørsopp",
     latinName: "Cortinarius flavovirens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -696,7 +696,7 @@ export const fungiData: FungiSpecies[] = [
     id: "30",
     name: "Dueblå slørsopp",
     latinName: "Cortinarius foetens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -720,7 +720,7 @@ export const fungiData: FungiSpecies[] = [
     id: "31",
     name: "Frøkenslørsopp",
     latinName: "Cortinarius gracilior",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -738,7 +738,7 @@ export const fungiData: FungiSpecies[] = [
     id: "32",
     name: "Uventet slørsopp",
     latinName: "Cortinarius inexspectatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -760,7 +760,7 @@ export const fungiData: FungiSpecies[] = [
     id: "33",
     name: "Perleslørsopp",
     latinName: "Cortinarius insignibulbus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -790,7 +790,7 @@ export const fungiData: FungiSpecies[] = [
     id: "34",
     name: "Kristinslørsopp",
     latinName: "Cortinarius kristinae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -814,7 +814,7 @@ export const fungiData: FungiSpecies[] = [
     id: "35",
     name: "Prinsesseslørsopp",
     latinName: "Cortinarius mariekristinae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -846,7 +846,7 @@ export const fungiData: FungiSpecies[] = [
     id: "36",
     name: "Kanarigul slørsopp",
     latinName: "Cortinarius meinhardii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -868,7 +868,7 @@ export const fungiData: FungiSpecies[] = [
     id: "37",
     name: "Tvillingslørsopp",
     latinName: "Cortinarius metarius",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -892,7 +892,7 @@ export const fungiData: FungiSpecies[] = [
     id: "38",
     name: "Ringeriksslørsopp",
     latinName: "Cortinarius molochinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -910,7 +910,7 @@ export const fungiData: FungiSpecies[] = [
     id: "39",
     name: "Vrangslørsopp",
     latinName: "Cortinarius multiformium",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -930,7 +930,7 @@ export const fungiData: FungiSpecies[] = [
     id: "40",
     name: "Stor bananslørsopp",
     latinName: "Cortinarius mussivus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -952,7 +952,7 @@ export const fungiData: FungiSpecies[] = [
     id: "41",
     name: "Bananslørsopp",
     latinName: "Cortinarius nanceiensis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -980,7 +980,7 @@ export const fungiData: FungiSpecies[] = [
     id: "42",
     name: "Safranslørsopp",
     latinName: "Cortinarius olearioides",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -998,7 +998,7 @@ export const fungiData: FungiSpecies[] = [
     id: "43",
     name: "Osloslørsopp",
     latinName: "Cortinarius osloensis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1030,7 +1030,7 @@ export const fungiData: FungiSpecies[] = [
     id: "44",
     name: "Brun jordbærslørsopp",
     latinName: "Cortinarius osmophorus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1052,7 +1052,7 @@ export const fungiData: FungiSpecies[] = [
     id: "45",
     name: "Urslørsopp",
     latinName: "Cortinarius parasuaveolens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1080,7 +1080,7 @@ export const fungiData: FungiSpecies[] = [
     id: "46",
     name: "Rosaskiveslørsopp",
     latinName: "Cortinarius piceae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1100,7 +1100,7 @@ export const fungiData: FungiSpecies[] = [
     id: "47",
     name: "Tyrislørsopp",
     latinName: "Cortinarius pini",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1120,7 +1120,7 @@ export const fungiData: FungiSpecies[] = [
     id: "48",
     name: "Kjempeslørsopp",
     latinName: "Cortinarius praestans",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1142,7 +1142,7 @@ export const fungiData: FungiSpecies[] = [
     id: "49",
     name: "Reliktslørsopp",
     latinName: "Cortinarius prasinocyaneus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1164,7 +1164,7 @@ export const fungiData: FungiSpecies[] = [
     id: "50",
     name: "Gotlandsslørsopp",
     latinName: "Cortinarius prasinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1184,7 +1184,7 @@ export const fungiData: FungiSpecies[] = [
     id: "51",
     name: "Lillaknollslørsopp",
     latinName: "Cortinarius pseudoglaucopus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1208,7 +1208,7 @@ export const fungiData: FungiSpecies[] = [
     id: "52",
     name: "Gulnende trevleslørsopp",
     latinName: "Cortinarius pseudovulpinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1226,7 +1226,7 @@ export const fungiData: FungiSpecies[] = [
     id: "53",
     name: "Rødoliven slørsopp",
     latinName: "Cortinarius rufo-olivaceus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1246,7 +1246,7 @@ export const fungiData: FungiSpecies[] = [
     id: "54",
     name: "Skrentslørsopp",
     latinName: "Cortinarius saporatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1268,7 +1268,7 @@ export const fungiData: FungiSpecies[] = [
     id: "55",
     name: "Ametystslørsopp",
     latinName: "Cortinarius sodagnitus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1288,7 +1288,7 @@ export const fungiData: FungiSpecies[] = [
     id: "56",
     name: "Gul giftslørsopp",
     latinName: "Cortinarius splendens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1306,7 +1306,7 @@ export const fungiData: FungiSpecies[] = [
     id: "57",
     name: "Søsterslørsopp",
     latinName: "Cortinarius stjernegaardii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1326,7 +1326,7 @@ export const fungiData: FungiSpecies[] = [
     id: "58",
     name: "Lilla jordbærslørsopp",
     latinName: "Cortinarius suaveolens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1344,7 +1344,7 @@ export const fungiData: FungiSpecies[] = [
     id: "59",
     name: "Barstrøslørsopp",
     latinName: "Cortinarius subfraudulosus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1368,7 +1368,7 @@ export const fungiData: FungiSpecies[] = [
     id: "60",
     name: "Frierslørsopp",
     latinName: "Cortinarius subgracilis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1394,7 +1394,7 @@ export const fungiData: FungiSpecies[] = [
     id: "61",
     name: "Gul fagerslørsopp",
     latinName: "Cortinarius sublilacinopes",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1416,7 +1416,7 @@ export const fungiData: FungiSpecies[] = [
     id: "62",
     name: "Svovelslørsopp",
     latinName: "Cortinarius sulfurinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1442,7 +1442,7 @@ export const fungiData: FungiSpecies[] = [
     id: "63",
     name: "Lindeslørsopp",
     latinName: "Cortinarius tiliae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1460,7 +1460,7 @@ export const fungiData: FungiSpecies[] = [
     id: "64",
     name: "Gubbeslørsopp",
     latinName: "Cortinarius adustorimosus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1486,7 +1486,7 @@ export const fungiData: FungiSpecies[] = [
     id: "65",
     name: "Anisslørsopp",
     latinName: "Cortinarius anisatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1514,7 +1514,7 @@ export const fungiData: FungiSpecies[] = [
     id: "66",
     name: "Anne-maritslørsopp",
     latinName: "Cortinarius annae-maritae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1538,7 +1538,7 @@ export const fungiData: FungiSpecies[] = [
     id: "67",
     name: "Villsvinslørsopp",
     latinName: "Cortinarius aprinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1568,7 +1568,7 @@ export const fungiData: FungiSpecies[] = [
     id: "68",
     name: "Gyllenkantslørsopp",
     latinName: "Cortinarius flammeouraceus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1592,7 +1592,7 @@ export const fungiData: FungiSpecies[] = [
     id: "69",
     name: "Eremittslørsopp",
     latinName: "Cortinarius badiolaevis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1616,7 +1616,7 @@ export const fungiData: FungiSpecies[] = [
     id: "70",
     name: "Fiolslørsopp",
     latinName: "Cortinarius boreasensis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1634,7 +1634,7 @@ export const fungiData: FungiSpecies[] = [
     id: "71",
     name: "Kuslørsopp",
     latinName: "Cortinarius bovinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1656,7 +1656,7 @@ export const fungiData: FungiSpecies[] = [
     id: "72",
     name: "Tofargeslørsopp",
     latinName: "Cortinarius cagei",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1682,7 +1682,7 @@ export const fungiData: FungiSpecies[] = [
     id: "73",
     name: "Liten billeslørsopp",
     latinName: "Cortinarius carabus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1706,7 +1706,7 @@ export const fungiData: FungiSpecies[] = [
     id: "74",
     name: "Middelhavsslørsopp",
     latinName: "Cortinarius chevassutii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1724,7 +1724,7 @@ export const fungiData: FungiSpecies[] = [
     id: "75",
     name: "Sinoberslørsopp",
     latinName: "Cortinarius cinnabarinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1746,7 +1746,7 @@ export const fungiData: FungiSpecies[] = [
     id: "76",
     name: "Marmorslørsopp",
     latinName: "Cortinarius conterminus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1770,7 +1770,7 @@ export const fungiData: FungiSpecies[] = [
     id: "77",
     name: "Ravneslørsopp",
     latinName: "Cortinarius coracis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1792,7 +1792,7 @@ export const fungiData: FungiSpecies[] = [
     id: "78",
     name: "Karstslørsopp",
     latinName: "Cortinarius diosmus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1818,7 +1818,7 @@ export const fungiData: FungiSpecies[] = [
     id: "79",
     name: "Dysterslørsopp",
     latinName: "Cortinarius ectypus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1842,7 +1842,7 @@ export const fungiData: FungiSpecies[] = [
     id: "80",
     name: "Daddelslørsopp",
     latinName: "Cortinarius fragrantior",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1864,7 +1864,7 @@ export const fungiData: FungiSpecies[] = [
     id: "81",
     name: "Sotbelteslørsopp",
     latinName: "Cortinarius fuscoperonatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1886,7 +1886,7 @@ export const fungiData: FungiSpecies[] = [
     id: "82",
     name: "Svartbrun edelslørsopp",
     latinName: "Cortinarius fuscoumbrinus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1908,7 +1908,7 @@ export const fungiData: FungiSpecies[] = [
     id: "83",
     name: "Glatt villsvinslørsopp",
     latinName: "Cortinarius hillieri",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1932,7 +1932,7 @@ export const fungiData: FungiSpecies[] = [
     id: "84",
     name: "Falsk stripeslørsopp",
     latinName: "Cortinarius intempestivus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1956,7 +1956,7 @@ export const fungiData: FungiSpecies[] = [
     id: "85",
     name: "Huldreslørsopp",
     latinName: "Cortinarius ionophyllus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -1982,7 +1982,7 @@ export const fungiData: FungiSpecies[] = [
     id: "86",
     name: "Liten sandslørsopp",
     latinName: "Cortinarius laetus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2004,7 +2004,7 @@ export const fungiData: FungiSpecies[] = [
     id: "87",
     name: "Gulbeltet stråleslørsopp",
     latinName: "Cortinarius microglobisporus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2028,7 +2028,7 @@ export const fungiData: FungiSpecies[] = [
     id: "88",
     name: "Oliven rådyrslørsopp",
     latinName: "Cortinarius milvinicolor",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2046,7 +2046,7 @@ export const fungiData: FungiSpecies[] = [
     id: "89",
     name: "Skiferslørsopp",
     latinName: "Cortinarius nefastus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2074,7 +2074,7 @@ export const fungiData: FungiSpecies[] = [
     id: "90",
     name: "Mørknende sandslørsopp",
     latinName: "Cortinarius neofurvolaesus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2100,7 +2100,7 @@ export const fungiData: FungiSpecies[] = [
     id: "91",
     name: "Svartnende løvslørsopp",
     latinName: "Cortinarius nodosisporus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2118,7 +2118,7 @@ export const fungiData: FungiSpecies[] = [
     id: "92",
     name: "Rådyrslørsopp",
     latinName: "Cortinarius parhonestus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2136,7 +2136,7 @@ export const fungiData: FungiSpecies[] = [
     id: "93",
     name: "Grå edelslørsopp",
     latinName: "Cortinarius phaeosmus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2164,7 +2164,7 @@ export const fungiData: FungiSpecies[] = [
     id: "94",
     name: "Småskjellet slørsopp",
     latinName: "Cortinarius psammocephalus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2186,7 +2186,7 @@ export const fungiData: FungiSpecies[] = [
     id: "95",
     name: "Blå krageslørsopp",
     latinName: "Cortinarius pseudofallax",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2208,7 +2208,7 @@ export const fungiData: FungiSpecies[] = [
     id: "96",
     name: "Stripeslørsopp",
     latinName: "Cortinarius puellaris",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2232,7 +2232,7 @@ export const fungiData: FungiSpecies[] = [
     id: "97",
     name: "Eventyrslørsopp",
     latinName: "Cortinarius rubrovioleipes",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2254,7 +2254,7 @@ export const fungiData: FungiSpecies[] = [
     id: "98",
     name: "Sivslørsopp",
     latinName: "Cortinarius salicticola",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2276,7 +2276,7 @@ export const fungiData: FungiSpecies[] = [
     id: "99",
     name: "Edelslørsopp",
     latinName: "Cortinarius serratissimus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2296,7 +2296,7 @@ export const fungiData: FungiSpecies[] = [
     id: "100",
     name: "Finfibret villsvinslørsopp",
     latinName: "Cortinarius sordescens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2318,7 +2318,7 @@ export const fungiData: FungiSpecies[] = [
     id: "101",
     name: "Marmorert villsvinslørsopp",
     latinName: "Cortinarius strenuisporus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2346,7 +2346,7 @@ export const fungiData: FungiSpecies[] = [
     id: "102",
     name: "Mørknende edelslørsopp",
     latinName: "Cortinarius subbulliardioides",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2368,7 +2368,7 @@ export const fungiData: FungiSpecies[] = [
     id: "103",
     name: "Pusleslørsopp",
     latinName: "Cortinarius subtilis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2394,7 +2394,7 @@ export const fungiData: FungiSpecies[] = [
     id: "104",
     name: "Dvergvinslørsopp",
     latinName: "Cortinarius umbrinobellus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2414,7 +2414,7 @@ export const fungiData: FungiSpecies[] = [
     id: "105",
     name: "Svartnende slørsopp",
     latinName: "Cortinarius uraceus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2438,7 +2438,7 @@ export const fungiData: FungiSpecies[] = [
     id: "106",
     name: "Sølvslørsopp",
     latinName: "Cortinarius urbicus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2458,7 +2458,7 @@ export const fungiData: FungiSpecies[] = [
     id: "107",
     name: "Fiolett stislørsopp",
     latinName: "Cortinarius violilamellatus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -2480,7 +2480,7 @@ export const fungiData: FungiSpecies[] = [
     id: "108",
     name: "Broket korallsopp",
     latinName: "Ramaria bataillei",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2502,7 +2502,7 @@ export const fungiData: FungiSpecies[] = [
     id: "109",
     name: "Kjempekorallsopp",
     latinName: "Ramaria boreimaxima",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2526,7 +2526,7 @@ export const fungiData: FungiSpecies[] = [
     id: "110",
     name: "Rødtuppsopp",
     latinName: "Ramaria botrytis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2548,7 +2548,7 @@ export const fungiData: FungiSpecies[] = [
     id: "111",
     name: "Taigarødtuppsopp",
     latinName: "Ramaria botrytis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2572,7 +2572,7 @@ export const fungiData: FungiSpecies[] = [
     id: "112",
     name: "Gullkorallsopp",
     latinName: "Ramaria brunneicontusa",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2594,7 +2594,7 @@ export const fungiData: FungiSpecies[] = [
     id: "113",
     name: "Sandkorallsopp",
     latinName: "Ramaria eosanguinea",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2616,7 +2616,7 @@ export const fungiData: FungiSpecies[] = [
     id: "114",
     name: "Lakserosa korallsopp",
     latinName: "Ramaria fagetorum",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2636,7 +2636,7 @@ export const fungiData: FungiSpecies[] = [
     id: "115",
     name: "Fiolkorallsopp",
     latinName: "Ramaria fennica",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2660,7 +2660,7 @@ export const fungiData: FungiSpecies[] = [
     id: "116",
     name: "Stor korallsopp",
     latinName: "Ramaria flavescens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2682,7 +2682,7 @@ export const fungiData: FungiSpecies[] = [
     id: "117",
     name: "Solkorallsopp",
     latinName: "Ramaria flavobrunnescens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2702,7 +2702,7 @@ export const fungiData: FungiSpecies[] = [
     id: "118",
     name: "Giftkorallsopp",
     latinName: "Ramaria formosa",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2724,7 +2724,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "119",
     name: "Sørlig fiolkorallsopp",
     latinName: "Ramaria fumigata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2746,7 +2746,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "120",
     name: "Flammekorallsopp",
     latinName: "Ramaria ignicolor",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2769,7 +2769,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "121",
     name: "Dyster korallsopp",
     latinName: "Ramaria karstenii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2791,7 +2791,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "122",
     name: "Lindekorallsopp",
     latinName: "Ramaria krieglsteineri",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2815,7 +2815,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "123",
     name: "Kruskorallsopp",
     latinName: "Ramaria lutea",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2839,7 +2839,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "124",
     name: "Aurorakorallsopp",
     latinName: "Ramaria neoformosa",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2861,7 +2861,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "125",
     name: "Blek korallsopp",
     latinName: "Ramaria pallida",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2887,7 +2887,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "126",
     name: "Mokorallsopp",
     latinName: "Ramaria primulina",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2909,7 +2909,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "127",
     name: "Sørlig rødtuppsopp",
     latinName: "Ramaria rubripermanens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2929,7 +2929,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "128",
     name: "Bruntuppkorallsopp",
     latinName: "Ramaria rufescens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2949,7 +2949,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "129",
     name: "Gul korallsopp",
     latinName: "Ramaria safraniolens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2969,7 +2969,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "130",
     name: "Blodflekkorallsopp",
     latinName: "Ramaria sanguinea",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -2989,7 +2989,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "131",
     name: "Sitronkorallsopp",
     latinName: "Ramaria gypsea",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -3011,7 +3011,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "132",
     name: "Kyllingkorallsopp",
     latinName: "Ramaria subtilis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -3033,7 +3033,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "133",
     name: "Mørknende korallsopp",
     latinName: "Ramaria testaceoflava",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -3053,7 +3053,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "134",
     name: "Alvekorallsopp",
     latinName: "Ramaria tridentina",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Fiolgubbeordenen",
@@ -3077,7 +3077,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "135",
     name: "Pudderhette",
     latinName: "Mycena tenerrima",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3095,7 +3095,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "136",
     name: "Hvit sokkelhette",
     latinName: "Mycena mucor",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3113,7 +3113,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "137",
     name: "Stjernesokkelhette",
     latinName: "Mycena stylobates",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3131,7 +3131,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "138",
     name: "Sivsokkelhette",
     latinName: "Mycena bulbosa",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3149,7 +3149,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "139",
     name: "Grå sokkelhette",
     latinName: "Mycena clavularis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3167,7 +3167,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "140",
     name: "Hårsokkelhette",
     latinName: "Mycena aciculata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3185,7 +3185,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "141",
     name: "Blåfothette",
     latinName: "Mycena cyanorhiza",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3203,7 +3203,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "142",
     name: "Irishette",
     latinName: "Mycena amicta",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3221,7 +3221,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "143",
     name: "Einerbarkhette",
     latinName: "Mycena juniperina",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3239,7 +3239,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "144",
     name: "Barkhette",
     latinName: "Mycena meliigena",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3257,7 +3257,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "145",
     name: "Blå barkhette",
     latinName: "Mycena pseudocorticola",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3275,7 +3275,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "146",
     name: "Brun barkhette",
     latinName: "Mycena supina",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3293,7 +3293,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "147",
     name: "Okerhette",
     latinName: "Mycena alexandri",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3311,7 +3311,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "148",
     name: "Jodoformhette",
     latinName: "Mycena arcangeliana",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3329,7 +3329,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "149",
     name: "Gulgrønn hette",
     latinName: "Mycena chlorantha",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3347,7 +3347,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "150",
     name: "Stripehette",
     latinName: "Mycena filopes",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3365,7 +3365,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "151",
     name: "Potethette",
     latinName: "Mycena flavescens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3383,7 +3383,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "152",
     name: "Frosthette",
     latinName: "Mycena metata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3401,7 +3401,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "153",
     name: "Småhette",
     latinName: "Mycena mirata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3419,7 +3419,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "154",
     name: "Nepehette",
     latinName: "Mycena rapiolens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3437,7 +3437,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "155",
     name: "Blåbærhette",
     latinName: "Mycena septentrionalis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3455,7 +3455,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "156",
     name: "Gråfiolett hette",
     latinName: "Mycena urania",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3473,7 +3473,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "157",
     name: "Kremhette",
     latinName: "Mycena xantholeuca",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3491,7 +3491,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "158",
     name: "Sylinderhette",
     latinName: "Mycena picta",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3509,7 +3509,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "159",
     name: "Einerhette",
     latinName: "Mycena citrinovirens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3527,7 +3527,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "160",
     name: "Bøkebladhette",
     latinName: "Mycena fagetorum",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3545,7 +3545,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "161",
     name: "Rynkehette",
     latinName: "Mycena galericulata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3563,7 +3563,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "162",
     name: "Eikehette",
     latinName: "Mycena inclinata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3581,7 +3581,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "163",
     name: "Flekkskivehette",
     latinName: "Mycena maculata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3599,7 +3599,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "164",
     name: "Myrhette",
     latinName: "Mycena megaspora",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3617,7 +3617,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "165",
     name: "Vinterhette",
     latinName: "Vinterhette",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3635,7 +3635,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "166",
     name: "Gullkanthette",
     latinName: "Mycena aurantiomarginata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3653,7 +3653,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "167",
     name: "Rosehette",
     latinName: "Mycena rosella",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3671,7 +3671,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "168",
     name: "Bregnehette",
     latinName: "Mycena pterigena",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3689,7 +3689,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "169",
     name: "Bladhette",
     latinName: "Mycena capillaris",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3707,7 +3707,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "170",
     name: "Vierbladhette",
     latinName: "Mycena exilis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3725,7 +3725,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "171",
     name: "Groshette",
     latinName: "Mycena guldeniana",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3743,7 +3743,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "172",
     name: "Tuet bregnehette",
     latinName: "Mycena lohwagii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3761,7 +3761,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "173",
     name: "Eikebladhette",
     latinName: "Mycena polyadelpha",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3779,7 +3779,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "174",
     name: "Starrhette",
     latinName: "Mycena riparia",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3797,7 +3797,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "175",
     name: "Grårosa bladhette",
     latinName: "Mycena smithiana",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3815,7 +3815,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "176",
     name: "Seljebladhette",
     latinName: "Mycena terena",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3833,7 +3833,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "177",
     name: "Rosa sumphette",
     latinName: "Mycena tubarioides",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3851,7 +3851,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "178",
     name: "Melhette",
     latinName: "Mycena cinerella",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3869,7 +3869,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "179",
     name: "Furuhette",
     latinName: "Mycena clavicularis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3887,7 +3887,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "180",
     name: "Høstmyrhette",
     latinName: "Mycena concolor",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3905,7 +3905,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "181",
     name: "Falsk melhette",
     latinName: "Mycena pseudopicta",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3923,7 +3923,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "182",
     name: "Alvehette",
     latinName: "Mycena latifolia",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3941,7 +3941,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "183",
     name: "Svelthette",
     latinName: "Mycena oligophylla",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3959,7 +3959,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "184",
     name: "Prikkskivehette",
     latinName: "Mycena capillaripes",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3977,7 +3977,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "185",
     name: "Brunkanthette",
     latinName: "Mycena olivaceomarginata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -3995,7 +3995,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "186",
     name: "Fiolettkanthette",
     latinName: "Mycena purpureofusca",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4013,7 +4013,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "187",
     name: "Prydhette",
     latinName: "Mycena renati",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4031,7 +4031,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "188",
     name: "Rødkanthette",
     latinName: "Mycena rubromarginata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4049,7 +4049,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "189",
     name: "Sommerhette",
     latinName: "Mycena abramsii",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4067,7 +4067,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "190",
     name: "Gråhette",
     latinName: "Mycena aetites",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4085,7 +4085,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "191",
     name: "Mørk stubbehette",
     latinName: "Mycena algeriensis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4103,7 +4103,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "192",
     name: "Dysterhette",
     latinName: "Mycena austera",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4121,7 +4121,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "193",
     name: "Gulhette",
     latinName: "Mycena citrinomarginata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4139,7 +4139,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "194",
     name: "Rimet luthette",
     latinName: "Mycena cretata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4157,7 +4157,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "195",
     name: "Bruskhette",
     latinName: "Mycena laevigata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4175,7 +4175,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "196",
     name: "Liten luthette",
     latinName: "Mycena leptocephala",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4193,7 +4193,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "197",
     name: "Vårhette",
     latinName: "Mycena niveipes",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4211,7 +4211,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "198",
     name: "Mørk luthette",
     latinName: "Mycena parca",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4229,7 +4229,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "199",
     name: "Konglehette",
     latinName: "Mycena plumipes",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4247,7 +4247,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "200",
     name: "Sølvhette",
     latinName: "Mycena polygramma",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4265,7 +4265,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "201",
     name: "Raggsokkhette",
     latinName: "Mycena scirpicola",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4283,7 +4283,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "202",
     name: "Vårluthette",
     latinName: "Mycena silvae-nigrae",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4301,7 +4301,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "203",
     name: "Knippeluthette",
     latinName: "Mycena stipata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4319,7 +4319,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "204",
     name: "Svarthette",
     latinName: "Mycena ustalis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4337,7 +4337,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "205",
     name: "Olivenbrun luthette",
     latinName: "Mycena viridimarginata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4355,7 +4355,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "206",
     name: "Blankstilkhette",
     latinName: "Mycena vitilis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4373,7 +4373,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "207",
     name: "Flekkhette",
     latinName: "Mycena zephirus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4391,7 +4391,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "208",
     name: "Gallehette",
     latinName: "Mycena erubescens",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4409,7 +4409,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "209",
     name: "Melkehette",
     latinName: "Mycena galopus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4427,7 +4427,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "210",
     name: "Kantblodhette",
     latinName: "Mycena sanguinolenta",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4445,7 +4445,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "211",
     name: "Blodhette",
     latinName: "Mycena haematopus",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4463,7 +4463,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "212",
     name: "Safranhette",
     latinName: "Mycena crocata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4481,7 +4481,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "213",
     name: "Flåhette",
     latinName: "Mycena epipterygia",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4499,7 +4499,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "214",
     name: "Tjømehette",
     latinName: "Mycena agrestis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4517,7 +4517,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "215",
     name: "Klisterhette",
     latinName: "Mycena vulgaris",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4535,7 +4535,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "216",
     name: "Mørkskivereddikhette",
     latinName: "Mycena diosma",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4553,7 +4553,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "217",
     name: "Bøkereddikhette",
     latinName: "Mycena kuehneriana",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4571,7 +4571,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "218",
     name: "Sumpreddikhette",
     latinName: "Mycena pearsoniana",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4589,7 +4589,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "219",
     name: "Lundreddikhette",
     latinName: "Mycena pelianthina",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4607,7 +4607,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "220",
     name: "Reddikhette",
     latinName: "Mycena pura",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4625,7 +4625,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "221",
     name: "Blekrosa reddikhette",
     latinName: "Mycena rosea",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4643,7 +4643,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "222",
     name: "Fagerhette",
     latinName: "Atheniella adonis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4661,7 +4661,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "223",
     name: "Elfenbenshette",
     latinName: "Atheniella flavoalba",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4679,7 +4679,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "224",
     name: "Prakthette",
     latinName: "Atheniella floridula",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4697,7 +4697,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "225",
     name: "Aprikoshette",
     latinName: "Atheniella leptophylla",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4715,7 +4715,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "226",
     name: "Rød gulfothette",
     latinName: "Mycena acicula",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4733,7 +4733,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "227",
     name: "Kromgul bregnehette",
     latinName: "Mycena oregonensis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4751,7 +4751,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "228",
     name: "Krembarkhette",
     latinName: "Phloeomana alba",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4769,7 +4769,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     name: "Svartpukkelhette",
     latinName: "Phloeomana atropapillata",
     id: "229",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4787,7 +4787,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "230",
     name: "Barkvisthette",
     latinName: "Phloeomana clavata",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4805,7 +4805,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "231",
     name: "Blek barkhette",
     latinName: "Phloeomana hiemalis",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4823,7 +4823,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "232",
     name: "Gipshette",
     latinName: "Phloeomana minutula",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4841,7 +4841,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "233",
     name: "Kvisthette",
     latinName: "Phloeomana speirea",
-    classifictation: {
+    classification: {
       division: "Stilksporesopper",
       class: "Ekte hymeniesopper",
       order: "Skivesoppordenen",
@@ -4859,7 +4859,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "234",
     name: "Fjellkartlav",
     latinName: "Rhizocarpon alpicola",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4879,7 +4879,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "235",
     name: "Elvekartlav",
     latinName: "Rhizocarpon amphibium",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4899,7 +4899,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "236",
     name: "Rhizocarpon anaperum",
     latinName: "Rhizocarpon anaperum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4919,7 +4919,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "237",
     name: "Rhizocarpon atroflavescens",
     latinName: "Rhizocarpon atroflavescens",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4939,7 +4939,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "238",
     name: "Brunsvart kartlav",
     latinName: "Rhizocarpon badioatrum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4959,7 +4959,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "239",
     name: "Tosporet skjoldkartlav",
     latinName: "Rhizocarpon bolanderi",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4979,7 +4979,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "240",
     name: "Rhizocarpon caeruleoalbum",
     latinName: "Rhizocarpon caeruleoalbum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -4999,7 +4999,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "241",
     name: "Snøkartlav",
     latinName: "Rhizocarpon chioneum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5019,7 +5019,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "242",
     name: "Rhizocarpon cinereonigrum",
     latinName: "Rhizocarpon cinereonigrum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5041,7 +5041,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "243",
     name: "Rhizocarpon cinereovirens",
     latinName: "Rhizocarpon cinereovirens",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5061,7 +5061,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "244",
     name: "Polarkartlav",
     latinName: "Rhizocarpon copelandii",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5081,7 +5081,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "245",
     name: "Glanskartlav",
     latinName: "Rhizocarpon dinothetes",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5101,7 +5101,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "246",
     name: "Énsporekartlav",
     latinName: "Rhizocarpon disporum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5121,7 +5121,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "247",
     name: "Rhizocarpon distinctum",
     latinName: "Rhizocarpon distinctum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5141,7 +5141,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "248",
     name: "Rosettkartlav",
     latinName: "Rhizocarpon effiguratum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5161,7 +5161,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "249",
     name: "Rhizocarpon eupetraeoides",
     latinName: "Rhizocarpon eupetraeoides",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5181,7 +5181,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "250",
     name: "Blokkartlav",
     latinName: "Rhizocarpon eupetraeum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5201,7 +5201,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "251",
     name: "Rhizocarpon expallescens",
     latinName: "Rhizocarpon expallescens",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5221,7 +5221,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "252",
     name: "Månekartlav",
     latinName: "Rhizocarpon ferax",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5241,7 +5241,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "253",
     name: "Grynkartlav",
     latinName: "Rhizocarpon furfurosum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5261,7 +5261,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "254",
     name: "Tvillingkartlav",
     latinName: "Rhizocarpon geminatum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5281,7 +5281,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "255",
     name: "Vanlig kartlav",
     latinName: "Rhizocarpon geographicum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5304,7 +5304,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "256",
     name: "Rhizocarpon glaucescens",
     latinName: "Rhizocarpon glaucescens",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5324,7 +5324,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "257",
     name: "Klippekartlav",
     latinName: "Rhizocarpon grande",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5344,7 +5344,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "258",
     name: "Sildrekartlav",
     latinName: "Rhizocarpon hochstetteri",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5364,7 +5364,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "259",
     name: "Lappkartlav",
     latinName: "Rhizocarpon inarense",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5384,7 +5384,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "260",
     name: "Liten sildrekartlav",
     latinName: "Rhizocarpon infernulum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5404,7 +5404,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "261",
     name: "Småkartlav",
     latinName: "Rhizocarpon intermediellum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5424,7 +5424,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "262",
     name: "Vrangkartlav",
     latinName: "Rhizocarpon intersitum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5444,7 +5444,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "263",
     name: "Rimkartlav",
     latinName: "Rhizocarpon jemtlandicum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5464,7 +5464,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "264",
     name: "Bekkekartlav",
     latinName: "Rhizocarpon lavatum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5484,7 +5484,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "265",
     name: "Taksteinkartlav",
     latinName: "Rhizocarpon lecanorinum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5504,7 +5504,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "266",
     name: "Liten skjoldkartlav",
     latinName: "Rhizocarpon leptolepis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5524,7 +5524,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "267",
     name: "Rhizocarpon macrosporum",
     latinName: "Rhizocarpon macrosporum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5544,7 +5544,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "268",
     name: "Parasittkartlav",
     latinName: "Rhizocarpon malenconianum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5564,7 +5564,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "269",
     name: "Norsk kartlav",
     latinName: "Rhizocarpon norvegicum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5584,7 +5584,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "270",
     name: "Rustkartlav",
     latinName: "Rhizocarpon oederi",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5604,7 +5604,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "271",
     name: "Rhizocarpon parvum",
     latinName: "Rhizocarpon parvum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5624,7 +5624,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "272",
     name: "Ringkartlav",
     latinName: "Rhizocarpon petraeum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5644,7 +5644,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "273",
     name: "Mørk kartlav",
     latinName: "Rhizocarpon polycarpum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5664,7 +5664,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "274",
     name: "Rhizocarpon postumum",
     latinName: "Rhizocarpon postumum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5684,7 +5684,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "275",
     name: "Dvergkartlav",
     latinName: "Rhizocarpon pusillum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5704,7 +5704,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "276",
     name: "Malmkartlav",
     latinName: "Rhizocarpon pycnocarpoides",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5724,7 +5724,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "277",
     name: "Rhizocarpon reductum",
     latinName: "Rhizocarpon reductum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5744,7 +5744,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "278",
     name: "Havkartlav",
     latinName: "Rhizocarpon richardii",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5764,7 +5764,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "279",
     name: "Pulverkartlav",
     latinName: "Rhizocarpon ridescens",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5784,7 +5784,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "280",
     name: "Stor skjoldkartlav",
     latinName: "Rhizocarpon rittokense",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5804,7 +5804,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "281",
     name: "Doggkartlav",
     latinName: "Rhizocarpon roridulum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5824,7 +5824,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "282",
     name: "Rhizocarpon rubescens",
     latinName: "Rhizocarpon rubescens",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5844,7 +5844,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "283",
     name: "Rhizocarpon saanaense",
     latinName: "Rhizocarpon saanaense",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5864,7 +5864,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "284",
     name: "Mønjekartlav",
     latinName: "Rhizocarpon santessonii",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5884,7 +5884,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "285",
     name: "Rhizocarpon simillimum",
     latinName: "Rhizocarpon simillimum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5904,7 +5904,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "286",
     name: "Rhizocarpon subgeminatum",
     latinName: "Rhizocarpon subgeminatum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5924,7 +5924,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "287",
     name: "Rhizocarpon sublavatum",
     latinName: "Rhizocarpon sublavatum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5944,7 +5944,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "288",
     name: "Rhizocarpon subpostumum",
     latinName: "Rhizocarpon subpostumum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5964,7 +5964,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "289",
     name: "Rhizocarpon suomiense",
     latinName: "Rhizocarpon suomiense",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -5984,7 +5984,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "290",
     name: "Rhizocarpon superficiale",
     latinName: "Rhizocarpon superficiale",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6004,7 +6004,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "291",
     name: "Rhizocarpon tetramerum",
     latinName: "Rhizocarpon tetramerum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6026,7 +6026,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "292",
     name: "Strandkartlav",
     latinName: "Rhizocarpon timdalii",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6046,7 +6046,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "293",
     name: "Kalkkartlav",
     latinName: "Rhizocarpon umbilicatum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6066,7 +6066,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "294",
     name: "Snyltekartlav",
     latinName: "Rhizocarpon viridiatrum",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6086,7 +6086,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "295",
     name: "Parasittkartlav",
     latinName: "Rhizocarpon vorax",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6106,7 +6106,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "296",
     name: "Rhizocarpon vulgare",
     latinName: "Rhizocarpon vulgare",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6126,7 +6126,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "297",
     name: "Gaffelrødtopp",
     latinName: "Cladonia alpina",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6144,7 +6144,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "298",
     name: "Blomsterlav",
     latinName: "Cladonia bellidiflora",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6162,7 +6162,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "299",
     name: "Glattrødbeger",
     latinName: "Cladonia borealis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6180,7 +6180,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "300",
     name: "Grynrødbeger",
     latinName: "Cladonia coccifera",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6198,7 +6198,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "301",
     name: "Begerfausklav",
     latinName: "Cladonia deformis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6216,7 +6216,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "302",
     name: "Fingerbeger",
     latinName: "Cladonia digitata",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6234,7 +6234,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "303",
     name: "Heirødbeger",
     latinName: "Cladonia diversa",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6252,7 +6252,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "304",
     name: "Kystrødtopp",
     latinName: "Cladonia floerkeana",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6270,7 +6270,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "305",
     name: "Dvergrødtopp",
     latinName: "Cladonia incrassata",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6288,7 +6288,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "306",
     name: "Melrødtopp",
     latinName: "Cladonia macilenta",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6306,7 +6306,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "307",
     name: "Pulverrødbeger",
     latinName: "Cladonia pleurota",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6324,7 +6324,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "308",
     name: "Kystrødbeger",
     latinName: "Cladonia polydactyla",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6342,7 +6342,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "309",
     name: "Skjellrødbeger",
     latinName: "Cladonia straminea",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6360,7 +6360,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "310",
     name: "Fausklav",
     latinName: "Cladonia sulphurina",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6378,7 +6378,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "311",
     name: "Melrødbeger",
     latinName: "Cladonia umbricola",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6396,7 +6396,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "312",
     name: "Morknelav",
     latinName: "Cladonia bacilliformis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6414,7 +6414,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "313",
     name: "Stubbelav",
     latinName: "Cladonia botrytes",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6432,7 +6432,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "314",
     name: "Bleikbeger",
     latinName: "Cladonia carneola",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6450,7 +6450,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "315",
     name: "Blåfotlav",
     latinName: "Cladonia cyanipes",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6468,7 +6468,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "316",
     name: "Bleiksyl",
     latinName: "Cladonia norvegica",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6486,7 +6486,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "317",
     name: "Spisslav",
     latinName: "Cladonia acuminata",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6504,7 +6504,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "318",
     name: "Småtrevlelav",
     latinName: "Cladonia cariosa",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6522,7 +6522,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "319",
     name: "Skjelltrevlelav",
     latinName: "Cladonia decorticata",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6540,7 +6540,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "320",
     name: "Trevlelav",
     latinName: "Cladonia macrophylla",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6558,7 +6558,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "321",
     name: "Furuskjell",
     latinName: "Cladonia parasitica",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6576,7 +6576,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "322",
     name: "Polsterlav",
     latinName: "Cladonia strepsilis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6596,7 +6596,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "323",
     name: "Kalkpolster",
     latinName: "Cladonia symphycarpa",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6614,7 +6614,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "324",
     name: "Meltraktlav",
     latinName: "Cladonia cenotea",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6632,7 +6632,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "325",
     name: "Traktlav",
     latinName: "Cladonia crispata",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6650,7 +6650,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "326",
     name: "Narreskjell",
     latinName: "Cladonia turgida",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6668,7 +6668,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "327",
     name: "Lys reinlav",
     latinName: "Cladonia arbuscula",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6686,7 +6686,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "328",
     name: "Gaffelreinlav",
     latinName: "Cladonia ciliata",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6704,7 +6704,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "329",
     name: "Fjellreinlav",
     latinName: "Cladonia mitis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6722,7 +6722,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "330",
     name: "Kystreinlav",
     latinName: "Cladonia portentosa",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6740,7 +6740,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "331",
     name: "Grå reinlav",
     latinName: "Cladonia rangiferina",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6758,7 +6758,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "332",
     name: "Kvitkrull",
     latinName: "Cladonia stellaris",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6776,7 +6776,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "333",
     name: "Svartfotreinlav",
     latinName: "Cladonia stygia",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6794,7 +6794,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "334",
     name: "Begerpigglav",
     latinName: "Cladonia amaurocraea",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6812,7 +6812,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "335",
     name: "Pigglav",
     latinName: "Cladonia uncialis",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",
@@ -6830,7 +6830,7 @@ Den foreliggende tolkningen av navnet Ramaria formosa følger Christan (2008). E
     id: "336",
     name: "Blåpigglav",
     latinName: "Cladonia zopfii",
-    classifictation: {
+    classification: {
       division: "Sekksporesopper",
       class: "Kantlaver",
       order: "Kantlavordenen",

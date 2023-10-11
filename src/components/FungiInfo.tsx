@@ -51,9 +51,9 @@ export default function FungiInfo(props: { fungiId: string }) {
         <Grid container>
           <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
             <Typography variant="subtitle2" color={battleshipGray}>
-              {fungus.classifictation.division}, {fungus.classifictation.class},{" "}
-              {fungus.classifictation.order}, {fungus.classifictation.family},{" "}
-              {fungus.classifictation.genus}, {fungus.classifictation.subgenus}
+              {fungus.classification.division}, {fungus.classification.class},{" "}
+              {fungus.classification.order}, {fungus.classification.family},{" "}
+              {fungus.classification.genus}, {fungus.classification.subgenus}
             </Typography>
           </Grid>
           <Grid item md={5} sm={12} xs={12} order={{ md: 3 }}>
