@@ -18,7 +18,6 @@ Clicking on "read more" button or on the fungi card will lead to a page displayi
 
 ## Planned functionality
 - The fungi card includes a "report findings" button where users will be able to report observation and location of said fungi.
-- The filter option will have a better responsive design to work for smaller screens as well.
 - A button to sort the fungi alphabetically will be implemented.
 - The data will be in a database, accessed with GraphQL. 
 
