@@ -9,7 +9,8 @@ import {
   IconButton,
   Paper,
 } from '@mui/material';
-import { Menu, ArrowBack } from '@mui/icons-material';
+import { ArrowBack } from '@mui/icons-material';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import { useRecoilState } from 'recoil';
 import { blackOlive } from '../utils/colorPalette';
 import { fungiData } from '../utils/fungiData';
@@ -37,8 +38,8 @@ const FilterCheckbox = () => {
 
   return (
     <>
-      <IconButton onClick={toggleDrawer} sx={{ position: 'absolute', left: 0 }} >
-        {drawerOpen ? <ArrowBack /> : <Menu />}
+      <IconButton onClick={toggleDrawer} sx={{ position: 'absolute', left: 0 }}  >
+        {drawerOpen ? <ArrowBack /> : <FilterAltIcon />}
       </IconButton>
       <Drawer elevation={0.5}
         anchor="left"
