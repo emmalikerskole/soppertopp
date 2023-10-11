@@ -15,18 +15,11 @@ interface FungiCardProps {
   fungus: FungiSpecies;
 }
 
-/**
- * A React functional component for a fungi card
- *
- * @param fungus A FungiSpecies object containing information about a fungus
- *
- * @returns A React functional component for a fungi card
- */
 export const FungiCard = ({ fungus }: FungiCardProps) => {
   const [imageUrl, setImageUrl] = React.useState<string | null>(null);
+  const [riskIconUrl, setRiskIconUrl] = React.useState<string | null>(null);
   const { isScreenMinimumSmall } = useScreenBreakPoints();
 
-  // Function for loading the card's image
   const loadImage = (url: string) => {
     const img = new Image();
     img.src = url;
@@ -36,9 +29,18 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
     };
   };
 
-  // Load the image when the component mounts
+  const loadRiskIcon = (url: string) => {
+    const img = new Image();
+    img.src = url;
+
+    img.onload = () => {
+      setRiskIconUrl(url);
+    };
+  };
+
   useEffect(() => {
     loadImage(`/images/${fungus.id}.jpg`);
+    loadRiskIcon(`src/icons/risk_${fungus.riskLevel}_base.png`);
   }, [fungus]);
 
   return (
@@ -100,17 +102,16 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
       <IconButton
         aria-label="riskLevel"
         style={{
-          backgroundColor: "white",
-          border: "solid",
-          borderColor: blackOlive,
-          borderWidth: "2px",
           position: "relative",
-          bottom: "142px",
+          bottom: "148px",
           left: "120px",
-          fontSize: "1.2em",
         }}
       >
-        {fungus.riskLevel}
+        <img 
+          src={riskIconUrl || "src/icons/risk_DD_base.png"} 
+            
+          height={50} width={50} alt="Risk level icon" 
+        />
       </IconButton>
     </Card>
   );
