@@ -137,6 +137,7 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
             position: "relative",
             bottom: "150px",
             left: "120px",
+            outline: "none",
           }}
         >
           <img
@@ -145,14 +146,16 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
             width={50}
             alt="Risk level icon"
           />
-          </IconButton>
-        </Tooltip>
-        <Modal
-          open={open}
-          onClose={handleCloseRiskModal}
-        >
-          <RiskModalContent fungusName={fungus.name} riskLevel={fungus.riskLevel} />
-        </Modal>
+        </IconButton>
+      </Tooltip>
+      <Modal
+        open={open}
+        onClose={handleCloseRiskModal}
+      >
+        <div>
+        <RiskModalContent fungusName={fungus.name} riskLevel={fungus.riskLevel} />
+        </div>
+      </Modal>
     </Card>
   );
 };
