@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Typography,
   Checkbox,
@@ -8,17 +8,19 @@ import {
   Drawer,
   IconButton,
   Paper,
-} from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import { useRecoilState } from 'recoil';
-import { blackOlive } from '../utils/colorPalette';
-import { fungiData } from '../utils/fungiData';
-import { checkboxState, CheckboxValue } from '../states/checkboxState';
-import './FilterCheckBox.css';
+  Box,
+} from "@mui/material";
+import { ArrowBack } from "@mui/icons-material";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import { useRecoilState } from "recoil";
+import { blackOlive } from "../utils/colorPalette";
+import { fungiData } from "../utils/fungiData";
+import { checkboxState, CheckboxValue } from "../states/checkboxState";
+import "./FilterCheckBox.css";
 
 const FilterCheckbox = () => {
-  const [checkboxValues, setCheckboxValues] = useRecoilState<CheckboxValue>(checkboxState);
+  const [checkboxValues, setCheckboxValues] =
+    useRecoilState<CheckboxValue>(checkboxState);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const handleCheckboxChange = (genus: string) => {
@@ -38,21 +40,29 @@ const FilterCheckbox = () => {
 
   return (
     <>
-      <IconButton onClick={toggleDrawer} sx={{ position: 'absolute', left: 0, color: blackOlive }}  >
+      <IconButton
+        onClick={toggleDrawer}
+        sx={{ position: "absolute", left: 0, color: blackOlive }}
+      >
         {drawerOpen ? <ArrowBack /> : <FilterAltIcon />}
       </IconButton>
-      <Drawer elevation={1}
+      <Drawer
+        elevation={1}
         anchor="left"
         open={drawerOpen}
         onClose={closeDrawer}
         sx={{ flexShrink: 0 }}
         ModalProps={{ BackdropProps: { invisible: true } }}
       >
-        <Paper sx={{ width: '250px', background: 'white' }}>
-          <div className='sidebar'>
-            <div>
+        <Paper sx={{ width: "250px", background: "white" }}>
+          <Box className="sidebar">
+            <Box>
               <FormLabel>
-                <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
+                <Typography
+                  variant="h5"
+                  sx={{ color: blackOlive }}
+                  fontFamily="Times New Roman, serif"
+                >
                   Filtrer på slekt
                 </Typography>
               </FormLabel>
@@ -61,7 +71,7 @@ const FilterCheckbox = () => {
                   .map((fungus) => fungus.classification.genus)
                   .filter((genus, id, self) => self.indexOf(genus) === id)
                   .map((genus) => (
-                    <div key={genus}>
+                    <Box key={genus}>
                       <FormControlLabel
                         control={
                           <Checkbox
@@ -71,16 +81,19 @@ const FilterCheckbox = () => {
                           />
                         }
                         label={
-                          <Typography fontFamily="Times New Roman, serif" sx={{ color: blackOlive }}>
+                          <Typography
+                            fontFamily="Times New Roman, serif"
+                            sx={{ color: blackOlive }}
+                          >
                             {genus}
                           </Typography>
                         }
                       />
-                    </div>
+                    </Box>
                   ))}
               </FormGroup>
-            </div>
-          </div>
+            </Box>
+          </Box>
         </Paper>
       </Drawer>
     </>
