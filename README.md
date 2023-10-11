@@ -12,7 +12,7 @@ npm run dev
 ```
 
 ## Implemented functionality
-SoppErTopp displays fungi from [artsdatabanken](https://www.artsdatabanken.no/). The user can either click on a "view all" button or search for specific fungi. Either option will result in a new page, /searchresults, where the fungi can be viewed. The search field matches the Norwegian fungi name or the Latin name. It is then possible to filter the fungi based on genus. In order to handle the big data set, the site displays 24 fungi at a time, and there is a load more button that will load 24 more fungi (if applicable).
+SoppErTopp displays fungi and its information taken from [artsdatabanken](https://www.artsdatabanken.no/). The user can either click on a "view all" button or search for specific fungi. Either option will result in a new page, /searchresults, where the fungi can be viewed. The search field matches the Norwegian fungi name or the Latin name. It is then possible to filter the fungi based on genus. In order to handle the big data set, the site displays 24 fungi at a time, and there is a load more button that will load 24 more fungi (if applicable).
 
 Clicking on "read more" button or the fungi card will lead to a page displaying further information about the fungi. This page also displays user logged observations of the fungi and its location.
 
