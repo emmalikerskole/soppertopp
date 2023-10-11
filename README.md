@@ -22,8 +22,8 @@ Clicking on "read more" button or the fungi card will lead to a page displaying 
 - A button to sort the fungi alphabetically will be implemented.
 
 ## Other choices
-# Material UI
+### Material UI
 MUI was chosen as a library for React components, as it is easy to use and customizeable.
 
-# Recoil state
+### Recoil state
 Recoil state was chosen as an additional state management library.
