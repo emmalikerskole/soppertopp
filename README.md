@@ -20,10 +20,11 @@ Clicking on "read more" button or the fungi card will lead to a page displaying 
 - The fungi card includes a "report findings" button where users will be able to report observation and location of said fungi.
 - The filter option will have a better responsive design to work for smaller screens as well.
 - A button to sort the fungi alphabetically will be implemented.
+- The data will be in a database, accessed with GraphQL. 
 
 ## Other choices
 ### Material UI
-MUI was chosen as a library for React components, as it is easy to use and customizeable.
+[MUI](https://mui.com/) was chosen as a library for React components, as it is easy to use and customizeable.
 
 ### Recoil state
-Recoil state was chosen as an additional state management library.
+[Recoil state](https://recoiljs.org/) was chosen as an additional state management library.
