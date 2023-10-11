@@ -3,7 +3,7 @@ import { FungiCard } from "./FungiListCard";
 import { useRecoilState, useRecoilValue } from "recoil";
 import { fungiListState, visibleCardsState } from "../states/fungiListState";
 import { CustomButton } from "./CustomButton";
-import { selectedGenusState } from '../states/checkboxState';
+import { selectedGenusState } from "../states/checkboxState";
 import FilterCheckbox from "./filterCheckbox";
 
 /**
@@ -14,13 +14,14 @@ import FilterCheckbox from "./filterCheckbox";
 export default function FungiList() {
   const fungiList = useRecoilValue(fungiListState);
   const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
-  const selectedGenera = useRecoilValue(selectedGenusState); 
-   
+  const selectedGenera = useRecoilValue(selectedGenusState);
+
   // Filter fungiList based on selected genera
-  const filteredFungiList = fungiList.filter(fungus =>
-    selectedGenera.length === 0 || selectedGenera.includes(fungus.classification.genus)
+  const filteredFungiList = fungiList.filter(
+    (fungus) =>
+      selectedGenera.length === 0 ||
+      selectedGenera.includes(fungus.classification.genus),
   );
-  
   const loadMoreCards = () => {
     const newVisibleCards = visibleCards + 24; // Increase the number of visible cards
     setVisibleCards(newVisibleCards);
@@ -40,13 +41,15 @@ export default function FungiList() {
           width: "100%",
         }}
       >
-        < FilterCheckbox/>
+        <FilterCheckbox />
         {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
           <FungiCard key={index} fungus={fungus} />
         ))}
       </Box>
       {visibleCards < filteredFungiList.length && (
-        <CustomButton label="Last flere" onClick={loadMoreCards} />
+        <Box sx={{ pt: 2, pb: 5 }}>
+          <CustomButton label="Last flere" onClick={loadMoreCards} />
+        </Box>
       )}
       {fungiList.length < 1 && (
         <Typography sx={{ mt: 5 }} variant="h5">
