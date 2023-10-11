@@ -17,6 +17,7 @@ export const SearchResults = () => {
           width: "100%",
           minHeight: "95vh",
           display: "flex",
+          mt: 5,
         }}
       >
         <Box
