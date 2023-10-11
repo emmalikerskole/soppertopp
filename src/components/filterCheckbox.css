@@ -1,0 +1,28 @@
+.sidebar {
+    width: 250px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    padding-left: 20px;
+    padding-top: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  
+  .sidebar label {
+    font-family: 'Times New Roman', serif;
+  }
+  
+  .sidebar h5 {
+    font-family: 'Times New Roman', serif;
+    margin-bottom: 10px;
+  }
+  
+  .sidebar div {
+    margin-left: 5px;
+  }

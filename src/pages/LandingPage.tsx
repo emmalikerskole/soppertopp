@@ -11,7 +11,7 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
  * @returns A styled and responsive React functional component for the Landing page of the mushroom
  * website
  */
-export const LandinPage = () => {
+export const LandingPage = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
 

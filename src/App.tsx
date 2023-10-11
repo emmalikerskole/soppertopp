@@ -1,6 +1,6 @@
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { LandinPage } from "./pages/LandingPage";
+import { LandingPage } from "./pages/LandingPage";
 import { RecoilRoot } from "recoil";
 import { Fungi } from "./pages/Fungi";
 import { Error } from "./pages/Error.tsx";
@@ -11,7 +11,7 @@ function App() {
     <RecoilRoot>
       <Router>
         <Routes>
-          <Route path="/" element={<LandinPage />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/searchresults" element={<SearchResults />} />
           <Route path="/fungi/:id" element={<Fungi />} />
           <Route path="/error" element={<Error />} />
