@@ -27,9 +27,6 @@ export default function FungiList() {
     setVisibleCards(newVisibleCards);
   };
 
-  // Filter fungi alphabetically
-  
-
   return (
     <Box>
       <Box
