@@ -41,7 +41,7 @@ const FilterCheckbox = () => {
       <IconButton onClick={toggleDrawer} sx={{ position: 'absolute', left: 0, color: blackOlive }}  >
         {drawerOpen ? <ArrowBack /> : <FilterAltIcon />}
       </IconButton>
-      <Drawer elevation={0.5}
+      <Drawer elevation={1}
         anchor="left"
         open={drawerOpen}
         onClose={closeDrawer}
