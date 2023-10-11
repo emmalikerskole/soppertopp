@@ -1,4 +1,15 @@
-import { Typography, Checkbox, FormControlLabel, FormLabel, FormGroup } from '@mui/material';
+import { useState } from 'react';
+import {
+  Typography,
+  Checkbox,
+  FormControlLabel,
+  FormLabel,
+  FormGroup,
+  Drawer,
+  IconButton,
+  Paper,
+} from '@mui/material';
+import { Menu, ArrowBack } from '@mui/icons-material';
 import { useRecoilState } from 'recoil';
 import { blackOlive } from '../utils/colorPalette';
 import { fungiData } from '../utils/fungiData';
@@ -7,6 +18,7 @@ import './FilterCheckBox.css';
 
 const FilterCheckbox = () => {
   const [checkboxValues, setCheckboxValues] = useRecoilState<CheckboxValue>(checkboxState);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const handleCheckboxChange = (genus: string) => {
     setCheckboxValues((prevValues) => ({
@@ -15,39 +27,62 @@ const FilterCheckbox = () => {
     }));
   };
 
+  const toggleDrawer = () => {
+    setDrawerOpen(!drawerOpen);
+  };
+
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+  };
+
   return (
-    <div className='sidebar'>
-      <div>
-        <FormLabel>
-          <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
-            Genus
-          </Typography>
-        </FormLabel>
-        <FormGroup>
-        {fungiData
-          .map((fungus) => fungus.classification.genus)
-          .filter((genus, id, self) => self.indexOf(genus) === id)
-          .map((genus) => (
-            <div key={genus}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                  id={`genusCheckbox_${genus}`} 
-                  checked={checkboxValues[genus] || false}
-                  onChange={() => handleCheckboxChange(genus)}
-                  />
-                }
-                label={
-                  <Typography fontFamily="Times New Roman, serif" sx={{ color: blackOlive }}>
-                    {genus}
-                  </Typography>
-                }
-                />
+    <>
+      <IconButton onClick={toggleDrawer} sx={{ position: 'absolute', left: 0 }} >
+        {drawerOpen ? <ArrowBack /> : <Menu />}
+      </IconButton>
+      <Drawer elevation={0.5}
+        anchor="left"
+        open={drawerOpen}
+        onClose={closeDrawer}
+        sx={{ flexShrink: 0 }}
+        ModalProps={{ BackdropProps: { invisible: true } }}
+      >
+        <Paper sx={{ width: '250px', background: 'white' }}>
+          <div className='sidebar'>
+            <div>
+              <FormLabel>
+                <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
+                  Genus
+                </Typography>
+              </FormLabel>
+              <FormGroup>
+                {fungiData
+                  .map((fungus) => fungus.classification.genus)
+                  .filter((genus, id, self) => self.indexOf(genus) === id)
+                  .map((genus) => (
+                    <div key={genus}>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            id={`genusCheckbox_${genus}`}
+                            checked={checkboxValues[genus] || false}
+                            onChange={() => handleCheckboxChange(genus)}
+                          />
+                        }
+                        label={
+                          <Typography fontFamily="Times New Roman, serif" sx={{ color: blackOlive }}>
+                            {genus}
+                          </Typography>
+                        }
+                      />
+                    </div>
+                  ))}
+              </FormGroup>
             </div>
-          ))}
-        </FormGroup>
-      </div>
-    </div>
+          </div>
+        </Paper>
+      </Drawer>
+    </>
   );
 };
 

@@ -21,11 +21,13 @@ export default function FungiList() {
     selectedGenera.length === 0 || selectedGenera.includes(fungus.classification.genus)
   );
   
-
   const loadMoreCards = () => {
     const newVisibleCards = visibleCards + 24; // Increase the number of visible cards
     setVisibleCards(newVisibleCards);
   };
+
+  // Filter fungi alphabetically
+  
 
   return (
     <Box>
