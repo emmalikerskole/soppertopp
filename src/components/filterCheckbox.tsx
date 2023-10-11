@@ -52,7 +52,7 @@ const FilterCheckbox = () => {
             <div>
               <FormLabel>
                 <Typography variant="h5" sx={{ color: blackOlive }} fontFamily="Times New Roman, serif">
-                  Genus
+                  Filtrer på slekt
                 </Typography>
               </FormLabel>
               <FormGroup>
