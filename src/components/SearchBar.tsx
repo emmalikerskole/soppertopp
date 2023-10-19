@@ -79,7 +79,7 @@ export const SearchBar = () => {
     >
       <StyledTextField
         label="Søk etter sopp"
-        type="search"
+        type="text"
         variant="filled"
         fullWidth
         onChange={handleSearchInputChange}
