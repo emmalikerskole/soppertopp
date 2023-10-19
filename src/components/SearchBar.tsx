@@ -92,7 +92,6 @@ export const SearchBar = () => {
                 <IconButton
                   onClick={() => {
                     setSearchBarValue("");
-                    searchByKeyWord("");
                   }}
                 >
                   <ClearIcon />
