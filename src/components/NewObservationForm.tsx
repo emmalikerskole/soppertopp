@@ -25,7 +25,6 @@ import {
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { flame } from "../utils/colorPalette";
-import { Dayjs } from "dayjs";
 
 interface Props {
   fungusId: string;
