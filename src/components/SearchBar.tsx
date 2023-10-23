@@ -87,7 +87,9 @@ export const SearchBar = () => {
         onKeyDown={handleSearchBarKeyDown}
         InputProps={{
           endAdornment: (
-            <InputAdornment position="end">
+            <InputAdornment position="end" sx={{
+              position: "absolute", right: "3px",
+            }}>
               {searchBarValue && (
                 <IconButton
                   onClick={() => {
