@@ -11,6 +11,11 @@ export const selectedFungusIdForObservationState = atom<string>({
   default: "",
 });
 
+export const selectedFungusNameForObservationState = atom<string>({
+  key: "selectedFungusNameForObservationState",
+  default: "",
+});
+
 export const observationDateInputState = atom<Dayjs | null>({
   key: "observationDateInputState",
   default: null,
