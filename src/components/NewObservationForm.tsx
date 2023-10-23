@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
-import { useRecoilState } from "recoil";
+import { useRecoilState, useSetRecoilState } from "recoil";
 import {
   countyInputState,
   descriptionInputState,
@@ -20,6 +20,7 @@ import {
   observationsState,
   observerNameInputState,
   selectedFungusIdForObservationState,
+  selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
@@ -51,8 +52,9 @@ export const NewObservationForm = ({
   displayVisible,
   setDisplayVisible,
 }: Props) => {
-  const [selectedFungusIdForObservation, setSelectedFungusIdForObservation] =
-    useRecoilState(selectedFungusIdForObservationState);
+  const setSelectedFungusIdForObservation = useSetRecoilState(
+    selectedFungusIdForObservationState,
+  );
   const [observerNameInput, setObserverNameInput] = useRecoilState(
     observerNameInputState,
   );
@@ -65,6 +67,9 @@ export const NewObservationForm = ({
   );
   const [observationDateInput, setObservationDateInput] = useRecoilState(
     observationDateInputState,
+  );
+  const setSelectedFungusNameForObservation = useSetRecoilState(
+    selectedFungusNameForObservationState,
   );
   const [observations, setObservations] = useRecoilState(observationsState);
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
@@ -148,24 +153,29 @@ export const NewObservationForm = ({
     setImageInput(null);
   }, [displayVisible]);
 
+  /**
+   * Clears all input fields (global states) when opening the form for a new fungus species.
+   */
+  useEffect(() => {
+    clearInputFields();
+  }, [fungusId]);
+
+  /**
+   * Image upload validation. Checks whether either an image is not uploaded, or whether the image
+   * size is under or equal to 1 MB.
+   *
+   * @returns A boolean
+   */
   const isImageInputWithinSize = () => {
     return !imageInput || imageInput?.size <= 1048576;
   };
-
-  /**
-   * Clears all input fields (global states) when opening the form for a new fungus species
-   */
-  useEffect(() => {
-    if (selectedFungusIdForObservation !== fungusId) {
-      clearInputFields();
-    }
-  }, [fungusId]);
 
   /**
    * Clears all input fields (global states)
    */
   const clearInputFields = () => {
     setSelectedFungusIdForObservation(fungusId);
+    setSelectedFungusNameForObservation(fungusName);
     setObserverNameInput("");
     setCountyInput("");
     setDescriptionInput("");
@@ -197,7 +207,6 @@ export const NewObservationForm = ({
       </IconButton>
       <DialogContent>
         <NewObservationInputFields />
-
         <DialogContentText variant="body2" sx={{ mt: 4, mb: 1 }}>
           Trykk for å velge stedet du gjorde observasjonen:
         </DialogContentText>
