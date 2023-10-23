@@ -1,11 +1,12 @@
-import { Box, Container, Grid } from "@mui/material";
+import { Box, Container, Grid, IconButton } from "@mui/material";
 import { fungiData } from "../utils/fungiData.ts";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
-import { Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";
+import ClearIcon from "@mui/icons-material/Clear";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -14,6 +15,7 @@ import { ObservationList } from "./ObservationList.tsx";
  */
 export default function FungiInfo(props: { fungiId: string }) {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
+  const navigate = useNavigate();
 
   const fungus = fungiData.filter((fungus) => fungus.id === props.fungiId)[0];
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -39,35 +41,41 @@ export default function FungiInfo(props: { fungiId: string }) {
   useEffect(() => window.scrollTo({ top: 0 }), []);
 
   return (
-    <>
-      <Container
-        sx={{
-          bgcolor: "#FFF",
-          p: 4,
-          width: "100vw",
-          mt: 15,
-        }}
+    <Container
+      sx={{
+        bgcolor: "#FFF",
+        pt: 3,
+        pb: 4,
+        width: "100vw",
+        mt: 15,
+      }}
+    >
+      <IconButton
+        sx={{ float: "right" }}
+        onClick={() => navigate("/searchresults")}
       >
-        <Grid container>
-          <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
-            <Typography variant="subtitle2" color={battleshipGray}>
-              {fungus.classification.division}, {fungus.classification.class},{" "}
-              {fungus.classification.order}, {fungus.classification.family},{" "}
-              {fungus.classification.genus}, {fungus.classification.subgenus}
-            </Typography>
-          </Grid>
-          <Grid item md={5} sm={12} xs={12} order={{ md: 3 }}>
-            <Box
-              sx={{
-                py: 4,
-              }}
-            >
-              <img
-                alt={"Bilde av " + fungus.name}
-                src={imageUrl || "/images/default.jpg"}
-                width={isScreenMinimumMedium ? "400px" : "300px"}
-                height="auto"
-              />
+        <ClearIcon />
+      </IconButton>
+      <Grid container>
+        <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
+          <Typography variant="subtitle2" color={battleshipGray}>
+            {fungus.classification.division}, {fungus.classification.class},{" "}
+            {fungus.classification.order}, {fungus.classification.family},{" "}
+            {fungus.classification.genus}, {fungus.classification.subgenus}
+          </Typography>
+        </Grid>
+        <Grid item md={5} sm={12} xs={12} order={{ md: 3 }}>
+          <Box
+            sx={{
+              py: 4,
+            }}
+          >
+            <img
+              alt={"Bilde av " + fungus.name}
+              src={imageUrl || "/images/default.jpg"}
+              width={isScreenMinimumMedium ? "400px" : "300px"}
+              height="auto"
+            />
 
               {isScreenMinimumMedium && (
                 <Box sx={{ px: 2 }}>
