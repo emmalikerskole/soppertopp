@@ -25,6 +25,7 @@ import {
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { flame } from "../utils/colorPalette";
+import { Dayjs } from "dayjs";
 
 interface Props {
   fungusId: string;
@@ -130,7 +131,8 @@ export const NewObservationForm = ({
       descriptionInput &&
       observationPosition &&
       observationDateInput &&
-      isImageInputWithinSize()
+      isImageInputWithinSize() &&
+      isDateTodayOrBefore()
     ) {
       setIsButtonDisabled(false);
     } else {
@@ -168,6 +170,17 @@ export const NewObservationForm = ({
    */
   const isImageInputWithinSize = () => {
     return !imageInput || imageInput?.size <= 1048576;
+  };
+
+  const isDateTodayOrBefore = () => {
+    if (!observationDateInput) {
+      return false;
+    }
+    const today = new Date();
+    return (
+      observationDateInput.isSame(today, "day") ||
+      observationDateInput.isBefore(today, "day")
+    );
   };
 
   /**
@@ -218,6 +231,8 @@ export const NewObservationForm = ({
             <Typography color={flame} variant="body2" sx={{ mt: 1 }}>
               {!isImageInputWithinSize()
                 ? "Bildet kan ikke være større enn 1 MB"
+                : !isDateTodayOrBefore()
+                ? "Vennligst velg en gyldig dato"
                 : "Vennligst fyll inn alle felt og velg et sted"}
             </Typography>
             <Button disabled>Send inn</Button>
