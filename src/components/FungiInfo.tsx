@@ -77,76 +77,71 @@ export default function FungiInfo(props: { fungiId: string }) {
               height="auto"
             />
 
-              {isScreenMinimumMedium && (
-                <Box sx={{ px: 2 }}>
-                  <ObservationList
-                    fungusId={fungus.id}
-                    fungusName={fungus.name}
-                  />
-                </Box>
-              )}
-            </Box>
-          </Grid>
-          <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
-            <Typography
-              variant="h2"
-              color={blackOlive}
-              sx={{
-                pt: 1,
-                pb: 1,
-                fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
-                fontWeight: "600",
-                color: flame,
-              }}
-            >
-              {fungus.name}
-            </Typography>
-            <Typography
-              sx={{ pb: 3 }}
-              variant="subtitle1"
-              color={battleshipGray}
-            >
-              {fungus.latinName}
-            </Typography>
-            <Typography variant="body1" color={blackOlive} paragraph={true}>
-              {fungus.description}
-            </Typography>
-            {fungus.characteristics.length > 0 && (
-              <>
-                <Typography variant="h6" sx={{ py: 1 }}>
-                  Karakteristikker
-                </Typography>
-                <Typography variant="body1" color={blackOlive} paragraph={true}>
-                  {fungus.characteristics}
-                </Typography>
-              </>
+            {isScreenMinimumMedium && (
+              <Box sx={{ px: 2 }}>
+                <ObservationList
+                  fungusId={fungus.id}
+                  fungusName={fungus.name}
+                />
+              </Box>
             )}
-            {fungus.habitatAndPrevalence.length > 0 && (
-              <>
-                <Typography variant="h6" sx={{ py: 1 }}>
-                  Habitat/utbredelse
-                </Typography>
-                <Typography variant="body1" color={blackOlive} paragraph={true}>
-                  {fungus.habitatAndPrevalence}
-                </Typography>
-              </>
-            )}
-            {fungus.similarSpecies.length > 0 && (
-              <>
-                <Typography variant="h6" sx={{ py: 1 }}>
-                  Lignende arter
-                </Typography>
-                <Typography variant="body1" color={blackOlive} paragraph={true}>
-                  {fungus.similarSpecies}
-                </Typography>
-              </>
-            )}
-          </Grid>
+          </Box>
         </Grid>
-        {!isScreenMinimumMedium && (
-          <ObservationList fungusId={fungus.id} fungusName={fungus.name} />
-        )}
-      </Container>
-    </>
+        <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
+          <Typography
+            variant="h2"
+            color={blackOlive}
+            sx={{
+              pt: 1,
+              pb: 1,
+              fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
+              fontWeight: "600",
+              color: flame,
+            }}
+          >
+            {fungus.name}
+          </Typography>
+          <Typography sx={{ pb: 3 }} variant="subtitle1" color={battleshipGray}>
+            {fungus.latinName}
+          </Typography>
+          <Typography variant="body1" color={blackOlive} paragraph={true}>
+            {fungus.description}
+          </Typography>
+          {fungus.characteristics.length > 0 && (
+            <>
+              <Typography variant="h6" sx={{ py: 1 }}>
+                Karakteristikker
+              </Typography>
+              <Typography variant="body1" color={blackOlive} paragraph={true}>
+                {fungus.characteristics}
+              </Typography>
+            </>
+          )}
+          {fungus.habitatAndPrevalence.length > 0 && (
+            <>
+              <Typography variant="h6" sx={{ py: 1 }}>
+                Habitat/utbredelse
+              </Typography>
+              <Typography variant="body1" color={blackOlive} paragraph={true}>
+                {fungus.habitatAndPrevalence}
+              </Typography>
+            </>
+          )}
+          {fungus.similarSpecies.length > 0 && (
+            <>
+              <Typography variant="h6" sx={{ py: 1 }}>
+                Lignende arter
+              </Typography>
+              <Typography variant="body1" color={blackOlive} paragraph={true}>
+                {fungus.similarSpecies}
+              </Typography>
+            </>
+          )}
+        </Grid>
+      </Grid>
+      {!isScreenMinimumMedium && (
+        <ObservationList fungusId={fungus.id} fungusName={fungus.name} />
+      )}
+    </Container>
   );
 }
