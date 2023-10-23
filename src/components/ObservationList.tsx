@@ -1,24 +1,32 @@
 import { Box, IconButton, Typography } from "@mui/material";
-import { userObservations } from "../utils/userObservationsData";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import { battleshipGray } from "../utils/colorPalette";
+import { NewObservationForm } from "./NewObservationForm";
+import { useState } from "react";
+import { useRecoilValue } from "recoil";
+import { observationsState } from "../states/observationInputState";
 
 interface Props {
-  fungiId: string | undefined;
+  fungusId: string;
+  fungusName: string;
 }
 
 /**
  * A React functional component for a list of observations for a particular fungi species
  *
- * @param fungiId The ID of the fungi species to display observations for
+ * @param fungusId The ID of the fungi species to display observations for
  *
  * @returns A React functional component
  */
-export const ObservationList = ({ fungiId }: Props) => {
-  const observationsToShow = userObservations.filter(
-    (o) => o.fungiId === fungiId,
+export const ObservationList = ({ fungusId, fungusName }: Props) => {
+  const observations = useRecoilValue(observationsState);
+  const observationsToShow = observations.filter(
+    (o) => o.fungusId === fungusId,
   );
+
+  const [newObservationFormVisible, setNewObservationFormVisible] =
+    useState(false);
 
   return (
     <Box>
@@ -38,10 +46,18 @@ export const ObservationList = ({ fungiId }: Props) => {
         >
           Observasjoner
         </Typography>
-        <IconButton sx={{ marginRight: "25px" }} onClick={() => {}}>
-          {/* TODO: Add functinality to add an observation */}
+        <IconButton
+          sx={{ marginRight: "25px" }}
+          onClick={() => setNewObservationFormVisible(true)}
+        >
           <AddIcon />
         </IconButton>
+        <NewObservationForm
+          fungusId={fungusId}
+          fungusName={fungusName}
+          displayVisible={newObservationFormVisible}
+          setDisplayVisible={setNewObservationFormVisible}
+        />
       </Box>
       <Box
         sx={{
