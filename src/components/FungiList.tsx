@@ -6,7 +6,7 @@ import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
 import FilterCheckbox from "./filterCheckbox";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-import { blackOlive, dutchWhite, flame } from "../utils/colorPalette";
+import { blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
 
 /**
