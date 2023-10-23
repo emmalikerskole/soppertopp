@@ -49,7 +49,7 @@ export default function FungiList() {
   }, []);
 
   return (
-    <Box>
+    <Box sx={{ mb: 12 }}>
       <Box
         sx={{
           display: "flex",
@@ -65,7 +65,7 @@ export default function FungiList() {
         ))}
       </Box>
       {visibleCards < filteredFungiList.length && (
-        <Box sx={{ pt: 2, mb: 12 }}>
+        <Box sx={{ pt: 2 }}>
           <CustomButton label="Last flere" onClick={loadMoreCards} />
         </Box>
       )}
