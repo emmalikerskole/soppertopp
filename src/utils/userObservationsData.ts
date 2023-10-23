@@ -5,18 +5,7 @@ export interface UserObservation {
   authorName: string;
   description: string;
   date: string;
-  county:
-    | "Oslo"
-    | "Rogaland"
-    | "Møre of Romsdal"
-    | "Nordland"
-    | "Viken"
-    | "Innlandet"
-    | "Vestfold og Telemark"
-    | "Agder"
-    | "Vestland"
-    | "Trøndelag"
-    | "Troms og Finnmark";
+  county: string;
   coordinates: {
     lat: string;
     long: string;
