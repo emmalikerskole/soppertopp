@@ -5,6 +5,11 @@ import { fungiListState, visibleCardsState } from "../states/fungiListState";
 import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
 import FilterCheckbox from "./filterCheckbox";
+import { NewObservationForm } from "./NewObservationForm";
+import {
+  selectedFungusIdForObservationState,
+  selectedFungusNameForObservationState,
+} from "../states/observationInputState";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
@@ -18,6 +23,14 @@ export default function FungiList() {
   const fungiList = useRecoilValue(fungiListState);
   const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
   const selectedGenera = useRecoilValue(selectedGenusState);
+  const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
+    useState(false);
+  const selectedFungusIdForObservation = useRecoilValue(
+    selectedFungusIdForObservationState,
+  );
+  const selectedFungusNameForObservation = useRecoilValue(
+    selectedFungusNameForObservationState,
+  );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
 
   // Filter fungiList based on selected genera
@@ -61,7 +74,11 @@ export default function FungiList() {
       >
         <FilterCheckbox />
         {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
-          <FungiCard key={index} fungus={fungus} />
+          <FungiCard
+            key={index}
+            fungus={fungus}
+            setIsNewObservationFormVisible={setIsNewObservationFormVisible}
+          />
         ))}
       </Box>
       {visibleCards < filteredFungiList.length && (
@@ -74,6 +91,12 @@ export default function FungiList() {
           Søket ga ingen treff
         </Typography>
       )}
+      <NewObservationForm
+        fungusId={selectedFungusIdForObservation}
+        fungusName={selectedFungusNameForObservation}
+        displayVisible={isNewObservationFormVisible}
+        setDisplayVisible={setIsNewObservationFormVisible}
+      />
       {isToTopButtonVisible && (
         <Tooltip title={"Gå til toppen av siden"}>
           <IconButton
