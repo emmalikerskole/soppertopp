@@ -1,19 +1,31 @@
-import * as React from "react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
-import { Box, Button, CardActionArea, CardActions, Modal, Tooltip } from "@mui/material";
+import {
+  Box,
+  Button,
+  CardActionArea,
+  CardActions,
+  Modal,
+  Tooltip,
+} from "@mui/material";
 import { FungiSpecies } from "../utils/fungiData";
 import { Link } from "react-router-dom";
 import { blackOlive, flame } from "../utils/colorPalette";
 import IconButton from "@mui/material/IconButton";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import RiskModalContent from "./RiskModalContent";
+import { useSetRecoilState } from "recoil";
+import {
+  selectedFungusIdForObservationState,
+  selectedFungusNameForObservationState,
+} from "../states/observationInputState";
 
 interface FungiCardProps {
   fungus: FungiSpecies;
+  setIsNewObservationFormVisible: (b: boolean) => void;
 }
 
 // Get a tooltip based on the fungus' risk level
@@ -40,14 +52,23 @@ const getRiskLevelTooltip = (riskLevel: string) => {
   }
 };
 
-export const FungiCard = ({ fungus }: FungiCardProps) => {
-  const [imageUrl, setImageUrl] = React.useState<string | null>(null);
-  const [riskIconUrl, setRiskIconUrl] = React.useState<string | null>(null);
-  const [riskToolTip, setRiskToolTip] = React.useState<string | null>(null);
+export const FungiCard = ({
+  fungus,
+  setIsNewObservationFormVisible,
+}: FungiCardProps) => {
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [riskIconUrl, setRiskIconUrl] = useState<string | null>(null);
+  const [riskToolTip, setRiskToolTip] = useState<string | null>(null);
   const { isScreenMinimumSmall } = useScreenBreakPoints();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const handleOpenRiskModal = () => setOpen(true);
   const handleCloseRiskModal = () => setOpen(false);
+  const setSelectedFungusIdForObservation = useSetRecoilState(
+    selectedFungusIdForObservationState,
+  );
+  const setSelectedFungusNameForObservation = useSetRecoilState(
+    selectedFungusNameForObservationState,
+  );
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -72,6 +93,12 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
     loadRiskIcon(`src/icons/risk_${fungus.riskLevel}_base.png`);
     setRiskToolTip(getRiskLevelTooltip(fungus.riskLevel));
   }, [fungus]);
+
+  const handleNewObservation = () => {
+    setSelectedFungusIdForObservation(fungus.id);
+    setSelectedFungusNameForObservation(fungus.name);
+    setIsNewObservationFormVisible(true);
+  };
 
   return (
     <Card
@@ -124,13 +151,17 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
               {"Les mer"}
             </Button>
           </Link>
-          <Button size="small" style={{ color: flame }}>
+          <Button
+            onClick={handleNewObservation}
+            size="small"
+            style={{ color: flame }}
+          >
             {"Meld funn"}
           </Button>
         </Box>
       </CardActions>
       <Tooltip title={riskToolTip}>
-        <IconButton 
+        <IconButton
           onClick={handleOpenRiskModal}
           aria-label="riskLevel"
           style={{
@@ -148,12 +179,12 @@ export const FungiCard = ({ fungus }: FungiCardProps) => {
           />
         </IconButton>
       </Tooltip>
-      <Modal
-        open={open}
-        onClose={handleCloseRiskModal}
-      >
+      <Modal open={open} onClose={handleCloseRiskModal}>
         <div>
-        <RiskModalContent fungusName={fungus.name} riskLevel={fungus.riskLevel} />
+          <RiskModalContent
+            fungusName={fungus.name}
+            riskLevel={fungus.riskLevel}
+          />
         </div>
       </Modal>
     </Card>

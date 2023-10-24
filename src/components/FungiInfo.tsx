@@ -79,7 +79,10 @@ export default function FungiInfo(props: { fungiId: string }) {
 
             {isScreenMinimumMedium && (
               <Box sx={{ px: 2 }}>
-                <ObservationList fungiId={fungus.id} />
+                <ObservationList
+                  fungusId={fungus.id}
+                  fungusName={fungus.name}
+                />
               </Box>
             )}
           </Box>
@@ -136,7 +139,9 @@ export default function FungiInfo(props: { fungiId: string }) {
           )}
         </Grid>
       </Grid>
-      {!isScreenMinimumMedium && <ObservationList fungiId={fungus.id} />}
+      {!isScreenMinimumMedium && (
+        <ObservationList fungusId={fungus.id} fungusName={fungus.name} />
+      )}
     </Container>
   );
 }
