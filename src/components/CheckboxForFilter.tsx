@@ -17,7 +17,7 @@ import { blackOlive } from "../utils/colorPalette";
 import { fungiData } from "../utils/fungiData";
 import { checkboxState, CheckboxValue } from "../states/checkboxState";
 
-const FilterCheckbox = () => {
+const CheckboxForFilter = () => {
   const [checkboxValues, setCheckboxValues] =
     useRecoilState<CheckboxValue>(checkboxState);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -105,4 +105,4 @@ const FilterCheckbox = () => {
   );
 };
 
-export default FilterCheckbox;
+export default CheckboxForFilter;

@@ -1,22 +1,11 @@
 export interface UserObservation {
   observationId: string;
-  fungiId: string;
+  fungusId: string;
   speciesName: string;
   authorName: string;
   description: string;
   date: string;
-  county:
-    | "Oslo"
-    | "Rogaland"
-    | "Møre of Romsdal"
-    | "Nordland"
-    | "Viken"
-    | "Innlandet"
-    | "Vestfold og Telemark"
-    | "Agder"
-    | "Vestland"
-    | "Trøndelag"
-    | "Troms og Finnmark";
+  county: string;
   coordinates: {
     lat: string;
     long: string;
@@ -29,7 +18,7 @@ export interface UserObservation {
 export const userObservations: UserObservation[] = [
   {
     observationId: "1",
-    fungiId: "1",
+    fungusId: "1",
     speciesName: "Hasselslørsopp",
     authorName: "Jarl Sterkenburg",
     description:
@@ -43,7 +32,7 @@ export const userObservations: UserObservation[] = [
   },
   {
     observationId: "2",
-    fungiId: "2",
+    fungusId: "2",
     speciesName: "Gullskjellet slørsopp",
     authorName: "Magnus Syndgot",
     description:
@@ -57,7 +46,7 @@ export const userObservations: UserObservation[] = [
   },
   {
     observationId: "3",
-    fungiId: "1",
+    fungusId: "1",
     speciesName: "Hasselslørsopp",
     authorName: "Emma Rønningstad",
     description:
@@ -71,7 +60,7 @@ export const userObservations: UserObservation[] = [
   },
   {
     observationId: "4",
-    fungiId: "3",
+    fungusId: "3",
     speciesName: "Frygiaslørsopp",
     authorName: "Håvar Hagelund",
     description:

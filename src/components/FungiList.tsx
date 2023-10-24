@@ -4,7 +4,13 @@ import { useRecoilState, useRecoilValue } from "recoil";
 import { fungiListState, visibleCardsState } from "../states/fungiListState";
 import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
-import FilterCheckbox from "./FilterCheckbox";
+import FilterCheckbox from "./CheckboxForFilter";
+import { NewObservationForm } from "./NewObservationForm";
+import { useState } from "react";
+import {
+  selectedFungusIdForObservationState,
+  selectedFungusNameForObservationState,
+} from "../states/observationInputState";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -15,6 +21,14 @@ export default function FungiList() {
   const fungiList = useRecoilValue(fungiListState);
   const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
   const selectedGenera = useRecoilValue(selectedGenusState);
+  const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
+    useState(false);
+  const selectedFungusIdForObservation = useRecoilValue(
+    selectedFungusIdForObservationState,
+  );
+  const selectedFungusNameForObservation = useRecoilValue(
+    selectedFungusNameForObservationState,
+  );
 
   // Filter fungiList based on selected genera
   const filteredFungiList = fungiList.filter(
@@ -41,7 +55,11 @@ export default function FungiList() {
       >
         <FilterCheckbox />
         {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
-          <FungiCard key={index} fungus={fungus} />
+          <FungiCard
+            key={index}
+            fungus={fungus}
+            setIsNewObservationFormVisible={setIsNewObservationFormVisible}
+          />
         ))}
       </Box>
       {visibleCards < filteredFungiList.length && (
@@ -54,6 +72,12 @@ export default function FungiList() {
           Søket ga ingen treff
         </Typography>
       )}
+      <NewObservationForm
+        fungusId={selectedFungusIdForObservation}
+        fungusName={selectedFungusNameForObservation}
+        displayVisible={isNewObservationFormVisible}
+        setDisplayVisible={setIsNewObservationFormVisible}
+      />
     </Box>
   );
 }
