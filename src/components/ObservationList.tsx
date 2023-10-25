@@ -1,7 +1,9 @@
-import { Box, IconButton, Typography } from "@mui/material";
+import { Box, ButtonGroup, IconButton, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
+import PublicIcon from "@mui/icons-material/Public";
 import { battleshipGray } from "../utils/colorPalette";
+import { ObservationsMap } from "./ObservationsMap";
 import { NewObservationForm } from "./NewObservationForm";
 import { useState } from "react";
 import { useRecoilValue } from "recoil";
@@ -31,6 +33,9 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] =
     useState(false);
 
+  const [ObservationsMapVisible, setObservationsMapVisible] =
+    useState(false);
+
   return (
     <Box>
       <Box
@@ -49,12 +54,26 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         >
           Observasjoner
         </Typography>
-        <IconButton
-          sx={{ marginRight: "25px" }}
-          onClick={() => setNewObservationFormVisible(true)}
-        >
-          <AddIcon />
-        </IconButton>
+        <ButtonGroup>
+          <IconButton
+            sx={{ marginRight: "7.5px" }}
+            onClick={() => setObservationsMapVisible(true)}
+            >
+            <PublicIcon />
+          </IconButton>
+          <IconButton
+            sx={{ marginRight: "25px" }}
+            onClick={() => setNewObservationFormVisible(true)}
+            >
+            <AddIcon />
+          </IconButton>
+        </ButtonGroup>
+        <ObservationsMap
+          fungusName={fungusName}
+          observations={observationsToShow}
+          displayVisible={ObservationsMapVisible}
+          setDisplayVisible={setObservationsMapVisible}
+        />
         <NewObservationForm
           fungusId={fungusId}
           fungusName={fungusName}
