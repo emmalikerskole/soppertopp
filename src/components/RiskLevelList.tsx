@@ -6,6 +6,12 @@ import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import { ListItemIcon } from '@mui/material';
 
+/**
+ * A React functional component for a list of the different risk levels of fungi. 
+ * Displays the risk level icon and a description of the risk level.
+ * 
+ * @returns A React functional component 
+ */
 export default function RiskLevelList() {
   return (
     <List sx={{ width: '100%', bgcolor: 'background.paper', overflowY: "scroll"}}>

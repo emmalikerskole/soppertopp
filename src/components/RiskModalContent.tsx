@@ -11,6 +11,17 @@ interface Props {
   handleCloseRiskModal: () => void;
 }
 
+/**
+ * A React functional component for displaying fungi risk level information.
+ * Displays the risk level icon and a description of the risk level.
+ * 
+ * @param fungusName The name of the fungus
+ * @param riskLevel The risk level of the fungus
+ * @param handleCloseRiskModal A callback function closing the modal
+ * 
+ * @returns A React functional component
+ */
+ 
 export const RiskModalContent = ({ 
   fungusName,
   riskLevel,
