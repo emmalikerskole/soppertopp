@@ -184,6 +184,7 @@ export const FungiCard = ({
           <RiskModalContent
             fungusName={fungus.name}
             riskLevel={fungus.riskLevel}
+            handleCloseRiskModal={handleCloseRiskModal}
           />
         </div>
       </Modal>

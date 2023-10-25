@@ -1,10 +1,21 @@
-import * as React from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import RiskLevelList from './RiskLevelList';
 import { flame } from "../utils/colorPalette";
+import { IconButton } from '@mui/material';
+import CloseIcon from "@mui/icons-material/Close";
 
-const RiskModalContent: React.FC<{ fungusName: string, riskLevel: string }> = ({ fungusName, riskLevel }) => {
+interface Props {
+  fungusName: string;
+  riskLevel: string;
+  handleCloseRiskModal: () => void;
+}
+
+export const RiskModalContent = ({ 
+  fungusName,
+  riskLevel,
+  handleCloseRiskModal,
+}: Props) => {
   return (
     <Box sx={{
       display: 'flex',
@@ -23,6 +34,18 @@ const RiskModalContent: React.FC<{ fungusName: string, riskLevel: string }> = ({
         sx={{ mt: 2, textAlign: 'center', color: flame }} >
         IUCN Rødliste-kategorier
       </Typography>
+      <IconButton
+        aria-label="close"
+        onClick={handleCloseRiskModal}
+        sx={{
+          position: "absolute",
+          right: 8,
+          top: 8,
+          color: (theme) => theme.palette.grey[500],
+        }}
+      >
+        <CloseIcon />
+      </IconButton>
       <Typography
         sx={{ m: 1, textAlign: 'center', color: "text.secondary" }} >
         {fungusName} har blitt kategorisert under risikonivå {riskLevel} av IUCN. Les mer om hver kategori under.
