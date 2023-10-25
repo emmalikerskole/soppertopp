@@ -19,12 +19,24 @@ interface Props {
   setDisplayVisible: (a: boolean) => void;
 }
 
+/**
+ * A React functional component for a dialog box displaying a map marked with all observations of a fungus.
+ * Clicking on a marker opens a dialog box displaying the observation.
+ * 
+ * @param fungusName The name of the fungus to display observations for
+ * @param observations An array of UserObservation objects
+ * @param displayVisible A boolean denoting whether the dialog box should be visible or not
+ * @param setDisplayVisible A callback function setting the displayVisible boolean
+ * 
+ * @returns A React functional component
+ */
 export const ObservationsMap = ({
   fungusName,
   observations,
   displayVisible,
   setDisplayVisible,
 }: Props) => {
+  // Set initial coordinates to the middle of Norway
   const initialCoordinates = {
     lat: parseFloat("65"),
     lng: parseFloat("17"),
