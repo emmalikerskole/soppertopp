@@ -22,7 +22,7 @@ interface Props {
  * @returns A React functional component
  */
  
-export const RiskModalContent = ({ 
+export const RiskLevelDisplay = ({ 
   fungusName,
   riskLevel,
   handleCloseRiskModal,
@@ -66,6 +66,6 @@ export const RiskModalContent = ({
   );
 };
 
-export default RiskModalContent;
+export default RiskLevelDisplay;
 
 
