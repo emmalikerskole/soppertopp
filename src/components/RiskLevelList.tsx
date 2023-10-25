@@ -79,7 +79,7 @@ export default function RiskLevelList() {
                 variant="body2"
                 color="text.primary"
               >
-                (Extinct in the wild)
+                (Critically Endangered)
               </Typography>
               {" : Arter som er direkte truet og som har 50 % risiko for å dø ut fra 10 til 100 år fram i tid."}
             </React.Fragment>
