@@ -11,6 +11,7 @@ import { MapContainer, TileLayer, Marker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { ObservationDisplay } from "./ObservationDisplay";
 import { useState } from "react";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 interface Props {
   fungusName: string;
@@ -47,13 +48,14 @@ export const ObservationsMap = ({
     setClickedObservation(observation);
     setExpandedInfoOpen(true);
   };
+  const { isScreenMinimumSmall } = useScreenBreakPoints();
 
   return (
     <Dialog
       open={displayVisible}
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
-      maxWidth="xl"
+      maxWidth = {isScreenMinimumSmall ? "lg" : "xl"} 
     >
       <DialogTitle>Observasjonskart for {fungusName}</DialogTitle>
       <IconButton
@@ -71,7 +73,7 @@ export const ObservationsMap = ({
       <Box sx={{ minHeight: "100%", minWidth: "100%", display: "block" }}>
         <MapContainer
           center={initialCoordinates}
-          zoom={4}
+          zoom= {isScreenMinimumSmall ? 5 : 4} 
           style={{
             width: "100%",
             height: "70vh",
