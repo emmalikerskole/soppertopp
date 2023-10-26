@@ -16,7 +16,7 @@ import { blackOlive, flame } from "../utils/colorPalette";
 import IconButton from "@mui/material/IconButton";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
-import RiskModalContent from "./RiskModalContent";
+import RiskLevelDisplay from "./RiskLevelDisplay";
 import { useSetRecoilState } from "recoil";
 import {
   selectedFungusIdForObservationState,
@@ -181,9 +181,10 @@ export const FungiCard = ({
       </Tooltip>
       <Modal open={open} onClose={handleCloseRiskModal}>
         <div>
-          <RiskModalContent
+          <RiskLevelDisplay
             fungusName={fungus.name}
             riskLevel={fungus.riskLevel}
+            handleCloseRiskModal={handleCloseRiskModal}
           />
         </div>
       </Modal>
