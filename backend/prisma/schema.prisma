@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../sqliteDb/fungi.db"
+}
+
+model Fungi {
+  id                   Int     @id @default(autoincrement())
+  name                 String
+  latinName            String
+  division             String?
+  class                String?
+  order                String?
+  family               String?
+  genus                String?
+  subgenus             String?
+  riskLevel            String?
+  description          String
+  characteristics      String?
+  habitatAndPrevalence String?
+  similarSpecies       String?
+}
+
+model Observation {
+  id                  Int @id @default(autoincrement())
+  observerName        String
+}
