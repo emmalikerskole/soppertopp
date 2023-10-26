@@ -4,7 +4,7 @@ import { useRecoilState, useRecoilValue } from "recoil";
 import { fungiListState, visibleCardsState } from "../states/fungiListState";
 import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
-import FilterCheckbox from "./filterCheckbox";
+import FilterCheckbox from "./CheckboxForFilter";
 import { NewObservationForm } from "./NewObservationForm";
 import {
   selectedFungusIdForObservationState,

@@ -16,9 +16,8 @@ import { useRecoilState } from "recoil";
 import { blackOlive } from "../utils/colorPalette";
 import { fungiData } from "../utils/fungiData";
 import { checkboxState, CheckboxValue } from "../states/checkboxState";
-import "./FilterCheckBox.css";
 
-const FilterCheckbox = () => {
+const CheckboxForFilter = () => {
   const [checkboxValues, setCheckboxValues] =
     useRecoilState<CheckboxValue>(checkboxState);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -55,7 +54,13 @@ const FilterCheckbox = () => {
         ModalProps={{ BackdropProps: { invisible: true } }}
       >
         <Paper sx={{ width: "250px", background: "white" }}>
-          <Box className="sidebar">
+          <Box
+            sx={{
+              position: "fixed",
+              pl: 3,
+              pt: 15,
+            }}
+          >
             <Box>
               <FormLabel>
                 <Typography
@@ -66,7 +71,7 @@ const FilterCheckbox = () => {
                   Filtrer på slekt
                 </Typography>
               </FormLabel>
-              <FormGroup>
+              <FormGroup sx={{ pl: 2, pt: 1 }}>
                 {fungiData
                   .map((fungus) => fungus.classification.genus)
                   .filter((genus, id, self) => self.indexOf(genus) === id)
@@ -100,4 +105,4 @@ const FilterCheckbox = () => {
   );
 };
 
-export default FilterCheckbox;
+export default CheckboxForFilter;
