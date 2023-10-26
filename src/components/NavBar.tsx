@@ -15,32 +15,32 @@ const NavBar = () => {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="fixed" elevation={0} sx={{ backgroundColor: "#FFFF" }}>
-        <Toolbar sx={{ paddingRight: "16px", paddingY: "10px" }}>
-          <Link to="/">
+        <Toolbar sx={{ paddingRight: "16px", paddingY: "10px", justifyContent: "space-between"}}>
+          <Link to="/" style={{ display: "flex", alignItems: "center" }}>
             <img
               src="/logo.svg"
               alt="Logo"
               style={{ width: "70px", marginRight: "10px" }}
             />
-          </Link>
           {isScreenMinimumSmall && (
-            <Typography
-              variant="h5"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                flexGrow: 1,
-                textDecoration: "none",
-                fontWeight: 1000,
-                color: flame,
-                "&:hover": {
+              <Typography
+                variant="h5"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexGrow: 1,
+                  textDecoration: "none",
+                  fontWeight: 1000,
                   color: flame,
-                },
-              }}
-            >
-              SoppErTopp
-            </Typography>
-          )}
+                  "&:hover": {
+                    color: flame,
+                  },
+                }}
+              >
+                SoppErTopp
+              </Typography>
+            )}
+          </Link> 
           <SearchBar />
         </Toolbar>
       </AppBar>
