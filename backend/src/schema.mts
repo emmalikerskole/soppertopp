@@ -23,7 +23,8 @@ type Query {
 }
 
 type Mutation {
-    addFungusSpecies(name: String,
+    addFungusSpecies(
+        name: String,
         latinName: String,
         division: String,
         class: String,
@@ -35,7 +36,8 @@ type Mutation {
         description: String,
         characteristics: String,
         habitatAndPrevalence: String,
-        similarSpecies: String): Fungus
+        similarSpecies: String
+    ): Fungus
     deleteFungusSpecies(id: Int): Fungus
 }
 `;

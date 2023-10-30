@@ -36,3 +36,4 @@ model Observation {
   lat                 Float
   long                Float
 }
+

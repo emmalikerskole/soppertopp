@@ -1,9 +1,9 @@
-import {ApolloServer} from '@apollo/server';
-import {startStandaloneServer} from '@apollo/server/standalone';
-import {PrismaClient} from '@prisma/client'
-import typeDefs from './schema.mjs';
+import { ApolloServer } from "@apollo/server";
+import { startStandaloneServer } from "@apollo/server/standalone";
+import { PrismaClient } from "@prisma/client";
+import typeDefs from "./schema.mjs";
 
-const prisma = new PrismaClient()
+const prisma = new PrismaClient();
 
 interface FungusSpeciesMutationArgs {
   name: string;
@@ -34,13 +34,16 @@ const resolvers = {
     getAllFungusSpecies: () => {
       return prisma.fungusSpecies.findMany();
     },
-    getFungusSpeciesWithName: (parent: any, args: GetFungusSpeciesWithNameArgs) => {
+    getFungusSpeciesWithName: (
+      parent: any,
+      args: GetFungusSpeciesWithNameArgs
+    ) => {
       return prisma.fungusSpecies.findMany({
         where: {
           name: args.name,
-        }
+        },
       });
-    }
+    },
   },
   Mutation: {
     addFungusSpecies: (parent: any, args: FungusSpeciesMutationArgs) => {
@@ -59,17 +62,17 @@ const resolvers = {
           characteristics: args.characteristics,
           habitatAndPrevalence: args.habitatAndPrevalence,
           similarSpecies: args.similarSpecies,
-        }
+        },
       });
     },
     deleteFungusSpecies: (parent: any, args: DeleteFungusSpeciesArgs) => {
       return prisma.fungusSpecies.delete({
         where: {
           id: args.id,
-        }
+        },
       });
-    }
-  }
+    },
+  },
 };
 
 const server = new ApolloServer({
@@ -77,9 +80,8 @@ const server = new ApolloServer({
   resolvers,
 });
 
-const {url} = await startStandaloneServer(server, {
-  listen: {port: 4000},
+const { url } = await startStandaloneServer(server, {
+  listen: { port: 4000 },
 });
 
 console.log(`GraphQl Server ready at: ${url}`);
-
