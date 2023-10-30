@@ -3,7 +3,7 @@ import { useRecoilState } from 'recoil';
 import { LatLng } from 'leaflet';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { observationPositionState } from '../states/observationInputState';
-import { Box, Button } from '@mui/material';
+import { Box, Button, Tooltip } from '@mui/material';
 
 export const LocationSelectionMap = () => {
   const [observationPosition, setObservationPosition] = useRecoilState(
@@ -44,37 +44,39 @@ export const LocationSelectionMap = () => {
         height: '300px',
       }}
     >
-      <Box
-        style={{
-          backgroundColor: 'rgba(0,0,0, 0.2)',
-          width: '34px',
-          height: '34px',
-          position: 'absolute',
-          bottom: '189px',
-          left: '10px',
-          zIndex: 1000,
-          borderRadius: '12%',
-        }}
-      >
-        <Button
-          disableElevation
-          onClick={handleGetCurrentLocation}
-          sx={{
-            backgroundColor: '#ffffff',
-            maxWidth: '30px',
-            maxHeight: '30px',
-            minWidth: '30px',
-            minHeight: '30px',
-            borderRadius: '7%',
-            margin: '2px',
-            color: '#000000',
-            ':hover': { backgroundColor: '#f4f4f4', color: '#535bf2' },
-            zIndex: 9999,
+      <Tooltip title="Sett til nåværende posisjon" placement="right">
+        <Box
+          style={{
+            backgroundColor: 'rgba(0,0,0, 0.2)',
+            width: '34px',
+            height: '34px',
+            position: 'absolute',
+            bottom: '189px',
+            left: '10px',
+            zIndex: 1000,
+            borderRadius: '12%',
           }}
         >
-          <MyLocationIcon fontSize="small" />
-        </Button>
-      </Box>
+          <Button
+            disableElevation
+            onClick={handleGetCurrentLocation}
+            sx={{
+              backgroundColor: '#ffffff',
+              maxWidth: '30px',
+              maxHeight: '30px',
+              minWidth: '30px',
+              minHeight: '30px',
+              borderRadius: '7%',
+              margin: '2px',
+              color: '#000000',
+              ':hover': { backgroundColor: '#f4f4f4', color: '#535bf2' },
+              zIndex: 9999,
+            }}
+          >
+            <MyLocationIcon fontSize="small" />
+          </Button>
+        </Box>
+      </Tooltip>
       <MapContainer
         center={[63.446827, 10.421906]}
         zoom={4}
