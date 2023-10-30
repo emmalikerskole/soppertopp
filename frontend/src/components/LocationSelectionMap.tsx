@@ -1,21 +1,17 @@
-import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
-import { useRecoilState } from "recoil";
-import { observationPositionState } from "../states/observationInputState";
+import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet';
+import { useRecoilState } from 'recoil';
+import { LatLng } from 'leaflet';
+import MyLocationIcon from '@mui/icons-material/MyLocation';
+import { observationPositionState } from '../states/observationInputState';
+import { Box, Button } from '@mui/material';
 
-/**
- * A React functional component for selecting a location as lat lng coordinates on a Leaflet map.
- * Updates a global state containing the newest selected location.
- *
- * @returns A React functional component for location selection
- */
 export const LocationSelectionMap = () => {
   const [observationPosition, setObservationPosition] = useRecoilState(
-    observationPositionState,
+    observationPositionState
   );
 
   const MapEventComponent = () => {
-    // @ts-ignore
-    const map = useMapEvents({
+    useMapEvents({
       click: (e) => {
         const latlng = e.latlng;
         setObservationPosition(latlng);
@@ -25,21 +21,75 @@ export const LocationSelectionMap = () => {
     return null;
   };
 
+  const handleGetCurrentLocation = () => {
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          const latlng = new LatLng(latitude, longitude);
+          setObservationPosition(latlng);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+  };
+  
+
   return (
-    <MapContainer
-      center={[63.446827, 10.421906]}
-      zoom={4}
+    <div
       style={{
-        width: "100%",
-        height: "300px",
+        position: 'relative',
+        width: '100%',
+        height: '300px',
       }}
     >
-      <MapEventComponent />
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      {observationPosition && <Marker position={observationPosition}></Marker>}
-    </MapContainer>
+      <Box
+        style={{
+          backgroundColor: 'rgba(0,0,0, 0.2)',
+          width: '34px',
+          height: '34px',
+          position: 'absolute',
+          bottom: '189px',
+          left: '10px',
+          zIndex: 1000,
+          borderRadius: '12%',
+        }}
+      >
+        <Button
+          disableElevation
+          onClick={handleGetCurrentLocation}
+          sx={{
+            backgroundColor: '#ffffff',
+            maxWidth: '30px',
+            maxHeight: '30px',
+            minWidth: '30px',
+            minHeight: '30px',
+            borderRadius: '7%',
+            margin: '2px',
+            color: '#000000',
+            ':hover': { backgroundColor: '#f4f4f4', color: '#535bf2' },
+            zIndex: 9999,
+          }}
+        >
+          <MyLocationIcon fontSize="small" />
+        </Button>
+      </Box>
+      <MapContainer
+        center={[63.446827, 10.421906]}
+        zoom={4}
+        style={{
+          width: '100%',
+          height: '300px',
+        }}
+      >
+        <MapEventComponent />
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {observationPosition && <Marker position={observationPosition} />}
+      </MapContainer>
+    </div>
   );
 };
