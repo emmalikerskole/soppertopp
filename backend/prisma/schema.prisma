@@ -21,10 +21,10 @@ model FungusSpecies {
   genus                String
   subgenus             String
   riskLevel            String
-  description          String?
-  characteristics      String?
-  habitatAndPrevalence String?
-  similarSpecies       String?
+  description          String
+  characteristics      String
+  habitatAndPrevalence String
+  similarSpecies       String
 }
 
 model Observation {

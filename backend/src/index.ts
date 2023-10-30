@@ -5,13 +5,37 @@ import typeDefs from './schema.mjs';
 
 const prisma = new PrismaClient()
 
+interface FungusSpeciesMutationArgs {
+  name: string;
+  latinName: string;
+  division: string;
+  class: string;
+  order: string;
+  family: string;
+  genus: string;
+  subgenus: string;
+  riskLevel: string;
+  description: string;
+  characteristics: string;
+  habitatAndPrevalence: string;
+  similarSpecies: string;
+}
+
+interface GetFungusSpeciesWithNameArgs {
+  name: string;
+}
+
+interface DeleteFungusSpeciesArgs {
+  id: number;
+}
+
 const resolvers = {
   Query: {
-    fungi: () => {
-      return prisma.fungi.findMany();
+    getAllFungusSpecies: () => {
+      return prisma.fungusSpecies.findMany();
     },
-    fungus: (parent: any, args: any) => {
-      return prisma.fungi.findMany({
+    getFungusSpeciesWithName: (parent: any, args: GetFungusSpeciesWithNameArgs) => {
+      return prisma.fungusSpecies.findMany({
         where: {
           name: args.name,
         }
@@ -19,17 +43,27 @@ const resolvers = {
     }
   },
   Mutation: {
-    addFungus: (parent: any, args: any) => {
-      return prisma.fungi.create({
+    addFungusSpecies: (parent: any, args: FungusSpeciesMutationArgs) => {
+      return prisma.fungusSpecies.create({
         data: {
           name: args.name,
-          description: args.description,
           latinName: args.latinName,
+          division: args.division,
+          class: args.class,
+          order: args.order,
+          family: args.family,
+          genus: args.genus,
+          subgenus: args.subgenus,
+          riskLevel: args.riskLevel,
+          description: args.description,
+          characteristics: args.characteristics,
+          habitatAndPrevalence: args.habitatAndPrevalence,
+          similarSpecies: args.similarSpecies,
         }
       });
     },
-    deleteFungus: (parent: any, args: any) => {
-      return prisma.fungi.delete({
+    deleteFungusSpecies: (parent: any, args: DeleteFungusSpeciesArgs) => {
+      return prisma.fungusSpecies.delete({
         where: {
           id: args.id,
         }
