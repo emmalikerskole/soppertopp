@@ -17,7 +17,6 @@ import {
   imageInputState,
   observationDateInputState,
   observationPositionState,
-  observationsState,
   observerNameInputState,
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
@@ -25,6 +24,7 @@ import {
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { flame } from "../utils/colorPalette";
+import { addNewObservation } from "../api/observationApi";
 
 interface Props {
   fungusId: string;
@@ -71,50 +71,23 @@ export const NewObservationForm = ({
   const setSelectedFungusNameForObservation = useSetRecoilState(
     selectedFungusNameForObservationState,
   );
-  const [observations, setObservations] = useRecoilState(observationsState);
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
 
   /**
-   * TEMPORARY FUNCTION
-   *
-   * Finds the next ID to assign to the observation when submitting it
-   *
-   * @returns A number as a string, defining the ID to assign the observation
-   */
-  const getNextObservationId = () => {
-    if (observations.length === 0) {
-      return "1";
-    }
-    const highestId = observations.reduce((maxId, observation) => {
-      const observationId = parseInt(observation.observationId, 10) || 0;
-      return observationId > maxId ? observationId : maxId;
-    }, 0);
-    return (highestId + 1).toString();
-  };
-
-  /**
-   * TEMPORARY FUNCTION
-   *
-   * Add a new observation to the observation list state, based on the input fields
+   * Sends the observation to the backend to be saved in the database
    */
   const handleSubmit = () => {
     if (observationPosition && observationDateInput) {
-      const newObservations = [...observations];
-      newObservations.push({
-        observationId: getNextObservationId(),
-        fungusId: fungusId,
-        speciesName: fungusName,
-        authorName: observerNameInput,
+      // TODO: Add handeling of errors and upload confirmation
+      addNewObservation({
+        fungusId: parseInt(fungusId),
+        observerName: observerNameInput,
         description: descriptionInput,
         date: observationDateInput.format("DD.MM.YYYY"),
-        county: countyInput,
-        coordinates: {
-          lat: observationPosition.lat.toString(),
-          long: observationPosition.lng.toString(),
-        },
+        lat: observationPosition.lat,
+        long: observationPosition.lng,
       });
-      setObservations(newObservations);
     }
     setDisplayVisible(false);
     clearInputFields();
