@@ -10,18 +10,18 @@ datasource db {
   url      = "file:../sqliteDb/fungi.db"
 }
 
-model Fungi {
+model FungusSpecies {
   id                   Int     @id @default(autoincrement())
   name                 String
   latinName            String
-  division             String?
-  class                String?
-  order                String?
-  family               String?
-  genus                String?
-  subgenus             String?
-  riskLevel            String?
-  description          String
+  division             String
+  class                String
+  order                String
+  family               String
+  genus                String
+  subgenus             String
+  riskLevel            String
+  description          String?
   characteristics      String?
   habitatAndPrevalence String?
   similarSpecies       String?
@@ -29,5 +29,10 @@ model Fungi {
 
 model Observation {
   id                  Int @id @default(autoincrement())
+  fungusId            Int
   observerName        String
+  description         String
+  date                DateTime
+  lat                 Float
+  long                Float
 }
