@@ -29,11 +29,8 @@ export const ObservationListItem = ({ observation }: Props) => {
     <Box>
       <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
         <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-          <ListItemText
-            primary={observation.date}
-            secondary={observation.authorName}
-          />
-          <ListItemIcon>{observation.county}</ListItemIcon>
+          <ListItemText primary={observation.date} />
+          <ListItemIcon>{observation.authorName}</ListItemIcon>
         </ListItemButton>
         <Divider />
       </List>

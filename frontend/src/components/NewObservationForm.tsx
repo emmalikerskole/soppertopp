@@ -12,7 +12,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import {
-  countyInputState,
   descriptionInputState,
   imageInputState,
   observationDateInputState,
@@ -58,7 +57,6 @@ export const NewObservationForm = ({
   const [observerNameInput, setObserverNameInput] = useRecoilState(
     observerNameInputState,
   );
-  const [countyInput, setCountyInput] = useRecoilState(countyInputState);
   const [descriptionInput, setDescriptionInput] = useRecoilState(
     descriptionInputState,
   );
@@ -99,7 +97,6 @@ export const NewObservationForm = ({
   useEffect(() => {
     if (
       observerNameInput &&
-      countyInput &&
       descriptionInput &&
       observationPosition &&
       observationDateInput &&
@@ -112,7 +109,6 @@ export const NewObservationForm = ({
     }
   }, [
     observerNameInput,
-    countyInput,
     descriptionInput,
     observationPosition,
     observationDateInput,
@@ -162,7 +158,6 @@ export const NewObservationForm = ({
     setSelectedFungusIdForObservation(fungusId);
     setSelectedFungusNameForObservation(fungusName);
     setObserverNameInput("");
-    setCountyInput("");
     setDescriptionInput("");
     setObservationPosition(null);
     setObservationDateInput(null);

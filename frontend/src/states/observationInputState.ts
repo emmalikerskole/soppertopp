@@ -26,11 +26,6 @@ export const observerNameInputState = atom<string>({
   default: "",
 });
 
-export const countyInputState = atom<string>({
-  key: "countyInputState",
-  default: "",
-});
-
 export const descriptionInputState = atom<string>({
   key: "descriptionInputState",
   default: "",
