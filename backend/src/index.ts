@@ -21,6 +21,15 @@ interface FungusSpeciesMutationArgs {
   similarSpecies: string;
 }
 
+interface ObservationMutationArgs {
+  fungusId: number;
+  observerName: string;
+  description: string;
+  date: string;
+  lat: number;
+  long: number;
+}
+
 interface GetFungusSpeciesWithNameArgs {
   name: string;
 }
@@ -62,6 +71,18 @@ const resolvers = {
           characteristics: args.characteristics,
           habitatAndPrevalence: args.habitatAndPrevalence,
           similarSpecies: args.similarSpecies,
+        },
+      });
+    },
+    addObservation: (parent: any, args: ObservationMutationArgs) => {
+      return prisma.observation.create({
+        data: {
+          fungusId: args.fungusId,
+          observerName: args.observerName,
+          description: args.description,
+          date: args.date,
+          lat: args.lat,
+          long: args.long,
         },
       });
     },

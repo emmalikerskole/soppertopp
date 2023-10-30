@@ -17,6 +17,16 @@ type Fungus {
     similarSpecies: String!
 }
 
+type Observation {
+    id: Int!
+    fungusId: Int!
+    observerName: String!
+    description: String!
+    date: String!
+    lat: Float!
+    long: Float!
+}
+
 type Query {
     getAllFungusSpecies: [Fungus]
     getFungusSpeciesWithName(name: String): [Fungus]
@@ -38,6 +48,14 @@ type Mutation {
         habitatAndPrevalence: String,
         similarSpecies: String
     ): Fungus
+    addObservation(
+        fungusId: Int,
+        observerName: String,
+        description: String,
+        date: String,
+        lat: Float,
+        long: Float
+    ): Observation
     deleteFungusSpecies(id: Int): Fungus
 }
 `;
