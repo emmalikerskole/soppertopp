@@ -1,14 +1,18 @@
+import { useState } from 'react';
 import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet';
 import { useRecoilState } from 'recoil';
 import { LatLng } from 'leaflet';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { observationPositionState } from '../states/observationInputState';
 import { Box, Button, Tooltip } from '@mui/material';
+import Snackbar from '@mui/material/Snackbar';
+import Alert from '@mui/material/Alert';
 
 export const LocationSelectionMap = () => {
   const [observationPosition, setObservationPosition] = useRecoilState(
     observationPositionState
   );
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
 
   const MapEventComponent = () => {
     useMapEvents({
@@ -17,25 +21,25 @@ export const LocationSelectionMap = () => {
         setObservationPosition(latlng);
       },
     });
-
     return null;
   };
 
   const handleGetCurrentLocation = () => {
-
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          const latlng = new LatLng(latitude, longitude);
-          setObservationPosition(latlng);
-        },
-        (error) => {
-          console.log(error);
-        }
-      );
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const latlng = new LatLng(latitude, longitude);
+        setObservationPosition(latlng);
+      },
+      (error) => {
+        console.log(error);
+        if (error.code === error.PERMISSION_DENIED) {
+          setSnackbarOpen(true); 
+        } 
+      }
+    );
   };
   
-
   return (
     <div
       style={{
@@ -92,6 +96,15 @@ export const LocationSelectionMap = () => {
         />
         {observationPosition && <Marker position={observationPosition} />}
       </MapContainer>
+      <Snackbar
+        open={snackbarOpen}
+        autoHideDuration={3000}
+        onClose={() => setSnackbarOpen(false)}
+      >
+        <Alert severity="error">
+          Du har ikke gitt tilgang til posisjonen din.
+        </Alert>
+      </Snackbar>
     </div>
   );
 };
