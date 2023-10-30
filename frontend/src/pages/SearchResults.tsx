@@ -15,7 +15,7 @@ export const SearchResults = () => {
         sx={{
           minWidth: "100%",
           width: "100%",
-          minHeight: "95vh",
+          minHeight: "100vh",
           display: "flex",
           mt: 5,
         }}
