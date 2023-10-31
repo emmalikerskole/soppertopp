@@ -5,6 +5,7 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Tooltip,
 } from "@mui/material";
 import { UserObservation } from "../utils/userObservationsData";
 import { useState } from "react";
@@ -27,16 +28,18 @@ export const ObservationListItem = ({ observation }: Props) => {
 
   return (
     <Box>
-      <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
-        <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-          <ListItemText
-            primary={observation.date}
-            secondary={observation.authorName}
-          />
-          <ListItemIcon>{observation.county}</ListItemIcon>
-        </ListItemButton>
-        <Divider />
-      </List>
+      <Tooltip title="Klikk for å lese mer om observasjonen" arrow>
+        <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
+          <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
+            <ListItemText
+              primary={observation.date}
+              secondary={observation.authorName}
+            />
+            <ListItemIcon>{observation.county}</ListItemIcon>
+          </ListItemButton>
+          <Divider />
+        </List>
+      </Tooltip>
       <ObservationDisplay
         observation={observation}
         displayVisible={expandedInfoOpen}
