@@ -1,4 +1,4 @@
-import { Box, Container, Grid, IconButton } from "@mui/material";
+import { Box, Container, Grid, IconButton, Tooltip } from "@mui/material";
 import { fungiData } from "../utils/fungiData.ts";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
@@ -7,6 +7,7 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
+import { ImageDisplay } from "./ImageDisplay.tsx";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -16,6 +17,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 export default function FungiInfo(props: { fungiId: string }) {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const navigate = useNavigate();
+  const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
 
   const fungus = fungiData.filter((fungus) => fungus.id === props.fungiId)[0];
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -70,13 +72,16 @@ export default function FungiInfo(props: { fungiId: string }) {
               py: 4,
             }}
           >
+          <Tooltip title="Klikk for å åpne fullvisning" arrow>
             <img
               alt={"Bilde av " + fungus.name}
-              src={imageUrl || "/images/default.jpg"}
+              src={imageUrl ?? "/images/default.jpg"}
               width={isScreenMinimumMedium ? "400px" : "300px"}
               height="auto"
+              onClick={() => setImageDisplayVisible(true)}
+              style={{ cursor: 'pointer' }}
             />
-
+          </Tooltip>
             {isScreenMinimumMedium && (
               <Box sx={{ px: 2 }}>
                 <ObservationList
@@ -142,6 +147,12 @@ export default function FungiInfo(props: { fungiId: string }) {
       {!isScreenMinimumMedium && (
         <ObservationList fungusId={fungus.id} fungusName={fungus.name} />
       )}
+      <ImageDisplay
+        altText={"Bilde av " + fungus.name}
+        imageUrl = {imageUrl ?? "/images/default.jpg"}
+        displayVisible={imageDisplayVisible}
+        setDisplayVisible={setImageDisplayVisible}
+      />
     </Container>
   );
 }
