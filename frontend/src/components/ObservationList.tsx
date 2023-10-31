@@ -1,4 +1,4 @@
-import { Box, ButtonGroup, IconButton, Typography } from "@mui/material";
+import { Box, ButtonGroup, IconButton, Tooltip, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
@@ -55,18 +55,22 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           Observasjoner
         </Typography>
         <ButtonGroup>
-          <IconButton
-            sx={{ marginRight: "7.5px" }}
-            onClick={() => setObservationsMapVisible(true)}
-            >
-            <PublicIcon />
-          </IconButton>
-          <IconButton
-            sx={{ marginRight: "25px" }}
-            onClick={() => setNewObservationFormVisible(true)}
-            >
-            <AddIcon />
-          </IconButton>
+          <Tooltip title="Klikk for å åpne observasjonskart" arrow>
+            <IconButton
+              sx={{ marginRight: "7.5px" }}
+              onClick={() => setObservationsMapVisible(true)}
+              >
+              <PublicIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Klikk for å melde et nytt funn" arrow>
+            <IconButton
+              sx={{ marginRight: "25px" }}
+              onClick={() => setNewObservationFormVisible(true)}
+              >
+              <AddIcon />
+            </IconButton>
+          </Tooltip>
         </ButtonGroup>
         <ObservationsMap
           fungusName={fungusName}
