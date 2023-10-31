@@ -49,19 +49,18 @@ export const ImageDisplay = ({
           right: 8,
           top: 8,
           color: (theme) => theme.palette.grey[800],
-          maxWidth: "32px",
-          minWidth: "32px",
-          minHeight: "32px",
-          maxHeight: "32px",
+          maxWidth: "33px",
+          minWidth: "33px",
+          minHeight: "33px",
+          maxHeight: "33px",
           borderRadius: "50%",
           backgroundColor: "rgba(255,255,255, 0.65)",
           ":hover": { 
             backgroundColor: "rgba(255,255,255, 0.8)", 
-            color: (theme) => theme.palette.grey[800],
-          },
+            color: (theme) => theme.palette.grey[800] },          
         }}
       >
-        <CloseIcon/>
+        <CloseIcon />
       </Button>
       <img
         src={imageUrl || "/images/default.jpg"}
