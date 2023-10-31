@@ -1,41 +1,99 @@
-import {ApolloServer} from '@apollo/server';
-import {startStandaloneServer} from '@apollo/server/standalone';
-import {PrismaClient} from '@prisma/client'
-import typeDefs from './schema.mjs';
+import { ApolloServer } from "@apollo/server";
+import { startStandaloneServer } from "@apollo/server/standalone";
+import { PrismaClient } from "@prisma/client";
+import typeDefs from "./schema.mjs";
 
-const prisma = new PrismaClient()
+const prisma = new PrismaClient();
+
+interface FungusSpeciesMutationArgs {
+  name: string;
+  latinName: string;
+  division: string;
+  class: string;
+  order: string;
+  family: string;
+  genus: string;
+  subgenus: string;
+  riskLevel: string;
+  description: string;
+  characteristics: string;
+  habitatAndPrevalence: string;
+  similarSpecies: string;
+}
+
+interface ObservationMutationArgs {
+  fungusId: number;
+  observerName: string;
+  description: string;
+  date: string;
+  lat: number;
+  long: number;
+}
+
+interface GetFungusSpeciesWithNameArgs {
+  name: string;
+}
+
+interface DeleteFungusSpeciesArgs {
+  id: number;
+}
 
 const resolvers = {
   Query: {
-    fungi: () => {
-      return prisma.fungi.findMany();
+    getAllFungusSpecies: () => {
+      return prisma.fungusSpecies.findMany();
     },
-    fungus: (parent: any, args: any) => {
-      return prisma.fungi.findMany({
+    getFungusSpeciesWithName: (
+      parent: any,
+      args: GetFungusSpeciesWithNameArgs
+    ) => {
+      return prisma.fungusSpecies.findMany({
         where: {
           name: args.name,
-        }
+        },
       });
-    }
+    },
   },
   Mutation: {
-    addFungus: (parent: any, args: any) => {
-      return prisma.fungi.create({
+    addFungusSpecies: (parent: any, args: FungusSpeciesMutationArgs) => {
+      return prisma.fungusSpecies.create({
         data: {
           name: args.name,
-          description: args.description,
           latinName: args.latinName,
-        }
+          division: args.division,
+          class: args.class,
+          order: args.order,
+          family: args.family,
+          genus: args.genus,
+          subgenus: args.subgenus,
+          riskLevel: args.riskLevel,
+          description: args.description,
+          characteristics: args.characteristics,
+          habitatAndPrevalence: args.habitatAndPrevalence,
+          similarSpecies: args.similarSpecies,
+        },
       });
     },
-    deleteFungus: (parent: any, args: any) => {
-      return prisma.fungi.delete({
+    addObservation: (parent: any, args: ObservationMutationArgs) => {
+      return prisma.observation.create({
+        data: {
+          fungusId: args.fungusId,
+          observerName: args.observerName,
+          description: args.description,
+          date: args.date,
+          lat: args.lat,
+          long: args.long,
+        },
+      });
+    },
+    deleteFungusSpecies: (parent: any, args: DeleteFungusSpeciesArgs) => {
+      return prisma.fungusSpecies.delete({
         where: {
           id: args.id,
-        }
+        },
       });
-    }
-  }
+    },
+  },
 };
 
 const server = new ApolloServer({
@@ -43,9 +101,8 @@ const server = new ApolloServer({
   resolvers,
 });
 
-const {url} = await startStandaloneServer(server, {
-  listen: {port: 4000},
+const { url } = await startStandaloneServer(server, {
+  listen: { port: 4000 },
 });
 
 console.log(`GraphQl Server ready at: ${url}`);
-

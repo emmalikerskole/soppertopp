@@ -17,14 +17,46 @@ type Fungus {
     similarSpecies: String!
 }
 
+type Observation {
+    id: Int!
+    fungusId: Int!
+    observerName: String!
+    description: String!
+    date: String!
+    lat: Float!
+    long: Float!
+}
+
 type Query {
-    fungi: [Fungus]
-    fungus(name: String): [Fungus]
+    getAllFungusSpecies: [Fungus]
+    getFungusSpeciesWithName(name: String): [Fungus]
 }
 
 type Mutation {
-    addFungus(name: String, family: String, latinName: String): Fungus
-    deleteFungus(id: Int): Fungus
+    addFungusSpecies(
+        name: String,
+        latinName: String,
+        division: String,
+        class: String,
+        order: String,
+        family: String,
+        genus: String,
+        subgenus: String,
+        riskLevel: String,
+        description: String,
+        characteristics: String,
+        habitatAndPrevalence: String,
+        similarSpecies: String
+    ): Fungus
+    addObservation(
+        fungusId: Int,
+        observerName: String,
+        description: String,
+        date: String,
+        lat: Float,
+        long: Float
+    ): Observation
+    deleteFungusSpecies(id: Int): Fungus
 }
 `;
 
