@@ -61,42 +61,40 @@ export const ObservationDisplay = ({
       >
         <CloseIcon />
       </IconButton>
-      <div style= {{ overflowY: "auto"}}>
-        <DialogContent sx={{ overflow: "visible"}}>
-          <Typography color={flame} variant="body2">
-            {observation.authorName}, {observation.date}
-          </Typography>
-        </DialogContent>
-        <DialogContent dividers sx={{ py: 5, overflow: "visible"}}>
-          <Typography variant="body2">{observation.description}</Typography>
-        </DialogContent>
-        <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
-          <img
-            src={`/observationImages/${observation.observationId}.jpg`}
-            alt="Bilde av observasjonen"
-            style={{
-              objectFit: "cover",
-              width: isScreenMinimumSmall ? "50%" : "100%",
-              height: "200px",
-            }}
+      <DialogContent sx={{ overflow: "visible"}}>
+        <Typography color={flame} variant="body2">
+          {observation.authorName}, {observation.date}
+        </Typography>
+      </DialogContent>
+      <DialogContent dividers sx={{ py: 5, overflowY: "scroll"}}>
+        <Typography variant="body2">{observation.description}</Typography>
+      </DialogContent>
+      <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
+        <img
+          src={`/observationImages/${observation.observationId}.jpg`}
+          alt="Bilde av observasjonen"
+          style={{
+            objectFit: "cover",
+            width: isScreenMinimumSmall ? "50%" : "100%",
+            height: "200px",
+          }}
+          />
+        {/* Leaflet map */}
+        <MapContainer
+          center={coordinates}
+          zoom={10}
+          style={{
+            width: isScreenMinimumSmall ? "50%" : "100%",
+            height: "200px",
+          }}
+          >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-          {/* Leaflet map */}
-          <MapContainer
-            center={coordinates}
-            zoom={10}
-            style={{
-              width: isScreenMinimumSmall ? "50%" : "100%",
-              height: "200px",
-            }}
-            >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-            <Marker position={coordinates}></Marker>
-          </MapContainer>
-        </Box>
-      </div>
+          <Marker position={coordinates}></Marker>
+        </MapContainer>
+      </Box>
     </Dialog>
   );
 };
