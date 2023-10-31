@@ -63,3 +63,25 @@ export const GET_OBSERVATION = gql`
     }
   }
 `;
+
+export interface GetObservationsForMapReturnData {
+  getObservationsOfFungiId: {
+    id: number;
+    observerName: string;
+    date: string;
+    lat: number;
+    long: number;
+  }[];
+}
+
+export const GET_OBSERVATIONS_FOR_MAP = gql`
+  query GetObservationsOfFungiId($fungusId: Int) {
+    getObservationsOfFungiId(fungusId: $fungusId) {
+      id
+      observerName
+      date
+      lat
+      long
+    }
+  }
+`;
