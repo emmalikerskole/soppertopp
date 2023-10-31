@@ -6,9 +6,9 @@ import {
 } from "../utils/userObservationsData";
 import { Dayjs } from "dayjs";
 
-export const selectedFungusIdForObservationState = atom<string>({
+export const selectedFungusIdForObservationState = atom<number>({
   key: "selectedFungusForObservationState",
-  default: "",
+  default: 0,
 });
 
 export const selectedFungusNameForObservationState = atom<string>({
