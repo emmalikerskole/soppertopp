@@ -21,3 +21,45 @@ export const ADD_OBSERVATION = gql`
     }
   }
 `;
+
+export interface GetObserVationsForListReturnData {
+  getObservationsOfFungiId: {
+    id: number;
+    observerName: string;
+    date: string;
+  }[];
+}
+
+export const GET_OBSERVATIONS_FOR_LIST = gql`
+  query GetObservationsOfFungiId($fungusId: Int) {
+    getObservationsOfFungiId(fungusId: $fungusId) {
+      id
+      observerName
+      date
+    }
+  }
+`;
+
+export interface GetObservationReturnData {
+  getObservationBasedOnId: {
+    id: number;
+    observerName: string;
+    description: string;
+    date: string;
+    lat: number;
+    long: number;
+  };
+}
+
+export const GET_OBSERVATION = gql`
+  query GetObservationBasedOnId($id: Int) {
+    getObservationBasedOnId(id: $id) {
+      id
+      observerName
+      description
+      date
+      lat
+      long
+    }
+  }
+`;
