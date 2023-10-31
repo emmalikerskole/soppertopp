@@ -27,7 +27,7 @@ import { useMutation } from "@apollo/client";
 import { ADD_OBSERVATION } from "../api/observationQueries";
 
 interface Props {
-  fungusId: string;
+  fungusId: number;
   fungusName: string;
   displayVisible: boolean;
   setDisplayVisible: (a: boolean) => void;
@@ -72,7 +72,7 @@ export const NewObservationForm = ({
   );
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [addObservation, { error, data }] = useMutation(ADD_OBSERVATION);
+  const [addObservation, { error, loading }] = useMutation(ADD_OBSERVATION);
 
   /**
    * Sends the observation to the backend to be saved in the database
@@ -81,7 +81,7 @@ export const NewObservationForm = ({
     if (observationPosition && observationDateInput) {
       addObservation({
         variables: {
-          fungusId: parseInt(fungusId),
+          fungusId: fungusId,
           observerName: observerNameInput,
           description: descriptionInput,
           date: observationDateInput.format("DD.MM.YYYY"),
@@ -92,12 +92,12 @@ export const NewObservationForm = ({
     }
     if (error) {
       alert("Det skjedde en feil ved opplastingen: " + error.message);
-    } else {
+    } else if (!loading) {
       setDisplayVisible(false);
       clearInputFields();
-      if (data) {
-        console.log(data);
-      }
+      setTimeout(() => {
+        window.location.reload();
+      }, 200);
     }
   };
 
@@ -214,6 +214,8 @@ export const NewObservationForm = ({
             </Typography>
             <Button disabled>Send inn</Button>
           </Box>
+        ) : loading ? (
+          <Typography>Laster opp...</Typography>
         ) : (
           <Button sx={{ float: "right" }} onClick={handleSubmit}>
             Send inn
