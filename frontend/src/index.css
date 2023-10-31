@@ -26,3 +26,13 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
+
+::-webkit-scrollbar {
+  background-color: #f0f4f8;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d39d88;
+  border-radius: 8px;
+}

@@ -224,7 +224,7 @@ export const NewObservationForm = ({
         </DialogContentText>
         <LocationSelectionMap />
       </DialogContent>
-      <DialogContent>
+      <DialogContent sx={{ overflow: "visible"}}>
         {isButtonDisabled ? (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Typography color={flame} variant="body2" sx={{ mt: 1 }}>
