@@ -4,6 +4,7 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { UserObservation } from "../utils/userObservationsData";
@@ -12,6 +13,8 @@ import { flame } from "../utils/colorPalette";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { ImageDisplay } from "./ImageDisplay";
+import { useState } from "react";
 
 interface Props {
   observation: UserObservation;
@@ -39,6 +42,7 @@ export const ObservationDisplay = ({
     lng: parseFloat(observation.coordinates.long),
   };
   const { isScreenMinimumSmall } = useScreenBreakPoints();
+  const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
 
   return (
     <Dialog
@@ -70,15 +74,19 @@ export const ObservationDisplay = ({
         <Typography variant="body2">{observation.description}</Typography>
       </DialogContent>
       <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
-        <img
-          src={`/observationImages/${observation.observationId}.jpg`}
-          alt="Bilde av observasjonen"
-          style={{
-            objectFit: "cover",
-            width: isScreenMinimumSmall ? "50%" : "100%",
-            height: "200px",
-          }}
+        <Tooltip title="Klikk for å åpne fullvisning" arrow placement="top">
+          <img
+            src={`/observationImages/${observation.observationId}.jpg`}
+            alt="Bilde av observasjonen"
+            onClick={() => setImageDisplayVisible(true)}
+            style={{
+              objectFit: "cover",
+              width: isScreenMinimumSmall ? "50%" : "100%",
+              height: "200px",
+              cursor: "pointer",
+            }}
           />
+        </Tooltip>
         {/* Leaflet map */}
         <MapContainer
           center={coordinates}
@@ -95,6 +103,12 @@ export const ObservationDisplay = ({
           <Marker position={coordinates}></Marker>
         </MapContainer>
       </Box>
+      <ImageDisplay
+        altText={"Bilde av observasjonen"}
+        imageUrl = {`/observationImages/${observation.observationId}.jpg`}
+        displayVisible={imageDisplayVisible}
+        setDisplayVisible={setImageDisplayVisible}
+      />
     </Dialog>
   );
 };
