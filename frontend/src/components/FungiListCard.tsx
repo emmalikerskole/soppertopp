@@ -95,7 +95,7 @@ export const FungiCard = ({
   }, [fungus]);
 
   const handleNewObservation = () => {
-    setSelectedFungusIdForObservation(fungus.id);
+    setSelectedFungusIdForObservation(parseInt(fungus.id));
     setSelectedFungusNameForObservation(fungus.name);
     setIsNewObservationFormVisible(true);
   };

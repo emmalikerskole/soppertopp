@@ -7,6 +7,8 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
+import { useSetRecoilState } from "recoil";
+import { selectedFungusNameState } from "../states/selectionState.ts";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -16,13 +18,11 @@ import ClearIcon from "@mui/icons-material/Clear";
 export default function FungiInfo(props: { fungiId: string }) {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const navigate = useNavigate();
+  const setSelectedFungusName = useSetRecoilState(selectedFungusNameState);
 
   const fungus = fungiData.filter((fungus) => fungus.id === props.fungiId)[0];
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
 
-  if (fungus === undefined) {
-    return <Navigate replace to="/error" />;
-  }
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -33,12 +33,17 @@ export default function FungiInfo(props: { fungiId: string }) {
     };
   };
 
-  // Load the image when the component mounts
+  // Load the image when the component mounts, and set the name state
   useEffect(() => {
     loadImage(`/images/${fungus.id}.jpg`);
-  }, [fungus]);
+    setSelectedFungusName(fungus.name);
+  }, [fungus, setSelectedFungusName]);
 
   useEffect(() => window.scrollTo({ top: 0 }), []);
+
+  if (fungus === undefined) {
+    return <Navigate replace to="/error" />;
+  }
 
   return (
     <Container
@@ -80,7 +85,7 @@ export default function FungiInfo(props: { fungiId: string }) {
             {isScreenMinimumMedium && (
               <Box sx={{ px: 2 }}>
                 <ObservationList
-                  fungusId={fungus.id}
+                  fungusId={parseInt(fungus.id)}
                   fungusName={fungus.name}
                 />
               </Box>
@@ -140,7 +145,10 @@ export default function FungiInfo(props: { fungiId: string }) {
         </Grid>
       </Grid>
       {!isScreenMinimumMedium && (
-        <ObservationList fungusId={fungus.id} fungusName={fungus.name} />
+        <ObservationList
+          fungusId={parseInt(fungus.id)}
+          fungusName={fungus.name}
+        />
       )}
     </Container>
   );
