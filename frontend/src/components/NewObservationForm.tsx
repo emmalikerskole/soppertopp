@@ -23,7 +23,8 @@ import {
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { flame } from "../utils/colorPalette";
-import { addNewObservation } from "../api/observationApi";
+import { useMutation } from "@apollo/client";
+import { ADD_OBSERVATION } from "../api/observationQueries";
 
 interface Props {
   fungusId: string;
@@ -71,24 +72,33 @@ export const NewObservationForm = ({
   );
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const [addObservation, { error, data }] = useMutation(ADD_OBSERVATION);
 
   /**
    * Sends the observation to the backend to be saved in the database
    */
   const handleSubmit = () => {
     if (observationPosition && observationDateInput) {
-      // TODO: Add handeling of errors and upload confirmation
-      addNewObservation({
-        fungusId: parseInt(fungusId),
-        observerName: observerNameInput,
-        description: descriptionInput,
-        date: observationDateInput.format("DD.MM.YYYY"),
-        lat: observationPosition.lat,
-        long: observationPosition.lng,
+      addObservation({
+        variables: {
+          fungusId: parseInt(fungusId),
+          observerName: observerNameInput,
+          description: descriptionInput,
+          date: observationDateInput.format("DD.MM.YYYY"),
+          lat: observationPosition.lat,
+          long: observationPosition.lng,
+        },
       });
     }
-    setDisplayVisible(false);
-    clearInputFields();
+    if (error) {
+      alert("Det skjedde en feil ved opplastingen: " + error.message);
+    } else {
+      setDisplayVisible(false);
+      clearInputFields();
+      if (data) {
+        console.log(data);
+      }
+    }
   };
 
   /**
