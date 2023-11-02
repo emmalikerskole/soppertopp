@@ -7,7 +7,7 @@ import Checkbox from '@mui/material/Checkbox';
 import { useRecoilState } from 'recoil';
 import { checkboxState } from '../states/checkboxState';
 import { flame } from '../utils/colorPalette';
-import { OutlinedInput, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -68,9 +68,17 @@ export default function GenusFilterButton() {
           multiple
           value={fungiGenus}
           onChange={handleChange}
-          renderValue={(selected) => selected.join(', ')}
+          renderValue={(selected) => (
+            <Typography variant="body2" color="white" 
+              sx={{  
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              {selected.join(', ')}
+            </Typography>
+          )}
           MenuProps={MenuProps}
-          sx={{typography:{variant:'body2', color:'white'}}} 
         >
           {names.map((name) => (
             <MenuItem key={name} value={name}>
