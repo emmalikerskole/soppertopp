@@ -6,7 +6,7 @@ import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Checkbox from '@mui/material/Checkbox';
 import { useRecoilState } from 'recoil';
 import { checkboxState } from '../states/checkboxState';
-import { flame } from '../utils/colorPalette';
+import { flame, blackOlive } from '../utils/colorPalette';
 import { Typography } from '@mui/material';
 
 const ITEM_HEIGHT = 48;
@@ -58,6 +58,7 @@ export default function GenusFilterButton() {
           width: 200,
           backgroundColor: flame,
           borderRadius: '4px',
+          ':hover': { backgroundColor: blackOlive },
         }}
       >
         <InputLabel>
