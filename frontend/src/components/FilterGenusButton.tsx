@@ -83,7 +83,14 @@ export default function GenusFilterButton() {
         >
           {names.map((name) => (
             <MenuItem key={name} value={name}>
-              <Checkbox checked={fungiGenus.includes(name)}/>
+              <Checkbox checked={fungiGenus.includes(name)} 
+                sx={{
+                  color: flame,
+                  '&.Mui-checked': {
+                    color: flame,
+                  },
+                }}
+              />
               <Typography variant='body2'>{name}</Typography>
             </MenuItem>
           ))}
