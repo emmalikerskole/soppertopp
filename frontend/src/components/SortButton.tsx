@@ -4,8 +4,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
 import { sortState } from "../states/sortState";
 import { flame } from "../utils/colorPalette";
-import { Typography } from "@mui/material";
-
+import { InputLabel, Typography } from "@mui/material";
 
 export default function SortButton() {
   const [sort, setSort] = useRecoilState(sortState); // Use Recoil state
@@ -16,18 +15,26 @@ export default function SortButton() {
 
   return (
     <div>
-      <FormControl sx={{ m: 1,
-                         minWidth: 120,
-                         backgroundColor: flame,
-                         borderRadius: '4px',
-                         '.MuiOutlinedInput-notchedOutline': { border: 0, },
-                        }}>
+      <FormControl
+        variant= "filled"
+        sx={{
+          m: 1,
+          minWidth: 120,
+          backgroundColor: flame,
+          borderRadius: '4px',
+        }}
+      >
+        <InputLabel>
+          <Typography variant='body2' color={'white'}>Sortering</Typography>
+        </InputLabel>
         <Select
+          disableUnderline
           value={sort}
           onChange={handleChange}
-          displayEmpty
           inputProps={{ "aria-label": "Without label" }}
-          sx={{typography:{variant:'body2', color:'white'}}}
+          sx={{
+            typography: { variant: 'body2', color: 'white' },
+          }}
         >
           <MenuItem value="">
             <Typography variant="body2"><em>Ingen</em></Typography>
