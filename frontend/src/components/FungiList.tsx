@@ -81,8 +81,9 @@ export default function FungiList() {
       <Box sx={{ 
         display: "flex",
         position: "fixed",
-        left: "50vw",
-        transform: "translateX(-50%)",
+        gap: "1px",
+        justifyContent: "center",
+        width: "100vw",
         zIndex: 1,
       }}>
         <GenusFilterButton />
