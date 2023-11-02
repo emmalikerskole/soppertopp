@@ -4,7 +4,6 @@ import { useRecoilState, useRecoilValue } from "recoil";
 import { fungiListState, visibleCardsState } from "../states/fungiListState";
 import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
-import FilterCheckbox from "./CheckboxForFilter";
 import { NewObservationForm } from "./NewObservationForm";
 import {
   selectedFungusIdForObservationState,
@@ -13,6 +12,9 @@ import {
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
+import GenusFilterButton from "./GenusFilterButton";
+import SortButton from "./SortButton";
+import { sortState } from "../states/sortState";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -32,6 +34,9 @@ export default function FungiList() {
     selectedFungusNameForObservationState,
   );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
+  const sort = useRecoilValue(sortState);
+
+  
 
   // Filter fungiList based on selected genera
   const filteredFungiList = fungiList.filter(
@@ -39,6 +44,16 @@ export default function FungiList() {
       selectedGenera.length === 0 ||
       selectedGenera.includes(fungus.classification.genus),
   );
+
+  // Add sorting logic
+  if (sort === "1") {
+    // Sort A-Å
+    filteredFungiList.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sort === "2") {
+    // Sort Å-A
+    filteredFungiList.sort((a, b) => b.name.localeCompare(a.name));
+  }
+
 
   const loadMoreCards = () => {
     const newVisibleCards = visibleCards + 24; // Increase the number of visible cards
@@ -63,6 +78,22 @@ export default function FungiList() {
 
   return (
     <Box sx={{ mb: 12 }}>
+      <Box sx={{ mb: 2, 
+                 display: "flex",
+                 flexDirection: "row",
+                 position: "fixed",
+                 left: "50%",
+                 transform: "translateX(-50%)",
+                 zIndex: 1,
+                 ":hover": {}, 
+              }}>
+        <div>
+          <GenusFilterButton />
+        </div>
+        <div>
+          <SortButton/>
+        </div>
+      </Box>
       <Box
         sx={{
           display: "flex",
@@ -70,9 +101,9 @@ export default function FungiList() {
           flexWrap: "wrap",
           justifyContent: "center",
           width: "100%",
+          pt: 10,
         }}
       >
-        <FilterCheckbox />
         {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
           <FungiCard
             key={index}
@@ -120,3 +151,4 @@ export default function FungiList() {
     </Box>
   );
 }
+
