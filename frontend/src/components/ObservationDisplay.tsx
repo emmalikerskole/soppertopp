@@ -6,15 +6,21 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import { UserObservation } from "../utils/userObservationsData";
 import CloseIcon from "@mui/icons-material/Close";
 import { flame } from "../utils/colorPalette";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useQuery } from "@apollo/client";
+import {
+  GET_OBSERVATION,
+  GetObservationReturnData,
+} from "../api/observationQueries";
+import { useRecoilValue } from "recoil";
+import { selectedFungusNameState } from "../states/selectionState";
 
 interface Props {
-  observation: UserObservation;
+  observationId: number;
   displayVisible: boolean;
   setDisplayVisible: (a: boolean) => void;
 }
@@ -30,13 +36,22 @@ interface Props {
  * @returns A React functional component
  */
 export const ObservationDisplay = ({
-  observation,
+  observationId,
   displayVisible,
   setDisplayVisible,
 }: Props) => {
+  const { error, loading, data } = useQuery(GET_OBSERVATION, {
+    variables: {
+      id: observationId,
+    },
+    skip: !displayVisible,
+  });
+
+  const observationData: GetObservationReturnData = data;
+  const selectedFungusName = useRecoilValue(selectedFungusNameState);
   const coordinates = {
-    lat: parseFloat(observation.coordinates.lat),
-    lng: parseFloat(observation.coordinates.long),
+    lat: observationData ? observationData.getObservationBasedOnId.lat : 0,
+    lng: observationData ? observationData.getObservationBasedOnId.long : 0,
   };
   const { isScreenMinimumSmall } = useScreenBreakPoints();
 
@@ -47,7 +62,7 @@ export const ObservationDisplay = ({
       fullWidth={true}
     >
       <DialogTitle sx={{ mr: 4, mt: 1 }}>
-        Observasjon av {observation.speciesName}
+        Observasjon av {selectedFungusName}
       </DialogTitle>
       <IconButton
         aria-label="close"
@@ -61,40 +76,61 @@ export const ObservationDisplay = ({
       >
         <CloseIcon />
       </IconButton>
-      <DialogContent sx={{ overflow: "visible"}}>
-        <Typography color={flame} variant="body2">
-          {observation.authorName}, {observation.date}
-        </Typography>
-      </DialogContent>
-      <DialogContent dividers sx={{ py: 5, overflowY: "scroll"}}>
-        <Typography variant="body2">{observation.description}</Typography>
-      </DialogContent>
-      <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
-        <img
-          src={`/observationImages/${observation.observationId}.jpg`}
-          alt="Bilde av observasjonen"
-          style={{
-            objectFit: "cover",
-            width: isScreenMinimumSmall ? "50%" : "100%",
-            height: "200px",
-          }}
-          />
-        {/* Leaflet map */}
-        <MapContainer
-          center={coordinates}
-          zoom={10}
-          style={{
-            width: isScreenMinimumSmall ? "50%" : "100%",
-            height: "200px",
-          }}
-          >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      {loading ? (
+        <DialogContent>
+          <Typography>Laster ...</Typography>
+        </DialogContent>
+      ) : error ? (
+        <DialogContent sx={{ overflow: "visible" }}>
+          <Typography>
+            Det skjedde en feil ved henting av observasjonen: {error.message}
+          </Typography>
+        </DialogContent>
+      ) : data ? (
+        <Box>
+          <DialogContent sx={{ overflow: "visible" }}>
+            <Typography color={flame} variant="body2">
+              {observationData.getObservationBasedOnId.observerName},{" "}
+              {observationData.getObservationBasedOnId.date}
+            </Typography>
+          </DialogContent>
+          <DialogContent dividers sx={{ py: 5, overflowY: "scroll" }}>
+            <Typography variant="body2">
+              {observationData.getObservationBasedOnId.description}
+            </Typography>
+          </DialogContent>
+          <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
+            <img
+              src={`/observationImages/${observationData.getObservationBasedOnId.id}.jpg`}
+              alt="Bilde av observasjonen"
+              style={{
+                objectFit: "cover",
+                width: isScreenMinimumSmall ? "50%" : "100%",
+                height: "200px",
+              }}
             />
-          <Marker position={coordinates}></Marker>
-        </MapContainer>
-      </Box>
+            {/* Leaflet map */}
+            <MapContainer
+              center={coordinates}
+              zoom={10}
+              style={{
+                width: isScreenMinimumSmall ? "50%" : "100%",
+                height: "200px",
+              }}
+            >
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+              <Marker position={coordinates}></Marker>
+            </MapContainer>
+          </Box>
+        </Box>
+      ) : (
+        <DialogContent>
+          <Typography>Data ikke tilgjengelig</Typography>
+        </DialogContent>
+      )}
     </Dialog>
   );
 };

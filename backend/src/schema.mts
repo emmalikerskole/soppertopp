@@ -30,6 +30,8 @@ type Observation {
 type Query {
     getAllFungusSpecies: [Fungus]
     getFungusSpeciesWithName(name: String): [Fungus]
+    getObservationsOfFungiId(fungusId: Int): [Observation]
+    getObservationBasedOnId(id: Int): Observation
 }
 
 type Mutation {

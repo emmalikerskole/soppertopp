@@ -34,6 +34,14 @@ interface GetFungusSpeciesWithNameArgs {
   name: string;
 }
 
+interface GetObservationsOfFungiIdArgs {
+  fungusId: number;
+}
+
+interface GetObservationBasedOnIdArgs {
+  id: number;
+}
+
 interface DeleteFungusSpeciesArgs {
   id: number;
 }
@@ -50,6 +58,26 @@ const resolvers = {
       return prisma.fungusSpecies.findMany({
         where: {
           name: args.name,
+        },
+      });
+    },
+    getObservationsOfFungiId: (
+      parent: any,
+      args: GetObservationsOfFungiIdArgs
+    ) => {
+      return prisma.observation.findMany({
+        where: {
+          fungusId: args.fungusId,
+        },
+      });
+    },
+    getObservationBasedOnId: (
+      parent: any,
+      args: GetObservationBasedOnIdArgs
+    ) => {
+      return prisma.observation.findFirst({
+        where: {
+          id: args.id,
         },
       });
     },

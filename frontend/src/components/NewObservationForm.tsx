@@ -12,12 +12,10 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import {
-  countyInputState,
   descriptionInputState,
   imageInputState,
   observationDateInputState,
   observationPositionState,
-  observationsState,
   observerNameInputState,
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
@@ -25,9 +23,11 @@ import {
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { flame } from "../utils/colorPalette";
+import { useMutation } from "@apollo/client";
+import { ADD_OBSERVATION } from "../api/observationQueries";
 
 interface Props {
-  fungusId: string;
+  fungusId: number;
   fungusName: string;
   displayVisible: boolean;
   setDisplayVisible: (a: boolean) => void;
@@ -58,7 +58,6 @@ export const NewObservationForm = ({
   const [observerNameInput, setObserverNameInput] = useRecoilState(
     observerNameInputState,
   );
-  const [countyInput, setCountyInput] = useRecoilState(countyInputState);
   const [descriptionInput, setDescriptionInput] = useRecoilState(
     descriptionInputState,
   );
@@ -71,53 +70,40 @@ export const NewObservationForm = ({
   const setSelectedFungusNameForObservation = useSetRecoilState(
     selectedFungusNameForObservationState,
   );
-  const [observations, setObservations] = useRecoilState(observationsState);
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
 
   /**
-   * TEMPORARY FUNCTION
-   *
-   * Finds the next ID to assign to the observation when submitting it
-   *
-   * @returns A number as a string, defining the ID to assign the observation
+   * Sends the observation to the backend to be saved in the database
    */
-  const getNextObservationId = () => {
-    if (observations.length === 0) {
-      return "1";
-    }
-    const highestId = observations.reduce((maxId, observation) => {
-      const observationId = parseInt(observation.observationId, 10) || 0;
-      return observationId > maxId ? observationId : maxId;
-    }, 0);
-    return (highestId + 1).toString();
-  };
-
-  /**
-   * TEMPORARY FUNCTION
-   *
-   * Add a new observation to the observation list state, based on the input fields
-   */
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (observationPosition && observationDateInput) {
-      const newObservations = [...observations];
-      newObservations.push({
-        observationId: getNextObservationId(),
-        fungusId: fungusId,
-        speciesName: fungusName,
-        authorName: observerNameInput,
-        description: descriptionInput,
-        date: observationDateInput.format("DD.MM.YYYY"),
-        county: countyInput,
-        coordinates: {
-          lat: observationPosition.lat.toString(),
-          long: observationPosition.lng.toString(),
-        },
-      });
-      setObservations(newObservations);
+      try {
+        const result = await addObservation({
+          variables: {
+            fungusId: fungusId,
+            observerName: observerNameInput,
+            description: descriptionInput,
+            date: observationDateInput.format("DD.MM.YYYY"),
+            lat: observationPosition.lat,
+            long: observationPosition.lng,
+          },
+        });
+
+        if (result.data) {
+          setDisplayVisible(false);
+          clearInputFields();
+          setTimeout(() => {
+            window.location.reload();
+          }, 200);
+        }
+      } catch (error) {
+        alert(
+          "Det skjedde en feil ved opplastingen: " + (error as Error).message,
+        );
+      }
     }
-    setDisplayVisible(false);
-    clearInputFields();
   };
 
   /**
@@ -126,7 +112,6 @@ export const NewObservationForm = ({
   useEffect(() => {
     if (
       observerNameInput &&
-      countyInput &&
       descriptionInput &&
       observationPosition &&
       observationDateInput &&
@@ -139,7 +124,6 @@ export const NewObservationForm = ({
     }
   }, [
     observerNameInput,
-    countyInput,
     descriptionInput,
     observationPosition,
     observationDateInput,
@@ -189,7 +173,6 @@ export const NewObservationForm = ({
     setSelectedFungusIdForObservation(fungusId);
     setSelectedFungusNameForObservation(fungusName);
     setObserverNameInput("");
-    setCountyInput("");
     setDescriptionInput("");
     setObservationPosition(null);
     setObservationDateInput(null);
@@ -224,7 +207,7 @@ export const NewObservationForm = ({
         </DialogContentText>
         <LocationSelectionMap />
       </DialogContent>
-      <DialogContent sx={{ overflow: "visible"}}>
+      <DialogContent sx={{ overflow: "visible" }}>
         {isButtonDisabled ? (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Typography color={flame} variant="body2" sx={{ mt: 1 }}>
@@ -236,6 +219,8 @@ export const NewObservationForm = ({
             </Typography>
             <Button disabled>Send inn</Button>
           </Box>
+        ) : loading ? (
+          <Typography>Laster opp...</Typography>
         ) : (
           <Button sx={{ float: "right" }} onClick={handleSubmit}>
             Send inn
