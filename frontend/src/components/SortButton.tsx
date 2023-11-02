@@ -3,7 +3,7 @@ import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
 import { sortState } from "../states/sortState";
-import { flame } from "../utils/colorPalette";
+import { flame, blackOlive } from "../utils/colorPalette";
 import { InputLabel, Typography } from "@mui/material";
 
 export default function SortButton() {
@@ -22,6 +22,7 @@ export default function SortButton() {
           minWidth: 120,
           backgroundColor: flame,
           borderRadius: '4px',
+          ':hover': { backgroundColor: blackOlive },
         }}
       >
         <InputLabel>
