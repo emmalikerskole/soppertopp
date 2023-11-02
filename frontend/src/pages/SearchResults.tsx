@@ -14,15 +14,14 @@ export const SearchResults = () => {
       <Box
         sx={{
           minWidth: "100%",
-          width: "100%",
+          width: "100vw",
           minHeight: "100vh",
           display: "flex",
-          mt: 5,
         }}
       >
         <Box
           sx={{
-            marginTop: "75px",
+            marginTop: "105px",
             maxWidth: "1300px",
             minHeight: "100%",
             flex: "1",

@@ -78,21 +78,15 @@ export default function FungiList() {
 
   return (
     <Box sx={{ mb: 12 }}>
-      <Box sx={{ mb: 2, 
-                 display: "flex",
-                 flexDirection: "row",
-                 position: "fixed",
-                 left: "50%",
-                 transform: "translateX(-50%)",
-                 zIndex: 1,
-                 ":hover": {}, 
-              }}>
-        <div>
-          <GenusFilterButton />
-        </div>
-        <div>
-          <SortButton/>
-        </div>
+      <Box sx={{ 
+        display: "flex",
+        position: "fixed",
+        left: "50vw",
+        transform: "translateX(-50%)",
+        zIndex: 1,
+      }}>
+        <GenusFilterButton />
+        <SortButton/>
       </Box>
       <Box
         sx={{
@@ -104,30 +98,30 @@ export default function FungiList() {
           pt: 10,
         }}
       >
-        {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
-          <FungiCard
-            key={index}
-            fungus={fungus}
-            setIsNewObservationFormVisible={setIsNewObservationFormVisible}
-          />
-        ))}
-      </Box>
-      {visibleCards < filteredFungiList.length && (
-        <Box sx={{ pt: 2 }}>
-          <CustomButton label="Last flere" onClick={loadMoreCards} />
-        </Box>
-      )}
       {fungiList.length < 1 && (
         <Typography sx={{ mt: 5 }} variant="h5">
           Søket ga ingen treff
         </Typography>
       )}
+      {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
+        <FungiCard
+        key={index}
+        fungus={fungus}
+        setIsNewObservationFormVisible={setIsNewObservationFormVisible}
+        />
+      ))}
       <NewObservationForm
         fungusId={selectedFungusIdForObservation}
         fungusName={selectedFungusNameForObservation}
         displayVisible={isNewObservationFormVisible}
         setDisplayVisible={setIsNewObservationFormVisible}
       />
+      </Box>
+      {visibleCards < filteredFungiList.length && (
+        <Box sx={{ pt: 2 }}>
+          <CustomButton label="Last flere" onClick={loadMoreCards} />
+        </Box>
+      )}
       {isToTopButtonVisible && (
         <Tooltip title={"Gå til toppen av siden"}>
           <IconButton
@@ -136,7 +130,7 @@ export default function FungiList() {
               backgroundColor: flame,
               position: "fixed",
               bottom: 30,
-              left: "50%",
+              left: "50vw",
               transform: "translateX(-50%)",
               zIndex: 20,
               ":hover": {
