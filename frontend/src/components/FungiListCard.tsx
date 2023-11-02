@@ -73,19 +73,23 @@ export const FungiCard = ({
   const loadImage = (url: string) => {
     const img = new Image();
     img.src = url;
-
     img.onload = () => {
       setImageUrl(url);
     };
+    img.onerror = () => {
+      setImageUrl(null);
+    }
   };
 
   const loadRiskIcon = (url: string) => {
     const img = new Image();
     img.src = url;
-
     img.onload = () => {
       setRiskIconUrl(url);
     };
+    img.onerror = () => {
+      setImageUrl(null);
+    }
   };
 
   useEffect(() => {

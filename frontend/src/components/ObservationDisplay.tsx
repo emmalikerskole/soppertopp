@@ -60,7 +60,9 @@ export const ObservationDisplay = ({
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
     >
-      <DialogTitle>Observasjon av {selectedFungusName}</DialogTitle>
+      <DialogTitle sx={{ mr: 4, mt: 1 }}>
+        Observasjon av {selectedFungusName}
+      </DialogTitle>
       <IconButton
         aria-label="close"
         onClick={() => setDisplayVisible(false)}
@@ -74,20 +76,20 @@ export const ObservationDisplay = ({
         <CloseIcon />
       </IconButton>
       {error ? (
-        <DialogContent>
+        <DialogContent sx={{ overflow: "visible" }}>
           <Typography>
             Det skjedde en feil ved henting av observasjonen: {error.message}
           </Typography>
         </DialogContent>
       ) : !loading && observationData ? (
         <Box>
-          <DialogContent>
+          <DialogContent sx={{ overflow: "visible" }}>
             <Typography color={flame} variant="body2">
               {observationData.getObservationBasedOnId.observerName},{" "}
               {observationData.getObservationBasedOnId.date}
             </Typography>
           </DialogContent>
-          <DialogContent dividers sx={{ py: 5 }}>
+          <DialogContent dividers sx={{ py: 5, overflowY: "scroll" }}>
             <Typography variant="body2">
               {observationData.getObservationBasedOnId.description}
             </Typography>

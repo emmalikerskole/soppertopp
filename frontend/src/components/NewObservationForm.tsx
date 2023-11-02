@@ -72,32 +72,37 @@ export const NewObservationForm = ({
   );
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [addObservation, { error, loading }] = useMutation(ADD_OBSERVATION);
+  const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
 
   /**
    * Sends the observation to the backend to be saved in the database
    */
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (observationPosition && observationDateInput) {
-      addObservation({
-        variables: {
-          fungusId: fungusId,
-          observerName: observerNameInput,
-          description: descriptionInput,
-          date: observationDateInput.format("DD.MM.YYYY"),
-          lat: observationPosition.lat,
-          long: observationPosition.lng,
-        },
-      });
-    }
-    if (error) {
-      alert("Det skjedde en feil ved opplastingen: " + error.message);
-    } else if (!loading) {
-      setDisplayVisible(false);
-      clearInputFields();
-      setTimeout(() => {
-        window.location.reload();
-      }, 200);
+      try {
+        const result = await addObservation({
+          variables: {
+            fungusId: fungusId,
+            observerName: observerNameInput,
+            description: descriptionInput,
+            date: observationDateInput.format("DD.MM.YYYY"),
+            lat: observationPosition.lat,
+            long: observationPosition.lng,
+          },
+        });
+
+        if (result.data) {
+          setDisplayVisible(false);
+          clearInputFields();
+          setTimeout(() => {
+            window.location.reload();
+          }, 200);
+        }
+      } catch (error) {
+        alert(
+          "Det skjedde en feil ved opplastingen: " + (error as Error).message,
+        );
+      }
     }
   };
 
@@ -202,7 +207,7 @@ export const NewObservationForm = ({
         </DialogContentText>
         <LocationSelectionMap />
       </DialogContent>
-      <DialogContent>
+      <DialogContent sx={{ overflow: "visible" }}>
         {isButtonDisabled ? (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Typography color={flame} variant="body2" sx={{ mt: 1 }}>
