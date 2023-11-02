@@ -12,7 +12,7 @@ import {
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
-import GenusFilterButton from "./GenusFilterButton";
+import GenusFilterButton from "./FilterGenusButton";
 import SortButton from "./SortButton";
 import { sortState } from "../states/sortState";
 
