@@ -44,6 +44,7 @@ export const ObservationDisplay = ({
     variables: {
       id: observationId,
     },
+    skip: !displayVisible,
   });
 
   const observationData: GetObservationReturnData = data;
@@ -75,13 +76,17 @@ export const ObservationDisplay = ({
       >
         <CloseIcon />
       </IconButton>
-      {error ? (
+      {loading ? (
+        <DialogContent>
+          <Typography>Laster ...</Typography>
+        </DialogContent>
+      ) : error ? (
         <DialogContent sx={{ overflow: "visible" }}>
           <Typography>
             Det skjedde en feil ved henting av observasjonen: {error.message}
           </Typography>
         </DialogContent>
-      ) : !loading && observationData ? (
+      ) : data ? (
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
             <Typography color={flame} variant="body2">
@@ -123,7 +128,7 @@ export const ObservationDisplay = ({
         </Box>
       ) : (
         <DialogContent>
-          <Typography>Laster ...</Typography>
+          <Typography>Data ikke tilgjengelig</Typography>
         </DialogContent>
       )}
     </Dialog>
