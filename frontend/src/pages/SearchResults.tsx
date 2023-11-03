@@ -13,22 +13,13 @@ export const SearchResults = () => {
       <NavBar />
       <Box
         sx={{
-          minWidth: "100%",
           width: "100vw",
           minHeight: "100vh",
           display: "flex",
         }}
       >
-        <Box
-          sx={{
-            marginTop: "105px",
-            maxWidth: "1300px",
-            minHeight: "100%",
-            flex: "1",
-          }}
-        >
+
           <FungiList />
-        </Box>
       </Box>
     </>
   );

@@ -77,52 +77,62 @@ export default function FungiList() {
   }, []);
 
   return (
-    <Box sx={{ mb: 12 }}>
+    <Box sx={{ mb: 12, pt: "105px"}}>
       <Box sx={{ 
         display: "flex",
         position: "fixed",
         gap: "1px",
         justifyContent: "center",
         width: "100vw",
+        left: 0,
         zIndex: 1,
       }}>
         <GenusFilterButton />
         <SortButton/>
       </Box>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          width: "100%",
-          pt: 10,
-        }}
-      >
-      {fungiList.length < 1 && (
-        <Typography sx={{ mt: 5 }} variant="h5">
-          Søket ga ingen treff
-        </Typography>
-      )}
-      {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
-        <FungiCard
-        key={index}
-        fungus={fungus}
-        setIsNewObservationFormVisible={setIsNewObservationFormVisible}
-        />
-      ))}
-      <NewObservationForm
-        fungusId={selectedFungusIdForObservation}
-        fungusName={selectedFungusNameForObservation}
-        displayVisible={isNewObservationFormVisible}
-        setDisplayVisible={setIsNewObservationFormVisible}
-      />
-      </Box>
-      {visibleCards < filteredFungiList.length && (
-        <Box sx={{ pt: 2 }}>
-          <CustomButton label="Last flere" onClick={loadMoreCards} />
+      <Box sx={{ 
+        display: "flex",
+        position: "absolute",
+        justifyContent: "center",
+        width: "100vw",
+        left: 0,
+      }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            pt: 10,
+            maxWidth: "1300px",
+            flex: "1",
+            pb: 12
+          }}
+        >
+          {fungiList.length < 1 && (
+            <Typography sx={{ mt: 5 }} variant="h5">
+              Søket ga ingen treff
+            </Typography>
+          )}
+          {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
+            <FungiCard
+            key={index}
+            fungus={fungus}
+            setIsNewObservationFormVisible={setIsNewObservationFormVisible}
+            />
+          ))}
+          <NewObservationForm
+            fungusId={selectedFungusIdForObservation}
+            fungusName={selectedFungusNameForObservation}
+            displayVisible={isNewObservationFormVisible}
+            setDisplayVisible={setIsNewObservationFormVisible}
+          />
+          {visibleCards < filteredFungiList.length && (
+            <Box sx={{ pt: 2, minWidth: "100%"}}>
+              <CustomButton label="Last flere" onClick={loadMoreCards} />
+            </Box>
+          )}
         </Box>
-      )}
+      </Box>
       {isToTopButtonVisible && (
         <Tooltip title={"Gå til toppen av siden"}>
           <IconButton
