@@ -108,7 +108,7 @@ export default function FungiList() {
             pb: 12
           }}
         >
-          {fungiList.length < 1 && (
+          {filteredFungiList.length < 1 && (
             <Typography sx={{ mt: 5 }} variant="h5">
               Søket ga ingen treff
             </Typography>
