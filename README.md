@@ -14,13 +14,16 @@ This repository contains the frontend and backend source code for a Norwegian we
 
 - [How to run](#how-to-run)
 - [Functionality](#functionality)
-- [Planned functionality](#planned-functionality)
 - [Accessability](#accessability)
 - [Sustainability](#sustainability)
+- [Planned functionality](#planned-functionality)
 - [Libraries, frameworks and tech stack](#libraries-frameworks-and-tech-stack)
 - [Choices](#choices)
+- [Data sources](#data-sources)
 - [Testing](#testing)
 - [Contributors](#contributors)
+
+---
 
 ### How to run
 
@@ -49,7 +52,7 @@ There are two main functions of the web application.
 
 #### 1. Learning about the various fungi species in Norway
 
-The user may find and veiw information about a total of 336 species of fungi. There are several ways of finding a particular fungi. The user may:
+The user may find and view information about a total of 336 different species of fungi. There are several ways of finding a particular fungi. The user may:
 
 1. manually scroll through a grid list containing all species in the database
 2. filter the list based on genus
@@ -86,25 +89,35 @@ Above the observations, the user can press buttons to:
 
 ---
 
-### Planned functionality
-
----
-
-### Data sources
-
-All data concerning information about fungus species, including images, is collected from [Artsdatabanken](https://artsdatabanken.no).
-
-This data falls under [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/deed.no).
-
-The data has been selectively collected, but no changes have been made to the it other than hierarchical organization.
-
----
-
 ### Accessability
+
+As of now, the development of the web application has to a limited degree taken accessability considerations into account. The web application is fully usable by the means of only a keyboard, but needs improvements when it comes to contrast, aria-labels and alternative text, to name a few examples. In future updates, web accessability will be thoroughly improved in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard.
 
 ---
 
 ### Sustainability
+
+Sustainability measures that are implemented as of now include:
+
+- Fetching data only when needed
+- Caching fetched data
+- Efficient queries and mutations by using [GraphQL](https://graphql.org)
+- Low image sizes
+- Not allowing image uploads larger than 1 MB
+
+---
+
+### Planned functionality/improvements
+
+- The possibility to activate darkmode
+- Pagination of observations
+- Sorting based on risk level
+- Disable selection of a position outside of Norway's borders when registering an observation
+- Display of risk level information of the fungus species information page
+- URL containing search term, filter selection and sorting selection
+- Return to correct window scroll location when going back to the grid list after viewing information about a fungus species
+- Image placeholder or map taking up more space when an image isn't added in an observation upload
+- Accessability improvements in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard
 
 ---
 
@@ -146,6 +159,16 @@ Apollo Server was chosen as the primary backend framework to handle data request
 Prisma was chosen as it streamlines database operations by generating type-safe query builders, ensuring the security and integrity of the data. It also provides a UI for conveniently viewing data in the database, with the possibility of adding and deleting records.
 
 SQLite was selected for its simplicity and portability, and because it was already well known by multiple contributors.
+
+---
+
+### Data sources
+
+All data concerning information about fungus species, including images, is collected from [Artsdatabanken](https://artsdatabanken.no).
+
+This data falls under [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/deed.no).
+
+The data has been selectively collected, but no changes have been made to the it other than hierarchical organization.
 
 ---
 
