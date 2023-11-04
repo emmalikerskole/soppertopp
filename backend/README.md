@@ -30,7 +30,7 @@ The server is now ready for requests on the local address shown in the terminal.
 
 ### How to update
 
-### Prisma
+#### Prisma
 
 To update the database schema, update the [schema.prisma](/backend/prisma/schema.prisma) file and execute
 
@@ -54,11 +54,13 @@ npx prisma studio
 
 The address shown in your terminal is the one you have to go to in your browser to access the terminal
 
-### Apollo
+#### Apollo
 
 The Apollo Server is running on `localhost:4000`. To view the GraphQL playground, run the server as described in [Running the backend server](#running-the-backend-server) and go to `localhost:4000` in the browser. This is where you can create query and mutation strings to be used in Apollo Client requests in the frontend.
 
 Queries and mutations are defined in the [schema.mts](/backend/src/schema.mts) file, the implementations of which are defined in [index.ts](/backend/src/index.ts) as resolvers.
+
+---
 
 ### Resources
 
