@@ -41,8 +41,8 @@ git@gitlab.stud.idi.ntnu.no:it2810-h23/Team-62/prosjekt-2.git
 
 To run the project, you need to run both the client and the server.
 
-1. To run the client, see [the frontend README](/frontend/README.md).
-2. To run the server, see [the backend README](/backend/README.md).
+1. To run the server, see [the backend README](/backend/README.md).
+2. To run the client, see [the frontend README](/frontend/README.md).
 
 ---
 

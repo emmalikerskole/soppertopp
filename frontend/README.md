@@ -6,7 +6,7 @@ This directory contains the frontend code of the SoppErTopp web application. To 
 
 ### Running the frontend client
 
-Open a terminal in the project and navigate to the frontend folder by executing the following command in the terminal:
+Open a new terminal in the project and navigate to the frontend folder by executing the following command in the terminal:
 
 ```
 cd frontend/

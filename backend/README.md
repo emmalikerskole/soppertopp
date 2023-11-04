@@ -6,7 +6,7 @@ This directory contains the backend code of the SoppErTopp web application. To r
 
 ### Running the backend server
 
-Open a terminal in the project and navigate to the backend folder by executing the following command in the terminal:
+Open a new terminal in the project and navigate to the backend folder by executing the following command in the terminal:
 
 ```
 cd backend/
