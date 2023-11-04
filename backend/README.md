@@ -1,6 +1,6 @@
 # Backend - SoppErTopp
 
-This directory contains the backend code of the SoppErTopp web application. To read more about the frameworks, libraries and technologies used, please see the [main README](/README.md). For development, see [How to update](#how-to-update).
+This directory contains the backend code of the SoppErTopp web application. To read more about the frameworks, libraries and technologies used, please see the [root README](/README.md). For development, see [How to update](#how-to-update).
 
 ---
 

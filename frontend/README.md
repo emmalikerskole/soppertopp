@@ -1,6 +1,6 @@
 # Frontend - SoppErTopp
 
-This directory contains the frontend code of the SoppErTopp web application. To read more about the funtionality, and the frameworks, libraries and technologies used, please see the [main README](/README.md).
+This directory contains the frontend code of the SoppErTopp web application. To read more about the funtionality, and the frameworks, libraries and technologies used, please see the [root README](/README.md).
 
 ---
 
