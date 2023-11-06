@@ -93,7 +93,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         </Typography>
         <ButtonGroup>
           {order === "asc" ? ( 
-            <Tooltip title="Nyeste dato først" arrow>
+            <Tooltip title="Eldste dato først" arrow>
               <IconButton
                 sx={{ marginRight: "7.5px" }}
                 onClick={() => handleOrderChange("desc")}
@@ -102,7 +102,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
               </IconButton>
             </Tooltip>
             ) : (
-            <Tooltip title="Eldste dato først" arrow>
+            <Tooltip title="Nyeste dato først" arrow>
               <IconButton
               sx={{ marginRight: "7.5px" }}
               onClick={() => handleOrderChange("asc")}
