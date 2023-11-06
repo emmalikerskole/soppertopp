@@ -31,7 +31,7 @@ interface Props {
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
   const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
-  const batchSize = 3;
+  const batchSize = 5;
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
