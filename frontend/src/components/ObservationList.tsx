@@ -1,4 +1,4 @@
-import { Box, Button, ButtonGroup, IconButton, Typography } from "@mui/material";
+import { Box, ButtonGroup, IconButton, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
@@ -13,6 +13,7 @@ import {
 import { useQuery } from "@apollo/client";
 import { CustomButton } from "./CustomButton";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { CustomLoadButton } from "./CustomLoadButton";
 
 interface Props {
   fungusId: number;
@@ -30,10 +31,11 @@ interface Props {
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
   const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
+  const batchSize = 3;
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
-      first: 3, 
+      first: batchSize, 
       offset: 0,
       order: "desc",
     },
@@ -52,10 +54,12 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           order: order,
         },
         updateQuery: (prev, { fetchMoreResult }) => {
-          if (fetchMoreResult.getObservationsOfFungiId.length === 0) {  
-            setCanLoadMore(false)
-            return prev; 
-          }
+          if (fetchMoreResult.getObservationsOfFungiId.length < batchSize) {  
+            setCanLoadMore(false)  
+            if(fetchMoreResult.getObservationsOfFungiId.length === 0) { 
+              return prev; 
+           }
+        }
           return Object.assign({}, prev, {
             getObservationsOfFungiId: [...prev.getObservationsOfFungiId, ...fetchMoreResult.getObservationsOfFungiId],
           });
@@ -138,7 +142,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           overflowY: "scroll",
         }}
       >
-        {listData && listData.getObservationsOfFungiId.length > 0 ? (
+        {listData && listData.getObservationsOfFungiId.length > 0 ? ( 
           listData.getObservationsOfFungiId.map((observation) => (
             <ObservationListItem
               key={`Observation-${observation.id}`}
@@ -161,11 +165,14 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           marginTop: "20px",
         }}
       >
-        {canLoadMore && (
         <Box sx={{ pt: 2 }}>
+        {canLoadMore && !loading ? (
           <CustomButton label="Last flere" onClick={handleLoadMore} />
-        </Box>
+          ) : null}
+        {loading && (
+          <CustomLoadButton label="Laster..." onClick={handleLoadMore}/>
         )}
+        </Box>
       </Box>
       </Box>
     </Box>
