@@ -1,4 +1,4 @@
-import { Box, ButtonGroup, IconButton, Typography } from "@mui/material";
+import { Box, ButtonGroup, IconButton, Tooltip, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
@@ -93,19 +93,24 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         </Typography>
         <ButtonGroup>
           {order === "asc" ? ( 
-            <IconButton
-              sx={{ marginRight: "7.5px" }}
-              onClick={() => handleOrderChange("desc")}
-            >
-              <KeyboardArrowUp/>
-            </IconButton>
+            <Tooltip title="Stigende sortering" arrow>
+              <IconButton
+                sx={{ marginRight: "7.5px" }}
+                onClick={() => handleOrderChange("desc")}
+              >
+                <KeyboardArrowUp/>
+              </IconButton>
+            </Tooltip>
             ) : (
+            <Tooltip title="Synkende sortering" arrow>
               <IconButton
               sx={{ marginRight: "7.5px" }}
               onClick={() => handleOrderChange("asc")}
             >
               <KeyboardArrowDown />
             </IconButton>
+            </Tooltip>
+
             )}
           <IconButton
             sx={{ marginRight: "7.5px" }}
