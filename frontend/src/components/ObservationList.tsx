@@ -6,12 +6,14 @@ import { battleshipGray } from "../utils/colorPalette";
 import { ObservationsMap } from "./ObservationsMap";
 import { NewObservationForm } from "./NewObservationForm";
 import { useState } from "react";
-import { useRecoilValue } from "recoil";
-import { observationsState } from "../states/observationInputState";
-import dayjs from "dayjs";
+import {
+  GET_OBSERVATIONS_FOR_LIST,
+  GetObserVationsForListReturnData,
+} from "../api/observationQueries";
+import { useQuery } from "@apollo/client";
 
 interface Props {
-  fungusId: string;
+  fungusId: number;
   fungusName: string;
 }
 
@@ -23,18 +25,18 @@ interface Props {
  * @returns A React functional component
  */
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
-  const observations = useRecoilValue(observationsState);
-  const observationsToShow = observations
-    .filter((o) => o.fungusId === fungusId)
-    .sort((a, b) =>
-      dayjs(a.date, "DD.MM.YYYY").isAfter(dayjs(b.date, "DD.MM.YYYY")) ? -1 : 1,
-    );
+  const { error, data } = useQuery(GET_OBSERVATIONS_FOR_LIST, {
+    variables: {
+      fungusId: fungusId,
+    },
+  });
 
   const [newObservationFormVisible, setNewObservationFormVisible] =
     useState(false);
 
-  const [ObservationsMapVisible, setObservationsMapVisible] =
-    useState(false);
+  const listData: GetObserVationsForListReturnData = data;
+
+  const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
 
   return (
     <Box>
@@ -58,21 +60,21 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           <IconButton
             sx={{ marginRight: "7.5px" }}
             onClick={() => setObservationsMapVisible(true)}
-            >
+          >
             <PublicIcon />
           </IconButton>
           <IconButton
             sx={{ marginRight: "25px" }}
             onClick={() => setNewObservationFormVisible(true)}
-            >
+          >
             <AddIcon />
           </IconButton>
         </ButtonGroup>
         <ObservationsMap
           fungusName={fungusName}
-          observations={observationsToShow}
           displayVisible={ObservationsMapVisible}
           setDisplayVisible={setObservationsMapVisible}
+          fungusId={fungusId}
         />
         <NewObservationForm
           fungusId={fungusId}
@@ -90,13 +92,17 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           overflowY: "scroll",
         }}
       >
-        {observationsToShow.length > 0 ? (
-          observationsToShow.map((observation) => (
+        {listData && listData.getObservationsOfFungiId.length > 0 ? (
+          listData.getObservationsOfFungiId.map((observation) => (
             <ObservationListItem
-              key={`Observation-${observation.observationId}`}
+              key={`Observation-${observation.id}`}
               observation={observation}
             />
           ))
+        ) : error ? (
+          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+            Det skjedde en feil ved henting av observasjoner: {error.message}
+          </Typography>
         ) : (
           <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
             Det er enda ikke lagt inn noen observasjoner for denne arten.

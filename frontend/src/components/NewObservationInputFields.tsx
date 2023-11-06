@@ -1,20 +1,8 @@
-import {
-  Box,
-  FormControl,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
-  SelectChangeEvent,
-  TextField,
-  Typography,
-  styled,
-} from "@mui/material";
+import { Box, IconButton, TextField, Typography, styled } from "@mui/material";
 import { flame } from "../utils/colorPalette";
 import { useRecoilState } from "recoil";
 import {
   observerNameInputState,
-  countyInputState,
   descriptionInputState,
   observationDateInputState,
   imageInputState,
@@ -25,7 +13,6 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { Dayjs } from "dayjs";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import ClearIcon from "@mui/icons-material/Clear";
-import { norwegianCounties } from "../utils/conties";
 
 const StyledTextField = styled(TextField)({
   "& label.Mui-focused": {
@@ -51,7 +38,6 @@ export const NewObservationInputFields = () => {
   const [observerNameInput, setObserverNameInput] = useRecoilState(
     observerNameInputState,
   );
-  const [countyInput, setCountyInput] = useRecoilState(countyInputState);
   const [descriptionInput, setDescriptionInput] = useRecoilState(
     descriptionInputState,
   );
@@ -88,11 +74,6 @@ export const NewObservationInputFields = () => {
     setObserverNameInput(event.target.value);
   };
 
-  /** Updates the county input state on input change */
-  const handleCountyInputChange = (event: SelectChangeEvent<string>) => {
-    setCountyInput(event.target.value);
-  };
-
   /** Updates the description input state on input change */
   const handleDescriptionInputChange = (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -115,21 +96,6 @@ export const NewObservationInputFields = () => {
           format="DD/MM/YYYY"
         />
       </LocalizationProvider>
-      <FormControl fullWidth sx={{ mt: 4, mb: 2 }}>
-        <InputLabel>Fylke</InputLabel>
-        <Select
-          labelId="fylkeSelectLabel"
-          label="fylkeSelect"
-          value={countyInput}
-          onChange={handleCountyInputChange}
-        >
-          {norwegianCounties.map((county) => (
-            <MenuItem key={county + "-option"} value={county}>
-              {county}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
       <StyledTextField
         autoFocus
         margin="dense"
