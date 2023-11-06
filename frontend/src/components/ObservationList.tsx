@@ -1,4 +1,4 @@
-import { Box, ButtonGroup, IconButton, Typography } from "@mui/material";
+import { Box, Button, ButtonGroup, IconButton, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
@@ -11,6 +11,7 @@ import {
   GetObserVationsForListReturnData,
 } from "../api/observationQueries";
 import { useQuery } from "@apollo/client";
+import { CustomButton } from "./CustomButton";
 
 interface Props {
   fungusId: number;
@@ -25,18 +26,39 @@ interface Props {
  * @returns A React functional component
  */
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
-  const { error, data } = useQuery(GET_OBSERVATIONS_FOR_LIST, {
+  const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
+  const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
+  const { loading, error, data, fetchMore } = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
+      first: 3, 
+      offset: 0,
     },
   });
-
-  const [newObservationFormVisible, setNewObservationFormVisible] =
-    useState(false);
-
+  
   const listData: GetObserVationsForListReturnData = data;
+  const [canLoadMore, setCanLoadMore] = useState(true);
 
-  const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
+  const handleLoadMore = () => {
+    if (listData && listData.getObservationsOfFungiId) {
+      const newOffset = listData.getObservationsOfFungiId.length;
+      fetchMore({
+        variables: {
+          offset: newOffset,
+        },
+        updateQuery: (prev, { fetchMoreResult }) => {
+          if (fetchMoreResult.getObservationsOfFungiId.length === 0) {  
+            setCanLoadMore(false)
+            return prev; 
+          }
+          return Object.assign({}, prev, {
+            getObservationsOfFungiId: [...prev.getObservationsOfFungiId, ...fetchMoreResult.getObservationsOfFungiId],
+          });
+        },
+      });
+    }
+  };
+
 
   return (
     <Box>
@@ -45,7 +67,6 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           width: "100%",
           backgroundColor: "white",
           paddingTop: "25px",
-
           display: "flex",
           justifyContent: "space-between",
         }}
@@ -108,6 +129,19 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
             Det er enda ikke lagt inn noen observasjoner for denne arten.
           </Typography>
         )}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          marginTop: "20px",
+        }}
+      >
+        {canLoadMore && (
+        <Box sx={{ pt: 2 }}>
+          <CustomButton label="Last flere" onClick={handleLoadMore} />
+        </Box>
+        )}
+      </Box>
       </Box>
     </Box>
   );
