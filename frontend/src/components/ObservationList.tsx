@@ -12,6 +12,7 @@ import {
 } from "../api/observationQueries";
 import { useQuery } from "@apollo/client";
 import { CustomButton } from "./CustomButton";
+import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 
 interface Props {
   fungusId: number;
@@ -25,17 +26,20 @@ interface Props {
  *
  * @returns A React functional component
  */
+
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
   const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
-  const { loading, error, data, fetchMore } = useQuery(GET_OBSERVATIONS_FOR_LIST, {
+  const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
       first: 3, 
       offset: 0,
+      order: "desc",
     },
   });
   
+  const [order, setOrder] = useState<"asc" | "desc">("desc"); 
   const listData: GetObserVationsForListReturnData = data;
   const [canLoadMore, setCanLoadMore] = useState(true);
 
@@ -45,6 +49,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       fetchMore({
         variables: {
           offset: newOffset,
+          order: order,
         },
         updateQuery: (prev, { fetchMoreResult }) => {
           if (fetchMoreResult.getObservationsOfFungiId.length === 0) {  
@@ -58,7 +63,12 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       });
     }
   };
-
+  const handleOrderChange = (newOrder: "asc" | "desc") => {
+    setOrder(newOrder);
+    // Manually refetch the data to clear the previous data
+    refetch({ fungusId, first: 3, offset: 0, order: newOrder });
+    setCanLoadMore(true);
+  };
 
   return (
     <Box>
@@ -78,6 +88,21 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           Observasjoner
         </Typography>
         <ButtonGroup>
+          {order === "asc" ? ( 
+            <IconButton
+              sx={{ marginRight: "7.5px" }}
+              onClick={() => handleOrderChange("desc")}
+            >
+              <KeyboardArrowUp/>
+            </IconButton>
+            ) : (
+              <IconButton
+              sx={{ marginRight: "7.5px" }}
+              onClick={() => handleOrderChange("asc")}
+            >
+              <KeyboardArrowDown />
+            </IconButton>
+            )}
           <IconButton
             sx={{ marginRight: "7.5px" }}
             onClick={() => setObservationsMapVisible(true)}
