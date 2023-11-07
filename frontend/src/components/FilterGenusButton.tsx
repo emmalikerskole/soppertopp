@@ -4,7 +4,7 @@ import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
-import { checkboxState } from "../states/checkboxState";
+import { checkboxState } from "../states/filterState";
 import { flame, blackOlive } from "../utils/colorPalette";
 import { Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
