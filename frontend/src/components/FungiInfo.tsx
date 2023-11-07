@@ -6,9 +6,6 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
-import { useSetRecoilState } from "recoil";
-// import { selectedFungusNameState } from "../states/selectionState.ts";
-// import { selectedFungusIdState } from "../states/selectionState.ts";
 import { useQuery } from "@apollo/client";
 import {
   GET_FUNGUS,
@@ -27,7 +24,6 @@ interface Props {
 export const FungiInfo = ({ fungusId }: Props) => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const navigate = useNavigate();
-  // const setSelectedFungusId = useSetRecoilState(selectedFungusIdState);
   const { loading, error, data } = useQuery(GET_FUNGUS, {
     variables: {
       id: fungusId,
@@ -50,16 +46,15 @@ export const FungiInfo = ({ fungusId }: Props) => {
   useEffect(() => {
     if (data && fungus && fungus.getFungusBasedOnId) {
       loadImage(`/images/${fungusId}.jpg`);
-      // setSelectedFungusName(fungus.getFungusBasedOnId.name);
     }
   }, [data, fungus, fungusId]);
   
 
   useEffect(() => window.scrollTo({ top: 0 }), []);
 
-  // if (fungus === undefined) {
-  //   return <Navigate replace to="/error" />;
-  // }
+  if (fungus === undefined) {
+    return <Navigate replace to="/error" />;
+  }
 
   return (
     <Container

@@ -1,8 +1,6 @@
 import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
 import { useRecoilState, useRecoilValue } from "recoil";
-// import { fungiListState, visibleCardsState } from "../states/fungiListState";
-// import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
 import { NewObservationForm } from "./NewObservationForm";
 import {
@@ -27,9 +25,7 @@ import { CustomLoadButton } from "./CustomLoadButton";
  * @returns A React functional component for a list of fungi cards
  */
 export default function FungiList() {
-  const [searchBarValue, setSearchBarValue] = useRecoilState(searchBarState);
-  // const fungiList = useRecoilValue(fungiListState);
-  // const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
+  const [searchBarValue] = useRecoilState(searchBarState);
   const selectedGenera = useRecoilValue(selectedGenusState);
   const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
     useState(false);
