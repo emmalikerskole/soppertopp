@@ -1,5 +1,4 @@
 import { Box, Container, Grid, IconButton } from "@mui/material";
-import { fungiData } from "../utils/fungiData.ts";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -8,19 +7,33 @@ import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
 import { useSetRecoilState } from "recoil";
-import { selectedFungusNameState } from "../states/selectionState.ts";
+// import { selectedFungusNameState } from "../states/selectionState.ts";
+// import { selectedFungusIdState } from "../states/selectionState.ts";
+import { useQuery } from "@apollo/client";
+import {
+  GET_FUNGUS,
+  GetFungusReturnData,
+} from "../api/fungusQueries";
+
+interface Props {
+  fungusId: number;
+}
 
 /**
  * A React functional component for displaying details of each mushroom
  *
  * @returns A React functional component displaying details of each mushroom
  */
-export default function FungiInfo(props: { fungiId: string }) {
+export const FungiInfo = ({ fungusId }: Props) => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const navigate = useNavigate();
-  const setSelectedFungusName = useSetRecoilState(selectedFungusNameState);
-
-  const fungus = fungiData.filter((fungus) => fungus.id === props.fungiId)[0];
+  // const setSelectedFungusId = useSetRecoilState(selectedFungusIdState);
+  const { loading, error, data } = useQuery(GET_FUNGUS, {
+    variables: {
+      id: fungusId,
+    },
+  });
+  const fungus: GetFungusReturnData = data;
 
   const [imageUrl, setImageUrl] = useState<string | null>(null);
 
@@ -35,15 +48,18 @@ export default function FungiInfo(props: { fungiId: string }) {
 
   // Load the image when the component mounts, and set the name state
   useEffect(() => {
-    loadImage(`/images/${fungus.id}.jpg`);
-    setSelectedFungusName(fungus.name);
-  }, [fungus, setSelectedFungusName]);
+    if (data && fungus && fungus.getFungusBasedOnId) {
+      loadImage(`/images/${fungusId}.jpg`);
+      // setSelectedFungusName(fungus.getFungusBasedOnId.name);
+    }
+  }, [data, fungus, fungusId]);
+  
 
   useEffect(() => window.scrollTo({ top: 0 }), []);
 
-  if (fungus === undefined) {
-    return <Navigate replace to="/error" />;
-  }
+  // if (fungus === undefined) {
+  //   return <Navigate replace to="/error" />;
+  // }
 
   return (
     <Container
@@ -61,12 +77,15 @@ export default function FungiInfo(props: { fungiId: string }) {
       >
         <ClearIcon />
       </IconButton>
+      {loading && <Typography variant="h2">Laster...</Typography>}
+      {error && <Typography variant="h2">Feil ved lasting av sopp</Typography>}
+      {!loading && !error && fungus && fungus.getFungusBasedOnId && (
       <Grid container>
         <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
           <Typography variant="subtitle2" color={battleshipGray}>
-            {fungus.classification.division}, {fungus.classification.class},{" "}
-            {fungus.classification.order}, {fungus.classification.family},{" "}
-            {fungus.classification.genus}, {fungus.classification.subgenus}
+            {fungus.getFungusBasedOnId.division}, {fungus.getFungusBasedOnId.class},{" "}
+            {fungus.getFungusBasedOnId.order}, {fungus.getFungusBasedOnId.family},{" "}
+            {fungus.getFungusBasedOnId.genus}, {fungus.getFungusBasedOnId.subgenus}
           </Typography>
         </Grid>
         <Grid item md={5} sm={12} xs={12} order={{ md: 3 }}>
@@ -74,20 +93,20 @@ export default function FungiInfo(props: { fungiId: string }) {
             sx={{
               py: 4,
             }}
-          >
+            >
             <img
-              alt={"Bilde av " + fungus.name}
+              alt={"Bilde av " + fungus.getFungusBasedOnId.name}
               src={imageUrl || "/images/default.jpg"}
               width={isScreenMinimumMedium ? "400px" : "300px"}
               height="auto"
-            />
+              />
 
             {isScreenMinimumMedium && (
               <Box sx={{ px: 2 }}>
                 <ObservationList
-                  fungusId={parseInt(fungus.id)}
-                  fungusName={fungus.name}
-                />
+                  fungusId={fungusId}
+                  fungusName={fungus.getFungusBasedOnId.name}
+                  />
               </Box>
             )}
           </Box>
@@ -103,51 +122,53 @@ export default function FungiInfo(props: { fungiId: string }) {
               fontWeight: "600",
               color: flame,
             }}
-          >
-            {fungus.name}
+            >
+            {fungus.getFungusBasedOnId.name}
           </Typography>
           <Typography sx={{ pb: 3 }} variant="subtitle1" color={battleshipGray}>
-            {fungus.latinName}
+            {fungus.getFungusBasedOnId.latinName}
           </Typography>
           <Typography variant="body1" color={blackOlive} paragraph={true}>
-            {fungus.description}
+            {fungus.getFungusBasedOnId.description}
           </Typography>
-          {fungus.characteristics.length > 0 && (
+          {fungus.getFungusBasedOnId.characteristics.length > 0 && (
             <>
               <Typography variant="h6" sx={{ py: 1 }}>
                 Karakteristikker
               </Typography>
               <Typography variant="body1" color={blackOlive} paragraph={true}>
-                {fungus.characteristics}
+                {fungus.getFungusBasedOnId.characteristics}
               </Typography>
             </>
           )}
-          {fungus.habitatAndPrevalence.length > 0 && (
+          {fungus.getFungusBasedOnId.habitatAndPrevalence.length > 0 && (
             <>
               <Typography variant="h6" sx={{ py: 1 }}>
                 Habitat/utbredelse
               </Typography>
               <Typography variant="body1" color={blackOlive} paragraph={true}>
-                {fungus.habitatAndPrevalence}
+                {fungus.getFungusBasedOnId.habitatAndPrevalence}
               </Typography>
             </>
           )}
-          {fungus.similarSpecies.length > 0 && (
+          {fungus.getFungusBasedOnId.similarSpecies.length > 0 && (
             <>
               <Typography variant="h6" sx={{ py: 1 }}>
                 Lignende arter
               </Typography>
               <Typography variant="body1" color={blackOlive} paragraph={true}>
-                {fungus.similarSpecies}
+                {fungus.getFungusBasedOnId.similarSpecies}
               </Typography>
             </>
           )}
         </Grid>
       </Grid>
-      {!isScreenMinimumMedium && (
+      )}
+      {!isScreenMinimumMedium && !loading && !error && fungus && fungus.getFungusBasedOnId && (
+        
         <ObservationList
-          fungusId={parseInt(fungus.id)}
-          fungusName={fungus.name}
+          fungusId={fungusId}
+          fungusName={fungus.getFungusBasedOnId.name}
         />
       )}
     </Container>
