@@ -154,7 +154,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           width: "100%",
           backgroundColor: "white",
           paddingY: "25px",
-          maxHeight: "450px",
+          maxHeight: "395px",
           overflowY: "scroll",
         }}
       >
