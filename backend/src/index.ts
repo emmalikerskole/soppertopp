@@ -40,7 +40,7 @@ interface GetFungiForListArgs {
   first?: number;
   offset?: number; 
   orderBy?: string;
-  order?: 'asc', 'desc';
+  order?: 'asc' | 'desc';
 }
 
 interface GetObservationsOfFungiIdArgs {
@@ -61,7 +61,7 @@ interface DeleteFungusSpeciesArgs {
 
 const resolvers = {
   Query: {
-    getFungusBasedOnId: (parent: any, args: GetFungusBasedOnIdArgs) => {
+    getFungusBasedOnId: (parent: unknown, args: GetFungusBasedOnIdArgs) => {
       return prisma.fungusSpecies.findFirst({
         where: {
           id: args.id,
@@ -72,7 +72,7 @@ const resolvers = {
       return prisma.fungusSpecies.findMany();
     },
     getFungiForList: async (
-      parent: any, 
+      parent: unknown, 
       args: GetFungiForListArgs
       ) => {
       const { search, genus, first, offset, orderBy, order } = args;
@@ -126,7 +126,7 @@ const resolvers = {
 
 
     getObservationsOfFungiId: async (
-      parent: any,
+      parent: unknown,
       args: GetObservationsOfFungiIdArgs
     ) => {
       const { fungusId, first, offset, order } = args;
@@ -144,7 +144,7 @@ const resolvers = {
       return observations;
     },
     getObservationBasedOnId: (
-      parent: any,
+      parent: unknown,
       args: GetObservationBasedOnIdArgs
     ) => {
       return prisma.observation.findFirst({
@@ -155,7 +155,7 @@ const resolvers = {
     },
   },
   Mutation: {
-    addFungusSpecies: (parent: any, args: FungusSpeciesMutationArgs) => {
+    addFungusSpecies: (parent: unknown, args: FungusSpeciesMutationArgs) => {
       return prisma.fungusSpecies.create({
         data: {
           name: args.name,
@@ -174,7 +174,7 @@ const resolvers = {
         },
       });
     },
-    addObservation: (parent: any, args: ObservationMutationArgs) => {
+    addObservation: (parent: unknown, args: ObservationMutationArgs) => {
       return prisma.observation.create({
         data: {
           fungusId: args.fungusId,
@@ -186,7 +186,7 @@ const resolvers = {
         },
       });
     },
-    deleteFungusSpecies: (parent: any, args: DeleteFungusSpeciesArgs) => {
+    deleteFungusSpecies: (parent: unknown, args: DeleteFungusSpeciesArgs) => {
       return prisma.fungusSpecies.delete({
         where: {
           id: args.id,
