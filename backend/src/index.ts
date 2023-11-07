@@ -72,7 +72,7 @@ const resolvers = {
       return prisma.fungusSpecies.findMany();
     },
     getFungiForList: async (
-      parent: any, 
+      parent: unknown, 
       args: GetFungiForListArgs
       ) => {
       const { search, genus, first, offset, orderBy, order } = args;
