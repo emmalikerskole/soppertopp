@@ -5,6 +5,8 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useSetRecoilState } from "recoil";
 import { searchBarState } from "../states/searchState";
 import { useEffect } from "react";
+import { checkboxState } from "../states/filterState";
+import { sortState } from "../states/sortState";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -18,9 +20,13 @@ export const LandingPage = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
   const setSearchBarValue = useSetRecoilState(searchBarState);
+  const setCheckboxValues = useSetRecoilState(checkboxState);
+  const setSort = useSetRecoilState(sortState);
 
   useEffect(() => {
     setSearchBarValue("");
+    setCheckboxValues({});
+    setSort("");
   });
 
   return (
