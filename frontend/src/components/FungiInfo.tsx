@@ -1,7 +1,7 @@
 import { Box, Container, Grid, IconButton } from "@mui/material";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";

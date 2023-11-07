@@ -47,7 +47,7 @@ export default function FungiList() {
     "4": string[];
     "5": string[];
     "6": string[];
-} = {
+  } = {
     "": ["", ""],
     "1": ["asc", "name"],
     "2": ["desc", "name"],
@@ -55,10 +55,10 @@ export default function FungiList() {
     "4": ["desc", "latinName"],
     "5": ["asc", "riskLevel"],
     "6": ["desc", "riskLevel"],
-};
+  };
 
+  const [batchSize] = useState(7);
 
-  const batchSize = 24;
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_FUNGI_FOR_LIST, {
     variables: {
       search: searchBarValue,
@@ -72,6 +72,15 @@ export default function FungiList() {
 
   const listData: GetFungiForListReturnData = data;
   const [canLoadMore, setCanLoadMore] = useState(true);
+
+  useEffect(() => {
+    if (
+      listData &&
+      listData.getFungiForList.length < batchSize
+    ) {
+      setCanLoadMore(false);
+    }
+  }, [batchSize, listData]);
 
   const handleLoadMore = () => {
     if (listData && listData.getFungiForList) {
