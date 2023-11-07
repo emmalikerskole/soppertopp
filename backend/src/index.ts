@@ -77,12 +77,18 @@ const resolvers = {
         genus?: {
           in: string[];
         };
-        name?: {
-          contains: string;
-        };
-        latinName?: {
-          contains: string;
-        };
+        OR?: [
+          {
+            name?: {
+              contains: string;
+            };
+          },
+          {
+            latinName?: {
+              contains: string;
+            };
+          }
+        ];
       } = {};
 
       if (genus && genus[0] && genus[0].length > 0) {
@@ -91,14 +97,18 @@ const resolvers = {
         }
       }
       if (search && search.length > 0) {
-        whereCondition.name = {
-          contains: search
-        };
-      }
-      if (search && search.length > 0) {
-        whereCondition.latinName = {
-          contains: search
-        };
+        whereCondition.OR = [
+          {
+            name: {
+              contains: search
+            }
+          },
+          {
+            latinName: {
+              contains: search
+            }
+          }
+        ];
       }
 
       const fungusSpecies = await prisma.fungusSpecies.findMany({
