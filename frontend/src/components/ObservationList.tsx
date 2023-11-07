@@ -32,7 +32,7 @@ interface Props {
 
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
-  const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
+  const [observationsMapVisible, setObservationsMapVisible] = useState(false);
   const [observationsBatchSize, setObservationsBatchSize] = useRecoilState(observationsBatchSizeState);
   const [observationsOffset, setObservationsOffset] = useRecoilState(observationsOffsetState);
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
@@ -131,7 +131,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         </ButtonGroup>
         <ObservationsMap
           fungusName={fungusName}
-          displayVisible={ObservationsMapVisible}
+          displayVisible={observationsMapVisible}
           setDisplayVisible={setObservationsMapVisible}
           fungusId={fungusId}
         />
