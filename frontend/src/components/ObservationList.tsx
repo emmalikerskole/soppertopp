@@ -5,7 +5,7 @@ import PublicIcon from "@mui/icons-material/Public";
 import { battleshipGray } from "../utils/colorPalette";
 import { ObservationsMap } from "./ObservationsMap";
 import { NewObservationForm } from "./NewObservationForm";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   GET_OBSERVATIONS_FOR_LIST,
   GetObserVationsForListReturnData,
@@ -47,6 +47,13 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [order, setOrder] = useState<"asc" | "desc">("desc"); 
   const listData: GetObserVationsForListReturnData = data;
   const [canLoadMore, setCanLoadMore] = useState(true);
+
+  useEffect(() => {
+    if (listData && listData.getObservationsOfFungiId.length < observationsBatchSize) {
+      setCanLoadMore(false);
+    }
+  }, [observationsBatchSize, listData]);
+
 
   const handleLoadMore = () => {
     if (listData && listData.getObservationsOfFungiId) {
