@@ -1,6 +1,6 @@
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 import typeDefs from "./schema.mjs";
 
 const prisma = new PrismaClient();
@@ -30,8 +30,16 @@ interface ObservationMutationArgs {
   long: number;
 }
 
-interface GetFungusSpeciesWithNameArgs {
-  name: string;
+interface GetFungusBasedOnIdArgs {
+  id: number;
+}
+
+interface GetFungiForListArgs {
+  genus?: string[];
+  first?: number;
+  offset?: number; 
+  orderBy?: string;
+  order?: 'asc', 'desc';
 }
 
 interface GetObservationsOfFungiIdArgs {
@@ -48,18 +56,44 @@ interface DeleteFungusSpeciesArgs {
 
 const resolvers = {
   Query: {
-    getAllFungusSpecies: () => {
-      return prisma.fungusSpecies.findMany();
-    },
-    getFungusSpeciesWithName: (
-      parent: any,
-      args: GetFungusSpeciesWithNameArgs
-    ) => {
-      return prisma.fungusSpecies.findMany({
+    getFungusBasedOnId: (parent: any, args: GetFungusBasedOnIdArgs) => {
+      return prisma.fungusSpecies.findFirst({
         where: {
-          name: args.name,
+          id: args.id,
         },
       });
+    },
+    getFungiSpecies: () => {
+      return prisma.fungusSpecies.findMany();
+    },
+    getFungiForList: async (
+      parent: any,
+      args: GetFungiForListArgs
+    ) => {
+      const { genus, first, offset, orderBy, order } = args;
+
+      let whereCondition: {
+        genus?: {
+          in: string[];
+        };
+      } = {};
+
+      if (genus && genus[0] && genus[0].length > 0) {
+        whereCondition.genus = {
+          in: genus
+        }
+      }
+
+      
+      const fungusSpecies = await prisma.fungusSpecies.findMany({
+        where: whereCondition,
+        orderBy: {
+          [orderBy || 'name']: order || 'asc',
+        },
+        skip: offset || 0,
+        take: first,
+      });
+      return fungusSpecies;
     },
     getObservationsOfFungiId: (
       parent: any,
