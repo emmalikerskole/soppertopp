@@ -49,12 +49,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
     }
   }, [data, fungus, fungusId]);
   
-
   useEffect(() => window.scrollTo({ top: 0 }), []);
-
-  if (fungus === undefined) {
-    return <Navigate replace to="/error" />;
-  }
 
   return (
     <Container

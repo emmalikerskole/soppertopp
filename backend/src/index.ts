@@ -72,9 +72,9 @@ const resolvers = {
       return prisma.fungusSpecies.findMany();
     },
     getFungiForList: async (
-      parent: any,
+      parent: any, 
       args: GetFungiForListArgs
-    ) => {
+      ) => {
       const { search, genus, first, offset, orderBy, order } = args;
 
       let whereCondition: {
@@ -117,14 +117,13 @@ const resolvers = {
 
       const fungusSpecies = await prisma.fungusSpecies.findMany({
         where: whereCondition,
-        orderBy: {
-          [orderBy || 'name']: order || 'asc',
-        },
+        orderBy: orderBy && order ? { [orderBy]: order } : undefined, // Conditional orderBy and order
         skip: offset || 0,
         take: first,
       });
       return fungusSpecies;
     },
+
 
     getObservationsOfFungiId: async (
       parent: any,

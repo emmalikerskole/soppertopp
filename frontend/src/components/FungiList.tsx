@@ -48,7 +48,7 @@ export default function FungiList() {
     "5": string[];
     "6": string[];
 } = {
-    "": ["asc", "name"],
+    "": ["", ""],
     "1": ["asc", "name"],
     "2": ["desc", "name"],
     "3": ["asc", "latinName"],
@@ -65,8 +65,8 @@ export default function FungiList() {
       genus: selectedGenera,
       first: batchSize,
       offset: 0,
-      orderBy: sortDictionary[sort] ? sortDictionary[sort][1] : "name",
-      order: sortDictionary[sort] ? sortDictionary[sort][0] : "asc",
+      orderBy: sortDictionary[sort] ? sortDictionary[sort][1] : undefined,
+      order: sortDictionary[sort] ? sortDictionary[sort][0] : undefined,
     },
   });
 
