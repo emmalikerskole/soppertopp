@@ -36,7 +36,11 @@ interface GetFungusSpeciesWithNameArgs {
 
 interface GetObservationsOfFungiIdArgs {
   fungusId: number;
+  first?: number;
+  offset?: number; 
+  order?: 'asc' | 'desc';
 }
+
 
 interface GetObservationBasedOnIdArgs {
   id: number;
@@ -61,15 +65,23 @@ const resolvers = {
         },
       });
     },
-    getObservationsOfFungiId: (
+    getObservationsOfFungiId: async (
       parent: any,
       args: GetObservationsOfFungiIdArgs
     ) => {
-      return prisma.observation.findMany({
+      const { fungusId, first, offset, order } = args;
+
+      const observations = await prisma.observation.findMany({
         where: {
-          fungusId: args.fungusId,
+          fungusId,
         },
+        orderBy: {
+          date: order || 'desc', // Default to ascending order if not specified
+        },
+        skip: offset || 0,
+        take: first,
       });
+      return observations;
     },
     getObservationBasedOnId: (
       parent: any,
