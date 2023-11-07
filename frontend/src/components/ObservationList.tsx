@@ -14,7 +14,7 @@ import { useQuery } from "@apollo/client";
 import { CustomButton } from "./CustomButton";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { CustomLoadButton } from "./CustomLoadButton";
-import { observationsBatchSizeState, observationsOffsetState } from "../states/observationsListState";
+import { observationsBatchSizeState } from "../states/observationsListState";
 import { useRecoilState } from "recoil";
 
 interface Props {
@@ -33,8 +33,9 @@ interface Props {
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
   const [observationsMapVisible, setObservationsMapVisible] = useState(false);
-  const [observationsBatchSize, setObservationsBatchSize] = useRecoilState(observationsBatchSizeState);
-  const [observationsOffset, setObservationsOffset] = useRecoilState(observationsOffsetState);
+  const [observationsBatchSize]= useRecoilState(observationsBatchSizeState);
+  // const [observationsBatchSize, setObservationsBatchSize] = useRecoilState(observationsBatchSizeState);
+  // const [observationsOffset, setObservationsOffset] = useRecoilState(observationsOffsetState);
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
