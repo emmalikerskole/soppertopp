@@ -31,7 +31,7 @@ type Query {
     getFungiSpecies: [String]
     getFungiForList(search: String, genus: [String], first: Int, offset: Int, orderBy: String, order: String): [Fungus]
     getFungusBasedOnId(id: Int): Fungus
-    getObservationsOfFungiId(fungusId: Int): [Observation]
+    getObservationsOfFungiId(fungusId: Int, first: Int, offset: Int, order: String): [Observation]
     getObservationBasedOnId(id: Int): Observation
 }
 

@@ -57,6 +57,7 @@ export const ObservationsMap = ({
     variables: {
       fungusId: fungusId,
     },
+    skip: !displayVisible,
   });
 
   const observationsData: GetObservationsForMapReturnData = data;

@@ -27,12 +27,15 @@ interface Props {
  */
 export const ObservationListItem = ({ observation }: Props) => {
   const [expandedInfoOpen, setExpandedInfoOpen] = useState(false);
+  const originalDateString = observation.date;
+  const [year, month, day] = originalDateString.split('.');
+  const reformattedDateString = `${day}.${month}.${year}`;
 
   return (
     <Box>
       <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
         <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-          <ListItemText primary={observation.date} />
+          <ListItemText primary={reformattedDateString} />
           <ListItemIcon>{observation.observerName}</ListItemIcon>
         </ListItemButton>
         <Divider />

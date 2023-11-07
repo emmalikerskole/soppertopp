@@ -75,7 +75,7 @@ export const NewObservationForm = ({
             fungusId: fungusId,
             observerName: observerNameInput,
             description: descriptionInput,
-            date: observationDateInput.format("DD.MM.YYYY"),
+            date: observationDateInput.format("YYYY.MM.DD"),
             lat: observationPosition.lat,
             long: observationPosition.lng,
           },
