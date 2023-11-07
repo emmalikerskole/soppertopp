@@ -14,6 +14,8 @@ import { useQuery } from "@apollo/client";
 import { CustomButton } from "./CustomButton";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { CustomLoadButton } from "./CustomLoadButton";
+import { observationsBatchSizeState, observationsOffsetState } from "../states/observationsListState";
+import { useRecoilState } from "recoil";
 
 interface Props {
   fungusId: number;
@@ -31,11 +33,12 @@ interface Props {
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] = useState(false);
   const [ObservationsMapVisible, setObservationsMapVisible] = useState(false);
-  const batchSize = 5;
+  const [observationsBatchSize, setObservationsBatchSize] = useRecoilState(observationsBatchSizeState);
+  const [observationsOffset, setObservationsOffset] = useRecoilState(observationsOffsetState);
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
-      first: batchSize, 
+      first: observationsBatchSize,
       offset: 0,
       order: "desc",
     },
@@ -54,7 +57,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           order: order,
         },
         updateQuery: (prev, { fetchMoreResult }) => {
-          if (fetchMoreResult.getObservationsOfFungiId.length < batchSize) {  
+          if (fetchMoreResult.getObservationsOfFungiId.length < observationsBatchSize) {  
             setCanLoadMore(false)  
             if(fetchMoreResult.getObservationsOfFungiId.length === 0) { 
               return prev; 
@@ -70,7 +73,8 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const handleOrderChange = (newOrder: "asc" | "desc") => {
     setOrder(newOrder);
     // Manually refetch the data to clear the previous data
-    refetch({ fungusId, first: 3, offset: 0, order: newOrder });
+    const newBatchSize = Math.max(observationsBatchSize, listData.getObservationsOfFungiId.length);
+    refetch({ fungusId, first: newBatchSize, offset: 0, order: newOrder });
     setCanLoadMore(true);
   };
 
