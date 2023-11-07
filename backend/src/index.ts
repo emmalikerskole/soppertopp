@@ -40,7 +40,7 @@ interface GetFungiForListArgs {
   first?: number;
   offset?: number; 
   orderBy?: string;
-  order?: 'asc', 'desc';
+  order?: 'asc' | 'desc';
 }
 
 interface GetObservationsOfFungiIdArgs {
