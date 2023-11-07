@@ -19,6 +19,7 @@ import { useQuery } from "@apollo/client";
 import { sortState } from "../states/sortState";
 import { GET_FUNGI_FOR_LIST, GetFungiForListReturnData } from "../api/fungusQueries";
 import { CustomButton } from "./CustomButton";
+import { CustomLoadButton } from "./CustomLoadButton";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -185,7 +186,7 @@ export default function FungiList() {
               <CustomButton label="Last flere" onClick={handleLoadMore} />
               ) : null}
             {loading && (
-              <CustomButton label="Laster..." onClick={handleLoadMore} />
+              <CustomLoadButton label="Laster..." onClick={handleLoadMore} />
             )}
           </Box>
         </Box>
