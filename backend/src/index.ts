@@ -126,7 +126,7 @@ const resolvers = {
 
 
     getObservationsOfFungiId: async (
-      parent: any,
+      parent: unknown,
       args: GetObservationsOfFungiIdArgs
     ) => {
       const { fungusId, first, offset, order } = args;
