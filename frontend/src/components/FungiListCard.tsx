@@ -10,7 +10,6 @@ import {
   Modal,
   Tooltip,
 } from "@mui/material";
-import { FungiSpecies } from "../utils/fungiData";
 import { Link } from "react-router-dom";
 import { blackOlive, flame } from "../utils/colorPalette";
 import IconButton from "@mui/material/IconButton";
@@ -24,7 +23,12 @@ import {
 } from "../states/observationInputState";
 
 interface FungiCardProps {
-  fungus: FungiSpecies;
+  fungus: {
+    id: number;
+    name: string;
+    riskLevel: string;
+    latinName: string;
+  };
   setIsNewObservationFormVisible: (b: boolean) => void;
 }
 
@@ -99,7 +103,7 @@ export const FungiCard = ({
   }, [fungus]);
 
   const handleNewObservation = () => {
-    setSelectedFungusIdForObservation(parseInt(fungus.id));
+    setSelectedFungusIdForObservation(parseInt(fungus.id.toString()));
     setSelectedFungusNameForObservation(fungus.name);
     setIsNewObservationFormVisible(true);
   };

@@ -1,8 +1,8 @@
 import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
-import { useRecoilState, useRecoilValue } from "recoil";
-import { fungiListState, visibleCardsState } from "../states/fungiListState";
-import { CustomButton } from "./CustomButton";
+import { useRecoilValue } from "recoil";
+// import { fungiListState, visibleCardsState } from "../states/fungiListState";
+// import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
 import { NewObservationForm } from "./NewObservationForm";
 import {
@@ -10,11 +10,14 @@ import {
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-import { blackOlive, flame } from "../utils/colorPalette";
+import { battleshipGray, blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
 import GenusFilterButton from "./FilterGenusButton";
 import SortButton from "./SortButton";
+import { useQuery } from "@apollo/client";
 import { sortState } from "../states/sortState";
+import { GET_FUNGI_FOR_LIST, GetFungiForListReturnData } from "../api/fungusQueries";
+import { CustomButton } from "./CustomButton";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -22,8 +25,8 @@ import { sortState } from "../states/sortState";
  * @returns A React functional component for a list of fungi cards
  */
 export default function FungiList() {
-  const fungiList = useRecoilValue(fungiListState);
-  const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
+  // const fungiList = useRecoilValue(fungiListState);
+  // const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
   const selectedGenera = useRecoilValue(selectedGenusState);
   const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
     useState(false);
@@ -36,29 +39,72 @@ export default function FungiList() {
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
   const sort = useRecoilValue(sortState);
 
-  
+  const sortDictionary: {
+    [key: string]: string[];
+    "": string[];
+    "1": string[];
+    "2": string[];
+    "3": string[];
+    "4": string[];
+    "5": string[];
+    "6": string[];
+} = {
+    "": ["asc", "name"],
+    "1": ["asc", "name"],
+    "2": ["desc", "name"],
+    "3": ["asc", "latinName"],
+    "4": ["desc", "latinName"],
+    "5": ["asc", "riskLevel"],
+    "6": ["desc", "riskLevel"],
+};
 
-  // Filter fungiList based on selected genera
-  const filteredFungiList = fungiList.filter(
-    (fungus) =>
-      selectedGenera.length === 0 ||
-      selectedGenera.includes(fungus.classification.genus),
-  );
 
-  // Add sorting logic
-  if (sort === "1") {
-    // Sort A-Å
-    filteredFungiList.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (sort === "2") {
-    // Sort Å-A
-    filteredFungiList.sort((a, b) => b.name.localeCompare(a.name));
-  }
+  const batchSize = 24;
+  const { loading, error, data, fetchMore, refetch} = useQuery(GET_FUNGI_FOR_LIST, {
+    variables: {
+      genus: selectedGenera,
+      first: batchSize,
+      offset: 0,
+      orderBy: sortDictionary[sort] ? sortDictionary[sort][1] : "name",
+      order: sortDictionary[sort] ? sortDictionary[sort][0] : "asc",
+    },
+  });
 
+  const listData: GetFungiForListReturnData = data;
+  const [canLoadMore, setCanLoadMore] = useState(true);
 
-  const loadMoreCards = () => {
-    const newVisibleCards = visibleCards + 24; // Increase the number of visible cards
-    setVisibleCards(newVisibleCards);
+  const handleLoadMore = () => {
+    if (listData && listData.getFungiForList) {
+      const newOffset = listData.getFungiForList.length;
+      fetchMore({
+        variables: {
+          offset: newOffset,
+          orderBy: sortDictionary[sort] ? sortDictionary[sort][1] : "name",
+          order: sortDictionary[sort] ? sortDictionary[sort][0] : "asc",
+        },
+        updateQuery: (prev, { fetchMoreResult }) => {
+          if (fetchMoreResult.getFungiForList.length < batchSize) {  
+            setCanLoadMore(false)  
+            if(fetchMoreResult.getFungiForList.length === 0) { 
+              return prev; 
+           }
+        }
+          return Object.assign({}, prev, {
+            getFungiForList: [...prev.getFungiForList, ...fetchMoreResult.getFungiForList],
+          });
+        },
+      });
+    }
   };
+
+  useEffect(() => {
+    if (sort) {
+      const orderBy = sortDictionary[sort] ? sortDictionary[sort][1] : "name";
+      const order = sortDictionary[sort] ? sortDictionary[sort][0] : "asc";
+      refetch({ selectedGenera, first: batchSize, offset: 0, orderBy: orderBy, order: order });
+      setCanLoadMore(true);
+    }
+  }, [sort]);
 
   const goToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -108,29 +154,37 @@ export default function FungiList() {
             pb: 12
           }}
         >
-          {filteredFungiList.length < 1 && (
-            <Typography sx={{ mt: 5 }} variant="h5">
-              Søket ga ingen treff
-            </Typography>
-          )}
-          {filteredFungiList.slice(0, visibleCards).map((fungus, index) => (
+        {listData && listData.getFungiForList.length > 0 ? ( 
+          listData.getFungiForList.map((fungus) => (
             <FungiCard
-            key={index}
-            fungus={fungus}
-            setIsNewObservationFormVisible={setIsNewObservationFormVisible}
+              key={`Fungus-${fungus.id}`}
+              fungus={fungus}
+              setIsNewObservationFormVisible={setIsNewObservationFormVisible}
             />
-          ))}
+          ))
+        ) : error ? (
+          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+            Det skjedde en feil ved henting av sopper: {error.message}
+          </Typography>
+        ) : (
+          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+            Søket ga ingen treff
+          </Typography>
+        )}
           <NewObservationForm
             fungusId={selectedFungusIdForObservation}
             fungusName={selectedFungusNameForObservation}
             displayVisible={isNewObservationFormVisible}
             setDisplayVisible={setIsNewObservationFormVisible}
           />
-          {visibleCards < filteredFungiList.length && (
-            <Box sx={{ pt: 2, minWidth: "100%"}}>
-              <CustomButton label="Last flere" onClick={loadMoreCards} />
-            </Box>
-          )}
+          <Box sx={{ pt: 2, minWidth: "100%"}}>
+            {canLoadMore && !loading ? (
+              <CustomButton label="Last flere" onClick={handleLoadMore} />
+              ) : null}
+            {loading && (
+              <CustomButton label="Laster..." onClick={handleLoadMore} />
+            )}
+          </Box>
         </Box>
       </Box>
       {isToTopButtonVisible && (
