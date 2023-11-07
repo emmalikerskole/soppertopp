@@ -41,10 +41,22 @@ export default function SortButton() {
             <Typography variant="body2"><em>Ingen</em></Typography>
           </MenuItem>
           <MenuItem value="1">
-            <Typography variant='body2'>A-Å</Typography>
+            <Typography variant='body2'>Navn A-Å</Typography>
           </MenuItem>
           <MenuItem value="2">
-            <Typography variant='body2'>Å-A</Typography>
+            <Typography variant='body2'>Navn Å-A</Typography>
+          </MenuItem>
+          <MenuItem value="3">
+            <Typography variant='body2'>Latin A-Å</Typography>
+          </MenuItem>
+          <MenuItem value="4">
+            <Typography variant='body2'>Latin Å-A</Typography>
+          </MenuItem>
+          <MenuItem value="5">
+            <Typography variant='body2'>Høy risiko</Typography>
+          </MenuItem>
+          <MenuItem value="6">
+            <Typography variant='body2'>Lav risiko</Typography>
           </MenuItem>
         </Select>
       </FormControl>

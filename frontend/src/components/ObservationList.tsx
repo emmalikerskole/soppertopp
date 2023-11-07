@@ -33,16 +33,15 @@ interface Props {
  *
  * @returns A React functional component
  */
-
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
   const [newObservationFormVisible, setNewObservationFormVisible] =
     useState(false);
   const [observationsMapVisible, setObservationsMapVisible] = useState(false);
-  const [observationsBatchSize] = useState(7);
+  const [batchSize] = useState(7);
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
     variables: {
       fungusId: fungusId,
-      first: observationsBatchSize,
+      first: batchSize,
       offset: 0,
       order: "desc",
     },
@@ -55,11 +54,11 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
   useEffect(() => {
     if (
       listData &&
-      listData.getObservationsOfFungiId.length < observationsBatchSize
+      listData.getObservationsOfFungiId.length < batchSize
     ) {
       setCanLoadMore(false);
     }
-  }, [observationsBatchSize, listData]);
+  }, [batchSize, listData]);
 
   const handleLoadMore = () => {
     if (listData && listData.getObservationsOfFungiId) {
@@ -72,7 +71,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         updateQuery: (prev, { fetchMoreResult }) => {
           if (
             fetchMoreResult.getObservationsOfFungiId.length <
-            observationsBatchSize
+            batchSize
           ) {
             setCanLoadMore(false);
             if (fetchMoreResult.getObservationsOfFungiId.length === 0) {
@@ -94,11 +93,18 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
     setOrder(newOrder);
     // Manually refetch the data to clear the previous data
     const newBatchSize = Math.max(
-      observationsBatchSize,
+      batchSize,
       listData.getObservationsOfFungiId.length,
     );
     refetch({ fungusId, first: newBatchSize, offset: 0, order: newOrder });
-    setCanLoadMore(true);
+    if (
+      listData &&
+      listData.getObservationsOfFungiId.length < batchSize
+    ) {
+      setCanLoadMore(false);
+    } else {
+      setCanLoadMore(true);
+    }
   };
 
   return (

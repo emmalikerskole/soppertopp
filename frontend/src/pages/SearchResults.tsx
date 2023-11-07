@@ -18,7 +18,6 @@ export const SearchResults = () => {
           display: "flex",
         }}
       >
-
           <FungiList />
       </Box>
     </>
