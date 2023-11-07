@@ -57,7 +57,7 @@ export default function FungiList() {
     "6": ["desc", "riskLevel"],
   };
 
-  const [batchSize] = useState(7);
+  const [batchSize] = useState(24);
 
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_FUNGI_FOR_LIST, {
     variables: {
