@@ -186,7 +186,7 @@ const resolvers = {
         },
       });
     },
-    deleteFungusSpecies: (parent: any, args: DeleteFungusSpeciesArgs) => {
+    deleteFungusSpecies: (parent: unknown, args: DeleteFungusSpeciesArgs) => {
       return prisma.fungusSpecies.delete({
         where: {
           id: args.id,
