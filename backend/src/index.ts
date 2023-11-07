@@ -174,7 +174,7 @@ const resolvers = {
         },
       });
     },
-    addObservation: (parent: any, args: ObservationMutationArgs) => {
+    addObservation: (parent: unknown, args: ObservationMutationArgs) => {
       return prisma.observation.create({
         data: {
           fungusId: args.fungusId,
