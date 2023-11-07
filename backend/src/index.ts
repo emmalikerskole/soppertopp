@@ -144,7 +144,7 @@ const resolvers = {
       return observations;
     },
     getObservationBasedOnId: (
-      parent: any,
+      parent: unknown,
       args: GetObservationBasedOnIdArgs
     ) => {
       return prisma.observation.findFirst({
