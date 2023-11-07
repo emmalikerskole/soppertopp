@@ -61,7 +61,7 @@ interface DeleteFungusSpeciesArgs {
 
 const resolvers = {
   Query: {
-    getFungusBasedOnId: (parent: any, args: GetFungusBasedOnIdArgs) => {
+    getFungusBasedOnId: (parent: unknown, args: GetFungusBasedOnIdArgs) => {
       return prisma.fungusSpecies.findFirst({
         where: {
           id: args.id,
