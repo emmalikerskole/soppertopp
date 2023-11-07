@@ -23,8 +23,8 @@ export interface GetFungiForListReturnData {
 }
 
 export const GET_FUNGI_FOR_LIST = gql`
-  query GetFungiForList($genus: [String], $first: Int, $offset: Int, $orderBy: String, $order: String) {
-    getFungiForList(genus: $genus, first: $first, offset: $offset, orderBy: $orderBy, order: $order) {
+  query GetFungiForList($search: String, $genus: [String], $first: Int, $offset: Int, $orderBy: String, $order: String) {
+    getFungiForList(search: $search, genus: $genus, first: $first, offset: $offset, orderBy: $orderBy, order: $order) {
       id
       name
       latinName

@@ -35,6 +35,7 @@ interface GetFungusBasedOnIdArgs {
 }
 
 interface GetFungiForListArgs {
+  search?: string;
   genus?: string[];
   first?: number;
   offset?: number; 
@@ -70,11 +71,17 @@ const resolvers = {
       parent: any,
       args: GetFungiForListArgs
     ) => {
-      const { genus, first, offset, orderBy, order } = args;
+      const { search, genus, first, offset, orderBy, order } = args;
 
       let whereCondition: {
         genus?: {
           in: string[];
+        };
+        name?: {
+          contains: string;
+        };
+        latinName?: {
+          contains: string;
         };
       } = {};
 
@@ -83,8 +90,17 @@ const resolvers = {
           in: genus
         }
       }
+      if (search && search.length > 0) {
+        whereCondition.name = {
+          contains: search
+        };
+      }
+      if (search && search.length > 0) {
+        whereCondition.latinName = {
+          contains: search
+        };
+      }
 
-      
       const fungusSpecies = await prisma.fungusSpecies.findMany({
         where: whereCondition,
         orderBy: {

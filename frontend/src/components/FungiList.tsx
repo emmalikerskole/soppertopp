@@ -1,6 +1,6 @@
 import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
-import { useRecoilValue } from "recoil";
+import { useRecoilState, useRecoilValue } from "recoil";
 // import { fungiListState, visibleCardsState } from "../states/fungiListState";
 // import { CustomButton } from "./CustomButton";
 import { selectedGenusState } from "../states/checkboxState";
@@ -12,6 +12,7 @@ import {
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
+import { searchBarState } from "../states/searchState";
 import GenusFilterButton from "./FilterGenusButton";
 import SortButton from "./SortButton";
 import { useQuery } from "@apollo/client";
@@ -25,6 +26,7 @@ import { CustomButton } from "./CustomButton";
  * @returns A React functional component for a list of fungi cards
  */
 export default function FungiList() {
+  const [searchBarValue, setSearchBarValue] = useRecoilState(searchBarState);
   // const fungiList = useRecoilValue(fungiListState);
   // const [visibleCards, setVisibleCards] = useRecoilState(visibleCardsState);
   const selectedGenera = useRecoilValue(selectedGenusState);
@@ -62,6 +64,7 @@ export default function FungiList() {
   const batchSize = 24;
   const { loading, error, data, fetchMore, refetch} = useQuery(GET_FUNGI_FOR_LIST, {
     variables: {
+      search: searchBarValue,
       genus: selectedGenera,
       first: batchSize,
       offset: 0,
