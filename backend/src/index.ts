@@ -155,7 +155,7 @@ const resolvers = {
     },
   },
   Mutation: {
-    addFungusSpecies: (parent: any, args: FungusSpeciesMutationArgs) => {
+    addFungusSpecies: (parent: unknown, args: FungusSpeciesMutationArgs) => {
       return prisma.fungusSpecies.create({
         data: {
           name: args.name,
