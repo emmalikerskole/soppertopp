@@ -97,7 +97,14 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       listData.getObservationsOfFungiId.length,
     );
     refetch({ fungusId, first: newBatchSize, offset: 0, order: newOrder });
-    setCanLoadMore(true);
+    if (
+      listData &&
+      listData.getObservationsOfFungiId.length < batchSize
+    ) {
+      setCanLoadMore(false);
+    } else {
+      setCanLoadMore(true);
+    }
   };
 
   return (
