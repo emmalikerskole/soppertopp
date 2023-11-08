@@ -21,10 +21,17 @@ npm i
 Then, run the Apollo Server by executing:
 
 ```
-npm run start
+npm run apollo
 ```
 
-The server is now ready for requests on the local address shown in the terminal.
+And, run the Express Server by executing:
+
+```
+npm run express
+```
+
+
+The servers arenow ready for requests on the local addresses shown in the terminal.
 
 ---
 
@@ -61,6 +68,13 @@ The Apollo Server is running on `localhost:4000`. To view the GraphQL playground
 Queries and mutations are defined in the [schema.mts](/backend/src/schema.mts) file, the implementations of which are defined in [index.ts](/backend/src/index.ts) as resolvers.
 
 ---
+
+#### Express
+
+The Express Server is running on `localhost:4040`. This is a simple server that serves the imagesand other static files the app uses.
+
+The server is configured and run thrugh [server.ts](/backend/src/server.ts).
+
 
 ### Resources
 
