@@ -5,6 +5,7 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Tooltip,
 } from "@mui/material";
 import { useState } from "react";
 import "leaflet/dist/leaflet.css";
@@ -33,13 +34,15 @@ export const ObservationListItem = ({ observation }: Props) => {
 
   return (
     <Box>
-      <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
-        <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-          <ListItemText primary={reformattedDateString} />
-          <ListItemIcon>{observation.observerName}</ListItemIcon>
-        </ListItemButton>
-        <Divider />
-      </List>
+      <Tooltip title="Klikk for å lese mer om observasjonen" arrow>
+        <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
+          <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
+            <ListItemText primary={reformattedDateString} />
+            <ListItemIcon>{observation.observerName}</ListItemIcon>
+          </ListItemButton>
+          <Divider />
+        </List>
+      </Tooltip>
       <ObservationDisplay
         observationId={observation.id}
         displayVisible={expandedInfoOpen}

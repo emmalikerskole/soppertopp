@@ -4,6 +4,7 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -17,7 +18,9 @@ import {
   GetObservationReturnData,
 } from "../api/observationQueries";
 import { useRecoilValue } from "recoil";
-import { selectedFungusNameState } from "../states/selectionState";
+import { selectedFungusNameForObservationState } from "../states/observationInputState";
+import { ImageDisplay } from "./ImageDisplay";
+import { useState } from "react";
 
 interface Props {
   observationId: number;
@@ -48,12 +51,13 @@ export const ObservationDisplay = ({
   });
 
   const observationData: GetObservationReturnData = data;
-  const selectedFungusName = useRecoilValue(selectedFungusNameState);
+  const selectedFungusNameForObservation = useRecoilValue(selectedFungusNameForObservationState);
   const coordinates = {
     lat: observationData ? observationData.getObservationBasedOnId.lat : 0,
     lng: observationData ? observationData.getObservationBasedOnId.long : 0,
   };
   const { isScreenMinimumSmall } = useScreenBreakPoints();
+  const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
 
   return (
     <Dialog
@@ -62,7 +66,7 @@ export const ObservationDisplay = ({
       fullWidth={true}
     >
       <DialogTitle sx={{ mr: 4, mt: 1 }}>
-        Observasjon av {selectedFungusName}
+        Observasjon av {selectedFungusNameForObservation}
       </DialogTitle>
       <IconButton
         aria-label="close"
@@ -100,15 +104,19 @@ export const ObservationDisplay = ({
             </Typography>
           </DialogContent>
           <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
-            <img
-              src={`/observationImages/${observationData.getObservationBasedOnId.id}.jpg`}
-              alt="Bilde av observasjonen"
-              style={{
-                objectFit: "cover",
-                width: isScreenMinimumSmall ? "50%" : "100%",
-                height: "200px",
-              }}
+            <Tooltip title="Klikk for å åpne fullvisning" arrow placement="top">
+          <img
+                src={`/observationImages/${observationData.getObservationBasedOnId.id}.jpg`}
+                alt="Bilde av observasjonen"
+                onClick={() => setImageDisplayVisible(true)}
+            style={{
+                  objectFit: "cover",
+                  width: isScreenMinimumSmall ? "50%" : "100%",
+                  height: "200px",
+                  cursor: "pointer",
+            }}
             />
+            </Tooltip>
             {/* Leaflet map */}
             <MapContainer
               center={coordinates}
@@ -125,6 +133,12 @@ export const ObservationDisplay = ({
               <Marker position={coordinates}></Marker>
             </MapContainer>
           </Box>
+          <ImageDisplay
+          altText={"Bilde av observasjonen"}
+          imageUrl = {`/observationImages/${observationData.getObservationBasedOnId.id}.jpg`}
+          displayVisible={imageDisplayVisible}
+          setDisplayVisible={setImageDisplayVisible}
+        />
         </Box>
       ) : (
         <DialogContent>

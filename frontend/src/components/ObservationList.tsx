@@ -125,7 +125,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           Observasjoner
         </Typography>
         <ButtonGroup>
-          {order === "asc" ? (
+        {order === "asc" ? (
             <Tooltip title="Eldste dato først" arrow>
               <IconButton
                 sx={{ marginRight: "7.5px" }}
@@ -144,18 +144,22 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
               </IconButton>
             </Tooltip>
           )}
-          <IconButton
-            sx={{ marginRight: "7.5px" }}
-            onClick={() => setObservationsMapVisible(true)}
-          >
-            <PublicIcon />
-          </IconButton>
-          <IconButton
-            sx={{ marginRight: "25px" }}
-            onClick={() => setNewObservationFormVisible(true)}
-          >
-            <AddIcon />
-          </IconButton>
+          <Tooltip title="Klikk for å åpne observasjonskart" arrow>
+            <IconButton
+              sx={{ marginRight: "7.5px" }}
+              onClick={() => setObservationsMapVisible(true)}
+              >
+              <PublicIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Klikk for å melde et nytt funn" arrow>
+            <IconButton
+              sx={{ marginRight: "25px" }}
+              onClick={() => setNewObservationFormVisible(true)}
+              >
+              <AddIcon />
+            </IconButton>
+          </Tooltip>
         </ButtonGroup>
         <ObservationsMap
           fungusName={fungusName}

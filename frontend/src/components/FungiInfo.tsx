@@ -1,4 +1,4 @@
-import { Box, Container, Grid, IconButton } from "@mui/material";
+import { Box, Container, Grid, IconButton, Tooltip } from "@mui/material";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +15,7 @@ import {
 interface Props {
   fungusId: number;
 }
+import { ImageDisplay } from "./ImageDisplay.tsx";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -24,6 +25,7 @@ interface Props {
 export const FungiInfo = ({ fungusId }: Props) => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const navigate = useNavigate();
+  const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
   const { loading, error, data } = useQuery(GET_FUNGUS, {
     variables: {
       id: fungusId,
@@ -84,13 +86,16 @@ export const FungiInfo = ({ fungusId }: Props) => {
               py: 4,
             }}
             >
+          <Tooltip title="Klikk for å åpne fullvisning" arrow>
             <img
               alt={"Bilde av " + fungus.getFungusBasedOnId.name}
-              src={imageUrl || "/images/default.jpg"}
+              src={imageUrl ?? "/images/default.jpg"}
               width={isScreenMinimumMedium ? "400px" : "300px"}
               height="auto"
-              />
-
+                onClick={() => setImageDisplayVisible(true)}
+              style={{ cursor: 'pointer' }}
+            />
+          </Tooltip>
             {isScreenMinimumMedium && (
               <Box sx={{ px: 2 }}>
                 <ObservationList
@@ -161,6 +166,13 @@ export const FungiInfo = ({ fungusId }: Props) => {
           fungusName={fungus.getFungusBasedOnId.name}
         />
       )}
+      { !loading && !error && fungus && fungus.getFungusBasedOnId && (
+      <ImageDisplay
+        altText={"Bilde av " + fungus.getFungusBasedOnId.name}
+        imageUrl = {imageUrl ?? "/images/default.jpg"}
+        displayVisible={imageDisplayVisible}
+        setDisplayVisible={setImageDisplayVisible}
+      />)}
     </Container>
   );
 }
