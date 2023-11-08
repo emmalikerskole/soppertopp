@@ -134,7 +134,9 @@ Sustainability measures that are implemented as of now include:
 
 #### Backend
 
-- [Apollo Server](https://www.apollographql.com/docs/apollo-server/) - A [GraphQL](https://graphql.org) server handling requests to fetch and modify data stored in the backend
+- [Apollo Server](https://www.apollographql.com/docs/apollo-server/) - A [GraphQL](https://graphql.org) server handling 
+requests to fetch and modify data stored in the backend
+- [Express](https://expressjs.com) - A server framework for node js.
 - [Prisma](https://www.prisma.io) - An Object-Relational Mapping (ORM) framework enabelig interaction with the relational database using TypeScript
 - [SQLite](https://www.sqlite.org/index.html) - A relational database for storing data
 
