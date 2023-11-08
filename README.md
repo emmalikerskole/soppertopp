@@ -89,9 +89,9 @@ When viewing the information page for a particular species, a list of user repor
 
 Above the observations list the following icons can be clicked to perform their associated actions:
 
-- Arrow : toggle sorting between most recent and oldest observation date
-- Globe : view an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
-- Plus : upload an observation, providing the necessary information
+- Arrow : Toggle sorting between most recent and oldest observation date
+- Globe : View an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
+- Plus : Upload an observation, providing the necessary information
 
 When uploading an observation, the user must provide the following information:
 
