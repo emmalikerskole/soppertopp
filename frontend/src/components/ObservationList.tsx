@@ -1,17 +1,28 @@
-import { Box, ButtonGroup, IconButton, Tooltip, Typography } from "@mui/material";
+import {
+  Box,
+  ButtonGroup,
+  IconButton,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
 import { battleshipGray } from "../utils/colorPalette";
 import { ObservationsMap } from "./ObservationsMap";
 import { NewObservationForm } from "./NewObservationForm";
-import { useState } from "react";
-import { useRecoilValue } from "recoil";
-import { observationsState } from "../states/observationInputState";
-import dayjs from "dayjs";
+import { useEffect, useState } from "react";
+import {
+  GET_OBSERVATIONS_FOR_LIST,
+  GetObserVationsForListReturnData,
+} from "../api/observationQueries";
+import { useQuery } from "@apollo/client";
+import { CustomButton } from "./CustomButton";
+import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { CustomLoadButton } from "./CustomLoadButton";
 
 interface Props {
-  fungusId: string;
+  fungusId: number;
   fungusName: string;
 }
 
@@ -23,18 +34,78 @@ interface Props {
  * @returns A React functional component
  */
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
-  const observations = useRecoilValue(observationsState);
-  const observationsToShow = observations
-    .filter((o) => o.fungusId === fungusId)
-    .sort((a, b) =>
-      dayjs(a.date, "DD.MM.YYYY").isAfter(dayjs(b.date, "DD.MM.YYYY")) ? -1 : 1,
-    );
-
   const [newObservationFormVisible, setNewObservationFormVisible] =
     useState(false);
+  const [observationsMapVisible, setObservationsMapVisible] = useState(false);
+  const [batchSize] = useState(7);
+  const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
+    variables: {
+      fungusId: fungusId,
+      first: batchSize,
+      offset: 0,
+      order: "desc",
+    },
+});
 
-  const [ObservationsMapVisible, setObservationsMapVisible] =
-    useState(false);
+  const [order, setOrder] = useState<"asc" | "desc">("desc");
+  const listData: GetObserVationsForListReturnData = data;
+  const [canLoadMore, setCanLoadMore] = useState(true);
+
+  useEffect(() => {
+    if (
+      listData &&
+      listData.getObservationsOfFungiId.length < batchSize
+    ) {
+      setCanLoadMore(false);
+    }
+  }, [batchSize, listData]);
+
+  const handleLoadMore = () => {
+    if (listData && listData.getObservationsOfFungiId) {
+      const newOffset = listData.getObservationsOfFungiId.length;
+      fetchMore({
+        variables: {
+          offset: newOffset,
+          order: order,
+        },
+        updateQuery: (prev, { fetchMoreResult }) => {
+          if (
+            fetchMoreResult.getObservationsOfFungiId.length <
+            batchSize
+          ) {
+            setCanLoadMore(false);
+            if (fetchMoreResult.getObservationsOfFungiId.length === 0) {
+              return prev;
+            }
+          }
+          return Object.assign({}, prev, {
+            getObservationsOfFungiId: [
+              ...prev.getObservationsOfFungiId,
+              ...fetchMoreResult.getObservationsOfFungiId,
+            ],
+          });
+        },
+      });
+    }
+  };
+
+  const handleOrderChange = (newOrder: "asc" | "desc") => {
+    setOrder(newOrder);
+    // Manually refetch the data to clear the previous data
+    const newBatchSize = Math.max(
+      batchSize,
+      listData.getObservationsOfFungiId.length,
+    );
+    refetch({ fungusId, first: newBatchSize, offset: 0, order: newOrder });
+    if (
+      listData &&
+      listData.getObservationsOfFungiId.length < batchSize
+    ) {
+      setCanLoadMore(false);
+    } else {
+      setCanLoadMore(true);
+    }
+  };
 
   return (
     <Box>
@@ -43,7 +114,6 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           width: "100%",
           backgroundColor: "white",
           paddingTop: "25px",
-
           display: "flex",
           justifyContent: "space-between",
         }}
@@ -55,6 +125,25 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           Observasjoner
         </Typography>
         <ButtonGroup>
+        {order === "asc" ? (
+            <Tooltip title="Eldste dato først" arrow>
+              <IconButton
+                sx={{ marginRight: "7.5px" }}
+                onClick={() => handleOrderChange("desc")}
+              >
+                <KeyboardArrowUp />
+              </IconButton>
+            </Tooltip>
+          ) : (
+            <Tooltip title="Nyeste dato først" arrow>
+              <IconButton
+                sx={{ marginRight: "7.5px" }}
+                onClick={() => handleOrderChange("asc")}
+              >
+                <KeyboardArrowDown />
+              </IconButton>
+            </Tooltip>
+          )}
           <Tooltip title="Klikk for å åpne observasjonskart" arrow>
             <IconButton
               sx={{ marginRight: "7.5px" }}
@@ -74,9 +163,9 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         </ButtonGroup>
         <ObservationsMap
           fungusName={fungusName}
-          observations={observationsToShow}
-          displayVisible={ObservationsMapVisible}
+          displayVisible={observationsMapVisible}
           setDisplayVisible={setObservationsMapVisible}
+          fungusId={fungusId}
         />
         <NewObservationForm
           fungusId={fungusId}
@@ -90,22 +179,42 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           width: "100%",
           backgroundColor: "white",
           paddingY: "25px",
-          maxHeight: "450px",
+          maxHeight: "395px",
           overflowY: "scroll",
         }}
       >
-        {observationsToShow.length > 0 ? (
-          observationsToShow.map((observation) => (
+        {listData && listData.getObservationsOfFungiId.length > 0 ? (
+          listData.getObservationsOfFungiId.map((observation) => (
             <ObservationListItem
-              key={`Observation-${observation.observationId}`}
+              key={`Observation-${observation.id}`}
               observation={observation}
             />
           ))
+        ) : error ? (
+          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+            Det skjedde en feil ved henting av observasjoner: {error.message}
+          </Typography>
         ) : (
           <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
             Det er enda ikke lagt inn noen observasjoner for denne arten.
           </Typography>
         )}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "20px",
+          }}
+        >
+          <Box sx={{ pt: 2 }}>
+            {canLoadMore && !loading ? (
+              <CustomButton label="Last flere" onClick={handleLoadMore} />
+            ) : null}
+            {loading && (
+              <CustomLoadButton label="Laster..." onClick={handleLoadMore} />
+            )}
+          </Box>
+        </Box>
       </Box>
     </Box>
   );

@@ -30,8 +30,29 @@ interface ObservationMutationArgs {
   long: number;
 }
 
-interface GetFungusSpeciesWithNameArgs {
-  name: string;
+interface GetFungusBasedOnIdArgs {
+  id: number;
+}
+
+interface GetFungiForListArgs {
+  search?: string;
+  genus?: string[];
+  first?: number;
+  offset?: number; 
+  orderBy?: string;
+  order?: 'asc' | 'desc';
+}
+
+interface GetObservationsOfFungiIdArgs {
+  fungusId: number;
+  first?: number;
+  offset?: number; 
+  order?: 'asc' | 'desc';
+}
+
+
+interface GetObservationBasedOnIdArgs {
+  id: number;
 }
 
 interface DeleteFungusSpeciesArgs {
@@ -40,22 +61,101 @@ interface DeleteFungusSpeciesArgs {
 
 const resolvers = {
   Query: {
-    getAllFungusSpecies: () => {
+    getFungusBasedOnId: (parent: unknown, args: GetFungusBasedOnIdArgs) => {
+      return prisma.fungusSpecies.findFirst({
+        where: {
+          id: args.id,
+        },
+      });
+    },
+    getFungiSpecies: () => {
       return prisma.fungusSpecies.findMany();
     },
-    getFungusSpeciesWithName: (
-      parent: any,
-      args: GetFungusSpeciesWithNameArgs
+    getFungiForList: async (
+      parent: unknown, 
+      args: GetFungiForListArgs
+      ) => {
+      const { search, genus, first, offset, orderBy, order } = args;
+
+      let whereCondition: {
+        genus?: {
+          in: string[];
+        };
+        OR?: [
+          {
+            name?: {
+              contains: string;
+            };
+          },
+          {
+            latinName?: {
+              contains: string;
+            };
+          }
+        ];
+      } = {};
+
+      if (genus && genus[0] && genus[0].length > 0) {
+        whereCondition.genus = {
+          in: genus
+        }
+      }
+      if (search && search.length > 0) {
+        whereCondition.OR = [
+          {
+            name: {
+              contains: search
+            }
+          },
+          {
+            latinName: {
+              contains: search
+            }
+          }
+        ];
+      }
+
+      const fungusSpecies = await prisma.fungusSpecies.findMany({
+        where: whereCondition,
+        orderBy: orderBy && order ? { [orderBy]: order } : undefined, // Conditional orderBy and order
+        skip: offset || 0,
+        take: first,
+      });
+      return fungusSpecies;
+    },
+
+
+    getObservationsOfFungiId: async (
+      parent: unknown,
+      args: GetObservationsOfFungiIdArgs
     ) => {
-      return prisma.fungusSpecies.findMany({
+      const { fungusId, first, offset, order } = args;
+
+      const observations = await prisma.observation.findMany({
         where: {
-          name: args.name,
+          fungusId,
+        },
+        orderBy: {
+          date: order || 'desc', // Default to ascending order if not specified
+        },
+        skip: offset || 0,
+        take: first,
+      });
+      return observations;
+    },
+    getObservationBasedOnId: (
+      parent: unknown,
+      args: GetObservationBasedOnIdArgs
+    ) => {
+      return prisma.observation.findFirst({
+        where: {
+          id: args.id,
         },
       });
     },
   },
   Mutation: {
-    addFungusSpecies: (parent: any, args: FungusSpeciesMutationArgs) => {
+    addFungusSpecies: (parent: unknown, args: FungusSpeciesMutationArgs) => {
       return prisma.fungusSpecies.create({
         data: {
           name: args.name,
@@ -74,7 +174,7 @@ const resolvers = {
         },
       });
     },
-    addObservation: (parent: any, args: ObservationMutationArgs) => {
+    addObservation: (parent: unknown, args: ObservationMutationArgs) => {
       return prisma.observation.create({
         data: {
           fungusId: args.fungusId,
@@ -86,7 +186,7 @@ const resolvers = {
         },
       });
     },
-    deleteFungusSpecies: (parent: any, args: DeleteFungusSpeciesArgs) => {
+    deleteFungusSpecies: (parent: unknown, args: DeleteFungusSpeciesArgs) => {
       return prisma.fungusSpecies.delete({
         where: {
           id: args.id,

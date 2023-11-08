@@ -10,24 +10,24 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
-import { useRecoilState, useSetRecoilState } from "recoil";
+import { useRecoilState, useRecoilValue } from "recoil";
 import {
-  countyInputState,
   descriptionInputState,
   imageInputState,
   observationDateInputState,
   observationPositionState,
-  observationsState,
   observerNameInputState,
-  selectedFungusIdForObservationState,
-  selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { flame } from "../utils/colorPalette";
+import { useMutation } from "@apollo/client";
+import { ADD_OBSERVATION } from "../api/observationQueries";
+import { useClearObservationFormInputFields } from "../hooks/useClearObservationFormInputFields";
+import { Dayjs } from "dayjs";
 
 interface Props {
-  fungusId: string;
+  fungusId: number;
   fungusName: string;
   displayVisible: boolean;
   setDisplayVisible: (a: boolean) => void;
@@ -52,72 +52,83 @@ export const NewObservationForm = ({
   displayVisible,
   setDisplayVisible,
 }: Props) => {
-  const setSelectedFungusIdForObservation = useSetRecoilState(
-    selectedFungusIdForObservationState,
-  );
-  const [observerNameInput, setObserverNameInput] = useRecoilState(
-    observerNameInputState,
-  );
-  const [countyInput, setCountyInput] = useRecoilState(countyInputState);
-  const [descriptionInput, setDescriptionInput] = useRecoilState(
-    descriptionInputState,
-  );
-  const [observationPosition, setObservationPosition] = useRecoilState(
-    observationPositionState,
-  );
-  const [observationDateInput, setObservationDateInput] = useRecoilState(
-    observationDateInputState,
-  );
-  const setSelectedFungusNameForObservation = useSetRecoilState(
-    selectedFungusNameForObservationState,
-  );
-  const [observations, setObservations] = useRecoilState(observationsState);
+  const observerNameInput = useRecoilValue(observerNameInputState);
+  const descriptionInput = useRecoilValue(descriptionInputState);
+  const observationPosition = useRecoilValue(observationPositionState);
+  const observationDateInput = useRecoilValue(observationDateInputState);
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const clearInputFields = useClearObservationFormInputFields(
+    fungusId,
+    fungusName,
+  );
+  const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
 
   /**
-   * TEMPORARY FUNCTION
-   *
-   * Finds the next ID to assign to the observation when submitting it
-   *
-   * @returns A number as a string, defining the ID to assign the observation
+   * Sends the observation to the backend to be saved in the database
    */
-  const getNextObservationId = () => {
-    if (observations.length === 0) {
-      return "1";
+  const handleSubmit = async () => {
+    if (observationPosition && observationDateInput) {
+      try {
+        const result = await addObservation({
+          variables: {
+            fungusId: fungusId,
+            observerName: observerNameInput,
+            description: descriptionInput,
+            date: observationDateInput.format("YYYY.MM.DD"),
+            lat: observationPosition.lat,
+            long: observationPosition.lng,
+          },
+        });
+
+        if (result.data) {
+          setDisplayVisible(false);
+          clearInputFields();
+          setTimeout(() => {
+            window.location.reload();
+          }, 200);
+        }
+      } catch (error) {
+        alert(
+          "Det skjedde en feil ved opplastingen: " + (error as Error).message,
+        );
+      }
     }
-    const highestId = observations.reduce((maxId, observation) => {
-      const observationId = parseInt(observation.observationId, 10) || 0;
-      return observationId > maxId ? observationId : maxId;
-    }, 0);
-    return (highestId + 1).toString();
   };
 
   /**
-   * TEMPORARY FUNCTION
+   * Image upload validation. Checks whether either an image is not uploaded, or whether the image
+   * size is under or equal to 1 MB.
    *
-   * Add a new observation to the observation list state, based on the input fields
+   * @param image A file to validate
+   * @returns A boolean
    */
-  const handleSubmit = () => {
-    if (observationPosition && observationDateInput) {
-      const newObservations = [...observations];
-      newObservations.push({
-        observationId: getNextObservationId(),
-        fungusId: fungusId,
-        speciesName: fungusName,
-        authorName: observerNameInput,
-        description: descriptionInput,
-        date: observationDateInput.format("DD.MM.YYYY"),
-        county: countyInput,
-        coordinates: {
-          lat: observationPosition.lat.toString(),
-          long: observationPosition.lng.toString(),
-        },
-      });
-      setObservations(newObservations);
+  const isImageInputWithinSize = (image: File | null) => {
+    return !image || image?.size <= 1048576;
+  };
+
+  /**
+   * Date input validation. Checks whether the input date is either today or the day before today.
+   *
+   * @param date A Dayjs object to validate
+   * @returns A boolean
+   */
+  const isDateTodayOrBefore = (date: Dayjs | null) => {
+    if (!date) {
+      return false;
     }
-    setDisplayVisible(false);
-    clearInputFields();
+    const today = new Date();
+    return date.isSame(today, "day") || date.isBefore(today, "day");
+  };
+
+  /**
+   * String input validation. Checks whether a string is not merely whitespace.
+   *
+   * @param inputString A string to validate
+   * @returns A boolean
+   */
+  const isStringInputValid = (inputString: string) => {
+    return inputString.trim() !== "";
   };
 
   /**
@@ -125,13 +136,12 @@ export const NewObservationForm = ({
    */
   useEffect(() => {
     if (
-      observerNameInput &&
-      countyInput &&
-      descriptionInput &&
+      isStringInputValid(observerNameInput) &&
+      isStringInputValid(descriptionInput) &&
       observationPosition &&
       observationDateInput &&
-      isImageInputWithinSize() &&
-      isDateTodayOrBefore()
+      isImageInputWithinSize(imageInput) &&
+      isDateTodayOrBefore(observationDateInput)
     ) {
       setIsButtonDisabled(false);
     } else {
@@ -139,7 +149,6 @@ export const NewObservationForm = ({
     }
   }, [
     observerNameInput,
-    countyInput,
     descriptionInput,
     observationPosition,
     observationDateInput,
@@ -152,49 +161,14 @@ export const NewObservationForm = ({
    */
   useEffect(() => {
     setImageInput(null);
-  }, [displayVisible]);
+  }, [displayVisible, setImageInput]);
 
   /**
    * Clears all input fields (global states) when opening the form for a new fungus species.
    */
   useEffect(() => {
     clearInputFields();
-  }, [fungusId]);
-
-  /**
-   * Image upload validation. Checks whether either an image is not uploaded, or whether the image
-   * size is under or equal to 1 MB.
-   *
-   * @returns A boolean
-   */
-  const isImageInputWithinSize = () => {
-    return !imageInput || imageInput?.size <= 1048576;
-  };
-
-  const isDateTodayOrBefore = () => {
-    if (!observationDateInput) {
-      return false;
-    }
-    const today = new Date();
-    return (
-      observationDateInput.isSame(today, "day") ||
-      observationDateInput.isBefore(today, "day")
-    );
-  };
-
-  /**
-   * Clears all input fields (global states)
-   */
-  const clearInputFields = () => {
-    setSelectedFungusIdForObservation(fungusId);
-    setSelectedFungusNameForObservation(fungusName);
-    setObserverNameInput("");
-    setCountyInput("");
-    setDescriptionInput("");
-    setObservationPosition(null);
-    setObservationDateInput(null);
-    setImageInput(null);
-  };
+  }, [clearInputFields, fungusId]);
 
   return (
     <Dialog
@@ -224,18 +198,20 @@ export const NewObservationForm = ({
         </DialogContentText>
         <LocationSelectionMap />
       </DialogContent>
-      <DialogContent sx={{ overflow: "visible"}}>
+      <DialogContent sx={{ overflow: "visible" }}>
         {isButtonDisabled ? (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Typography color={flame} variant="body2" sx={{ mt: 1 }}>
-              {!isImageInputWithinSize()
+              {!isImageInputWithinSize(imageInput)
                 ? "Bildet kan ikke være større enn 1 MB"
-                : !isDateTodayOrBefore()
+                : !isDateTodayOrBefore(observationDateInput)
                 ? "Vennligst velg en gyldig dato"
                 : "Vennligst fyll inn alle felt og velg et sted"}
             </Typography>
             <Button disabled>Send inn</Button>
           </Box>
+        ) : loading ? (
+          <Typography>Laster opp...</Typography>
         ) : (
           <Button sx={{ float: "right" }} onClick={handleSubmit}>
             Send inn
