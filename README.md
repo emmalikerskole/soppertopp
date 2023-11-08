@@ -87,7 +87,7 @@ When viewing the information page for a particular species, a list of user repor
 - Interactive map with a marker at the location where the observation was made
 - Image (if provided by the observer), which can be viewed in full size once clicked
 
-Above the observations list the following icons can be clicked for their associated actions:
+Above the observations list the following icons can be clicked to perform their associated actions:
 
 - Arrow : toggle sorting between most recent and oldest observation date
 - Globe : view an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
