@@ -20,7 +20,7 @@ import {
 import { useRecoilValue } from "recoil";
 import { selectedFungusNameForObservationState } from "../states/observationInputState";
 import { ImageDisplay } from "./ImageDisplay";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface Props {
   observationId: number;
@@ -58,6 +58,24 @@ export const ObservationDisplay = ({
   };
   const { isScreenMinimumSmall } = useScreenBreakPoints();
   const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+
+  const loadImage = (url: string) => {
+    const img = new Image();
+    img.src = url;
+
+    img.onload = () => {
+      setImageUrl(url);
+    };
+  };
+
+  // Load the image when the component mounts, and set the name state
+  useEffect(() => {
+    if (data && observationData && observationData.getObservationBasedOnId) {
+      loadImage(`http://localhost:4040/obs/${observationId}.jpg`);
+    }
+  }, [data, observationData, observationId]);
+
 
   return (
     <Dialog
@@ -106,7 +124,7 @@ export const ObservationDisplay = ({
           <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
             <Tooltip title="Klikk for å åpne fullvisning" arrow placement="top">
           <img
-                src={`/observationImages/${observationData.getObservationBasedOnId.id}.jpg`}
+                src={imageUrl ?? "/images/default.png"}
                 alt="Bilde av observasjonen"
                 onClick={() => setImageDisplayVisible(true)}
             style={{
@@ -135,7 +153,7 @@ export const ObservationDisplay = ({
           </Box>
           <ImageDisplay
           altText={"Bilde av observasjonen"}
-          imageUrl = {`/observationImages/${observationData.getObservationBasedOnId.id}.jpg`}
+          imageUrl = {imageUrl ?? "/images/default.png"}
           displayVisible={imageDisplayVisible}
           setDisplayVisible={setImageDisplayVisible}
         />

@@ -97,8 +97,8 @@ export const FungiCard = ({
   };
 
   useEffect(() => {
-    loadImage(`/images/${fungus.id}.jpg`);
-    loadRiskIcon(`src/icons/risk_${fungus.riskLevel}_base.png`);
+    loadImage(`http://localhost:4040/img/${fungus.id}.jpg`);
+    loadRiskIcon(`/icons/risk_${fungus.riskLevel}_base.png`);
     setRiskToolTip(getRiskLevelTooltip(fungus.riskLevel));
   }, [fungus]);
 
@@ -123,7 +123,7 @@ export const FungiCard = ({
             component="img"
             width={"345px"}
             height={isScreenMinimumSmall ? "240px" : "150px"}
-            image={imageUrl ?? "/images/default.jpg"}
+            image={imageUrl ?? "/images/default.png"}
             alt={fungus.name}
           />
           <CardContent
@@ -180,7 +180,7 @@ export const FungiCard = ({
           }}
         >
           <img
-            src={riskIconUrl ?? "src/icons/risk_DD_base.png"}
+            src={riskIconUrl ?? "/icons/risk_DD_base.png"}
             height={50}
             width={50}
             alt="Risk level icon"

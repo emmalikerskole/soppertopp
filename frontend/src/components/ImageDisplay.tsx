@@ -63,7 +63,7 @@ export const ImageDisplay = ({
         <CloseIcon />
       </Button>
       <img
-        src={imageUrl || "/images/default.jpg"}
+        src={imageUrl ?? "/images/default.png"}
         alt={altText}
         style={{
           maxWidth: '100vw', 

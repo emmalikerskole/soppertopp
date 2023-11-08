@@ -47,7 +47,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
   // Load the image when the component mounts, and set the name state
   useEffect(() => {
     if (data && fungus && fungus.getFungusBasedOnId) {
-      loadImage(`/images/${fungusId}.jpg`);
+      loadImage(`http://localhost:4040/img/${fungusId}.jpg`);
     }
   }, [data, fungus, fungusId]);
   
@@ -89,7 +89,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
           <Tooltip title="Klikk for å åpne fullvisning" arrow>
             <img
               alt={"Bilde av " + fungus.getFungusBasedOnId.name}
-              src={imageUrl ?? "/images/default.jpg"}
+              src={imageUrl ?? "/images/default.png"}
               width={isScreenMinimumMedium ? "400px" : "300px"}
               height="auto"
                 onClick={() => setImageDisplayVisible(true)}
@@ -169,7 +169,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
       { !loading && !error && fungus && fungus.getFungusBasedOnId && (
       <ImageDisplay
         altText={"Bilde av " + fungus.getFungusBasedOnId.name}
-        imageUrl = {imageUrl ?? "/images/default.jpg"}
+        imageUrl = {imageUrl ?? "/images/default.png"}
         displayVisible={imageDisplayVisible}
         setDisplayVisible={setImageDisplayVisible}
       />)}
