@@ -153,7 +153,7 @@ export const ObservationDisplay = ({
           </Box>
           <ImageDisplay
           altText={"Bilde av observasjonen"}
-          imageUrl = {`http://localhost:4040/obs/${observationData.getObservationBasedOnId.id}.jpg`}
+          imageUrl = {imageUrl ?? "/images/default.png"}
           displayVisible={imageDisplayVisible}
           setDisplayVisible={setImageDisplayVisible}
         />
