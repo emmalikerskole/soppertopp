@@ -180,7 +180,7 @@ export const FungiCard = ({
           }}
         >
           <img
-            src={riskIconUrl ?? "src/icons/risk_DD_base.png"}
+            src={riskIconUrl ?? "/icons/risk_DD_base.png"}
             height={50}
             width={50}
             alt="Risk level icon"
