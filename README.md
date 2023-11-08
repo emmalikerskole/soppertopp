@@ -79,7 +79,7 @@ Note that not all species have information available for all of these fields.
 
 #### 2. Adding and viewing observations of species
 
-When viewing the information page for a particular species, a list of user reported observations is displayed to the right (or at the bottom of the page for small screen). If available, clicking an observation will open up a modal displaying more detailed information about the observation, including:
+When viewing the information page for a particular species, a list of user reported observations is displayed to the right (or at the bottom of the page for small screen). If more observations than what is displayed are available, a button for loading more observations will be appear at the bottom of the list. Clicking an observation will open up a modal displaying more detailed information about the observation, including:
 
 - Who reported the observation
 - Date of the observation
