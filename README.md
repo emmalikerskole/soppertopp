@@ -59,7 +59,7 @@ The user may find and view information about a total of 336 different species of
 3. Sort the list alphabetically based on the species' common name, latin name, or risk assessment
 4. Search for a particular species through the search bar 
 
-The species are displayed on cards in a grid list with a picture, common name, latin name, and risk assessment. Each card allow for the following options:
+The species are displayed on cards in a grid list with a picture, common name, latin name, and risk assessment. A button for loading more species will be displayed at the bottom of the list if there are more species available. Scrolling down the list will eventually reveal a button for quickly scrolling back to the top. Each of the cards in the list allow for the following options:
 
 - Clicking the card or the "Les mer" button will open up a page with more information about the species
 - Clicking the risk icon will open up a modal with more information about the risk assessment
@@ -75,7 +75,7 @@ Having opened the information page for a particular species, the user is present
 - Similar species
 - Image, which can be viewed in full size once clicked
 
-Note that not all species have information available for all of these categories.
+Note that not all species have information available for all of these fields.
 
 #### 2. Adding and viewing observations of species
 
