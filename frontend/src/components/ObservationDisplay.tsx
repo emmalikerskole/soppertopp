@@ -18,7 +18,7 @@ import {
   GetObservationReturnData,
 } from "../api/observationQueries";
 import { useRecoilValue } from "recoil";
-import { selectedFungusNameState } from "../states/selectionState";
+import { selectedFungusNameForObservationState } from "../states/observationInputState";
 import { ImageDisplay } from "./ImageDisplay";
 import { useState } from "react";
 
@@ -51,7 +51,7 @@ export const ObservationDisplay = ({
   });
 
   const observationData: GetObservationReturnData = data;
-  const selectedFungusName = useRecoilValue(selectedFungusNameState);
+  const selectedFungusNameForObservation = useRecoilValue(selectedFungusNameForObservationState);
   const coordinates = {
     lat: observationData ? observationData.getObservationBasedOnId.lat : 0,
     lng: observationData ? observationData.getObservationBasedOnId.long : 0,
@@ -66,7 +66,7 @@ export const ObservationDisplay = ({
       fullWidth={true}
     >
       <DialogTitle sx={{ mr: 4, mt: 1 }}>
-        Observasjon av {selectedFungusName}
+        Observasjon av {selectedFungusNameForObservation}
       </DialogTitle>
       <IconButton
         aria-label="close"
