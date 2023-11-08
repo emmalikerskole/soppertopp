@@ -18,7 +18,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_EX_base.png"}
+            src={"icons/risk_EX_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -44,7 +44,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_EW_base.png"}
+            src={"icons/risk_EW_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -70,7 +70,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_CR_base.png"}
+            src={"icons/risk_CR_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -96,7 +96,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_EN_base.png"}
+            src={"icons/risk_EN_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -122,7 +122,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_VU_base.png"}
+            src={"icons/risk_VU_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -149,7 +149,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_NT_base.png"}
+            src={"icons/risk_NT_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -175,7 +175,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_LC_base.png"}
+            src={"icons/risk_LC_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -201,7 +201,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_DD_base.png"}
+            src={"icons/risk_DD_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
@@ -227,7 +227,7 @@ export default function RiskLevelList() {
       <ListItem alignItems="flex-start">
         <ListItemIcon>
           <img
-            src={"src/icons/risk_NE_base.png"}
+            src={"icons/risk_NE_base.png"}
             height={45}
             width={45}
             alt="Risiko-kategori"
