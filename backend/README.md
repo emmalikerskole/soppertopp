@@ -1,34 +1,69 @@
-# Backend
+# Backend - SoppErTopp
 
-## Node apollo graphql server
-run with `npm run start`
+This directory contains the backend code of the SoppErTopp web application. To read more about the frameworks, libraries and technologies used, please see the [root README](/README.md). For development, see [How to update](#how-to-update).
 
-## Technologies
+---
 
-Server running on node with apollo graphql server. Data stored in `fungi.db` file in `sqliteDb` directory. A filebased DB is used for simplicity. The DB is accessed with
-Prisma as ORM.
+### Running the backend server
 
-## Tips for development
+Open a new terminal in the project and navigate to the backend folder by executing the following command in the terminal:
 
-### Prisma
-To update DB schema update the `schema.prisma` file and run `npx prisma migrate dev --name some_name_for_the_db_migration`. This also creates a new prisma client in `node_modules/@prisma/client` directory. This client is used in the `src/index.ts` file to connect to the DB.
-To update the prisma client run `npx prisma generate` command.
-To view the DB in the prisma studio run `npx prisma studio` command.
-
-### Apollo
-The Apollo graphql server is running on `localhost:4000`. To view the graphql playground run `npm run start` command and go to `localhost:4000` in the browser.
-The graphql schema is defined in the `src/schema.js` file. The schema has to align with the DB schema.
-Queries and mutations are defined in the `src/schema.mts` file. And implemented in `src/index.js` as resolvers.
-
-### GraphQL
-API requests against the server can be made as simple HTTP POST requests to `localhost:4000` with a graphql query or mutation in the body of the body. For example:
 ```
-# returns all fungi
-query {
-  fungi {
-    id
-    name
-    description
-  }
-}
+cd backend/
 ```
+
+Make sure that all necessary dependencies are installed by executing:
+
+```
+npm i
+```
+
+Then, run the Apollo Server by executing:
+
+```
+npm run start
+```
+
+The server is now ready for requests on the local address shown in the terminal.
+
+---
+
+### How to update
+
+#### Prisma
+
+To update the database schema, update the [schema.prisma](/backend/prisma/schema.prisma) file and execute
+
+```
+npx prisma migrate dev --name some_name_for_the_db_migration
+```
+
+where `some_name_for_the_db_migration` is replaced by a description of the changes written in snake_case.
+
+This also creates a new prisma client in the `node_modules/@prisma/client` directory. This client is used in the `src/index.ts` file to connect to the DB. Therefore, after a migration, it is necessary to update the prisma client by executing
+
+```
+npx prisma generate
+```
+
+To view the data stored in the database, and manually create and delete records, access the Prisma Studio UI by executing
+
+```
+npx prisma studio
+```
+
+The address shown in your terminal is the one you have to go to in your browser to access the terminal
+
+#### Apollo
+
+The Apollo Server is running on `localhost:4000`. To view the GraphQL playground, run the server as described in [Running the backend server](#running-the-backend-server) and go to `localhost:4000` in the browser. This is where you can create query and mutation strings to be used in Apollo Client requests in the frontend.
+
+Queries and mutations are defined in the [schema.mts](/backend/src/schema.mts) file, the implementations of which are defined in [index.ts](/backend/src/index.ts) as resolvers.
+
+---
+
+### Resources
+
+- [Apollo Server docs](https://www.apollographql.com/docs/apollo-server/)
+- [GraphQL docs](https://graphql.org/learn/)
+- [Prisma docs](https://www.prisma.io/docs)
