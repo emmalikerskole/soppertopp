@@ -1,4 +1,5 @@
 import express from 'express';
+
 let app = express();
 app.use('/img', express.static('./public/images'));
 app.use('/obs', express.static('./public/observationImages'));
