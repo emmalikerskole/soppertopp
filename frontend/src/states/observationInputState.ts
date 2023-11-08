@@ -1,9 +1,5 @@
 import { LatLng } from "leaflet";
 import { atom } from "recoil";
-import {
-  UserObservation,
-  userObservations,
-} from "../utils/userObservationsData";
 import { Dayjs } from "dayjs";
 
 export const selectedFungusIdForObservationState = atom<number>({
@@ -41,10 +37,3 @@ export const observationPositionState = atom<LatLng | null>({
   default: null,
 });
 
-/**
- * TEMPORARY STATE FOR OBSERVATIONS
- */
-export const observationsState = atom<UserObservation[]>({
-  key: "observationsState",
-  default: userObservations,
-});
