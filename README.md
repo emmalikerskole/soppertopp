@@ -6,7 +6,7 @@ Discover the fungi of Norway and report your findings!
 
 ### Description
 
-This repository contains the frontend and backend source code for a Norwegian web application for learning about the various species of fungi found in Norway. The user may also add their own obervations and see observations added by other users.
+This repository contains the frontend and backend source code for a Norwegian web application for learning about the various species of fungi found in Norway. The user may also add their own obervations or browse those added by other users.
 
 ---
 
@@ -14,7 +14,7 @@ This repository contains the frontend and backend source code for a Norwegian we
 
 - [How to run](#how-to-run)
 - [Functionality](#functionality)
-- [Accessability](#accessability)
+- [Accessibility](#accessibility)
 - [Sustainability](#sustainability)
 - [Planned functionality](#planned-functionality)
 - [Libraries, frameworks and tech stack](#libraries-frameworks-and-tech-stack)
@@ -39,9 +39,9 @@ or by using SSH:
 git@gitlab.stud.idi.ntnu.no:it2810-h23/Team-62/prosjekt-2.git
 ```
 
-To run the project, you need to run both the client and the server.
+To run the project, you need to run both the client and the servers.
 
-1. To run the server, see [the backend README](/backend/README.md).
+1. To run the servers, see [the backend README](/backend/README.md).
 2. To run the client, see [the frontend README](/frontend/README.md).
 
 ---
@@ -54,44 +54,60 @@ There are two main functions of the web application.
 
 The user may find and view information about a total of 336 different species of fungi. There are several ways of finding a particular fungi. The user may:
 
-1. manually scroll through a grid list containing all species in the database
-2. filter the list based on genus
-3. sort the list alphabetically
-4. search for a particular species through the search bar
+1. Scroll through a grid list containing all species in the database
+2. Filter the list based on genus
+3. Sort the list alphabetically based on the species' common name, latin name, or risk assessment
+4. Search for a particular species through the search bar 
 
-The species are displayed on cards in a grid list with a picture, their name, their latin name, and the their risk assessment. When a particular species peaks the user's interest, the user can find more information about the risk assessment by clicking the provided button, or find more information about the species itself by clicking on the card or the "Les mer" button.
+The species are displayed on cards in a grid list with a picture, common name, latin name, and risk assessment. Each card allow for the following options:
 
-After clicking on a particular species, the user is presented with information about:
+- Clicking the card or the "Les mer" button will open up a page with more information about the species
+- Clicking the risk icon will open up a modal with more information about the risk assessment
+- Clicking the "Meld funn" button will open up a modal where the user can upload an observation of the species
 
-- the species' taxonomy
-- a general description
-- characteristics
-- habitat
-- prevalence
-- similar species
+Having opened the information page for a particular species, the user is presented with the following information:
 
-Note that some of this information is not available for all species.
+- Taxonomy (kingdom, phylum, class, order, family, genus, species)
+- General description
+- Characteristics
+- Habitat
+- Prevalence
+- Similar species
+- Image, which can be viewed in full size once clicked
+
+Note that not all species have information available for all of these categories.
 
 #### 2. Adding and viewing observations of species
 
-When viewing information about a particular species, a list of observations reported by users is also displayed to the right (or at the bottom of the page if on a small screen). If an observation has been reported, the user may click on this observation to see the following information:
+When viewing the information page for a particular species, a list of user reported observations is displayed to the right (or at the bottom of the page for small screen). If available, clicking an observation will open up a modal displaying more detailed information about the observation, including:
 
-- who reported the observation
-- the date of the observation
-- the observers description of the observation
-- a marker on an interactive map displaying where the observation was made
-- a picture of the observation (if provided by the observer).
+- Who reported the observation
+- Date of the observation
+- The observer's description of the observation
+- Interactive map with a marker at the location where the observation was made
+- Image (if provided by the observer), which can be viewed in full size once clicked
 
-Above the observations, the user can press buttons to:
+Above the observations list the following icons can be clicked for their associated actions:
 
-- view an interactive map displaying all observations reported for that particular species
-- upload an observation, providing the necessary information
+- Arrow : toggle sorting between most recent and oldest observation date
+- Globe : view an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
+- Plus : upload an observation, providing the necessary information
+
+When uploading an observation, the user must provide the following information:
+
+- Date of the observation
+- Name of the observer
+- Description of the observation
+- Image of the observation (optional)
+- Location of the observation, either by clicking on the map or by clicking the map's "Current location" button 
+
+Once these fields are filled out, the user may click the "Send inn" button to upload the observation. The observation will then be displayed in the observations list for that species.
 
 ---
 
-### Accessability
+### Accessibility
 
-As of now, the development of the web application has to a limited degree taken accessability considerations into account. The web application is fully usable by the means of only a keyboard, but needs improvements when it comes to contrast, aria-labels and alternative text, to name a few examples. In future updates, web accessability will be thoroughly improved in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard.
+As of now, the development of the web application has to a limited degree taken accessibility considerations into account. The web application is fully usable by the means of only a keyboard, but needs improvements when it comes to contrast, aria-labels and alternative text, to name a few examples. In future updates, web accessibility will be thoroughly improved in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard.
 
 ---
 
@@ -109,15 +125,15 @@ Sustainability measures that are implemented as of now include:
 
 ### Planned functionality/improvements
 
-- The possibility to activate darkmode
-- Pagination of observations
-- Sorting based on risk level
+- Option to activate darkmode
+- Sorting based on risk level severity instead of alphabetically on risk level abbreviation
 - Disable selection of a position outside of Norway's borders when registering an observation
-- Display of risk level information of the fungus species information page
+- Display of risk level information on the fungus species information page
 - URL containing search term, filter selection and sorting selection
 - Return to correct window scroll location when going back to the grid list after viewing information about a fungus species
-- Image placeholder or map taking up more space when an image isn't added in an observation upload
-- Accessability improvements in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard
+- Map taking up more space when an image isn't added in an observation upload
+- Add load animations to indicate that data is being fetched
+- Accessibility improvements in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard
 
 ---
 
@@ -182,7 +198,7 @@ Although thoroughly code reviewed and user tested by the contributors, no unit t
 
 ### Contributors
 
-This project is developed as a part of the course IT2810 - Web development, at NTNU, autumn 2023.
+This project was developed as a part of the course IT2810 - Web Development at NTNU during the autumn of 2023. 
 
 The contributors are:
 

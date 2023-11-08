@@ -31,7 +31,7 @@ npm run express
 ```
 
 
-The servers arenow ready for requests on the local addresses shown in the terminal.
+The servers are now ready for requests on the local addresses provided in the terminal.
 
 ---
 
@@ -53,7 +53,7 @@ This also creates a new prisma client in the `node_modules/@prisma/client` direc
 npx prisma generate
 ```
 
-To view the data stored in the database, and manually create and delete records, access the Prisma Studio UI by executing
+To view the data stored in the database, or manually create and delete records, access the Prisma Studio UI by executing
 
 ```
 npx prisma studio
