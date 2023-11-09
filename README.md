@@ -126,6 +126,7 @@ Sustainability measures that are implemented as of now include:
 ### Planned functionality/improvements
 
 - Option to activate darkmode
+- Enable image uploads for observations
 - Sorting based on risk level severity instead of alphabetically on risk level abbreviation
 - Disable selection of a position outside of Norway's borders when registering an observation
 - Display of risk level information on the fungus species information page
