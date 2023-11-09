@@ -7,6 +7,7 @@ import { searchBarState } from "../states/searchState";
 import { useEffect } from "react";
 import { checkboxState } from "../states/filterState";
 import { sortState } from "../states/sortState";
+import logo from "/logo.svg";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -38,7 +39,7 @@ export const LandingPage = () => {
         alignItems: "center",
       }}
     >
-      <img width={"70px"} src="/logo.svg" alt="Logo" />
+      <img width={"70px"} src={logo} alt="Logo" />
       <Box
         sx={{
           p: "25px",

@@ -1,9 +1,7 @@
-import {
-  Button,
-  Dialog,
-} from "@mui/material";
+import { Button, Dialog } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import "leaflet/dist/leaflet.css";
+import defaultImage from "/images/default.png";
 
 interface Props {
   imageUrl: string;
@@ -14,7 +12,7 @@ interface Props {
 
 /**
  * A React functional component for displaying a full view of an image.
- * 
+ *
  * @param imageUrl A string containing the url of the image to be displayed
  * @param altText A string containing the alt text of the image to be displayed
  * @param displayVisible A boolean denoting whether the dialog box should be visible or not
@@ -26,21 +24,20 @@ export const ImageDisplay = ({
   displayVisible,
   setDisplayVisible,
 }: Props) => {
-
   return (
     <Dialog
       open={displayVisible}
       onClose={() => setDisplayVisible(false)}
       PaperProps={{
         sx: {
-          maxWidth: '100vw', 
-          maxHeight: '100vh',
+          maxWidth: "100vw",
+          maxHeight: "100vh",
         },
       }}
     >
-      <Button 
-        size="medium" 
-        variant="contained" 
+      <Button
+        size="medium"
+        variant="contained"
         aria-label="close"
         disableElevation
         onClick={() => setDisplayVisible(false)}
@@ -55,19 +52,20 @@ export const ImageDisplay = ({
           maxHeight: "32px",
           borderRadius: "50%",
           backgroundColor: "rgba(255,255,255, 0.65)",
-          ":hover": { 
-            backgroundColor: "rgba(255,255,255, 0.8)", 
-            color: (theme) => theme.palette.grey[800] },          
+          ":hover": {
+            backgroundColor: "rgba(255,255,255, 0.8)",
+            color: (theme) => theme.palette.grey[800],
+          },
         }}
       >
         <CloseIcon />
       </Button>
       <img
-        src={imageUrl ?? "/images/default.png"}
+        src={imageUrl ?? defaultImage}
         alt={altText}
         style={{
-          maxWidth: '100vw', 
-          maxHeight: '100vh',
+          maxWidth: "100vw",
+          maxHeight: "100vh",
         }}
       />
     </Dialog>

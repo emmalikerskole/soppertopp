@@ -3,6 +3,7 @@ import { SearchBar } from "./SearchBar";
 import { Link } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { flame } from "../utils/colorPalette";
+import logo from "/logo.svg";
 
 /**
  * A navigation bar
@@ -15,14 +16,20 @@ const NavBar = () => {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="fixed" elevation={0} sx={{ backgroundColor: "#FFFF" }}>
-        <Toolbar sx={{ paddingRight: "16px", paddingY: "10px", justifyContent: "space-between"}}>
+        <Toolbar
+          sx={{
+            paddingRight: "16px",
+            paddingY: "10px",
+            justifyContent: "space-between",
+          }}
+        >
           <Link to="/" style={{ display: "flex", alignItems: "center" }}>
             <img
-              src="/logo.svg"
+              src={logo}
               alt="Logo"
               style={{ width: "70px", marginRight: "10px" }}
             />
-          {isScreenMinimumSmall && (
+            {isScreenMinimumSmall && (
               <Typography
                 variant="h5"
                 sx={{
@@ -40,7 +47,7 @@ const NavBar = () => {
                 SoppErTopp
               </Typography>
             )}
-          </Link> 
+          </Link>
           <SearchBar />
         </Toolbar>
       </AppBar>

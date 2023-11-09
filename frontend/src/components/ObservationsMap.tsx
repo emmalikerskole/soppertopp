@@ -16,6 +16,7 @@ import {
   GET_OBSERVATIONS_FOR_MAP,
   GetObservationsForMapReturnData,
 } from "../api/observationQueries";
+import { markerIcon } from "../utils/leafletMarkerIcon";
 
 interface Props {
   fungusName: string;
@@ -100,6 +101,7 @@ export const ObservationsMap = ({
             observationsData.getObservationsOfFungiId.map(
               (observation, index) => (
                 <Marker
+                  icon={markerIcon}
                   key={index}
                   position={{
                     lat: observation.lat,
