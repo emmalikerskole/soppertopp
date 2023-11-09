@@ -127,6 +127,7 @@ export default function FungiList() {
       });
       setCanLoadMore(true);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sort]);
 
   const goToTop = () => {
