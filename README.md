@@ -189,7 +189,7 @@ All data concerning information about fungus species, including images, is colle
 
 This data falls under [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/deed.no).
 
-The data has been selectively collected, but no changes have been made to the it other than hierarchical organization.
+The data has been selectively collected, but no changes have been made to it other than hierarchical organization.
 
 ---
 
