@@ -3,10 +3,10 @@ import { blackOlive } from "../utils/colorPalette";
 import { SearchBar } from "../components/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useSetRecoilState } from "recoil";
-import { searchBarState } from "../states/searchState";
+import { selectedSearchState } from "../states/searchState";
 import { useEffect } from "react";
-import { checkboxState } from "../states/filterState";
-import { sortState } from "../states/sortState";
+import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
+import { selectedSortState } from "../states/sortState";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -19,14 +19,20 @@ import { sortState } from "../states/sortState";
 export const LandingPage = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
-  const setSearchBarValue = useSetRecoilState(searchBarState);
-  const setCheckboxValues = useSetRecoilState(checkboxState);
-  const setSort = useSetRecoilState(sortState);
+  const setSelectedSearch = useSetRecoilState(selectedSearchState);
+  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
+  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
+  const setSelectedSort = useSetRecoilState(selectedSortState);
+
+  function clearSearchParameters() {
+    setSelectedSearch("");
+    setCheckboxGenus({});
+    setCheckboxRiskLevel({});
+    setSelectedSort("");
+  }
 
   useEffect(() => {
-    setSearchBarValue("");
-    setCheckboxValues({});
-    setSort("");
+    clearSearchParameters()
   });
 
   return (
