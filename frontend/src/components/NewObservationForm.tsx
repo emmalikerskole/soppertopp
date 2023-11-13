@@ -20,7 +20,6 @@ import {
 } from "../states/observationInputState";
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
-import { flame } from "../utils/colorPalette";
 import { useMutation } from "@apollo/client";
 import { ADD_OBSERVATION } from "../api/observationQueries";
 import { useClearObservationFormInputFields } from "../hooks/useClearObservationFormInputFields";
@@ -176,7 +175,7 @@ export const NewObservationForm = ({
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
     >
-      <DialogTitle color={flame} sx={{ mr: 4, mt: 2 }}>
+      <DialogTitle color="primary" sx={{ mr: 4, mt: 2 }}>
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
       <IconButton
@@ -186,14 +185,17 @@ export const NewObservationForm = ({
           position: "absolute",
           right: 8,
           top: 8,
-          color: (theme) => theme.palette.grey[500],
         }}
       >
         <CloseIcon />
       </IconButton>
       <DialogContent>
         <NewObservationInputFields />
-        <DialogContentText variant="body2" sx={{ mt: 4, mb: 1 }}>
+        <DialogContentText
+          variant="body2"
+          color="textPrimary"
+          sx={{ mt: 4, mb: 1 }}
+        >
           Trykk for å velge stedet du gjorde observasjonen:
         </DialogContentText>
         <LocationSelectionMap />
@@ -201,7 +203,7 @@ export const NewObservationForm = ({
       <DialogContent sx={{ overflow: "visible" }}>
         {isButtonDisabled ? (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography color={flame} variant="body2" sx={{ mt: 1 }}>
+            <Typography color="primary" variant="body2" sx={{ mt: 1 }}>
               {!isImageInputWithinSize(imageInput)
                 ? "Bildet kan ikke være større enn 1 MB"
                 : !isDateTodayOrBefore(observationDateInput)

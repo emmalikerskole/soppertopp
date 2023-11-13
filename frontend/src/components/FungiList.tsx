@@ -8,11 +8,10 @@ import {
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-import { battleshipGray, blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
 import { searchBarState } from "../states/searchState";
-import GenusFilterButton from "./FilterGenusButton";
-import SortButton from "./SortButton";
+import { FilterButton } from "./FilterButton";
+import { SortButton } from "./SortButton";
 import { useQuery } from "@apollo/client";
 import { sortState } from "../states/sortState";
 import {
@@ -21,6 +20,7 @@ import {
 } from "../api/fungusQueries";
 import { CustomButton } from "./CustomButton";
 import { CustomLoadButton } from "./CustomLoadButton";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -40,6 +40,7 @@ export default function FungiList() {
   );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
   const sort = useRecoilValue(sortState);
+  const { theme } = useThemeContext();
 
   const sortDictionary: {
     [key: string]: string[];
@@ -159,7 +160,7 @@ export default function FungiList() {
           zIndex: 1,
         }}
       >
-        <GenusFilterButton />
+        <FilterButton />
         <SortButton />
       </Box>
       <Box
@@ -191,17 +192,11 @@ export default function FungiList() {
               />
             ))
           ) : error ? (
-            <Typography
-              color={battleshipGray}
-              sx={{ px: 4, textAlign: "left" }}
-            >
+            <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
               Det skjedde en feil ved henting av sopper: {error.message}
             </Typography>
           ) : (
-            <Typography
-              color={battleshipGray}
-              sx={{ px: 4, textAlign: "left" }}
-            >
+            <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
               Søket ga ingen treff
             </Typography>
           )}
@@ -226,14 +221,14 @@ export default function FungiList() {
           <IconButton
             onClick={goToTop}
             sx={{
-              backgroundColor: flame,
+              backgroundColor: theme.palette.primary.main,
               position: "fixed",
               bottom: 30,
               left: "50vw",
               transform: "translateX(-50%)",
               zIndex: 20,
               ":hover": {
-                backgroundColor: blackOlive,
+                backgroundColor: theme.palette.secondary.main,
               },
             }}
           >

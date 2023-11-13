@@ -1,5 +1,4 @@
 import { Box, Typography } from "@mui/material";
-import { blackOlive } from "../utils/colorPalette";
 import { SearchBar } from "../components/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useSetRecoilState } from "recoil";
@@ -8,6 +7,7 @@ import { useEffect } from "react";
 import { checkboxState } from "../states/filterState";
 import { sortState } from "../states/sortState";
 import logo from "/logo.svg";
+import { ModeButton } from "../components/ModeButton";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -31,53 +31,60 @@ export const LandingPage = () => {
   });
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <img width={"70px"} src={logo} alt="Logo" />
+    <Box>
+      <Box sx={{ position: "absolute", top: 5, right: 5 }}>
+        <ModeButton />
+      </Box>
       <Box
         sx={{
-          p: "25px",
-          borderRadius: "15px",
-          mx: "auto",
-          width: isScreenMinimumLarge
-            ? "50%"
-            : isScreenMinimumMedium
-            ? "70%"
-            : "90%",
-          color: blackOlive,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
         }}
       >
-        <Typography
-          variant={isScreenMinimumMedium ? "h4" : "h5"}
-          fontFamily={"Times New Roman, serif"}
-          sx={{ paddingBottom: "25px" }}
-        >
-          Velkommen til SoppErTopp
-        </Typography>
-        <Typography
-          variant={isScreenMinimumMedium ? "body1" : "body2"}
-          sx={{ mb: "40px" }}
-        >
-          Utforsk den rike soppbiologien i Norge, oppdag detaljert informasjon
-          om ulike sopparter og bidra ved å rapportere dine egne funn!
-        </Typography>
-        <SearchBar />
-        <Typography
-          variant="body2"
+        <img width={"70px"} src={logo} alt="Logo" />
+        <Box
           sx={{
-            pt: "20px",
-            pb: "10px",
+            p: "25px",
+            borderRadius: "15px",
+            mx: "auto",
+            width: isScreenMinimumLarge
+              ? "50%"
+              : isScreenMinimumMedium
+              ? "70%"
+              : "90%",
           }}
         >
-          Søk etter en spesifikk sopp, eller klikk "Se alle" for å se hele
-          katalogen
-        </Typography>
+          <Typography
+            variant={isScreenMinimumMedium ? "h4" : "h5"}
+            fontFamily={"Times New Roman, serif"}
+            sx={{ paddingBottom: "25px" }}
+            color="textPrimary"
+          >
+            Velkommen til SoppErTopp
+          </Typography>
+          <Typography
+            color="textPrimary"
+            variant={isScreenMinimumMedium ? "body1" : "body2"}
+            sx={{ mb: "40px" }}
+          >
+            Utforsk den rike soppbiologien i Norge, oppdag detaljert informasjon
+            om ulike sopparter og bidra ved å rapportere dine egne funn!
+          </Typography>
+          <SearchBar />
+          <Typography
+            color="textSecondary"
+            variant="body2"
+            sx={{
+              pt: "20px",
+              pb: "10px",
+            }}
+          >
+            Søk etter en spesifikk sopp, eller klikk "Se alle" for å se hele
+            katalogen
+          </Typography>
+        </Box>
       </Box>
     </Box>
   );

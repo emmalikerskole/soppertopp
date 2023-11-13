@@ -24,7 +24,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             secondary: "#878472",
           },
           background: {
-            paper: "#edeae4",
+            paper: "#fff",
             default: "#edeae4",
           },
         }
@@ -34,15 +34,15 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             main: "#e25c28",
           },
           secondary: {
-            main: "#edeae4",
+            main: "#3f3f37",
           },
-          divider: "#edeae4",
+          divider: "#D3C6C6",
           text: {
             primary: "#edeae4",
             secondary: "#D3C6C6",
           },
           background: {
-            paper: "#171717",
+            paper: "#232323",
             default: "#171717",
           },
         }),
