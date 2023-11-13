@@ -7,9 +7,25 @@ import { Error } from "./pages/Error.tsx";
 import { SearchResults } from "./pages/SearchResults.tsx";
 import { useThemeContext } from "./hooks/useThemeContext.ts";
 import { CssBaseline, ThemeProvider } from "@mui/material";
+import { useEffect } from "react";
 
 function App() {
-  const { theme } = useThemeContext();
+  const { theme, mode, toggleColorMode } = useThemeContext();
+
+  // Sets light or dark mode dependent on what is saved in local storage when app is mounted
+  useEffect(() => {
+    (prevState: { mode: string }) => {
+      const modeFromStorage = localStorage.getItem("mode");
+      if (modeFromStorage && prevState.mode !== modeFromStorage) {
+        toggleColorMode();
+      }
+    };
+  }, [toggleColorMode]);
+
+  // Updates local storge with the preferred mode, everytime it changes
+  useEffect(() => {
+    localStorage.setItem("mode", mode);
+  }, [mode]);
 
   return (
     <ThemeProvider theme={theme}>
