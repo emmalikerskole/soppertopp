@@ -14,13 +14,12 @@ function App() {
 
   // Sets light or dark mode dependent on what is saved in local storage when app is mounted
   useEffect(() => {
-    (prevState: { mode: string }) => {
-      const modeFromStorage = localStorage.getItem("mode");
-      if (modeFromStorage && prevState.mode !== modeFromStorage) {
-        toggleColorMode();
-      }
-    };
-  }, [toggleColorMode]);
+    const modeFromStorage = localStorage.getItem("mode");
+    if (modeFromStorage && mode !== modeFromStorage) {
+      toggleColorMode();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Updates local storge with the preferred mode, everytime it changes
   useEffect(() => {
