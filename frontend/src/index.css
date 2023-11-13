@@ -10,6 +10,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+  overflow-X: hidden;
 }
 
 a {
@@ -25,7 +26,6 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  overflow-X: hidden;
 }
 
 ::-webkit-scrollbar {

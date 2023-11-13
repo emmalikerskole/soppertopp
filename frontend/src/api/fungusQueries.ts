@@ -13,22 +13,30 @@ export const GET_FUNGI_SPECIES = gql`
     }
   }
 `;
+export interface FungusFromListData {
+  id: number;
+  name: string;
+  latinName: string;
+  riskLevel: string;
+}
+
 export interface GetFungiForListReturnData {
   getFungiForList: {
-    id: number;
-    name: string;
-    latinName: string;
-    riskLevel: string;
-  }[];
+    fungiList: FungusFromListData[]; 
+    matches: number;
+  };
 }
 
 export const GET_FUNGI_FOR_LIST = gql`
-  query GetFungiForList($search: String, $genus: [String], $first: Int, $offset: Int, $orderBy: String, $order: String) {
-    getFungiForList(search: $search, genus: $genus, first: $first, offset: $offset, orderBy: $orderBy, order: $order) {
-      id
-      name
-      latinName
-      riskLevel
+  query GetFungiForList($search: String, $genus: [String], $riskLevel: [String], $first: Int, $offset: Int, $orderBy: String, $order: String) {
+    getFungiForList(search: $search, genus: $genus, riskLevel: $riskLevel, first: $first, offset: $offset, orderBy: $orderBy, order: $order) {
+      fungiList {
+        id
+        name
+        latinName
+        riskLevel
+      }
+      matches
     }
   }
 `;
