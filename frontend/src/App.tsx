@@ -1,5 +1,5 @@
 import "./App.css";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { HashRouter as Router, Route, Routes } from "react-router-dom";
 import { LandingPage } from "./pages/LandingPage";
 import { RecoilRoot } from "recoil";
 import { Fungi } from "./pages/Fungi";

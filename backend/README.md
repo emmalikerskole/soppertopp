@@ -30,7 +30,6 @@ And, run the Express Server by executing:
 npm run express
 ```
 
-
 The servers are now ready for requests on the local addresses provided in the terminal.
 
 ---
@@ -71,13 +70,13 @@ Queries and mutations are defined in the [schema.mts](/backend/src/schema.mts) f
 
 #### Express
 
-The Express Server is running on `localhost:4040`. This is a simple server that serves the imagesand other static files the app uses.
+The Express Server is running on `localhost:4040`. This is a simple server that serves the images and other static files the app uses.
 
 The server is configured and run thrugh [server.ts](/backend/src/server.ts).
-
 
 ### Resources
 
 - [Apollo Server docs](https://www.apollographql.com/docs/apollo-server/)
 - [GraphQL docs](https://graphql.org/learn/)
 - [Prisma docs](https://www.prisma.io/docs)
+- [Express docs](https://expressjs.com/en/starter/installing.html)

@@ -21,6 +21,8 @@ import { useRecoilValue } from "recoil";
 import { selectedFungusNameForObservationState } from "../states/observationInputState";
 import { ImageDisplay } from "./ImageDisplay";
 import { useEffect, useState } from "react";
+import defaultImage from "/images/default.png";
+import { markerIcon } from "../utils/leafletMarkerIcon";
 
 interface Props {
   observationId: number;
@@ -51,7 +53,9 @@ export const ObservationDisplay = ({
   });
 
   const observationData: GetObservationReturnData = data;
-  const selectedFungusNameForObservation = useRecoilValue(selectedFungusNameForObservationState);
+  const selectedFungusNameForObservation = useRecoilValue(
+    selectedFungusNameForObservationState,
+  );
   const coordinates = {
     lat: observationData ? observationData.getObservationBasedOnId.lat : 0,
     lng: observationData ? observationData.getObservationBasedOnId.long : 0,
@@ -63,7 +67,6 @@ export const ObservationDisplay = ({
   const loadImage = (url: string) => {
     const img = new Image();
     img.src = url;
-
     img.onload = () => {
       setImageUrl(url);
     };
@@ -75,7 +78,6 @@ export const ObservationDisplay = ({
       loadImage(`http://localhost:4040/obs/${observationId}.jpg`);
     }
   }, [data, observationData, observationId]);
-
 
   return (
     <Dialog
@@ -122,17 +124,17 @@ export const ObservationDisplay = ({
           </DialogContent>
           <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
             <Tooltip title="Klikk for å åpne fullvisning" arrow placement="top">
-          <img
-                src={imageUrl ?? "/images/default.png"}
+              <img
+                src={imageUrl ?? defaultImage}
                 alt="Bilde av observasjonen"
                 onClick={() => setImageDisplayVisible(true)}
-            style={{
+                style={{
                   objectFit: "cover",
                   width: isScreenMinimumSmall ? "50%" : "100%",
                   height: "200px",
                   cursor: "pointer",
-            }}
-            />
+                }}
+              />
             </Tooltip>
             {/* Leaflet map */}
             <MapContainer
@@ -147,15 +149,15 @@ export const ObservationDisplay = ({
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
-              <Marker position={coordinates}></Marker>
+              <Marker icon={markerIcon} position={coordinates}></Marker>
             </MapContainer>
           </Box>
           <ImageDisplay
-          altText={"Bilde av observasjonen"}
-          imageUrl = {imageUrl ?? "/images/default.png"}
-          displayVisible={imageDisplayVisible}
-          setDisplayVisible={setImageDisplayVisible}
-        />
+            altText={"Bilde av observasjonen"}
+            imageUrl={imageUrl ?? defaultImage}
+            displayVisible={imageDisplayVisible}
+            setDisplayVisible={setImageDisplayVisible}
+          />
         </Box>
       ) : (
         <DialogContent>

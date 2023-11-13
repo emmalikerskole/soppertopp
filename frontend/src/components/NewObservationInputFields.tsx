@@ -88,6 +88,7 @@ export const NewObservationInputFields = () => {
       </Typography>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DatePicker
+          autoFocus
           value={observationDateInput}
           onChange={(newValue) => {
             setObservationDateInput(newValue);
@@ -97,7 +98,6 @@ export const NewObservationInputFields = () => {
         />
       </LocalizationProvider>
       <StyledTextField
-        autoFocus
         margin="dense"
         id="navn"
         label="Ditt navn"

@@ -57,7 +57,7 @@ The user may find and view information about a total of 336 different species of
 1. Scroll through a grid list containing all species in the database
 2. Filter the list based on genus
 3. Sort the list alphabetically based on the species' common name, latin name, or risk assessment
-4. Search for a particular species through the search bar 
+4. Search for a particular species through the search bar
 
 The species are displayed on cards in a grid list with a picture, common name, latin name, and risk assessment. A button for loading more species will be displayed at the bottom of the list if there are more species available. Scrolling down the list will eventually reveal a button for quickly scrolling back to the top. Each of the cards in the list allow for the following options:
 
@@ -99,7 +99,7 @@ When uploading an observation, the user must provide the following information:
 - Name of the observer
 - Description of the observation
 - Image of the observation (optional)
-- Location of the observation, either by clicking on the map or by clicking the map's "Current location" button 
+- Location of the observation, either by clicking on the map or by clicking the map's "Current location" button
 
 Once these fields are filled out, the user may click the "Send inn" button to upload the observation. The observation will then be displayed in the observations list for that species.
 
@@ -126,6 +126,7 @@ Sustainability measures that are implemented as of now include:
 ### Planned functionality/improvements
 
 - Option to activate darkmode
+- Enable image uploads for observations
 - Sorting based on risk level severity instead of alphabetically on risk level abbreviation
 - Disable selection of a position outside of Norway's borders when registering an observation
 - Display of risk level information on the fungus species information page
@@ -150,8 +151,8 @@ Sustainability measures that are implemented as of now include:
 
 #### Backend
 
-- [Apollo Server](https://www.apollographql.com/docs/apollo-server/) - A [GraphQL](https://graphql.org) server handling 
-requests to fetch and modify data stored in the backend
+- [Apollo Server](https://www.apollographql.com/docs/apollo-server/) - A [GraphQL](https://graphql.org) server handling
+  requests to fetch and modify data stored in the backend
 - [Express](https://expressjs.com) - A server framework for node js.
 - [Prisma](https://www.prisma.io) - An Object-Relational Mapping (ORM) framework enabelig interaction with the relational database using TypeScript
 - [SQLite](https://www.sqlite.org/index.html) - A relational database for storing data
@@ -168,11 +169,13 @@ For global state management, we considered Redux, but chose Recoil for its ease 
 
 React Leaflet was utilized for integrating interactive maps, leveraging the power of Leaflet, a well-established library for creating dynamic and responsive maps.
 
-Lastly, Apollo Client was selected for data fetching and manipulation using GraphQL, allowing for efficient communication with the backend while providing a powerful caching system for optimized performance.
+Lastly, Apollo Client was selected for textual data fetching and manipulation using GraphQL, allowing for efficient communication with the backend while providing a powerful caching system for optimized performance.
 
 #### Backend
 
 Apollo Server was chosen as the primary backend framework to handle data requests as it handles GraphQL efficiently and by relatively little code. The server also simplifies the creation of a GraphQL API by providing a UI for creating queriy and mutation requests.
+
+After attempting image fetching and uploading through GraphQL, we realized its limitations in media other than text. We thus settled for Express for creating a simple REST API for handling image fetching and uploading.
 
 Prisma was chosen as it streamlines database operations by generating type-safe query builders, ensuring the security and integrity of the data. It also provides a UI for conveniently viewing data in the database, with the possibility of adding and deleting records.
 
@@ -186,7 +189,7 @@ All data concerning information about fungus species, including images, is colle
 
 This data falls under [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/deed.no).
 
-The data has been selectively collected, but no changes have been made to the it other than hierarchical organization.
+The data has been selectively collected, but no changes have been made to it other than hierarchical organization.
 
 ---
 
@@ -198,7 +201,7 @@ Although thoroughly code reviewed and user tested by the contributors, no unit t
 
 ### Contributors
 
-This project was developed as a part of the course IT2810 - Web Development at NTNU during the autumn of 2023. 
+This project was developed as a part of the course IT2810 - Web Development at NTNU during the autumn of 2023.
 
 The contributors are:
 

@@ -7,10 +7,8 @@ import { useEffect, useState } from "react";
 import { ObservationList } from "./ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
 import { useQuery } from "@apollo/client";
-import {
-  GET_FUNGUS,
-  GetFungusReturnData,
-} from "../api/fungusQueries";
+import { GET_FUNGUS, GetFungusReturnData } from "../api/fungusQueries";
+import defaultImage from "/images/default.png";
 
 interface Props {
   fungusId: number;
@@ -50,7 +48,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
       loadImage(`http://localhost:4040/img/${fungusId}.jpg`);
     }
   }, [data, fungus, fungusId]);
-  
+
   useEffect(() => window.scrollTo({ top: 0 }), []);
 
   return (
@@ -72,107 +70,118 @@ export const FungiInfo = ({ fungusId }: Props) => {
       {loading && <Typography variant="h2">Laster...</Typography>}
       {error && <Typography variant="h2">Feil ved lasting av sopp</Typography>}
       {!loading && !error && fungus && fungus.getFungusBasedOnId && (
-      <Grid container>
-        <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
-          <Typography variant="subtitle2" color={battleshipGray}>
-            {fungus.getFungusBasedOnId.division}, {fungus.getFungusBasedOnId.class},{" "}
-            {fungus.getFungusBasedOnId.order}, {fungus.getFungusBasedOnId.family},{" "}
-            {fungus.getFungusBasedOnId.genus}, {fungus.getFungusBasedOnId.subgenus}
-          </Typography>
-        </Grid>
-        <Grid item md={5} sm={12} xs={12} order={{ md: 3 }}>
-          <Box
-            sx={{
-              py: 4,
-            }}
+        <Grid container>
+          <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
+            <Typography variant="subtitle2" color={battleshipGray}>
+              {fungus.getFungusBasedOnId.division},{" "}
+              {fungus.getFungusBasedOnId.class},{" "}
+              {fungus.getFungusBasedOnId.order},{" "}
+              {fungus.getFungusBasedOnId.family},{" "}
+              {fungus.getFungusBasedOnId.genus},{" "}
+              {fungus.getFungusBasedOnId.subgenus}
+            </Typography>
+          </Grid>
+          <Grid item md={5} sm={12} xs={12} order={{ md: 3 }}>
+            <Box
+              sx={{
+                py: 4,
+              }}
             >
-          <Tooltip title="Klikk for å åpne fullvisning" arrow>
-            <img
-              alt={"Bilde av " + fungus.getFungusBasedOnId.name}
-              src={imageUrl ?? "/images/default.png"}
-              width={isScreenMinimumMedium ? "400px" : "300px"}
-              height="auto"
-                onClick={() => setImageDisplayVisible(true)}
-              style={{ cursor: 'pointer' }}
-            />
-          </Tooltip>
-            {isScreenMinimumMedium && (
-              <Box sx={{ px: 2 }}>
-                <ObservationList
-                  fungusId={fungusId}
-                  fungusName={fungus.getFungusBasedOnId.name}
+              <Tooltip title="Klikk for å åpne fullvisning" arrow>
+                <img
+                  alt={"Bilde av " + fungus.getFungusBasedOnId.name}
+                  src={imageUrl ?? defaultImage}
+                  width={isScreenMinimumMedium ? "400px" : "300px"}
+                  height="auto"
+                  onClick={() => setImageDisplayVisible(true)}
+                  style={{ cursor: "pointer" }}
+                />
+              </Tooltip>
+              {isScreenMinimumMedium && (
+                <Box sx={{ px: 2 }}>
+                  <ObservationList
+                    fungusId={fungusId}
+                    fungusName={fungus.getFungusBasedOnId.name}
                   />
-              </Box>
-            )}
-          </Box>
-        </Grid>
-        <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
-          <Typography
-            variant="h2"
-            color={blackOlive}
-            sx={{
-              pt: 1,
-              pb: 1,
-              fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
-              fontWeight: "600",
-              color: flame,
-            }}
+                </Box>
+              )}
+            </Box>
+          </Grid>
+          <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
+            <Typography
+              variant="h2"
+              color={blackOlive}
+              sx={{
+                pt: 1,
+                pb: 1,
+                fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
+                fontWeight: "600",
+                color: flame,
+              }}
             >
-            {fungus.getFungusBasedOnId.name}
-          </Typography>
-          <Typography sx={{ pb: 3 }} variant="subtitle1" color={battleshipGray}>
-            {fungus.getFungusBasedOnId.latinName}
-          </Typography>
-          <Typography variant="body1" color={blackOlive} paragraph={true}>
-            {fungus.getFungusBasedOnId.description}
-          </Typography>
-          {fungus.getFungusBasedOnId.characteristics.length > 0 && (
-            <>
-              <Typography variant="h6" sx={{ py: 1 }}>
-                Karakteristikker
-              </Typography>
-              <Typography variant="body1" color={blackOlive} paragraph={true}>
-                {fungus.getFungusBasedOnId.characteristics}
-              </Typography>
-            </>
-          )}
-          {fungus.getFungusBasedOnId.habitatAndPrevalence.length > 0 && (
-            <>
-              <Typography variant="h6" sx={{ py: 1 }}>
-                Habitat/utbredelse
-              </Typography>
-              <Typography variant="body1" color={blackOlive} paragraph={true}>
-                {fungus.getFungusBasedOnId.habitatAndPrevalence}
-              </Typography>
-            </>
-          )}
-          {fungus.getFungusBasedOnId.similarSpecies.length > 0 && (
-            <>
-              <Typography variant="h6" sx={{ py: 1 }}>
-                Lignende arter
-              </Typography>
-              <Typography variant="body1" color={blackOlive} paragraph={true}>
-                {fungus.getFungusBasedOnId.similarSpecies}
-              </Typography>
-            </>
-          )}
+              {fungus.getFungusBasedOnId.name}
+            </Typography>
+            <Typography
+              sx={{ pb: 3 }}
+              variant="subtitle1"
+              color={battleshipGray}
+            >
+              {fungus.getFungusBasedOnId.latinName}
+            </Typography>
+            <Typography variant="body1" color={blackOlive} paragraph={true}>
+              {fungus.getFungusBasedOnId.description}
+            </Typography>
+            {fungus.getFungusBasedOnId.characteristics.length > 0 && (
+              <>
+                <Typography variant="h6" sx={{ py: 1 }}>
+                  Karakteristikker
+                </Typography>
+                <Typography variant="body1" color={blackOlive} paragraph={true}>
+                  {fungus.getFungusBasedOnId.characteristics}
+                </Typography>
+              </>
+            )}
+            {fungus.getFungusBasedOnId.habitatAndPrevalence.length > 0 && (
+              <>
+                <Typography variant="h6" sx={{ py: 1 }}>
+                  Habitat/utbredelse
+                </Typography>
+                <Typography variant="body1" color={blackOlive} paragraph={true}>
+                  {fungus.getFungusBasedOnId.habitatAndPrevalence}
+                </Typography>
+              </>
+            )}
+            {fungus.getFungusBasedOnId.similarSpecies.length > 0 && (
+              <>
+                <Typography variant="h6" sx={{ py: 1 }}>
+                  Lignende arter
+                </Typography>
+                <Typography variant="body1" color={blackOlive} paragraph={true}>
+                  {fungus.getFungusBasedOnId.similarSpecies}
+                </Typography>
+              </>
+            )}
+          </Grid>
         </Grid>
-      </Grid>
       )}
-      {!isScreenMinimumMedium && !loading && !error && fungus && fungus.getFungusBasedOnId && (
-        
-        <ObservationList
-          fungusId={fungusId}
-          fungusName={fungus.getFungusBasedOnId.name}
+      {!isScreenMinimumMedium &&
+        !loading &&
+        !error &&
+        fungus &&
+        fungus.getFungusBasedOnId && (
+          <ObservationList
+            fungusId={fungusId}
+            fungusName={fungus.getFungusBasedOnId.name}
+          />
+        )}
+      {!loading && !error && fungus && fungus.getFungusBasedOnId && (
+        <ImageDisplay
+          altText={"Bilde av " + fungus.getFungusBasedOnId.name}
+          imageUrl={imageUrl ?? defaultImage}
+          displayVisible={imageDisplayVisible}
+          setDisplayVisible={setImageDisplayVisible}
         />
       )}
-      { !loading && !error && fungus && fungus.getFungusBasedOnId && (
-      <ImageDisplay
-        altText={"Bilde av " + fungus.getFungusBasedOnId.name}
-        imageUrl = {imageUrl ?? "/images/default.png"}
-        displayVisible={imageDisplayVisible}
-        setDisplayVisible={setImageDisplayVisible}
-      />)}
     </Container>
   );
-}
+};

@@ -22,11 +22,41 @@ import {
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import { FungusFromListData } from "../api/fungusQueries";
+import cr from "/icons/risk_CR_base.png";
+import dd from "/icons/risk_DD_base.png";
+import en from "/icons/risk_EN_base.png";
+import ew from "/icons/risk_EW_base.png";
+import ex from "/icons/risk_EX_base.png";
+import lc from "/icons/risk_LC_base.png";
+import ne from "/icons/risk_NE_base.png";
+import nt from "/icons/risk_NT_base.png";
+import vu from "/icons/risk_VU_base.png";
+import defaultImage from "/images/default.png";
 
-interface FungiCardProps {
-  fungus: FungusFromListData; 
-  setIsNewObservationFormVisible: (b: boolean) => void;
-}
+const getRiskImage = (riskLevel: string) => {
+  switch (riskLevel) {
+    case "CR":
+      return cr;
+    case "DD":
+      return dd;
+    case "EN":
+      return en;
+    case "EW":
+      return ew;
+    case "EX":
+      return ex;
+    case "LC":
+      return lc;
+    case "NE":
+      return ne;
+    case "NT":
+      return nt;
+    case "VU":
+      return vu;
+    default:
+      return dd;
+  }
+};
 
 // Get a tooltip based on the fungus' risk level
 const getRiskLevelTooltip = (riskLevel: string) => {
@@ -52,12 +82,15 @@ const getRiskLevelTooltip = (riskLevel: string) => {
   }
 };
 
+interface FungiCardProps {
+  fungus: FungusFromListData; 
+  setIsNewObservationFormVisible: (b: boolean) => void;
+}
 export const FungiCard = ({
   fungus,
   setIsNewObservationFormVisible,
 }: FungiCardProps) => {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [riskIconUrl, setRiskIconUrl] = useState<string | null>(null);
   const [riskToolTip, setRiskToolTip] = useState<string | null>(null);
   const { isScreenMinimumSmall } = useScreenBreakPoints();
   const [open, setOpen] = useState(false);
@@ -78,23 +111,11 @@ export const FungiCard = ({
     };
     img.onerror = () => {
       setImageUrl(null);
-    }
-  };
-
-  const loadRiskIcon = (url: string) => {
-    const img = new Image();
-    img.src = url;
-    img.onload = () => {
-      setRiskIconUrl(url);
     };
-    img.onerror = () => {
-      setImageUrl(null);
-    }
   };
 
   useEffect(() => {
     loadImage(`http://localhost:4040/img/${fungus.id}.jpg`);
-    loadRiskIcon(`/icons/risk_${fungus.riskLevel}_base.png`);
     setRiskToolTip(getRiskLevelTooltip(fungus.riskLevel));
   }, [fungus]);
 
@@ -119,7 +140,7 @@ export const FungiCard = ({
             component="img"
             width={"345px"}
             height={isScreenMinimumSmall ? "240px" : "150px"}
-            image={imageUrl ?? "/images/default.png"}
+            image={imageUrl ?? defaultImage}
             alt={fungus.name}
           />
           <CardContent
@@ -176,7 +197,7 @@ export const FungiCard = ({
           }}
         >
           <img
-            src={riskIconUrl ?? "/icons/risk_DD_base.png"}
+            src={getRiskImage(fungus.riskLevel)}
             height={50}
             width={50}
             alt="Risk level icon"
