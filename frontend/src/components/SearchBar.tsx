@@ -14,6 +14,7 @@ import { activeSearchState, selectedSearchState } from "../states/searchState";
 import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
+import { isContinuousSearchActiveState } from "../states/searchState";
 
 const StyledTextField = styled(TextField)({
   "& label.Mui-focused": {
@@ -34,6 +35,7 @@ const StyledTextField = styled(TextField)({
   const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
   const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
   const setSelectedSort = useSetRecoilState(selectedSortState);
+  const isContinuousSearchActive = useRecoilState(isContinuousSearchActiveState);
 
   function clearSearchParameters() {
     setSelectedSearch("");
@@ -63,7 +65,9 @@ const StyledTextField = styled(TextField)({
 
   const handleClearSearchClick = () => {
     setSelectedSearch("");
-    setActiveSearch("");
+    if (isContinuousSearchActive) {
+      setActiveSearch("");
+    }
   };
 
   const handleSearchKeyDown = (event: { key: string }) => {
