@@ -21,14 +21,10 @@ import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
+import { FungusFromListData } from "../api/fungusQueries";
 
 interface FungiCardProps {
-  fungus: {
-    id: number;
-    name: string;
-    riskLevel: string;
-    latinName: string;
-  };
+  fungus: FungusFromListData; 
   setIsNewObservationFormVisible: (b: boolean) => void;
 }
 

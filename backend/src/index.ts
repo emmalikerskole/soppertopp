@@ -72,7 +72,10 @@ const resolvers = {
     getFungiSpecies: () => {
       return prisma.fungusSpecies.findMany();
     },
-    getFungiForList: async (parent: unknown, args: GetFungiForListArgs) => {
+    getFungiForList: async (
+      parent: unknown, 
+      args: GetFungiForListArgs
+      ) => {
       const { search, genus, riskLevel, first, offset, orderBy, order } = args;
       // Create a where condition object
       let whereCondition: {
