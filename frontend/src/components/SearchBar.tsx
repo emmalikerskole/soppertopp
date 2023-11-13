@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   Box,
   IconButton,
@@ -9,8 +9,10 @@ import {
 import ClearIcon from "@mui/icons-material/Clear";
 import { flame } from "../utils/colorPalette";
 import { CustomButton } from "./CustomButton";
-import { useRecoilState } from "recoil";
-import { searchBarState } from "../states/searchState";
+import { useRecoilState, useSetRecoilState } from "recoil";
+import { activeSearchState, selectedSearchState } from "../states/searchState";
+import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
+import { selectedSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
 
 const StyledTextField = styled(TextField)({
@@ -26,41 +28,47 @@ const StyledTextField = styled(TextField)({
  *
  * @returns A styled React functional component for a searchbar and a button
  */ export const SearchBar = () => {
-  const [searchBarValue, setSearchBarValue] = useRecoilState(searchBarState);
-  const navigate = useNavigate();
-  const [searchText, setSearchText] = useState("");
+   const navigate = useNavigate();
+  const setActiveSearch = useSetRecoilState(activeSearchState);
+  const [selectedSearch, setSelectedSearch] = useRecoilState(selectedSearchState);
+  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
+  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
+  const setSelectedSort = useSetRecoilState(selectedSortState);
 
-  /**
-   * Ensures the text in the search bar is updated if there is an active search, when the component
-   * is mounted
-   */
-  useEffect(() => {
-    setSearchText(searchBarValue);
-  }, [searchBarValue]);
+  function clearSearchParameters() {
+    setSelectedSearch("");
+    setCheckboxGenus({});
+    setCheckboxRiskLevel({});
+    setSelectedSort("");
+  }
 
   const handleSearchInputChange = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
-    setSearchText(event.target.value);
+    setSelectedSearch(event.target.value);
   };
 
   /**
    * Issues to query to the backend with the searchbar value as a parameter and
    * navigates to the search results page
    */
-  const handleSearch = () => {
-    setSearchBarValue(searchText);
+  const handleSearchClick = () => {
+    setActiveSearch(selectedSearch);
+    if (selectedSearch.length === 0) {
+      clearSearchParameters();
+    }
     navigate("/searchresults");
     window.scrollTo({ top: 0 });
   };
 
-  const handleClearSearch = () => {
-    setSearchText("");
+  const handleClearSearchClick = () => {
+    setSelectedSearch("");
+    setActiveSearch("");
   };
 
   const handleSearchKeyDown = (event: { key: string }) => {
     if (event.key === "Enter") {
-      handleSearch();
+      handleSearchClick()
     }
   };
 
@@ -76,7 +84,7 @@ const StyledTextField = styled(TextField)({
         variant="filled"
         fullWidth
         onChange={handleSearchInputChange}
-        value={searchText}
+        value={selectedSearch}
         onKeyDown={handleSearchKeyDown}
         InputProps={{
           endAdornment: (
@@ -87,8 +95,8 @@ const StyledTextField = styled(TextField)({
                 right: "3px",
               }}
             >
-              {searchText && (
-                <IconButton onClick={handleClearSearch}>
+              {selectedSearch && (
+                <IconButton onClick={handleClearSearchClick}>
                   <ClearIcon />
                 </IconButton>
               )}
@@ -97,12 +105,12 @@ const StyledTextField = styled(TextField)({
         }}
       />
       <CustomButton
-        label={searchText.length === 0 ? "Se alle" : "Søk"}
+        label={selectedSearch.length === 0 ? "Se alle" : "Søk"}
         sx={{
           px: "20px",
           ml: "10px",
         }}
-        onClick={handleSearch}
+        onClick={handleSearchClick}
       />
     </Box>
   );

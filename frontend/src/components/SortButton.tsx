@@ -2,64 +2,90 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
-import { sortState } from "../states/sortState";
+import { selectedSortState } from "../states/sortState";
 import { flame, blackOlive } from "../utils/colorPalette";
-import { InputLabel, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded';
+import ArrowDropUpRoundedIcon from '@mui/icons-material/ArrowDropUpRounded';
 
 export default function SortButton() {
-  const [sort, setSort] = useRecoilState(sortState); // Use Recoil state
+  const [selectedSort, setSelectedSort] = useRecoilState(selectedSortState); 
 
   const handleChange = (event: SelectChangeEvent) => {
-    setSort(event.target.value);
+    setSelectedSort(event.target.value);
   };
 
   return (
-    <div>
-      <FormControl
-        variant= "filled"
+    <FormControl >
+      <Select
+        value={selectedSort}
+        onChange={handleChange}
+        displayEmpty
+        defaultValue=""
+        inputProps={{ "aria-label": "Without label" }}
         sx={{
-          m: 1,
-          minWidth: 120,
           backgroundColor: flame,
-          borderRadius: '4px',
-          ':hover': { backgroundColor: blackOlive },
-        }}
-      >
-        <InputLabel>
-          <Typography variant='body2' color={'white'}>Sortering</Typography>
-        </InputLabel>
-        <Select
-          disableUnderline
-          value={sort}
-          onChange={handleChange}
-          inputProps={{ "aria-label": "Without label" }}
-          sx={{
-            typography: { variant: 'body2', color: 'white' },
+          ":hover": { backgroundColor: blackOlive },
+          borderRadius: "",
+          pl: 2, height: 35, m: 1,
+          typography: { variant: 'body2', color: 'white' },
+          boxShadow: "none",
+          ".MuiOutlinedInput-notchedOutline": { border: 0 },
+          "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
+          {
+              border: 0,
+            },
+            "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
+            {
+              border: 0,
+            },
           }}
-        >
-          <MenuItem value="">
-            <Typography variant="body2"><em>Ingen</em></Typography>
-          </MenuItem>
-          <MenuItem value="1">
-            <Typography variant='body2'>Navn A-Å</Typography>
-          </MenuItem>
-          <MenuItem value="2">
-            <Typography variant='body2'>Navn Å-A</Typography>
-          </MenuItem>
-          <MenuItem value="3">
-            <Typography variant='body2'>Latin A-Å</Typography>
-          </MenuItem>
-          <MenuItem value="4">
-            <Typography variant='body2'>Latin Å-A</Typography>
-          </MenuItem>
-          <MenuItem value="5">
-            <Typography variant='body2'>Høy risiko</Typography>
-          </MenuItem>
-          <MenuItem value="6">
-            <Typography variant='body2'>Lav risiko</Typography>
-          </MenuItem>
-        </Select>
-      </FormControl>
-    </div>
+        IconComponent={() => null}
+        renderValue={(selected) => (
+          <Box sx={{ display: "flex", gap: "5px", pt: "2px", mr: "-20px"}}>
+            <ArrowDropDownRoundedIcon fontSize= "large" sx={{ position: "absolute", left: -2, bottom: -4, color: "white" }}/>
+            <ArrowDropUpRoundedIcon fontSize= "large" sx={{ position: "absolute", left: -2, top: -4, color: "white" }}/>
+            <Typography
+              variant="body2"
+              color="#F0EAD6"
+              >
+              Sorter på
+            </Typography>
+            <Typography
+              variant="body2"
+              color="white"
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+              >
+              {selected || "Standard"}
+            </Typography>
+          </Box>
+        )}
+      >
+        <MenuItem value="">
+          <Typography><em>Standard</em></Typography>
+        </MenuItem>
+        <MenuItem value="Navn A-Å">
+          <Typography variant='body2'>Navn A-Å</Typography>
+        </MenuItem>
+        <MenuItem value="Navn Å-A">
+          <Typography variant='body2'>Navn Å-A</Typography>
+        </MenuItem>
+        <MenuItem value="Latin A-Å">
+          <Typography variant='body2'>Latin A-Å</Typography>
+        </MenuItem>
+        <MenuItem value="Latin Å-A">
+          <Typography variant='body2'>Latin Å-A</Typography>
+        </MenuItem>
+        <MenuItem value="Høy risiko">
+          <Typography variant='body2'>Høy risiko</Typography>
+        </MenuItem>
+        <MenuItem value="Lav risiko">
+          <Typography variant='body2'>Lav risiko</Typography>
+        </MenuItem>
+      </Select>
+    </FormControl>
   );
 }
