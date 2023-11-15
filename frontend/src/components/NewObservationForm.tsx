@@ -25,6 +25,9 @@ import { useMutation } from "@apollo/client";
 import { ADD_OBSERVATION } from "../api/observationQueries";
 import { useClearObservationFormInputFields } from "../hooks/useClearObservationFormInputFields";
 import { Dayjs } from "dayjs";
+import { LatLng } from "leaflet";
+import pointInPolygon from "point-in-polygon";
+import { norwayBounds } from "../utils/norwayBounds";
 
 interface Props {
   fungusId: number;
@@ -131,6 +134,14 @@ export const NewObservationForm = ({
     return inputString.trim() !== "";
   };
 
+  const isMarkerInsideNorway = (markerPosition: LatLng) => {
+    const point = [markerPosition.lng, markerPosition.lat];
+    return (
+      pointInPolygon(point, norwayBounds.features[0].geometry.coordinates[0]) ||
+      pointInPolygon(point, norwayBounds.features[1].geometry.coordinates[0])
+    );
+  };
+
   /**
    * Enables the submit button if all necessary requirements are met
    */
@@ -141,7 +152,8 @@ export const NewObservationForm = ({
       observationPosition &&
       observationDateInput &&
       isImageInputWithinSize(imageInput) &&
-      isDateTodayOrBefore(observationDateInput)
+      isDateTodayOrBefore(observationDateInput) &&
+      isMarkerInsideNorway(observationPosition)
     ) {
       setIsButtonDisabled(false);
     } else {
@@ -206,6 +218,9 @@ export const NewObservationForm = ({
                 ? "Bildet kan ikke være større enn 1 MB"
                 : !isDateTodayOrBefore(observationDateInput)
                 ? "Vennligst velg en gyldig dato"
+                : observationPosition &&
+                  !isMarkerInsideNorway(observationPosition)
+                ? "Vennligst velg et sted i Norge eller Svalbard"
                 : "Vennligst fyll inn alle felt og velg et sted"}
             </Typography>
             <Button disabled>Send inn</Button>
