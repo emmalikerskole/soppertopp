@@ -32,7 +32,7 @@ export const LandingPage = () => {
 
   return (
     <Box>
-      <Box sx={{ position: "absolute", top: 5, right: 5 }}>
+      <Box sx={{ position: "absolute", top: 20, right: 20 }}>
         <ModeButton />
       </Box>
       <Box
