@@ -70,6 +70,9 @@ export const ObservationDisplay = ({
     img.onload = () => {
       setImageUrl(url);
     };
+    img.onerror = () => {
+      setImageUrl(null);
+    };
   };
 
   // Load the image when the component mounts, and set the name state
@@ -118,41 +121,58 @@ export const ObservationDisplay = ({
               {observationData.getObservationBasedOnId.date}
             </Typography>
           </DialogContent>
-          <DialogContent dividers sx={{ py: 5, overflowY: "scroll" }}>
-            <Typography variant="body2">
+          <DialogContent
+            dividers
+            sx={{
+              py: 3,
+              overflowY: "scroll",
+              display: isScreenMinimumSmall ? "flex" : "block",
+            }}
+          >
+            <Tooltip title="Klikk for å åpne fullvisning" arrow placement="top">
+              {imageUrl ? (
+                <img
+                  src={imageUrl ?? defaultImage}
+                  alt="Bilde av observasjonen"
+                  onClick={() => setImageDisplayVisible(true)}
+                  style={{
+                    objectFit: "cover",
+                    width: isScreenMinimumSmall ? "50%" : "100%",
+                    height: isScreenMinimumSmall ? "200px" : "auto",
+                    cursor: "pointer",
+                  }}
+                />
+              ) : (
+                <></>
+              )}
+            </Tooltip>
+            <Typography
+              variant="body2"
+              width={!isScreenMinimumSmall || !imageUrl ? "100%" : "50%"}
+              sx={{
+                pl: imageUrl && isScreenMinimumSmall ? 2 : 0,
+                pt: isScreenMinimumSmall ? 0 : 2,
+              }}
+            >
               {observationData.getObservationBasedOnId.description}
             </Typography>
           </DialogContent>
-          <Box sx={{ display: isScreenMinimumSmall ? "flex" : "block" }}>
-            <Tooltip title="Klikk for å åpne fullvisning" arrow placement="top">
-              <img
-                src={imageUrl ?? defaultImage}
-                alt="Bilde av observasjonen"
-                onClick={() => setImageDisplayVisible(true)}
-                style={{
-                  objectFit: "cover",
-                  width: isScreenMinimumSmall ? "50%" : "100%",
-                  height: "200px",
-                  cursor: "pointer",
-                }}
-              />
-            </Tooltip>
-            {/* Leaflet map */}
-            <MapContainer
-              center={coordinates}
-              zoom={10}
-              style={{
-                width: isScreenMinimumSmall ? "50%" : "100%",
-                height: "200px",
-              }}
-            >
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-              <Marker icon={markerIcon} position={coordinates}></Marker>
-            </MapContainer>
-          </Box>
+
+          {/* Leaflet map */}
+          <MapContainer
+            center={coordinates}
+            zoom={10}
+            style={{
+              width: "100%",
+              height: "200px",
+            }}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+            <Marker icon={markerIcon} position={coordinates}></Marker>
+          </MapContainer>
           <ImageDisplay
             altText={"Bilde av observasjonen"}
             imageUrl={imageUrl ?? defaultImage}
