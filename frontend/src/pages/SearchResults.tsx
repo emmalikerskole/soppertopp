@@ -34,9 +34,7 @@ export const SearchResults = () => {
    * search results after viewing info about a fungus species.
    */
   useEffect(() => {
-    if (scrollPosition !== 0) {
-      window.scrollTo({ top: scrollPosition });
-    }
+    window.scrollTo({ top: scrollPosition });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
