@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/material";
 import { blackOlive } from "../utils/colorPalette";
 import { SearchBar } from "../components/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useClearSearchOptions } from "../hooks/useClearSearchOptions";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -14,6 +15,7 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 export const Error = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
+  useClearSearchOptions();
 
   return (
     <Box

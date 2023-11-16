@@ -2,12 +2,8 @@ import { Box, Typography } from "@mui/material";
 import { blackOlive } from "../utils/colorPalette";
 import { SearchBar } from "../components/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { useSetRecoilState } from "recoil";
-import { searchBarState } from "../states/searchState";
-import { useEffect } from "react";
-import { checkboxState } from "../states/filterState";
-import { sortState } from "../states/sortState";
 import logo from "/logo.svg";
+import { useClearSearchOptions } from "../hooks/useClearSearchOptions";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -20,15 +16,7 @@ import logo from "/logo.svg";
 export const LandingPage = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
-  const setSearchBarValue = useSetRecoilState(searchBarState);
-  const setCheckboxValues = useSetRecoilState(checkboxState);
-  const setSort = useSetRecoilState(sortState);
-
-  useEffect(() => {
-    setSearchBarValue("");
-    setCheckboxValues({});
-    setSort("");
-  });
+  useClearSearchOptions();
 
   return (
     <Box
