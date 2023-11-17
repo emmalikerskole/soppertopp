@@ -28,8 +28,6 @@ import { FungusFromListData, GET_FUNGI_FOR_LIST } from "../api/fungusQueries";
 import { CustomButton } from "./CustomButton";
 import { CustomLoadButton } from "./CustomLoadButton";
 import { useThemeContext } from "../hooks/useThemeContext";
-import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
-import PlaylistRemoveIcon from "@mui/icons-material/PlaylistRemove";
 import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
 import {
   selectedBatchSizeState,
@@ -37,6 +35,7 @@ import {
   isAdvancedSearchVisibleState
 } from "../states/searchState";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -64,7 +63,7 @@ export default function FungiList() {
     selectedFungusNameForObservationState,
   );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
-  const [isAdvancedSearchVisible, setisAdvancedSearchVisible] = useRecoilState(isAdvancedSearchVisibleState);
+  const isAdvancedSearchVisible = useRecoilValue(isAdvancedSearchVisibleState);
   const isSearchActivationAuto = useRecoilValue(isSearchActivationAutoState);
   const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
   const [activeBatchSize, setActiveBatchSize] =
@@ -189,15 +188,6 @@ export default function FungiList() {
     };
   }, []);
 
-  const toggleSettings = () => {
-    if (isAdvancedSearchVisible) {
-      window.scrollBy(0, -40);
-    } else {
-      window.scrollBy(0, 40);
-    }
-    setisAdvancedSearchVisible(!isAdvancedSearchVisible);
-  };
-
   return (
     <Box
       sx={{
@@ -311,30 +301,7 @@ export default function FungiList() {
           gap: "15px",
         }}
       >
-        <Tooltip
-          arrow
-          title={
-            isAdvancedSearchVisible
-              ? "Skjul filter og sortering"
-              : "Vis filter og sortering"
-          }
-        >
-          <IconButton
-            onClick={toggleSettings}
-            sx={{
-              backgroundColor: theme.palette.primary.main,
-              ":hover": {
-                backgroundColor: theme.palette.secondary.main,
-              },
-            }}
-          >
-            {isAdvancedSearchVisible ? (
-              <PlaylistRemoveIcon sx={{ color: "white" }} />
-            ) : (
-              <TuneRoundedIcon sx={{ color: "white" }} />
-            )}
-          </IconButton>
-        </Tooltip>
+        <SearchAdvancedToggleButton/>
         {isToTopButtonVisible && (
           <Tooltip arrow title={"Gå til toppen av siden"}>
             <IconButton
