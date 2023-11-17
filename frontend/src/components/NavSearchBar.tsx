@@ -20,6 +20,7 @@ import { useNavigate } from "react-router-dom";
 import { isSearchActivationAutoState } from "../states/searchState";
 import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded';
 import { selectedGenusState, selectedRiskLevelState, } from "../states/filterState";
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
 const StyledTextField = styled(TextField)({
   "& label.Mui-focused": {
@@ -154,6 +155,16 @@ const StyledTextField = styled(TextField)({
                   <ClearIcon fontSize="small" />
                 </IconButton>
               )}
+            </InputAdornment>
+          ),
+          startAdornment: (
+            <InputAdornment
+            position="start"
+            sx={{
+              position: "relative",
+            }}
+            >
+              <SearchRoundedIcon fontSize="small" />
             </InputAdornment>
           ),
         }}
