@@ -37,19 +37,19 @@ interface GetFungusBasedOnIdArgs {
 interface GetFungiForListArgs {
   search?: string;
   genus?: string[];
+  riskLevel?: string[];
   first?: number;
-  offset?: number; 
+  offset?: number;
   orderBy?: string;
-  order?: 'asc' | 'desc';
+  order?: "asc" | "desc";
 }
 
 interface GetObservationsOfFungiIdArgs {
   fungusId: number;
   first?: number;
-  offset?: number; 
-  order?: 'asc' | 'desc';
+  offset?: number;
+  order?: "asc" | "desc";
 }
-
 
 interface GetObservationBasedOnIdArgs {
   id: number;
@@ -71,14 +71,14 @@ const resolvers = {
     getFungiSpecies: () => {
       return prisma.fungusSpecies.findMany();
     },
-    getFungiForList: async (
-      parent: unknown, 
-      args: GetFungiForListArgs
-      ) => {
-      const { search, genus, first, offset, orderBy, order } = args;
-
+    getFungiForList: async (parent: unknown, args: GetFungiForListArgs) => {
+      const { search, genus, riskLevel, first, offset, orderBy, order } = args;
+      // Create a where condition object
       let whereCondition: {
         genus?: {
+          in: string[];
+        };
+        riskLevel?: {
           in: string[];
         };
         OR?: [
@@ -94,36 +94,47 @@ const resolvers = {
           }
         ];
       } = {};
-
+      // Genus filtering
       if (genus && genus[0] && genus[0].length > 0) {
         whereCondition.genus = {
-          in: genus
-        }
+          in: genus,
+        };
       }
+      // Risk level filtering
+      if (riskLevel && riskLevel[0] && riskLevel[0].length > 0) {
+        whereCondition.riskLevel = {
+          in: riskLevel,
+        };
+      }
+      // Text search filtering
       if (search && search.length > 0) {
         whereCondition.OR = [
           {
             name: {
-              contains: search
-            }
+              contains: search,
+            },
           },
           {
             latinName: {
-              contains: search
-            }
-          }
+              contains: search,
+            },
+          },
         ];
       }
-
+      // Count the total number of matches
+      const totalCount = await prisma.fungusSpecies.count({
+        where: whereCondition,
+      });
+      // Retrieve the records
       const fungusSpecies = await prisma.fungusSpecies.findMany({
         where: whereCondition,
-        orderBy: orderBy && order ? { [orderBy]: order } : undefined, // Conditional orderBy and order
+        orderBy: orderBy && order ? { [orderBy]: order } : undefined,
         skip: offset || 0,
         take: first,
       });
-      return fungusSpecies;
+      // Return the records and the total count of matches
+      return { fungiList: fungusSpecies, matches: totalCount };
     },
-
 
     getObservationsOfFungiId: async (
       parent: unknown,
@@ -136,7 +147,7 @@ const resolvers = {
           fungusId,
         },
         orderBy: {
-          date: order || 'desc', // Default to ascending order if not specified
+          date: order || "desc", // Default to ascending order if not specified
         },
         skip: offset || 0,
         take: first,

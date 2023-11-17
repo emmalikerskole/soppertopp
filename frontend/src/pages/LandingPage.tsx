@@ -2,12 +2,11 @@ import { Box, Typography } from "@mui/material";
 import { SearchBar } from "../components/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useSetRecoilState } from "recoil";
-import { searchBarState } from "../states/searchState";
+import { selectedSearchState } from "../states/searchState";
 import { useEffect } from "react";
-import { checkboxState } from "../states/filterState";
-import { sortState } from "../states/sortState";
+import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
+import { selectedSortState } from "../states/sortState";
 import logo from "/logo.svg";
-import { ModeButton } from "../components/ModeButton";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -20,21 +19,24 @@ import { ModeButton } from "../components/ModeButton";
 export const LandingPage = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
-  const setSearchBarValue = useSetRecoilState(searchBarState);
-  const setCheckboxValues = useSetRecoilState(checkboxState);
-  const setSort = useSetRecoilState(sortState);
+  const setSelectedSearch = useSetRecoilState(selectedSearchState);
+  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
+  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
+  const setSelectedSort = useSetRecoilState(selectedSortState);
+
+  function resetSearchParameters() {
+    setSelectedSearch("");
+    setCheckboxGenus({});
+    setCheckboxRiskLevel({});
+    setSelectedSort("");
+  }
 
   useEffect(() => {
-    setSearchBarValue("");
-    setCheckboxValues({});
-    setSort("");
+    resetSearchParameters()
   });
 
   return (
     <Box>
-      <Box sx={{ position: "absolute", top: 20, right: 20 }}>
-        <ModeButton />
-      </Box>
       <Box
         sx={{
           display: "flex",

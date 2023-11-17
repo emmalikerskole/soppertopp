@@ -26,7 +26,6 @@ export const CustomButton = ({ label, onClick, sx }: Props) => {
     fontSize: 16,
     padding: "6px 12px",
     lineHeight: 1.5,
-    /* backgroundColor: flame, */
     "&:hover": {
       backgroundColor: theme.palette.secondary.main,
       boxShadow: "none",
