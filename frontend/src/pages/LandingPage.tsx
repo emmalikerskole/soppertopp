@@ -7,7 +7,6 @@ import { useEffect } from "react";
 import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import logo from "/logo.svg";
-import { ModeButton } from "../components/ModeButton";
 
 /**
  * A React functional component for the Landing page of the mushroom website
@@ -38,9 +37,6 @@ export const LandingPage = () => {
 
   return (
     <Box>
-      <Box sx={{ position: "absolute", top: 20, right: 20 }}>
-        <ModeButton />
-      </Box>
       <Box
         sx={{
           display: "flex",

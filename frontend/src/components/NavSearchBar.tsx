@@ -132,7 +132,7 @@ const StyledTextField = styled(TextField)({
             borderBottomLeftRadius: 20, 
             borderTopRightRadius: 0,
             borderBottomRightRadius: 0,
-            borderColor: "lightgray",
+            borderColor: theme.palette.mode === "dark" ? "gray" : "lightgray",
             borderStyle: "solid",
 
             borderWidth: "1px",
@@ -193,8 +193,8 @@ const StyledTextField = styled(TextField)({
             boxShadow: "none",
           },
           "&:active": {
-            boxShadow: "none",
             backgroundColor: theme.palette.primary.main,
+            boxShadow: "none",
           },
         }}>
         <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
