@@ -1,8 +1,7 @@
-import { Box, Button, IconButton, Snackbar, Tooltip, Typography } from "@mui/material";
+import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { selectedGenusState, selectedRiskLevelState, 
-  checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
+import { useRecoilState, useRecoilValue } from "recoil";
+import { selectedGenusState, selectedRiskLevelState, activeGenusState, activeRiskLevelState } from "../states/filterState";
 import { NewObservationForm } from "./NewObservationForm";
 import {
   selectedFungusIdForObservationState,
@@ -11,12 +10,12 @@ import {
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { battleshipGray, blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
-import { isContinuousSearchActiveState, selectedSearchState, activeSearchState } from "../states/searchState";
+import { isSearchActivationAutoState, selectedSearchState, activeSearchState } from "../states/searchState";
 import FilterButtonGenus from "./FilterButtonGenus";
 import FilterButtonRiskLevel from "./FilterButtonRiskLevel";
 import SortButton from "./SortButton";
 import { useQuery } from "@apollo/client";
-import { selectedSortState } from "../states/sortState";
+import { selectedSortState, activeSortState } from "../states/sortState";
 import {
   FungusFromListData,
   GET_FUNGI_FOR_LIST,
@@ -25,12 +24,8 @@ import { CustomButton } from "./CustomButton";
 import { CustomLoadButton } from "./CustomLoadButton";
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import PlaylistRemoveIcon from '@mui/icons-material/PlaylistRemove';
-import YoutubeSearchedForRoundedIcon from '@mui/icons-material/YoutubeSearchedFor';
-import ClearRoundedIcon from '@mui/icons-material/ClearRounded';
-import SearchOffRoundedIcon from '@mui/icons-material/SearchOff';
-import SendRoundedIcon from '@mui/icons-material/SendRounded';
-import Alert from "@mui/material/Alert";
 import QueryStatsRoundedIcon from '@mui/icons-material/QueryStatsRounded';
+import { selectedBatchSizeState, activeBatchSizeState } from "../states/searchState";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -38,17 +33,15 @@ import QueryStatsRoundedIcon from '@mui/icons-material/QueryStatsRounded';
  * @returns A React functional component for a list of fungi cards
  */
 export default function FungiList() {
-  const [selectedSearch, setSelectedSearch] = useRecoilState(selectedSearchState); 
+  const selectedSearch = useRecoilValue(selectedSearchState); 
   const selectedGenus = useRecoilValue(selectedGenusState);
-  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
   const selectedRiskLevel = useRecoilValue(selectedRiskLevelState);
-  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
-  const [selectedSort, setSelectedSort] = useRecoilState(selectedSortState);
+  const selectedSort = useRecoilValue(selectedSortState);
 
   const [activeSearch, setActiveSearch] = useRecoilState(activeSearchState);
-  const [activeGenus, setActiveGenus] = useState(selectedGenus);
-  const [activeRiskLevel, setActiveRiskLevel] = useState(selectedRiskLevel);
-  const [activeSort, setActiveSort] = useState(selectedSort);
+  const [activeGenus, setActiveGenus] = useRecoilState(activeGenusState);
+  const [activeRiskLevel, setActiveRiskLevel] = useRecoilState(activeRiskLevelState);
+  const [activeSort, setActiveSort] = useRecoilState(activeSortState);
 
   const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
     useState(false);
@@ -60,7 +53,9 @@ export default function FungiList() {
   );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
   const [isSettingsVisible, setIsSettingsVisible] = useState(true);
-  const [isContinuousSearchActive, setIsContinuousSearchActive] = useRecoilState(isContinuousSearchActiveState);
+  const isSearchActivationAuto= useRecoilValue(isSearchActivationAutoState);
+  const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
+  const [activeBatchSize, setActiveBatchSize] = useRecoilState(activeBatchSizeState);
 
 
   const sortDictionary: {
@@ -70,19 +65,17 @@ export default function FungiList() {
     "Navn Å-A": string[];
     "Latin A-Å": string[];
     "Latin Å-A": string[];
-    "Høy risiko": string[];
-    "Lav risiko": string[];
+    "Risiko høy": string[];
+    "Risiko lav": string[];
   } = {
     "Standard": ["", ""],
     "Navn A-Å": ["asc", "name"],
     "Navn Å-A": ["desc", "name"],
     "Latin A-Å": ["asc", "latinName"],
     "Latin Å-A": ["desc", "latinName"],
-    "Høy risiko": ["desc", "riskLevel"],
-    "Lav risiko": ["asc", "riskLevel"],
+    "Risiko høy": ["desc", "riskLevel"],
+    "Risiko lav": ["asc", "riskLevel"],
   };
-
-  const [batchSize] = useState(24);
 
   const { loading, error, data, fetchMore } = useQuery(
     GET_FUNGI_FOR_LIST,
@@ -91,7 +84,7 @@ export default function FungiList() {
         search: activeSearch,
         genus: activeGenus,
         riskLevel: activeRiskLevel,
-        first: batchSize,
+        first: activeBatchSize,
         offset: 0,
         orderBy: sortDictionary[activeSort] 
           ? sortDictionary[activeSort][1] 
@@ -118,33 +111,19 @@ export default function FungiList() {
     }
   }, [listData]);
 
-  const [queryParametersChanged, setQueryParametersChanged] = useState(false);
-
-  
   function updateActiveSearchParameters() {
     setActiveSearch(selectedSearch);
     setActiveGenus(selectedGenus);
     setActiveRiskLevel(selectedRiskLevel);
     setActiveSort(selectedSort);
-  }
-
-  const clearSearchParameters = () => {
-    setSelectedSearch("");
-    setCheckboxGenus({});
-    setCheckboxRiskLevel({});
-    setSelectedSort("");
+    setActiveBatchSize(selectedBatchSize);
   }
 
   useEffect(() => {
-    if (isContinuousSearchActive) {
+    if (isSearchActivationAuto) {
       updateActiveSearchParameters()
     } 
-  }, [selectedGenus, selectedRiskLevel, selectedSort, isContinuousSearchActive]);
-
-  useEffect(() => {
-    setQueryParametersChanged(true);
-  }, [activeSearch, activeGenus, activeRiskLevel]);
-
+  }, [selectedGenus, selectedRiskLevel, selectedSort, isSearchActivationAuto]);
 
   const handleLoadMore = () => {
     if (canLoadMore && !loading) {
@@ -152,6 +131,7 @@ export default function FungiList() {
       fetchMore({
         variables: {
           offset: newOffset,
+          first: selectedBatchSize,
           orderBy: sortDictionary[activeSort]
             ? sortDictionary[activeSort][1]
             : undefined,
@@ -198,42 +178,12 @@ export default function FungiList() {
     setIsSettingsVisible(!isSettingsVisible);
   };
 
-  const toggleContinousSearch = () => {
-    setIsContinuousSearchActive(!isContinuousSearchActive);
-  };
-
   return (
-    <Box sx={{ mb: 12, pt: "105px" }}>
-      <Snackbar
-        open={queryParametersChanged}
-        // autoHideDuration={3000}
-        onClose={() => setQueryParametersChanged(false)}
-        anchorOrigin={{
-          vertical: "top",
-          horizontal: "center"
-         }} 
-      >
-        <Alert severity="info" sx={{backgroundColor: flame, alignItems: "center", height: "25px"}}   
-        iconMapping={{
-          info: <QueryStatsRoundedIcon sx={{ m: -1, color: "white" }} />
-        }}>
-          <Box sx={{ display: "flex"}}>
-
-          <Typography variant="body2" sx={{ color: "#F0EAD6" }}>
-            Søket fant
-          </Typography>
-          &nbsp;
-          <Typography variant="body2" sx={{ color: "white" }}>  
-            {matches} sopper!  
-          </Typography>
-          </Box>
-        </Alert>
-      </Snackbar>
+    <Box sx={{ mb: 12, pt: "65px", display: "flex", minWidth: "100vw", justifyContent:"center"}}>
       {isSettingsVisible && (
       <Box
         sx={{
           display: "flex",
-          flexWrap: "wrap",
           position: "fixed",
           gap: "1px",
           justifyContent: "center",
@@ -242,96 +192,9 @@ export default function FungiList() {
           zIndex: 1,
         }}
       >
-
-        <Box sx={{    
-          mt: 1, mr: 1, ml: 1,     
-          height: "35px",
-          minWidth: "35px",
-          position: "relative",
-        }}>
-          <Tooltip 
-          arrow
-          title={isContinuousSearchActive 
-            ? "Deaktiver kontinuerlig søk"
-            : "Aktiver kontinuerlig søk"}>
-            <IconButton
-              onClick={toggleContinousSearch}
-              sx={{
-                position: "absolute",
-                left: "0px",
-                height: "35px",
-                width: "35px",
-                zIndex: 1,
-                backgroundColor: flame,
-                ":hover": {
-                backgroundColor: blackOlive,
-
-                },
-              }}
-              >
-              {isContinuousSearchActive ? (
-                <YoutubeSearchedForRoundedIcon fontSize="medium" sx={{ color: "white", position: "absolute", left: "4px" }} />
-                ) : (
-                <SearchOffRoundedIcon fontSize="medium" sx={{ color: "white" }} />
-              )}
-            </IconButton>
-          </Tooltip>
-          {!isContinuousSearchActive && (
-            <Button variant="contained" onClick={updateActiveSearchParameters}
-              sx={{
-                position: "relative",
-                display: "flex",
-                left: "15px",
-                mr: "15px",
-                height: "35px",
-                backgroundColor: flame,
-                boxShadow: "none",
-                "&:hover": {
-                  backgroundColor: blackOlive,
-                  boxShadow: "none",
-                },
-                "&:active": {
-                  boxShadow: "none",
-                  backgroundColor: flame,
-                },
-                
-              }}>
-                
-              <Typography
-                variant="body2"  
-                color={"#F0EAD6"}
-                sx={{ pl: "10px", mr: "20px", textTransform: "none" }}
-                >
-                Bekreft valg
-              </Typography>
-              <SendRoundedIcon fontSize="small" sx={{ color: "white", position: "absolute", right: "6px"}} />
-            </Button>
-          )}
-        </Box>
-
         <FilterButtonGenus />
         <FilterButtonRiskLevel />
         <SortButton />
-        <Tooltip 
-          arrow
-          title= "Fjern alle søkeparametere">
-            <IconButton
-              onClick={clearSearchParameters}
-              sx={{
-                mt: 1, ml: 1, mr: 1,
-                height: "35px",
-                width: "35px",
-                zIndex: 1,
-                backgroundColor: flame,
-                ":hover": {
-                backgroundColor: blackOlive,
-
-                },
-              }}
-              >
-              <ClearRoundedIcon fontSize="medium" sx={{ color: "white" }} />
-            </IconButton>
-          </Tooltip>
       </Box>
       )}
       <Box
@@ -339,16 +202,34 @@ export default function FungiList() {
           display: "flex",
           position: "absolute",
           justifyContent: "center",
-          width: "100vw",
-          left: 0,
+          flexDirection: "column",
         }}
       >
         <Box
           sx={{
             display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            pt: 7,
+            pb: 1,
+            flex: "1",
+          }}
+        >
+          <QueryStatsRoundedIcon sx={{mr:0.8, mb: 0.2, color: battleshipGray}} />
+          <Typography
+            color={battleshipGray}
+            sx={{ textAlign: "left" }}
+            >
+              {matches === 0 ? "Ingen sopper funnet" 
+              : (matches === 1 ? "Søket fant 1 sopp" 
+              : `Søket fant ${matches} sopper`)}
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
             flexWrap: "wrap",
             justifyContent: "center",
-            pt: 7.5,
             maxWidth: "1300px",
             flex: "1",
             pb: 12,
@@ -370,12 +251,7 @@ export default function FungiList() {
               Det skjedde en feil ved henting av sopper: {error.message}
             </Typography>
           ) : (
-            <Typography
-              color={battleshipGray}
-              sx={{ px: 4, textAlign: "left" }}
-            >
-              Søket ga ingen treff
-            </Typography>
+            null
           )}
           <NewObservationForm
             fungusId={selectedFungusIdForObservation}

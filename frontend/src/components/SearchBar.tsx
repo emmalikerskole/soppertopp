@@ -10,11 +10,10 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { flame } from "../utils/colorPalette";
 import { CustomButton } from "./CustomButton";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { activeSearchState, selectedSearchState } from "../states/searchState";
+import { activeSearchState, selectedSearchState, isSearchActivationAutoState } from "../states/searchState";
 import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
-import { isContinuousSearchActiveState } from "../states/searchState";
 
 const StyledTextField = styled(TextField)({
   "& label.Mui-focused": {
@@ -35,7 +34,7 @@ const StyledTextField = styled(TextField)({
   const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
   const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
   const setSelectedSort = useSetRecoilState(selectedSortState);
-  const isContinuousSearchActive = useRecoilState(isContinuousSearchActiveState);
+  const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
 
   function clearSearchParameters() {
     setSelectedSearch("");
@@ -65,7 +64,7 @@ const StyledTextField = styled(TextField)({
 
   const handleClearSearchClick = () => {
     setSelectedSearch("");
-    if (isContinuousSearchActive) {
+    if (isSearchActivationAuto) {
       setActiveSearch("");
     }
   };

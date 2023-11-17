@@ -10,7 +10,17 @@ export const selectedSearchState = atom({
   default: "",
 });
 
-export const isContinuousSearchActiveState = atom({
-  key: "isContinuousSearchActive",
+export const isSearchActivationAutoState = atom({
+  key: "isSearchActivationAuto",
   default: true, 
+});
+
+export const selectedBatchSizeState = atom({
+  key: "selectedBatchSizeState",
+  default: 24,
+});
+
+export const activeBatchSizeState = atom({
+  key: "activeBatchSizeState",
+  default: 24,
 });

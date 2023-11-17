@@ -5,9 +5,10 @@ import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
 import { checkboxGenusState } from "../states/filterState";
 import { flame, blackOlive } from "../utils/colorPalette";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, Tooltip } from "@mui/material";
 import { useEffect, useState } from "react";
 import FilterAltRoundedIcon from '@mui/icons-material/FilterAltRounded';
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 
 const ITEM_HEIGHT = 80;
 const ITEM_PADDING_TOP = 8;
@@ -30,6 +31,7 @@ const names = [
 export default function FilterButtonGenus() {
   const [fungiGenus, setFungiGenus] = useState<string[]>([]);
   const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxGenusState);
+  const { isScreenMinimumMedium, isScreenMinimumSmall } = useScreenBreakPoints();
 
   useEffect(() => {
     const listOfFungiNames: string[] = names.filter(
@@ -55,68 +57,80 @@ export default function FilterButtonGenus() {
 
   return (
     <FormControl>
-      <Select
-        displayEmpty
-        multiple
-        value={fungiGenus}
-        onChange={handleChange}
-        sx={{
-          backgroundColor: flame,
-          ":hover": { backgroundColor: blackOlive },
-          borderRadius: "",
-          pl: 2, height: 35, m: 1,
-          typography: { variant: 'body2', color: 'white' },
-          boxShadow: "none",
-          ".MuiOutlinedInput-notchedOutline": { border: 0 },
-          "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
-        {
-          border: 0,
-        },
-        "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
-            {
-              border: 0,
-            },
-          }}
-        IconComponent={() => null
-        }
-        renderValue={(selected) => (
-          <Box sx={{ display: "flex", gap: "5px", pt: "2px", mr: "-20px"}}>
-          <FilterAltRoundedIcon fontSize= "medium" sx={{ position: "absolute", left: 4, top: 6, color: "white" }} />
-          <Typography
-            variant="body2" 
-            color={"#F0EAD6"}
-            >
-            Slekt er 
-          </Typography>
-            <Typography
-              variant="body2"
-              color="white"
-              sx={{
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-              >
-              {selected.length ? selected.join(" / ") : "Alle"}
-            </Typography>
-          </Box>
-        )}
-        MenuProps={MenuProps}
-        >
-        {names.map((name) => (
-          <MenuItem key={name} value={name}>
-            <Checkbox
-              checked={fungiGenus.includes(name)}
-              sx={{
-                color: flame,
-                "&.Mui-checked": {
+      <Tooltip title="Velg soppslekter som vises" placement="top" arrow>
+        <Select
+          displayEmpty
+          multiple
+          value={fungiGenus}
+          onChange={handleChange}
+          sx={{
+            backgroundColor: flame,
+            ":hover": { backgroundColor: blackOlive },
+            borderRadius: "",
+            pl: 2, height: 35, m: 1,
+            typography: { variant: 'body2', color: 'white' },
+            boxShadow: "none",
+            ".MuiOutlinedInput-notchedOutline": { border: 0 },
+            "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
+          {
+            border: 0,
+          },
+          "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
+              {
+                border: 0,
+              },
+            }}
+          IconComponent={() => null
+          }
+          renderValue={(selected) => (
+            <Box sx={{ display: "flex", gap: "5px", pt: "2px", ml:"-2px", mr: "-20px", maxWidth:"30vw"}}>
+              <FilterAltRoundedIcon fontSize= "medium" sx={{ position: "absolute", left: 3, top: 6, color: "white"}} />
+              {isScreenMinimumMedium && (
+              <Typography
+                variant="body2" 
+                color={"#F0EAD6"}
+                >
+                Slekt er 
+              </Typography>
+              )}
+              <Typography
+                variant="body2"
+                color="white"
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+                >
+                {!isScreenMinimumSmall ? (
+                  selected.length ? (
+                    selected[0] + (selected.length > 1 ? "..." : "")
+                  ) : (
+                    "Alle"
+                  )
+                ) : (
+                  selected.length ? selected.join(" / ") : "Alle"
+                )}
+              </Typography>
+            </Box>
+          )}
+          MenuProps={MenuProps}
+          >
+          {names.map((name) => (
+            <MenuItem key={name} value={name}>
+              <Checkbox
+                checked={fungiGenus.includes(name)}
+                sx={{
                   color: flame,
-                },
-              }}
-            />
-            <Typography variant="body2">{name}</Typography>
-          </MenuItem>
-        ))}
-      </Select>
+                  "&.Mui-checked": {
+                    color: flame,
+                  },
+                }}
+              />
+              <Typography variant="body2">{name}</Typography>
+            </MenuItem>
+          ))}
+        </Select>
+      </Tooltip>
     </FormControl>
   );
 }

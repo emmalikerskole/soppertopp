@@ -1,9 +1,10 @@
 import { AppBar, Toolbar, Typography, Box } from "@mui/material";
-import { SearchBar } from "./SearchBar";
+import { NavSearchBar } from "./NavSearchBar";
 import { Link } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { flame } from "../utils/colorPalette";
 import logo from "/logo.svg";
+import NavSettingsDrawer from "./NavSettingsDrawer";
 
 /**
  * A navigation bar
@@ -15,23 +16,24 @@ const NavBar = () => {
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="fixed" elevation={0} sx={{ backgroundColor: "#FFFF" }}>
-        <Toolbar
-          sx={{
-            paddingRight: "16px",
-            paddingY: "10px",
-            justifyContent: "space-between",
-          }}
-        >
-          <Link to="/" style={{ display: "flex", alignItems: "center" }}>
+      <AppBar position="fixed" elevation={0}  
+        sx={{ 
+          backgroundColor: "#FFFF", 
+          height: 60,
+          justifyContent: "center", 
+          alignItems: "center",
+          flexDirection: "row",
+          flexWrap: "nowrap"
+        }}>
+          <Link to="/" style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}>
             <img
               src={logo}
               alt="Logo"
-              style={{ width: "70px", marginRight: "10px" }}
+              style={{ width: "42px", marginRight: "5px" }}
             />
             {isScreenMinimumSmall && (
               <Typography
-                variant="h5"
+                variant="h6"
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -48,8 +50,24 @@ const NavBar = () => {
               </Typography>
             )}
           </Link>
-          <SearchBar />
+        <Toolbar 
+          sx={{
+            display: "flex",
+            position: "fixed",
+            justifyContent: "center",
+            mx: 5,
+            width: "100vw",
+            left: 0,
+            right: 0, 
+          }}
+        >
+        <Box sx={{ display: "flex", position: "fixed", right: 0, left: 0, justifyContent:"center", mx: 7,}}>
+          <NavSearchBar />
+        </Box>
         </Toolbar>
+        <Box sx={{ display: "flex", position: "fixed", right: 0 }}>
+          <NavSettingsDrawer />
+        </Box>
       </AppBar>
     </Box>
   );

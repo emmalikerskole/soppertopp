@@ -5,9 +5,10 @@ import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
 import { checkboxRiskLevelState } from "../states/filterState";
 import { flame, blackOlive } from "../utils/colorPalette";
-import { Box, Typography } from "@mui/material";
+import { Box, Tooltip, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import FilterAltRoundedIcon from '@mui/icons-material/FilterAltRounded';
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 
 const ITEM_HEIGHT = 80;
 const ITEM_PADDING_TOP = 8;
@@ -34,6 +35,7 @@ const names = [
 export default function FilterButtonRiskLevel() {
   const [fungiRiskLevel, setFungiRiskLevel] = useState<string[]>([]);
   const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxRiskLevelState);
+  const { isScreenMinimumMedium, isScreenMinimumSmall } = useScreenBreakPoints();
 
   useEffect(() => {
     const listOfFungiNames: string[] = names.filter(
@@ -59,68 +61,80 @@ export default function FilterButtonRiskLevel() {
 
   return (
     <FormControl>
-      <Select
-        displayEmpty
-        multiple
-        value={fungiRiskLevel}
-        onChange={handleChange}
-        sx={{
-          backgroundColor: flame,
-          ":hover": { backgroundColor: blackOlive },
-          borderRadius: "",
-          pl: 2, height: 35, m: 1,
-          typography: { variant: 'body2', color: 'white' },
-          boxShadow: "none",
-          ".MuiOutlinedInput-notchedOutline": { border: 0 },
-          "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
+      <Tooltip title="Velg risikovurderinger som vises" placement="top" arrow>
+        <Select
+          displayEmpty
+          multiple
+          value={fungiRiskLevel}
+          onChange={handleChange}
+          sx={{
+            backgroundColor: flame,
+            ":hover": { backgroundColor: blackOlive },
+            borderRadius: "",
+            pl: 2, height: 35, m: 1,
+            typography: { variant: 'body2', color: 'white' },
+            boxShadow: "none",
+            ".MuiOutlinedInput-notchedOutline": { border: 0 },
+            "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
             {
               border: 0,
             },
-          "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
+            "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
             {
               border: 0,
             },
-        }}
-        IconComponent={() => null
-        }
-        renderValue={(selected) => (
-          <Box sx={{ display: "flex", gap: "5px", pt: "2px", mr: "-20px"}}>
-          <FilterAltRoundedIcon fontSize= "medium" sx={{ position: "absolute", left: 4, top: 6, color: "white" }} />
-          <Typography
-            variant="body2" 
-            color={"#F0EAD6"}
-            >
-            Risiko er
-          </Typography>
-            <Typography
-              variant="body2"
-              color="white"
-              sx={{
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-              >
-              {selected.length ? selected.join(" / ") : "Alle"}
-            </Typography>
-          </Box>
-        )}
-        MenuProps={MenuProps}
-        >
-        {names.map((name) => (
-          <MenuItem key={name} value={name}>
-            <Checkbox
-              checked={fungiRiskLevel.includes(name)}
-              sx={{
-                color: flame,
-                "&.Mui-checked": {
+          }}
+          IconComponent={() => null
+          }
+          renderValue={(selected) => (
+            <Box sx={{ display: "flex", gap: "5px", pt: "2px", ml:"-2px", mr: "-20px", maxWidth:"15vw", minWidth: "25px"}}>
+              <FilterAltRoundedIcon fontSize= "medium" sx={{ position: "absolute", left: 3, top: 6, color: "white", flexShrink:"0" }} />
+              {isScreenMinimumMedium && (
+                <Typography
+                variant="body2" 
+                color={"#F0EAD6"}
+                >
+                Risiko er
+              </Typography>
+              )}
+              <Typography
+                variant="body2"
+                color="white"
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+                >
+                {!isScreenMinimumSmall ? (
+                  selected.length ? (
+                    selected[0] + (selected.length > 1 ? "..." : "")
+                  ) : (
+                    "Alle"
+                  )
+                ) : (
+                  selected.length ? selected.join(" / ") : "Alle"
+                )}
+              </Typography>
+            </Box>
+          )}
+          MenuProps={MenuProps}
+          >
+          {names.map((name) => (
+            <MenuItem key={name} value={name}>
+              <Checkbox
+                checked={fungiRiskLevel.includes(name)}
+                sx={{
                   color: flame,
-                },
-              }}
-            />
-            <Typography variant="body2">{name}</Typography>
-          </MenuItem>
-        ))}
-      </Select>
+                  "&.Mui-checked": {
+                    color: flame,
+                  },
+                }}
+                />
+              <Typography variant="body2">{name}</Typography>
+            </MenuItem>
+          ))}
+        </Select>
+      </Tooltip>
     </FormControl>
   );
 }
