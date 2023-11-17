@@ -29,9 +29,21 @@ export default function NavSettingsDrawer() {
   const { theme, mode, toggleColorMode } = useThemeContext();
 
   const toggleDrawer = (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
-    if (event && event.type === "keydown" && ((event as React.KeyboardEvent).key === "Tab" || (event as React.KeyboardEvent).key === "Shift")) {
+    if (
+      event &&
+      event.type === "keydown" &&
+      ((event as React.KeyboardEvent).key === "Tab" ||
+        (event as React.KeyboardEvent).key === "Shift" ||
+        (event as React.KeyboardEvent).key === " ") // Prevent closing on spacebar
+    ) {
       return;
     }
+
+    if (event && event.type === "keydown" && (event as React.KeyboardEvent).key === "Escape") {
+      setDrawerOpen(false);
+      return;
+    }
+
     setDrawerOpen(open);
   };
 
@@ -87,7 +99,6 @@ export default function NavSettingsDrawer() {
   const list = () => (
     <Box
       sx={{ width: isScreenMinimumSmall ? 220 : "100vw" }}
-      onKeyDown={toggleDrawer(false)}
     >
       <List sx={{ display: "flex", justifyContent: "left" }}>
         <Typography variant="body1" sx={{ ml: 2, textAlign: "left" }}>
@@ -131,7 +142,7 @@ export default function NavSettingsDrawer() {
         </ListItem>
 
         <Typography variant="body2" sx={{ ml: 2, textAlign: "left" }}>
-          Søk ved
+          Utfør søk ved
         </Typography>
         <ListItem key={"searchActivation"} disablePadding sx={{ justifyContent: "center", mt: 0.5, mb: 2 }}>
           <ToggleButtonGroup size="small" exclusive onChange={handleSearchActivation} value={isSearchActivationAuto} aria-label="search">
@@ -142,7 +153,7 @@ export default function NavSettingsDrawer() {
             </ToggleButton>
             <ToggleButton value={false}>
               <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left" }}>
-                Bekreftelse
+                Søk-klikk
               </Typography>
             </ToggleButton>
           </ToggleButtonGroup>
