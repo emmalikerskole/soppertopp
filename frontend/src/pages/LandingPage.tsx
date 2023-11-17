@@ -25,7 +25,7 @@ export const LandingPage = () => {
   const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
   const setSelectedSort = useSetRecoilState(selectedSortState);
 
-  function clearSearchParameters() {
+  function resetSearchParameters() {
     setSelectedSearch("");
     setCheckboxGenus({});
     setCheckboxRiskLevel({});
@@ -33,7 +33,7 @@ export const LandingPage = () => {
   }
 
   useEffect(() => {
-    clearSearchParameters()
+    resetSearchParameters()
   });
 
   return (

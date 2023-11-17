@@ -16,7 +16,7 @@ export default function SearchClearButton() {
   const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
   const setSelectedSort = useSetRecoilState(selectedSortState);
 
-  function clearSearchParameters() {
+  function resetSearchParameters() {
     setSelectedSearch("");
     setCheckboxGenus({});
     setCheckboxRiskLevel({});
@@ -28,7 +28,7 @@ export default function SearchClearButton() {
     arrow
     title= "Fjern alle søkeparametere">
       <IconButton
-        onClick={clearSearchParameters}
+        onClick={resetSearchParameters}
         sx={{
           height: "35px",
           width: "35px",

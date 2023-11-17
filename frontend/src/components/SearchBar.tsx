@@ -36,7 +36,7 @@ const StyledTextField = styled(TextField)({
   const setSelectedSort = useSetRecoilState(selectedSortState);
   const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
 
-  function clearSearchParameters() {
+  function resetSearchParameters() {
     setSelectedSearch("");
     setCheckboxGenus({});
     setCheckboxRiskLevel({});
@@ -56,13 +56,13 @@ const StyledTextField = styled(TextField)({
   const handleSearchClick = () => {
     setActiveSearch(selectedSearch);
     if (selectedSearch.length === 0) {
-      clearSearchParameters();
+      resetSearchParameters();
     }
     navigate("/searchresults");
     window.scrollTo({ top: 0 });
   };
 
-  const handleClearSearchClick = () => {
+  const handleResetSearchClick = () => {
     setSelectedSearch("");
     if (isSearchActivationAuto) {
       setActiveSearch("");
@@ -99,7 +99,7 @@ const StyledTextField = styled(TextField)({
               }}
             >
               {selectedSearch && (
-                <IconButton onClick={handleClearSearchClick}>
+                <IconButton onClick={handleResetSearchClick}>
                   <ClearIcon />
                 </IconButton>
               )}

@@ -64,7 +64,7 @@ const StyledTextField = styled(TextField)({
     );
   }, [checkboxGenus, checkboxRiskLevel, selectedSearch]);
 
-  function clearSearchParameters() {
+  function resetSearchParameters() {
     setSelectedSearch("");
     setCheckboxGenus({});
     setCheckboxRiskLevel({});
@@ -95,7 +95,7 @@ const StyledTextField = styled(TextField)({
     window.scrollTo({ top: 0 });
   };
 
-  const handleClearSearchClick = () => {
+  const handleResetSearchClick = () => {
     setSelectedSearch("");
     if (isSearchActivationAuto) {
       setActiveSearch("");
@@ -150,7 +150,7 @@ const StyledTextField = styled(TextField)({
             }}
             >
               {selectedSearch && (
-                <IconButton onClick={handleClearSearchClick}>
+                <IconButton onClick={handleResetSearchClick}>
                   <ClearIcon fontSize="small" />
                 </IconButton>
               )}
@@ -169,7 +169,7 @@ const StyledTextField = styled(TextField)({
       title= "Reset alle søkeparametere"
     >
       <Button 
-        onClick={clearSearchParameters} 
+        onClick={resetSearchParameters} 
         sx={{
           borderRadius: 0,
           boxShadow: "none",
