@@ -58,7 +58,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
         pt: 3,
         pb: 4,
         width: "100vw",
-        mt: 15,
+        mt: 11,
       }}
     >
       <IconButton
