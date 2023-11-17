@@ -17,6 +17,11 @@ type Fungus {
     similarSpecies: String!
 }
 
+type FungiListResponse {
+  fungiList: [Fungus]
+  matches: Int
+}
+
 type Observation {
     id: Int!
     fungusId: Int!
@@ -29,11 +34,17 @@ type Observation {
 
 type Query {
     getFungiSpecies: [String]
-    getFungiForList(search: String, genus: [String], first: Int, offset: Int, orderBy: String, order: String): [Fungus]
+    getFungiForList(search: String, genus: [String], riskLevel: [String], first: Int, offset: Int, orderBy: String, order: String): FungiListResponse
     getFungusBasedOnId(id: Int): Fungus
     getObservationsOfFungiId(fungusId: Int, first: Int, offset: Int, order: String): [Observation]
     getObservationBasedOnId(id: Int): Observation
 }
+
+type FungiListResponse {
+    fungiList: [Fungus]
+    matches: Int
+}
+
 
 type Mutation {
     addFungusSpecies(

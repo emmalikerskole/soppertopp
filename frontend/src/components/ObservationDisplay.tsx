@@ -8,7 +8,6 @@ import {
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { flame } from "../utils/colorPalette";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
@@ -116,9 +115,11 @@ export const ObservationDisplay = ({
       ) : data ? (
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
-            <Typography color={flame} variant="body2">
-              {observationData.getObservationBasedOnId.observerName},{" "}
-              {observationData.getObservationBasedOnId.date}
+            <Typography color="primary" variant="body2">
+              {observationData.getObservationBasedOnId.date
+                .split(".")
+                .reverse()
+                .join(".")}
             </Typography>
           </DialogContent>
           <DialogContent

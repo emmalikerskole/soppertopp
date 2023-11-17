@@ -1,29 +1,11 @@
 import { Button, SxProps, Theme, Typography, styled } from "@mui/material";
-import { blackOlive, flame } from "../utils/colorPalette";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 interface Props {
   label: string;
   onClick: () => void;
   sx?: SxProps<Theme>;
 }
-
-const StyledButton = styled(Button)({
-  boxShadow: "none",
-  width: "110px",
-  textTransform: "none",
-  fontSize: 16,
-  padding: "6px 12px",
-  lineHeight: 1.5,
-  backgroundColor: flame,
-  "&:hover": {
-    backgroundColor: blackOlive,
-    boxShadow: "none",
-  },
-  "&:active": {
-    boxShadow: "none",
-    backgroundColor: flame,
-  },
-});
 
 /**
  * A React functional component for a button
@@ -35,8 +17,27 @@ const StyledButton = styled(Button)({
  * @returns A styled React functional component for a button
  */
 export const CustomButton = ({ label, onClick, sx }: Props) => {
+  const { theme } = useThemeContext();
+
+  const StyledButton = styled(Button)({
+    boxShadow: "none",
+    width: "110px",
+    textTransform: "none",
+    fontSize: 16,
+    padding: "6px 12px",
+    lineHeight: 1.5,
+    "&:hover": {
+      backgroundColor: theme.palette.secondary.main,
+      boxShadow: "none",
+    },
+    "&:active": {
+      boxShadow: "none",
+      backgroundColor: theme.palette.primary.main,
+    },
+  });
+
   return (
-    <StyledButton variant="contained" onClick={onClick} sx={sx}>
+    <StyledButton color="primary" variant="contained" onClick={onClick} sx={sx}>
       <Typography variant="body2">{label}</Typography>
     </StyledButton>
   );

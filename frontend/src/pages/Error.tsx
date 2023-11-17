@@ -1,5 +1,4 @@
 import { Box, Typography } from "@mui/material";
-import { blackOlive } from "../utils/colorPalette";
 import { SearchBar } from "../components/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
@@ -35,7 +34,6 @@ export const Error = () => {
             : isScreenMinimumMedium
             ? "70%"
             : "90%",
-          color: blackOlive,
         }}
       >
         <Typography

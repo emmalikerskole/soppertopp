@@ -11,7 +11,6 @@ import {
   Tooltip,
 } from "@mui/material";
 import { Link } from "react-router-dom";
-import { blackOlive, flame } from "../utils/colorPalette";
 import IconButton from "@mui/material/IconButton";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
@@ -21,6 +20,7 @@ import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
+import { FungusFromListData } from "../api/fungusQueries";
 import cr from "/icons/risk_CR_base.png";
 import dd from "/icons/risk_DD_base.png";
 import en from "/icons/risk_EN_base.png";
@@ -31,6 +31,7 @@ import ne from "/icons/risk_NE_base.png";
 import nt from "/icons/risk_NT_base.png";
 import vu from "/icons/risk_VU_base.png";
 import defaultImage from "/images/default.png";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 const getRiskImage = (riskLevel: string) => {
   switch (riskLevel) {
@@ -57,16 +58,6 @@ const getRiskImage = (riskLevel: string) => {
   }
 };
 
-interface FungiCardProps {
-  fungus: {
-    id: number;
-    name: string;
-    riskLevel: string;
-    latinName: string;
-  };
-  setIsNewObservationFormVisible: (b: boolean) => void;
-}
-
 // Get a tooltip based on the fungus' risk level
 const getRiskLevelTooltip = (riskLevel: string) => {
   switch (riskLevel) {
@@ -91,6 +82,10 @@ const getRiskLevelTooltip = (riskLevel: string) => {
   }
 };
 
+interface FungiCardProps {
+  fungus: FungusFromListData;
+  setIsNewObservationFormVisible: (b: boolean) => void;
+}
 export const FungiCard = ({
   fungus,
   setIsNewObservationFormVisible,
@@ -107,6 +102,7 @@ export const FungiCard = ({
   const setSelectedFungusNameForObservation = useSetRecoilState(
     selectedFungusNameForObservationState,
   );
+  const { theme } = useThemeContext();
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -137,6 +133,7 @@ export const FungiCard = ({
         width: isScreenMinimumSmall ? 345 : 290,
         height: isScreenMinimumSmall ? 355 : 265,
         margin: 1,
+        borderColor: theme.palette.background.paper,
       }}
     >
       <Link to={`/fungi/${fungus.id}`}>
@@ -151,22 +148,21 @@ export const FungiCard = ({
           <CardContent
             sx={{
               textAlign: "left",
-              height: "38px",
-              overflow: "hidden",
+              height: "70px",
             }}
           >
             <Typography
               variant="h6"
               component="div"
               noWrap
-              color={blackOlive}
+              color="textPrimary"
               sx={{ marginTop: "-3px" }}
             >
               {fungus.name}
             </Typography>
             <Typography
               variant="body2"
-              color="text.secondary"
+              color="textPrimary"
               sx={{ fontStyle: "italic" }}
             >
               {fungus.latinName}
@@ -177,16 +173,16 @@ export const FungiCard = ({
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
           <Link to={`/fungi/${fungus.id}`}>
-            <Button size="small" style={{ color: flame }}>
-              {"Les mer"}
+            <Button size="small">
+              <Typography variant="button" color="primary">
+                Les mer
+              </Typography>
             </Button>
           </Link>
-          <Button
-            onClick={handleNewObservation}
-            size="small"
-            style={{ color: flame }}
-          >
-            {"Meld funn"}
+          <Button onClick={handleNewObservation} size="small">
+            <Typography variant="button" color="primary">
+              Meld funn
+            </Typography>
           </Button>
         </Box>
       </CardActions>
