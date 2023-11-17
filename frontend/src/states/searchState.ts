@@ -24,3 +24,9 @@ export const activeBatchSizeState = atom({
   key: "activeBatchSizeState",
   default: 24,
 });
+
+
+export const isAdvancedSearchVisibleState = atom({
+  key: "isAdvancedSearchVisibleState",
+  default: true,
+});

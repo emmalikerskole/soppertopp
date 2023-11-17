@@ -34,6 +34,7 @@ import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
 import {
   selectedBatchSizeState,
   activeBatchSizeState,
+  isAdvancedSearchVisibleState
 } from "../states/searchState";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
@@ -63,7 +64,7 @@ export default function FungiList() {
     selectedFungusNameForObservationState,
   );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
-  const [isSettingsVisible, setIsSettingsVisible] = useState(true);
+  const [isAdvancedSearchVisible, setisAdvancedSearchVisible] = useRecoilState(isAdvancedSearchVisibleState);
   const isSearchActivationAuto = useRecoilValue(isSearchActivationAutoState);
   const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
   const [activeBatchSize, setActiveBatchSize] =
@@ -189,12 +190,12 @@ export default function FungiList() {
   }, []);
 
   const toggleSettings = () => {
-    if (isSettingsVisible) {
+    if (isAdvancedSearchVisible) {
       window.scrollBy(0, -40);
     } else {
       window.scrollBy(0, 40);
     }
-    setIsSettingsVisible(!isSettingsVisible);
+    setisAdvancedSearchVisible(!isAdvancedSearchVisible);
   };
 
   return (
@@ -202,7 +203,7 @@ export default function FungiList() {
       sx={{
         mb: 12,
         pt: (() => {
-          if (isSettingsVisible) {
+          if (isAdvancedSearchVisible) {
             return isScreenMinimumMedium ? "85px" : "65px";
           } else {
             return isScreenMinimumMedium ? "45px" : "25px";
@@ -213,7 +214,7 @@ export default function FungiList() {
         justifyContent: "center",
       }}
     >
-      {isSettingsVisible && (
+      {isAdvancedSearchVisible && (
         <Box
           sx={{
             display: "flex",
@@ -313,7 +314,7 @@ export default function FungiList() {
         <Tooltip
           arrow
           title={
-            isSettingsVisible
+            isAdvancedSearchVisible
               ? "Skjul filter og sortering"
               : "Vis filter og sortering"
           }
@@ -327,7 +328,7 @@ export default function FungiList() {
               },
             }}
           >
-            {isSettingsVisible ? (
+            {isAdvancedSearchVisible ? (
               <PlaylistRemoveIcon sx={{ color: "white" }} />
             ) : (
               <TuneRoundedIcon sx={{ color: "white" }} />
