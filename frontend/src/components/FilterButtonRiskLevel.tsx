@@ -7,7 +7,7 @@ import { checkboxRiskLevelState } from "../states/filterState";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
-import FilterAltRoundedIcon from '@mui/icons-material/FilterAltRounded';
+import FilterAltRoundedIcon from "@mui/icons-material/FilterAltRounded";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
 
 const ITEM_HEIGHT = 80;
@@ -20,23 +20,16 @@ const MenuProps = {
   },
 };
 
-const names = [
-  "EX",
-  "EW",
-  "CR",
-  "EN",
-  "VU",
-  "NT",
-  "LC",
-  "DD",
-  "NE",
-];
+const names = ["EX", "EW", "CR", "EN", "VU", "NT", "LC", "DD", "NE"];
 
 export const FilterButtonRiskLevel = () => {
   const [fungiRiskLevel, setFungiRiskLevel] = useState<string[]>([]);
-  const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxRiskLevelState);
+  const [checkboxValues, setCheckboxValues] = useRecoilState(
+    checkboxRiskLevelState,
+  );
   const { theme } = useThemeContext();
-  const { isScreenMinimumMedium, isScreenMinimumSmall } = useScreenBreakPoints();
+  const { isScreenMinimumMedium, isScreenMinimumSmall } =
+    useScreenBreakPoints();
 
   useEffect(() => {
     const listOfFungiNames: string[] = names.filter(
@@ -72,31 +65,47 @@ export const FilterButtonRiskLevel = () => {
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
             borderRadius: "",
-            pl: 2, height: 35, m: 1,
-            typography: { variant: 'body2', color: 'white' },
+            pl: 2,
+            height: 35,
+            m: 1,
+            typography: { variant: "body2", color: "white" },
             boxShadow: "none",
             ".MuiOutlinedInput-notchedOutline": { border: 0 },
-            "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
-            {
+            "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
               border: 0,
             },
             "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
-            {
-              border: 0,
-            },
+              {
+                border: 0,
+              },
           }}
-          IconComponent={() => null
-          }
+          IconComponent={() => null}
           renderValue={(selected) => (
-            <Box sx={{ display: "flex", gap: "5px", pt: "2px", ml:"-2px", mr: "-20px", maxWidth:"15vw", minWidth: "25px"}}>
-              <FilterAltRoundedIcon fontSize= "medium" sx={{ position: "absolute", left: 3, top: 6, color: "white", flexShrink:"0" }} />
+            <Box
+              sx={{
+                display: "flex",
+                gap: "5px",
+                pt: "2px",
+                ml: "-2px",
+                mr: "-20px",
+                maxWidth: "15vw",
+                minWidth: "25px",
+              }}
+            >
+              <FilterAltRoundedIcon
+                fontSize="medium"
+                sx={{
+                  position: "absolute",
+                  left: 3,
+                  top: 6,
+                  color: "white",
+                  flexShrink: "0",
+                }}
+              />
               {isScreenMinimumMedium && (
-                <Typography
-                variant="body2" 
-                color={"#F0EAD6"}
-                >
-                Risiko er
-              </Typography>
+                <Typography variant="body2" color={"#F0EAD6"}>
+                  Risiko er
+                </Typography>
               )}
               <Typography
                 variant="body2"
@@ -105,21 +114,19 @@ export const FilterButtonRiskLevel = () => {
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                 }}
-                >
-                {!isScreenMinimumSmall ? (
-                  selected.length ? (
-                    selected[0] + (selected.length > 1 ? "..." : "")
-                  ) : (
-                    "Alle"
-                  )
-                ) : (
-                  selected.length ? selected.join(" / ") : "Alle"
-                )}
+              >
+                {!isScreenMinimumSmall
+                  ? selected.length
+                    ? selected[0] + (selected.length > 1 ? "..." : "")
+                    : "Alle"
+                  : selected.length
+                  ? selected.join(" / ")
+                  : "Alle"}
               </Typography>
             </Box>
           )}
           MenuProps={MenuProps}
-          >
+        >
           {names.map((name) => (
             <MenuItem key={name} value={name}>
               <Checkbox
@@ -130,7 +137,7 @@ export const FilterButtonRiskLevel = () => {
                     color: theme.palette.primary.main,
                   },
                 }}
-                />
+              />
               <Typography variant="body2">{name}</Typography>
             </MenuItem>
           ))}
@@ -138,4 +145,4 @@ export const FilterButtonRiskLevel = () => {
       </Tooltip>
     </FormControl>
   );
-}
+};

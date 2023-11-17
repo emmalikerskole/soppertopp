@@ -30,7 +30,7 @@ import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
 import {
   selectedBatchSizeState,
   activeBatchSizeState,
-  isAdvancedSearchVisibleState
+  isAdvancedSearchVisibleState,
 } from "../states/searchState";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
@@ -281,8 +281,8 @@ export default function FungiList() {
           gap: "15px",
         }}
       >
-        <SearchAdvancedToggleButton/>
-        <BackToTopButton/>
+        <SearchAdvancedToggleButton />
+        <BackToTopButton />
       </Box>
     </Box>
   );

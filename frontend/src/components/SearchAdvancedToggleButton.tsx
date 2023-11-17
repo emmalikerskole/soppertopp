@@ -6,8 +6,9 @@ import { isAdvancedSearchVisibleState } from "../states/searchState";
 import { useThemeContext } from "../hooks/useThemeContext";
 
 export const SearchAdvancedToggleButton = () => {
-  const [isAdvancedSearchVisible, setisAdvancedSearchVisible] =
-    useRecoilState(isAdvancedSearchVisibleState);
+  const [isAdvancedSearchVisible, setisAdvancedSearchVisible] = useRecoilState(
+    isAdvancedSearchVisibleState,
+  );
   const { theme } = useThemeContext();
 
   const toggleSettings = () => {
@@ -45,4 +46,4 @@ export const SearchAdvancedToggleButton = () => {
       </IconButton>
     </Tooltip>
   );
-}
+};

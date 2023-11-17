@@ -3,8 +3,15 @@ import { Box, IconButton, InputAdornment, TextField } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
 import { CustomButton } from "./CustomButton";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { activeSearchState, selectedSearchState, isSearchActivationAutoState } from "../states/searchState";
-import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
+import {
+  activeSearchState,
+  selectedSearchState,
+  isSearchActivationAutoState,
+} from "../states/searchState";
+import {
+  checkboxGenusState,
+  checkboxRiskLevelState,
+} from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
 
@@ -15,9 +22,10 @@ import { useNavigate } from "react-router-dom";
  *
  * @returns A styled React functional component for a searchbar and a button
  */ export const SearchBar = () => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const setActiveSearch = useSetRecoilState(activeSearchState);
-  const [selectedSearch, setSelectedSearch] = useRecoilState(selectedSearchState);
+  const [selectedSearch, setSelectedSearch] =
+    useRecoilState(selectedSearchState);
   const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
   const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
   const setSelectedSort = useSetRecoilState(selectedSortState);
@@ -58,7 +66,7 @@ import { useNavigate } from "react-router-dom";
 
   const handleSearchKeyDown = (event: { key: string }) => {
     if (event.key === "Enter") {
-      handleSearchClick()
+      handleSearchClick();
     }
   };
 

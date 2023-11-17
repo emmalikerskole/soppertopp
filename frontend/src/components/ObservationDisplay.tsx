@@ -113,7 +113,10 @@ export const ObservationDisplay = ({
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
             <Typography color="primary" variant="body2">
-              {observationData.getObservationBasedOnId.date.split('.').reverse().join('.')}
+              {observationData.getObservationBasedOnId.date
+                .split(".")
+                .reverse()
+                .join(".")}
             </Typography>
           </DialogContent>
           <DialogContent dividers sx={{ py: 5, overflowY: "scroll" }}>

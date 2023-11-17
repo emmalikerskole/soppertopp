@@ -39,18 +39,17 @@ interface GetFungiForListArgs {
   genus?: string[];
   riskLevel?: string[];
   first?: number;
-  offset?: number; 
+  offset?: number;
   orderBy?: string;
-  order?: 'asc' | 'desc';
+  order?: "asc" | "desc";
 }
 
 interface GetObservationsOfFungiIdArgs {
   fungusId: number;
   first?: number;
-  offset?: number; 
-  order?: 'asc' | 'desc';
+  offset?: number;
+  order?: "asc" | "desc";
 }
-
 
 interface GetObservationBasedOnIdArgs {
   id: number;
@@ -72,10 +71,7 @@ const resolvers = {
     getFungiSpecies: () => {
       return prisma.fungusSpecies.findMany();
     },
-    getFungiForList: async (
-      parent: unknown, 
-      args: GetFungiForListArgs
-      ) => {
+    getFungiForList: async (parent: unknown, args: GetFungiForListArgs) => {
       const { search, genus, riskLevel, first, offset, orderBy, order } = args;
       // Create a where condition object
       let whereCondition: {
@@ -101,13 +97,13 @@ const resolvers = {
       // Genus filtering
       if (genus && genus[0] && genus[0].length > 0) {
         whereCondition.genus = {
-          in: genus
+          in: genus,
         };
       }
       // Risk level filtering
       if (riskLevel && riskLevel[0] && riskLevel[0].length > 0) {
         whereCondition.riskLevel = {
-          in: riskLevel
+          in: riskLevel,
         };
       }
       // Text search filtering
@@ -115,14 +111,14 @@ const resolvers = {
         whereCondition.OR = [
           {
             name: {
-              contains: search
-            }
+              contains: search,
+            },
           },
           {
             latinName: {
-              contains: search
-            }
-          }
+              contains: search,
+            },
+          },
         ];
       }
       // Count the total number of matches
@@ -151,7 +147,7 @@ const resolvers = {
           fungusId,
         },
         orderBy: {
-          date: order || 'desc', // Default to ascending order if not specified
+          date: order || "desc", // Default to ascending order if not specified
         },
         skip: offset || 0,
         take: first,

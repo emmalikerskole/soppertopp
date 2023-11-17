@@ -83,7 +83,7 @@ const getRiskLevelTooltip = (riskLevel: string) => {
 };
 
 interface FungiCardProps {
-  fungus: FungusFromListData; 
+  fungus: FungusFromListData;
   setIsNewObservationFormVisible: (b: boolean) => void;
 }
 export const FungiCard = ({

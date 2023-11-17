@@ -34,7 +34,9 @@ export const ObservationListItem = ({ observation }: Props) => {
       <Tooltip title="Klikk for å lese mer om observasjonen" arrow>
         <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
           <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-            <ListItemText primary={observation.date.split('.').reverse().join('.')} />
+            <ListItemText
+              primary={observation.date.split(".").reverse().join(".")}
+            />
             <ListItemIcon>{observation.observerName}</ListItemIcon>
           </ListItemButton>
           <Divider />
