@@ -189,6 +189,11 @@ export default function FungiList() {
   }, []);
 
   const toggleSettings = () => {
+    if (isSettingsVisible) {
+      window.scrollBy(0, -40);
+    } else {
+      window.scrollBy(0, 40);
+    }
     setIsSettingsVisible(!isSettingsVisible);
   };
 
