@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import { useSetRecoilState } from "recoil";
-import { checkboxState } from "../states/filterState";
-import { searchBarState } from "../states/searchState";
-import { sortState } from "../states/sortState";
+import {
+  checkboxGenusState,
+  checkboxRiskLevelState,
+} from "../states/filterState";
+import { selectedSearchState } from "../states/searchState";
+import { selectedSortState } from "../states/sortState";
 import { scrollState } from "../states/scrollState";
 
 /**
@@ -10,15 +13,17 @@ import { scrollState } from "../states/scrollState";
  * order and entered search term. Also clears the saved scroll value.
  */
 export const useClearSearchOptions = () => {
-  const setSearchBarValue = useSetRecoilState(searchBarState);
-  const setCheckboxValues = useSetRecoilState(checkboxState);
-  const setSort = useSetRecoilState(sortState);
+  const setSelectedSearch = useSetRecoilState(selectedSearchState);
+  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
+  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
+  const setSelectedSort = useSetRecoilState(selectedSortState);
   const setScrollPosition = useSetRecoilState(scrollState);
 
   useEffect(() => {
-    setSearchBarValue("");
-    setCheckboxValues({});
-    setSort("");
+    setSelectedSearch("");
+    setCheckboxGenus({});
+    setCheckboxRiskLevel({});
+    setSelectedSort("");
     setScrollPosition(0);
   });
 };
