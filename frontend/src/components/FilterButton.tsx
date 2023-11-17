@@ -5,9 +5,9 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
 import { checkboxState } from "../states/filterState";
-import { flame, blackOlive } from "../utils/colorPalette";
 import { Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -28,9 +28,10 @@ const names = [
   "Begerlavslekta",
 ];
 
-export default function GenusFilterButton() {
+export const FilterButton = () => {
   const [fungiGenus, setFungiGenus] = useState<string[]>([]);
   const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxState);
+  const { theme } = useThemeContext();
 
   useEffect(() => {
     const listOfFungiNames: string[] = names.filter(
@@ -61,9 +62,9 @@ export default function GenusFilterButton() {
         sx={{
           m: 1,
           width: 200,
-          backgroundColor: flame,
+          backgroundColor: theme.palette.primary.main,
           borderRadius: "4px",
-          ":hover": { backgroundColor: blackOlive },
+          ":hover": { backgroundColor: theme.palette.secondary.main },
         }}
       >
         <InputLabel>
@@ -94,10 +95,10 @@ export default function GenusFilterButton() {
             <MenuItem key={name} value={name}>
               <Checkbox
                 checked={fungiGenus.includes(name)}
+                color="primary"
                 sx={{
-                  color: flame,
                   "&.Mui-checked": {
-                    color: flame,
+                    color: theme.palette.primary.main,
                   },
                 }}
               />
@@ -108,4 +109,4 @@ export default function GenusFilterButton() {
       </FormControl>
     </Box>
   );
-}
+};

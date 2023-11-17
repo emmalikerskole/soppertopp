@@ -34,7 +34,7 @@ export default function RiskLevelList() {
           primary="Utryddet"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Extinct)
               </Typography>
               {" : Arten har opphørt å eksistere."}
@@ -51,7 +51,7 @@ export default function RiskLevelList() {
           primary="Utryddet i vill tilstand"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Extinct in the wild)
               </Typography>
               {
@@ -70,7 +70,7 @@ export default function RiskLevelList() {
           primary="Kritisk truet"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Critically Endangered)
               </Typography>
               {
@@ -89,7 +89,7 @@ export default function RiskLevelList() {
           primary="Sterkt truet"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Endangered)
               </Typography>
               {
@@ -108,7 +108,7 @@ export default function RiskLevelList() {
           primary="Sårbar"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Vulnerable)
               </Typography>
               {
@@ -127,7 +127,7 @@ export default function RiskLevelList() {
           primary="Nær truet"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Near Threatened)
               </Typography>
               {
@@ -146,7 +146,7 @@ export default function RiskLevelList() {
           primary="Livskraftig"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Least concern)
               </Typography>
               {" : Dette er arter som ikke er direkte truet."}
@@ -163,7 +163,7 @@ export default function RiskLevelList() {
           primary="Mangelfullt datagrunnlag"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Data deficient)
               </Typography>
               {
@@ -182,7 +182,7 @@ export default function RiskLevelList() {
           primary="Ikke evaluert"
           secondary={
             <React.Fragment>
-              <Typography component="span" variant="body2" color="text.primary">
+              <Typography component="span" variant="body2" color="textPrimary">
                 (Not evaluated)
               </Typography>
               {
