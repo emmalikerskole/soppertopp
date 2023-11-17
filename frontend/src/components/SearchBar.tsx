@@ -1,25 +1,12 @@
 import React from "react";
-import {
-  Box,
-  IconButton,
-  InputAdornment,
-  TextField,
-  styled,
-} from "@mui/material";
+import { Box, IconButton, InputAdornment, TextField } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
-import { flame } from "../utils/colorPalette";
 import { CustomButton } from "./CustomButton";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import { activeSearchState, selectedSearchState, isSearchActivationAutoState } from "../states/searchState";
 import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
-
-const StyledTextField = styled(TextField)({
-  "& label.Mui-focused": {
-    color: flame,
-  },
-});
 
 /**
  * A defined React functional component for the searchbar of the mushroom website
@@ -81,7 +68,7 @@ const StyledTextField = styled(TextField)({
         display: "flex",
       }}
     >
-      <StyledTextField
+      <TextField
         label="Søk etter sopp"
         type="text"
         variant="filled"

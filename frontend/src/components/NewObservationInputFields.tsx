@@ -1,5 +1,4 @@
-import { Box, IconButton, TextField, Typography, styled } from "@mui/material";
-import { flame } from "../utils/colorPalette";
+import { Box, IconButton, TextField, Typography } from "@mui/material";
 import { useRecoilState } from "recoil";
 import {
   observerNameInputState,
@@ -13,12 +12,6 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { Dayjs } from "dayjs";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import ClearIcon from "@mui/icons-material/Clear";
-
-const StyledTextField = styled(TextField)({
-  "& label.Mui-focused": {
-    color: flame,
-  },
-});
 
 const shouldDisableDate = (date: Dayjs) => {
   const today = new Date();
@@ -83,7 +76,7 @@ export const NewObservationInputFields = () => {
 
   return (
     <Box>
-      <Typography variant="body2" sx={{ mb: 2 }}>
+      <Typography variant="body2" color="textPrimary" sx={{ mb: 2 }}>
         Velg dato observasjonen ble gjort:
       </Typography>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -97,7 +90,7 @@ export const NewObservationInputFields = () => {
           format="DD/MM/YYYY"
         />
       </LocalizationProvider>
-      <StyledTextField
+      <TextField
         margin="dense"
         id="navn"
         label="Ditt navn"
@@ -107,7 +100,7 @@ export const NewObservationInputFields = () => {
         value={observerNameInput}
         onChange={handleObserverNameInputChange}
       />
-      <StyledTextField
+      <TextField
         multiline
         margin="dense"
         id="beskrivelse"
@@ -119,7 +112,7 @@ export const NewObservationInputFields = () => {
         onChange={handleDescriptionInputChange}
       />
       <Box sx={{ mt: 3 }}>
-        <Typography variant="body2" sx={{ mb: 1 }}>
+        <Typography color="textPrimary" variant="body2" sx={{ mb: 1 }}>
           Last opp et .jpg bilde (valgfritt)
         </Typography>
         <Box

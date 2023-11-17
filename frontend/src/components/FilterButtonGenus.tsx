@@ -4,7 +4,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
 import { checkboxGenusState } from "../states/filterState";
-import { flame, blackOlive } from "../utils/colorPalette";
+import { useThemeContext } from "../hooks/useThemeContext";
 import { Box, Typography, Tooltip } from "@mui/material";
 import { useEffect, useState } from "react";
 import FilterAltRoundedIcon from '@mui/icons-material/FilterAltRounded';
@@ -28,9 +28,10 @@ const names = [
   "Begerlavslekta",
 ];
 
-export default function FilterButtonGenus() {
+export const FilterButtonGenus = () => {
   const [fungiGenus, setFungiGenus] = useState<string[]>([]);
   const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxGenusState);
+  const { theme } = useThemeContext();
   const { isScreenMinimumMedium, isScreenMinimumSmall } = useScreenBreakPoints();
 
   useEffect(() => {
@@ -64,8 +65,8 @@ export default function FilterButtonGenus() {
           value={fungiGenus}
           onChange={handleChange}
           sx={{
-            backgroundColor: flame,
-            ":hover": { backgroundColor: blackOlive },
+            backgroundColor: theme.palette.primary.main,
+            ":hover": { backgroundColor: theme.palette.secondary.main},
             borderRadius: "",
             pl: 2, height: 35, m: 1,
             typography: { variant: 'body2', color: 'white' },
@@ -120,9 +121,9 @@ export default function FilterButtonGenus() {
               <Checkbox
                 checked={fungiGenus.includes(name)}
                 sx={{
-                  color: flame,
+                  color:"primary",
                   "&.Mui-checked": {
-                    color: flame,
+                    color: theme.palette.primary.main,
                   },
                 }}
               />

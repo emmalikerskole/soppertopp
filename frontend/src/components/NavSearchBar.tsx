@@ -11,20 +11,18 @@ import {
   styled,
 } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
-import { blackOlive, flame } from "../utils/colorPalette";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { activeBatchSizeState, activeSearchState, selectedBatchSizeState, selectedSearchState  } from "../states/searchState";
-import { checkboxGenusState, checkboxRiskLevelState, activeGenusState, activeRiskLevelState } from "../states/filterState";
+import { activeBatchSizeState, activeSearchState, selectedBatchSizeState, selectedSearchState, isSearchActivationAutoState } from "../states/searchState";
+import { checkboxGenusState, checkboxRiskLevelState, activeGenusState, activeRiskLevelState, selectedGenusState, selectedRiskLevelState } from "../states/filterState";
 import { selectedSortState, activeSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
-import { isSearchActivationAutoState } from "../states/searchState";
 import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded';
-import { selectedGenusState, selectedRiskLevelState, } from "../states/filterState";
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import { useThemeContext } from "../hooks/useThemeContext";
 
 const StyledTextField = styled(TextField)({
   "& label.Mui-focused": {
-    color: flame,
+    color: "#e25c28",
   },
 });
 
@@ -36,6 +34,7 @@ const StyledTextField = styled(TextField)({
  * @returns A styled React functional component for a searchbar and a button
  */ export const NavSearchBar = () => {
    const navigate = useNavigate();
+   const { theme } = useThemeContext();
    const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
    
    const [selectedSearch, setSelectedSearch] = useRecoilState(selectedSearchState);
@@ -138,7 +137,7 @@ const StyledTextField = styled(TextField)({
 
             borderWidth: "1px",
             "&:hover": {
-              borderColor: flame,
+              borderColor: theme.palette.primary.main,
           },
           },
           disableUnderline: true,
@@ -188,14 +187,14 @@ const StyledTextField = styled(TextField)({
           maxWidt: "10px",
           minWidth: "10px",
           height: "35px",
-          backgroundColor: flame,
+          backgroundColor: theme.palette.primary.main,
           "&:hover": {
-            backgroundColor: blackOlive,
+            backgroundColor: theme.palette.secondary.main,
             boxShadow: "none",
           },
           "&:active": {
             boxShadow: "none",
-            backgroundColor: flame,
+            backgroundColor: theme.palette.primary.main,
           },
         }}>
         <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
@@ -211,14 +210,14 @@ const StyledTextField = styled(TextField)({
           width: "55px",
           textTransform: "none",
           alignItems: "left",
-          backgroundColor: flame,
+          backgroundColor: theme.palette.primary.main,
           "&:hover": {
-            backgroundColor: blackOlive,
+            backgroundColor: theme.palette.secondary.main,
             boxShadow: "none",
           },
           "&:active": {
             boxShadow: "none",
-            backgroundColor: flame,
+            backgroundColor: theme.palette.primary.main,
           },
           px: 0,
           borderTopRightRadius: "20px",

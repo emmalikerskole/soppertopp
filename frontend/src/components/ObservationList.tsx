@@ -8,7 +8,6 @@ import {
 import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
-import { battleshipGray } from "../utils/colorPalette";
 import { ObservationsMap } from "./ObservationsMap";
 import { NewObservationForm } from "./NewObservationForm";
 import { useEffect, useState } from "react";
@@ -20,6 +19,7 @@ import { useQuery } from "@apollo/client";
 import { CustomButton } from "./CustomButton";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { CustomLoadButton } from "./CustomLoadButton";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 interface Props {
   fungusId: number;
@@ -38,24 +38,25 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
     useState(false);
   const [observationsMapVisible, setObservationsMapVisible] = useState(false);
   const [batchSize] = useState(7);
-  const { loading, error, data, fetchMore, refetch} = useQuery(GET_OBSERVATIONS_FOR_LIST, {
-    variables: {
-      fungusId: fungusId,
-      first: batchSize,
-      offset: 0,
-      order: "desc",
+  const { loading, error, data, fetchMore, refetch } = useQuery(
+    GET_OBSERVATIONS_FOR_LIST,
+    {
+      variables: {
+        fungusId: fungusId,
+        first: batchSize,
+        offset: 0,
+        order: "desc",
+      },
     },
-});
+  );
+  const { theme } = useThemeContext();
 
   const [order, setOrder] = useState<"asc" | "desc">("desc");
   const listData: GetObserVationsForListReturnData = data;
   const [canLoadMore, setCanLoadMore] = useState(true);
 
   useEffect(() => {
-    if (
-      listData &&
-      listData.getObservationsOfFungiId.length < batchSize
-    ) {
+    if (listData && listData.getObservationsOfFungiId.length < batchSize) {
       setCanLoadMore(false);
     }
   }, [batchSize, listData]);
@@ -69,10 +70,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
           order: order,
         },
         updateQuery: (prev, { fetchMoreResult }) => {
-          if (
-            fetchMoreResult.getObservationsOfFungiId.length <
-            batchSize
-          ) {
+          if (fetchMoreResult.getObservationsOfFungiId.length < batchSize) {
             setCanLoadMore(false);
             if (fetchMoreResult.getObservationsOfFungiId.length === 0) {
               return prev;
@@ -97,10 +95,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       listData.getObservationsOfFungiId.length,
     );
     refetch({ fungusId, first: newBatchSize, offset: 0, order: newOrder });
-    if (
-      listData &&
-      listData.getObservationsOfFungiId.length < batchSize
-    ) {
+    if (listData && listData.getObservationsOfFungiId.length < batchSize) {
       setCanLoadMore(false);
     } else {
       setCanLoadMore(true);
@@ -112,20 +107,21 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       <Box
         sx={{
           width: "100%",
-          backgroundColor: "white",
+          backgroundColor: theme.palette.background.paper,
           paddingTop: "25px",
           display: "flex",
           justifyContent: "space-between",
         }}
       >
         <Typography
+          color="textPrimary"
           sx={{ paddingLeft: "25px", paddingTop: "5px" }}
           variant="h6"
         >
           Observasjoner
         </Typography>
         <ButtonGroup>
-        {order === "asc" ? (
+          {order === "asc" ? (
             <Tooltip title="Eldste dato først" arrow>
               <IconButton
                 sx={{ marginRight: "7.5px" }}
@@ -148,7 +144,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
             <IconButton
               sx={{ marginRight: "7.5px" }}
               onClick={() => setObservationsMapVisible(true)}
-              >
+            >
               <PublicIcon />
             </IconButton>
           </Tooltip>
@@ -156,7 +152,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
             <IconButton
               sx={{ marginRight: "25px" }}
               onClick={() => setNewObservationFormVisible(true)}
-              >
+            >
               <AddIcon />
             </IconButton>
           </Tooltip>
@@ -177,7 +173,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       <Box
         sx={{
           width: "100%",
-          backgroundColor: "white",
+          backgroundColor: theme.palette.background.paper,
           paddingY: "25px",
           maxHeight: "395px",
           overflowY: "scroll",
@@ -191,11 +187,11 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
             />
           ))
         ) : error ? (
-          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+          <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
             Det skjedde en feil ved henting av observasjoner: {error.message}
           </Typography>
         ) : (
-          <Typography color={battleshipGray} sx={{ px: 4, textAlign: "left" }}>
+          <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
             Det er enda ikke lagt inn noen observasjoner for denne arten.
           </Typography>
         )}

@@ -3,22 +3,23 @@ import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
 import { selectedSortState } from "../states/sortState";
-import { flame, blackOlive } from "../utils/colorPalette";
 import { Box, Tooltip, Typography } from "@mui/material";
 import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded';
 import ArrowDropUpRoundedIcon from '@mui/icons-material/ArrowDropUpRounded';
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 export default function SortButton() {
   const [selectedSort, setSelectedSort] = useRecoilState(selectedSortState); 
   const { isScreenMinimumMedium } = useScreenBreakPoints();
+  const { theme } = useThemeContext();
 
   const handleChange = (event: SelectChangeEvent) => {
     setSelectedSort(event.target.value);
   };
 
   return (
-    <FormControl >
+    <FormControl>
       <Tooltip title="Velg hvordan soppene sorteres" placement="top" arrow>
         <Select
           value={selectedSort}
@@ -27,11 +28,11 @@ export default function SortButton() {
           defaultValue=""
           inputProps={{ "aria-label": "Without label" }}
           sx={{
-            backgroundColor: flame,
-            ":hover": { backgroundColor: blackOlive },
+            backgroundColor: theme.palette.primary.main,
+            ":hover": { backgroundColor: theme.palette.secondary.main  },
             borderRadius: "",
             pl: 2, height: 35, m: 1,
-            typography: { variant: 'body2', color: 'white' },
+            typography: { variant: "body2", color: theme.palette.text.primary },
             boxShadow: "none",
             ".MuiOutlinedInput-notchedOutline": { border: 0 },
             "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":

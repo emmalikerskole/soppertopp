@@ -8,11 +8,10 @@ import {
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-import { battleshipGray, blackOlive, flame } from "../utils/colorPalette";
 import { useEffect, useState } from "react";
 import { isSearchActivationAutoState, selectedSearchState, activeSearchState } from "../states/searchState";
-import FilterButtonGenus from "./FilterButtonGenus";
-import FilterButtonRiskLevel from "./FilterButtonRiskLevel";
+import { FilterButtonGenus } from "./FilterButtonGenus";
+import { FilterButtonRiskLevel } from "./FilterButtonRiskLevel";
 import SortButton from "./SortButton";
 import { useQuery } from "@apollo/client";
 import { selectedSortState, activeSortState } from "../states/sortState";
@@ -22,6 +21,7 @@ import {
 } from "../api/fungusQueries";
 import { CustomButton } from "./CustomButton";
 import { CustomLoadButton } from "./CustomLoadButton";
+import { useThemeContext } from "../hooks/useThemeContext";
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import PlaylistRemoveIcon from '@mui/icons-material/PlaylistRemove';
 import QueryStatsRoundedIcon from '@mui/icons-material/QueryStatsRounded';
@@ -57,6 +57,7 @@ export default function FungiList() {
   const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
   const [activeBatchSize, setActiveBatchSize] = useRecoilState(activeBatchSizeState);
 
+  const { theme } = useThemeContext();
 
   const sortDictionary: {
     [key: string]: string[];
@@ -215,9 +216,9 @@ export default function FungiList() {
             flex: "1",
           }}
         >
-          <QueryStatsRoundedIcon sx={{mr:0.8, mb: 0.2, color: battleshipGray}} />
+          <QueryStatsRoundedIcon sx={{mr:0.8, mb: 0.2, color: "textSecondary"}} />
           <Typography
-            color={battleshipGray}
+            color={"textSecondary"}
             sx={{ textAlign: "left" }}
             >
               {matches === 0 ? "Ingen sopper funnet" 
@@ -244,10 +245,7 @@ export default function FungiList() {
               />
             ))
           ) : error ? (
-            <Typography
-              color={battleshipGray}
-              sx={{ px: 4, textAlign: "left" }}
-            >
+            <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
               Det skjedde en feil ved henting av sopper: {error.message}
             </Typography>
           ) : (
@@ -289,9 +287,9 @@ export default function FungiList() {
           <IconButton
             onClick={toggleSettings}
             sx={{
-              backgroundColor: flame,
+              backgroundColor: theme.palette.primary.main,
               ":hover": {
-                backgroundColor: blackOlive,
+                backgroundColor: theme.palette.secondary.main,
               },
             }}
             >
@@ -307,9 +305,9 @@ export default function FungiList() {
             <IconButton
               onClick={goToTop}
               sx={{
-                backgroundColor: flame,
+                backgroundColor: theme.palette.primary.main,
                 ":hover": {
-                  backgroundColor: blackOlive,
+                  backgroundColor: theme.palette.secondary.main,
                 },
               }}
             >

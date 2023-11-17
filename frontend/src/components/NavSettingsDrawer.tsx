@@ -12,7 +12,6 @@ import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
 import ListItem from '@mui/material/ListItem';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import { blackOlive, flame } from '../utils/colorPalette';
 import { ToggleButtonGroup } from '@mui/material';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
@@ -20,14 +19,14 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useRecoilState } from 'recoil';
 import { isSearchActivationAutoState, selectedBatchSizeState} from "../states/searchState";
 import { useScreenBreakPoints } from '../hooks/useScreenBreakPoints';
+import { useThemeContext } from "../hooks/useThemeContext";
 
 export default function NavSettingsDrawer() {
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [isSearchActivationAuto, setIsSearchActivationAuto] = useRecoilState(isSearchActivationAutoState);
   const [selectedBatchSize, setSelectedBatchSize] = useRecoilState(selectedBatchSizeState);
-  const [colorMode, setColorMode] = React.useState("light");
   const { isScreenMinimumSmall } = useScreenBreakPoints();
-  
+  const { theme, mode, toggleColorMode } = useThemeContext();
 
   const toggleDrawer = (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
     if (event && event.type === "keydown" && ((event as React.KeyboardEvent).key === "Tab" || (event as React.KeyboardEvent).key === "Shift")) {
@@ -67,7 +66,9 @@ export default function NavSettingsDrawer() {
     event: React.MouseEvent<HTMLElement>,
     newColorMode: string,
   ) => {
-    setColorMode(newColorMode)
+    if (mode === "light" && newColorMode === "dark" || mode === "dark" && newColorMode === "light") {
+      toggleColorMode();
+    }
   };
 
   const handleSearchActivation = (
@@ -113,7 +114,7 @@ export default function NavSettingsDrawer() {
           Fargemodus
         </Typography>
         <ListItem key={"ColorTheme"} disablePadding sx={{ justifyContent: "center", mt: 0.5, mb: 2 }}>
-          <ToggleButtonGroup size="small" exclusive onChange={handleColorMode} value={colorMode} aria-label="colorTheme">
+          <ToggleButtonGroup size="small" exclusive onChange={handleColorMode} value={mode} aria-label="colorTheme">
             <ToggleButton value="light">
               <LightModeIcon fontSize="small" sx={{mr:0.5}} />
               <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left" }}>
@@ -165,18 +166,18 @@ export default function NavSettingsDrawer() {
             sx={{ 
               width: "65%",
               '& .MuiSlider-thumb': {
-                color: flame,
+                color: theme.palette.primary.main,
                 width: "15px",
                 height: "15px",
               },
               '& .MuiSlider-track': {
-                  color: flame
+                  color: theme.palette.primary.main,
               },
               '& .MuiSlider-rail': {
-                  color: flame
+                  color: theme.palette.primary.main,
               },
               '& .MuiSlider-active': {
-                  color: blackOlive
+                  color: theme.palette.secondary.main,
             }
             }}
           />
@@ -197,7 +198,7 @@ export default function NavSettingsDrawer() {
             height: "35px",
             width: "35px",
             mx: "10px",
-            color: flame,
+            color: theme.palette.primary.main,
           }}
         >
           <MoreVertRoundedIcon fontSize="medium" />

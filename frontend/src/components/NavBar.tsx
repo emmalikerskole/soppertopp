@@ -2,9 +2,9 @@ import { AppBar, Toolbar, Typography, Box } from "@mui/material";
 import { NavSearchBar } from "./NavSearchBar";
 import { Link } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { flame } from "../utils/colorPalette";
 import logo from "/logo.svg";
 import NavSettingsDrawer from "./NavSettingsDrawer";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 /**
  * A navigation bar
@@ -13,12 +13,13 @@ import NavSettingsDrawer from "./NavSettingsDrawer";
  */
 const NavBar = () => {
   const { isScreenMinimumSmall } = useScreenBreakPoints();
+  const { theme } = useThemeContext();
 
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="fixed" elevation={0}  
         sx={{ 
-          backgroundColor: "#FFFF", 
+          backgroundColor: theme.palette.background.paper, 
           height: 60,
           justifyContent: "center", 
           alignItems: "center",
@@ -34,16 +35,13 @@ const NavBar = () => {
             {isScreenMinimumSmall && (
               <Typography
                 variant="h6"
+                color="primary"
                 sx={{
                   display: "flex",
                   alignItems: "center",
                   flexGrow: 1,
                   textDecoration: "none",
                   fontWeight: 1000,
-                  color: flame,
-                  "&:hover": {
-                    color: flame,
-                  },
                 }}
               >
                 SoppErTopp

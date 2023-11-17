@@ -4,7 +4,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
 import { checkboxRiskLevelState } from "../states/filterState";
-import { flame, blackOlive } from "../utils/colorPalette";
+import { useThemeContext } from "../hooks/useThemeContext";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import FilterAltRoundedIcon from '@mui/icons-material/FilterAltRounded';
@@ -32,9 +32,10 @@ const names = [
   "NE",
 ];
 
-export default function FilterButtonRiskLevel() {
+export const FilterButtonRiskLevel = () => {
   const [fungiRiskLevel, setFungiRiskLevel] = useState<string[]>([]);
   const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxRiskLevelState);
+  const { theme } = useThemeContext();
   const { isScreenMinimumMedium, isScreenMinimumSmall } = useScreenBreakPoints();
 
   useEffect(() => {
@@ -68,8 +69,8 @@ export default function FilterButtonRiskLevel() {
           value={fungiRiskLevel}
           onChange={handleChange}
           sx={{
-            backgroundColor: flame,
-            ":hover": { backgroundColor: blackOlive },
+            backgroundColor: theme.palette.primary.main,
+            ":hover": { backgroundColor: theme.palette.secondary.main },
             borderRadius: "",
             pl: 2, height: 35, m: 1,
             typography: { variant: 'body2', color: 'white' },
@@ -124,9 +125,9 @@ export default function FilterButtonRiskLevel() {
               <Checkbox
                 checked={fungiRiskLevel.includes(name)}
                 sx={{
-                  color: flame,
+                  color: "primary",
                   "&.Mui-checked": {
-                    color: flame,
+                    color: theme.palette.primary.main,
                   },
                 }}
                 />
