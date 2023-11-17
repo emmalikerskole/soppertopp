@@ -1,4 +1,4 @@
-import { Box, IconButton, Tooltip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
 import { useRecoilState, useRecoilValue } from "recoil";
 import {
@@ -12,7 +12,6 @@ import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
-import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { useEffect, useState } from "react";
 import {
   isSearchActivationAutoState,
@@ -27,7 +26,6 @@ import { selectedSortState, activeSortState } from "../states/sortState";
 import { FungusFromListData, GET_FUNGI_FOR_LIST } from "../api/fungusQueries";
 import { CustomButton } from "./CustomButton";
 import { CustomLoadButton } from "./CustomLoadButton";
-import { useThemeContext } from "../hooks/useThemeContext";
 import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
 import {
   selectedBatchSizeState,
@@ -36,6 +34,7 @@ import {
 } from "../states/searchState";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
+import { BackToTopButton } from "./BackToTopButton";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -62,15 +61,12 @@ export default function FungiList() {
   const selectedFungusNameForObservation = useRecoilValue(
     selectedFungusNameForObservationState,
   );
-  const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
   const isAdvancedSearchVisible = useRecoilValue(isAdvancedSearchVisibleState);
   const isSearchActivationAuto = useRecoilValue(isSearchActivationAutoState);
   const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
   const [activeBatchSize, setActiveBatchSize] =
     useRecoilState(activeBatchSizeState);
   const { isScreenMinimumMedium } = useScreenBreakPoints();
-
-  const { theme } = useThemeContext();
 
   const sortDictionary: {
     [key: string]: string[];
@@ -171,22 +167,6 @@ export default function FungiList() {
       });
     }
   };
-
-  const goToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    const scrollPositionToShowButton = 1500;
-    const handleScroll = () => {
-      setIsToTopButtonVisible(window.scrollY > scrollPositionToShowButton);
-    };
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   return (
     <Box
@@ -302,21 +282,7 @@ export default function FungiList() {
         }}
       >
         <SearchAdvancedToggleButton/>
-        {isToTopButtonVisible && (
-          <Tooltip arrow title={"Gå til toppen av siden"}>
-            <IconButton
-              onClick={goToTop}
-              sx={{
-                backgroundColor: theme.palette.primary.main,
-                ":hover": {
-                  backgroundColor: theme.palette.secondary.main,
-                },
-              }}
-            >
-              <ArrowUpwardRoundedIcon sx={{ color: "white" }} />
-            </IconButton>
-          </Tooltip>
-        )}
+        <BackToTopButton/>
       </Box>
     </Box>
   );
