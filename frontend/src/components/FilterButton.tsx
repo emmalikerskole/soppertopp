@@ -4,7 +4,7 @@ import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import Checkbox from "@mui/material/Checkbox";
 import { useRecoilState } from "recoil";
-import { checkboxState } from "../states/filterState";
+import { checkboxGenusState } from "../states/filterState";
 import { Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useThemeContext } from "../hooks/useThemeContext";
@@ -30,7 +30,8 @@ const names = [
 
 export const FilterButton = () => {
   const [fungiGenus, setFungiGenus] = useState<string[]>([]);
-  const [checkboxValues, setCheckboxValues] = useRecoilState(checkboxState);
+  const [checkboxValues, setCheckboxValues] =
+    useRecoilState(checkboxGenusState);
   const { theme } = useThemeContext();
 
   useEffect(() => {
@@ -110,4 +111,3 @@ export const FilterButton = () => {
     </Box>
   );
 };
-
