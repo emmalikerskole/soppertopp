@@ -1,5 +1,4 @@
 import { Box, Container, Grid, IconButton, Tooltip } from "@mui/material";
-import { battleshipGray, blackOlive, flame } from "../utils/colorPalette.ts";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
@@ -14,6 +13,7 @@ interface Props {
   fungusId: number;
 }
 import { ImageDisplay } from "./ImageDisplay.tsx";
+import { useThemeContext } from "../hooks/useThemeContext.ts";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -30,6 +30,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
     },
   });
   const fungus: GetFungusReturnData = data;
+  const { theme } = useThemeContext();
 
   const [imageUrl, setImageUrl] = useState<string | null>(null);
 
@@ -54,11 +55,11 @@ export const FungiInfo = ({ fungusId }: Props) => {
   return (
     <Container
       sx={{
-        bgcolor: "#FFF",
+        backgroundColor: theme.palette.background.paper,
         pt: 3,
         pb: 4,
         width: "100vw",
-        mt: 15,
+        mt: isScreenMinimumMedium ? 14 : 11,
       }}
     >
       <IconButton
@@ -72,7 +73,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
       {!loading && !error && fungus && fungus.getFungusBasedOnId && (
         <Grid container>
           <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
-            <Typography variant="subtitle2" color={battleshipGray}>
+            <Typography variant="subtitle2" color="textSecondary">
               {fungus.getFungusBasedOnId.division},{" "}
               {fungus.getFungusBasedOnId.class},{" "}
               {fungus.getFungusBasedOnId.order},{" "}
@@ -110,13 +111,16 @@ export const FungiInfo = ({ fungusId }: Props) => {
           <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
             <Typography
               variant="h2"
-              color={blackOlive}
+              color="primary"
               sx={{
                 pt: 1,
                 pb: 1,
-                fontSize: isScreenMinimumMedium ? "3em" : "2.5em",
+                fontSize: isScreenMinimumMedium
+                  ? "3em"
+                  : fungus.getFungusBasedOnId.name.length > 14 // Ensures smaller font size if name is long enough to cover the screen
+                  ? "2em"
+                  : "2.5em",
                 fontWeight: "600",
-                color: flame,
               }}
             >
               {fungus.getFungusBasedOnId.name}
@@ -124,11 +128,11 @@ export const FungiInfo = ({ fungusId }: Props) => {
             <Typography
               sx={{ pb: 3 }}
               variant="subtitle1"
-              color={battleshipGray}
+              color="textSecondary"
             >
               {fungus.getFungusBasedOnId.latinName}
             </Typography>
-            <Typography variant="body1" color={blackOlive} paragraph={true}>
+            <Typography variant="body1" color="textPrimary" paragraph={true}>
               {fungus.getFungusBasedOnId.description}
             </Typography>
             {fungus.getFungusBasedOnId.characteristics.length > 0 && (
@@ -136,7 +140,11 @@ export const FungiInfo = ({ fungusId }: Props) => {
                 <Typography variant="h6" sx={{ py: 1 }}>
                   Karakteristikker
                 </Typography>
-                <Typography variant="body1" color={blackOlive} paragraph={true}>
+                <Typography
+                  variant="body1"
+                  color="textPrimary"
+                  paragraph={true}
+                >
                   {fungus.getFungusBasedOnId.characteristics}
                 </Typography>
               </>
@@ -146,7 +154,11 @@ export const FungiInfo = ({ fungusId }: Props) => {
                 <Typography variant="h6" sx={{ py: 1 }}>
                   Habitat/utbredelse
                 </Typography>
-                <Typography variant="body1" color={blackOlive} paragraph={true}>
+                <Typography
+                  variant="body1"
+                  color="textPrimary"
+                  paragraph={true}
+                >
                   {fungus.getFungusBasedOnId.habitatAndPrevalence}
                 </Typography>
               </>
@@ -156,7 +168,11 @@ export const FungiInfo = ({ fungusId }: Props) => {
                 <Typography variant="h6" sx={{ py: 1 }}>
                   Lignende arter
                 </Typography>
-                <Typography variant="body1" color={blackOlive} paragraph={true}>
+                <Typography
+                  variant="body1"
+                  color="textPrimary"
+                  paragraph={true}
+                >
                   {fungus.getFungusBasedOnId.similarSpecies}
                 </Typography>
               </>

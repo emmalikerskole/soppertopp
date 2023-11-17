@@ -29,7 +29,7 @@ interface Props {
 export const ObservationListItem = ({ observation }: Props) => {
   const [expandedInfoOpen, setExpandedInfoOpen] = useState(false);
   const originalDateString = observation.date;
-  const [year, month, day] = originalDateString.split('.');
+  const [year, month, day] = originalDateString.split(".");
   const reformattedDateString = `${day}.${month}.${year}`;
 
   return (
