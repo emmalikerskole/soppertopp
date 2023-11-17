@@ -5,6 +5,7 @@ import {
   ToggleButton,
   Tooltip,
   Typography,
+  ToggleButtonGroup
 } from "@mui/material";
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
@@ -12,7 +13,6 @@ import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
 import ListItem from '@mui/material/ListItem';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import { ToggleButtonGroup } from '@mui/material';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import CloseIcon from '@mui/icons-material/Close';
@@ -87,12 +87,29 @@ export default function NavSettingsDrawer() {
     event: React.MouseEvent<HTMLElement>,
     newSearchActivation: boolean,
   ) => {
-    setIsSearchActivationAuto(newSearchActivation)
+    console.log("before: ", isSearchActivationAuto, newSearchActivation)
+    if (newSearchActivation !== null) {
+      setIsSearchActivationAuto(newSearchActivation)
+    }
+    console.log("before: ", isSearchActivationAuto, newSearchActivation)
   };
 
   const handleSelectedBatchSizeChange = (event: Event, value: number | number[]) => {
     const newSize = Array.isArray(value) ? value[0] : value;
     setSelectedBatchSize(Number(newSize));
+  };
+
+  const commonToggleButtonStyle = {
+    '&.Mui-selected': {
+      backgroundColor: "rgba(226,92,40,0.15)",
+      border: `1px solid ${theme.palette.primary.main}`,
+      color: theme.palette.primary.main,
+    },
+    '&.Mui-hovered': {
+      backgroundColor: "rgba(226,92,40,0.15)",
+      border: `1px solid ${theme.palette.primary.main}`,
+      color: theme.palette.primary.main,
+    },
   };
 
 
@@ -125,14 +142,14 @@ export default function NavSettingsDrawer() {
           Fargemodus
         </Typography>
         <ListItem key={"ColorTheme"} disablePadding sx={{ justifyContent: "center", mt: 0.5, mb: 2 }}>
-          <ToggleButtonGroup size="small" exclusive onChange={handleColorMode} value={mode} aria-label="colorTheme">
-            <ToggleButton value="light">
+          <ToggleButtonGroup size="small" exclusive onChange={handleColorMode} value={mode} aria-label="colorTheme" >
+          <ToggleButton value="light" sx={{...commonToggleButtonStyle, borderRightColor: theme.palette.primary.main}}>
               <LightModeIcon fontSize="small" sx={{mr:0.5}} />
-              <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left" }}>
+              <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left", color: "inherit" }}>
                 Lys
               </Typography>
             </ToggleButton>
-            <ToggleButton value="dark">
+            <ToggleButton value="dark" sx={{...commonToggleButtonStyle, borderLeftColor: theme.palette.primary.main}}>
               <DarkModeIcon fontSize="small" sx={{mr:0.5}} />
               <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left" }}>
                 Mørk
@@ -146,12 +163,12 @@ export default function NavSettingsDrawer() {
         </Typography>
         <ListItem key={"searchActivation"} disablePadding sx={{ justifyContent: "center", mt: 0.5, mb: 2 }}>
           <ToggleButtonGroup size="small" exclusive onChange={handleSearchActivation} value={isSearchActivationAuto} aria-label="search">
-            <ToggleButton value={true}>
+            <ToggleButton value={true} sx={{...commonToggleButtonStyle, borderRightColor: theme.palette.primary.main}}>
               <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left" }}>
                 Endring
               </Typography>
             </ToggleButton>
-            <ToggleButton value={false}>
+            <ToggleButton value={false} sx={{...commonToggleButtonStyle, borderLeftColor: theme.palette.primary.main}}>
               <Typography variant="body2" textTransform={"none"} sx={{ textAlign: "left" }}>
                 Søk-klikk
               </Typography>
