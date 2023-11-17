@@ -12,43 +12,52 @@ import { useThemeContext } from "../hooks/useThemeContext";
  * @returns a navigation bar including a logo and a searchbox
  */
 const NavBar = () => {
-  const { isScreenMinimumSmall } = useScreenBreakPoints();
+  const { isScreenMinimumMedium } = useScreenBreakPoints();
   const { theme } = useThemeContext();
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="fixed" elevation={0}  
-        sx={{ 
-          backgroundColor: theme.palette.background.paper, 
-          height: 60,
-          justifyContent: "center", 
+      <AppBar
+        position="fixed"
+        elevation={0}
+        sx={{
+          backgroundColor: theme.palette.background.paper,
+          height: isScreenMinimumMedium ? 80 : 60,
+          justifyContent: "center",
           alignItems: "center",
           flexDirection: "row",
-          flexWrap: "nowrap"
-        }}>
-          <Link to="/" style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}>
-            <img
-              src={logo}
-              alt="Logo"
-              style={{ width: "42px", marginRight: "5px" }}
-            />
-            {isScreenMinimumSmall && (
-              <Typography
-                variant="h6"
-                color="primary"
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  flexGrow: 1,
-                  textDecoration: "none",
-                  fontWeight: 1000,
-                }}
-              >
-                SoppErTopp
-              </Typography>
-            )}
-          </Link>
-        <Toolbar 
+          flexWrap: "nowrap",
+        }}
+      >
+        <Link
+          to="/"
+          style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}
+        >
+          <img
+            src={logo}
+            alt="Logo"
+            style={{
+              width: isScreenMinimumMedium ? "60px" : "42px",
+              marginRight: "5px",
+            }}
+          />
+          {isScreenMinimumMedium && (
+            <Typography
+              variant={"h5"}
+              color="primary"
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                flexGrow: 1,
+                textDecoration: "none",
+                fontWeight: 1000,
+              }}
+            >
+              SoppErTopp
+            </Typography>
+          )}
+        </Link>
+        <Toolbar
           sx={{
             display: "flex",
             position: "fixed",
@@ -56,12 +65,21 @@ const NavBar = () => {
             mx: 5,
             width: "100vw",
             left: 0,
-            right: 0, 
+            right: 0,
           }}
         >
-        <Box sx={{ display: "flex", position: "fixed", right: 0, left: 0, justifyContent:"center", mx: 7,}}>
-          <NavSearchBar />
-        </Box>
+          <Box
+            sx={{
+              display: "flex",
+              position: "fixed",
+              right: 0,
+              left: 0,
+              justifyContent: "center",
+              mx: 7,
+            }}
+          >
+            <NavSearchBar />
+          </Box>
         </Toolbar>
         <Box sx={{ display: "flex", position: "fixed", right: 0 }}>
           <NavSettingsDrawer />

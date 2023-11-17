@@ -1,7 +1,12 @@
 import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
 import { useRecoilState, useRecoilValue } from "recoil";
-import { selectedGenusState, selectedRiskLevelState, activeGenusState, activeRiskLevelState } from "../states/filterState";
+import {
+  selectedGenusState,
+  selectedRiskLevelState,
+  activeGenusState,
+  activeRiskLevelState,
+} from "../states/filterState";
 import { NewObservationForm } from "./NewObservationForm";
 import {
   selectedFungusIdForObservationState,
@@ -9,23 +14,28 @@ import {
 } from "../states/observationInputState";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { useEffect, useState } from "react";
-import { isSearchActivationAutoState, selectedSearchState, activeSearchState } from "../states/searchState";
+import {
+  isSearchActivationAutoState,
+  selectedSearchState,
+  activeSearchState,
+} from "../states/searchState";
 import { FilterButtonGenus } from "./FilterButtonGenus";
 import { FilterButtonRiskLevel } from "./FilterButtonRiskLevel";
 import SortButton from "./SortButton";
 import { useQuery } from "@apollo/client";
 import { selectedSortState, activeSortState } from "../states/sortState";
-import {
-  FungusFromListData,
-  GET_FUNGI_FOR_LIST,
-} from "../api/fungusQueries";
+import { FungusFromListData, GET_FUNGI_FOR_LIST } from "../api/fungusQueries";
 import { CustomButton } from "./CustomButton";
 import { CustomLoadButton } from "./CustomLoadButton";
 import { useThemeContext } from "../hooks/useThemeContext";
-import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
-import PlaylistRemoveIcon from '@mui/icons-material/PlaylistRemove';
-import QueryStatsRoundedIcon from '@mui/icons-material/QueryStatsRounded';
-import { selectedBatchSizeState, activeBatchSizeState } from "../states/searchState";
+import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
+import PlaylistRemoveIcon from "@mui/icons-material/PlaylistRemove";
+import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
+import {
+  selectedBatchSizeState,
+  activeBatchSizeState,
+} from "../states/searchState";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -33,14 +43,15 @@ import { selectedBatchSizeState, activeBatchSizeState } from "../states/searchSt
  * @returns A React functional component for a list of fungi cards
  */
 export default function FungiList() {
-  const selectedSearch = useRecoilValue(selectedSearchState); 
+  const selectedSearch = useRecoilValue(selectedSearchState);
   const selectedGenus = useRecoilValue(selectedGenusState);
   const selectedRiskLevel = useRecoilValue(selectedRiskLevelState);
   const selectedSort = useRecoilValue(selectedSortState);
 
   const [activeSearch, setActiveSearch] = useRecoilState(activeSearchState);
   const [activeGenus, setActiveGenus] = useRecoilState(activeGenusState);
-  const [activeRiskLevel, setActiveRiskLevel] = useRecoilState(activeRiskLevelState);
+  const [activeRiskLevel, setActiveRiskLevel] =
+    useRecoilState(activeRiskLevelState);
   const [activeSort, setActiveSort] = useRecoilState(activeSortState);
 
   const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
@@ -53,15 +64,17 @@ export default function FungiList() {
   );
   const [isToTopButtonVisible, setIsToTopButtonVisible] = useState(false);
   const [isSettingsVisible, setIsSettingsVisible] = useState(true);
-  const isSearchActivationAuto= useRecoilValue(isSearchActivationAutoState);
+  const isSearchActivationAuto = useRecoilValue(isSearchActivationAutoState);
   const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
-  const [activeBatchSize, setActiveBatchSize] = useRecoilState(activeBatchSizeState);
+  const [activeBatchSize, setActiveBatchSize] =
+    useRecoilState(activeBatchSizeState);
+  const { isScreenMinimumMedium } = useScreenBreakPoints();
 
   const { theme } = useThemeContext();
 
   const sortDictionary: {
     [key: string]: string[];
-    "Standard": string[];
+    Standard: string[];
     "Navn A-Å": string[];
     "Navn Å-A": string[];
     "Latin A-Å": string[];
@@ -69,7 +82,7 @@ export default function FungiList() {
     "Risiko høy": string[];
     "Risiko lav": string[];
   } = {
-    "Standard": ["", ""],
+    Standard: ["", ""],
     "Navn A-Å": ["asc", "name"],
     "Navn Å-A": ["desc", "name"],
     "Latin A-Å": ["asc", "latinName"],
@@ -78,29 +91,29 @@ export default function FungiList() {
     "Risiko lav": ["asc", "riskLevel"],
   };
 
-  const { loading, error, data, fetchMore } = useQuery(
-    GET_FUNGI_FOR_LIST,
-    {
-      variables: {
-        search: activeSearch,
-        genus: activeGenus,
-        riskLevel: activeRiskLevel,
-        first: activeBatchSize,
-        offset: 0,
-        orderBy: sortDictionary[activeSort] 
-          ? sortDictionary[activeSort][1] 
-          : undefined,
-        order: sortDictionary[activeSort] 
-          ? sortDictionary[activeSort][0] 
-          : undefined,
-      },
+  const { loading, error, data, fetchMore } = useQuery(GET_FUNGI_FOR_LIST, {
+    variables: {
+      search: activeSearch,
+      genus: activeGenus,
+      riskLevel: activeRiskLevel,
+      first: activeBatchSize,
+      offset: 0,
+      orderBy: sortDictionary[activeSort]
+        ? sortDictionary[activeSort][1]
+        : undefined,
+      order: sortDictionary[activeSort]
+        ? sortDictionary[activeSort][0]
+        : undefined,
     },
-  );
+  });
 
-  const listData = data && data.getFungiForList ? data.getFungiForList : {
-    fungiList: [],
-    matches: 0,
-  };
+  const listData =
+    data && data.getFungiForList
+      ? data.getFungiForList
+      : {
+          fungiList: [],
+          matches: 0,
+        };
 
   const { fungiList, matches } = listData;
   const hasNext = fungiList.length < matches;
@@ -122,8 +135,8 @@ export default function FungiList() {
 
   useEffect(() => {
     if (isSearchActivationAuto) {
-      updateActiveSearchParameters()
-    } 
+      updateActiveSearchParameters();
+    }
   }, [selectedGenus, selectedRiskLevel, selectedSort, isSearchActivationAuto]);
 
   const handleLoadMore = () => {
@@ -142,12 +155,12 @@ export default function FungiList() {
         },
         updateQuery: (prev, { fetchMoreResult }) => {
           if (!fetchMoreResult) return prev; // Ensure fetchMoreResult is not null
-  
+
           const updatedFungiList = [
             ...prev.getFungiForList.fungiList, // Merge previous data
             ...fetchMoreResult.getFungiForList.fungiList, // Merge new data
           ];
-  
+
           return {
             getFungiForList: {
               ...prev.getFungiForList,
@@ -180,23 +193,37 @@ export default function FungiList() {
   };
 
   return (
-    <Box sx={{ mb: 12, pt: "65px", display: "flex", minWidth: "100vw", justifyContent:"center"}}>
+    <Box
+      sx={{
+        mb: 12,
+        pt: (() => {
+          if (isSettingsVisible) {
+            return isScreenMinimumMedium ? "85px" : "65px";
+          } else {
+            return isScreenMinimumMedium ? "45px" : "25px";
+          }
+        })(),
+        display: "flex",
+        minWidth: "100vw",
+        justifyContent: "center",
+      }}
+    >
       {isSettingsVisible && (
-      <Box
-        sx={{
-          display: "flex",
-          position: "fixed",
-          gap: "1px",
-          justifyContent: "center",
-          width: "100vw",
-          left: 0,
-          zIndex: 1,
-        }}
-      >
-        <FilterButtonGenus />
-        <FilterButtonRiskLevel />
-        <SortButton />
-      </Box>
+        <Box
+          sx={{
+            display: "flex",
+            position: "fixed",
+            gap: "1px",
+            justifyContent: "center",
+            width: "100vw",
+            left: 0,
+            zIndex: 1,
+          }}
+        >
+          <FilterButtonGenus />
+          <FilterButtonRiskLevel />
+          <SortButton />
+        </Box>
       )}
       <Box
         sx={{
@@ -216,14 +243,15 @@ export default function FungiList() {
             flex: "1",
           }}
         >
-          <QueryStatsRoundedIcon sx={{mr:0.8, mb: 0.2, color: "textSecondary"}} />
-          <Typography
-            color={"textSecondary"}
-            sx={{ textAlign: "left" }}
-            >
-              {matches === 0 ? "Ingen sopper funnet" 
-              : (matches === 1 ? "Søket fant 1 sopp" 
-              : `Søket fant ${matches} sopper`)}
+          <QueryStatsRoundedIcon
+            sx={{ mr: 0.8, mb: 0.2, color: "textSecondary" }}
+          />
+          <Typography color={"textSecondary"} sx={{ textAlign: "left" }}>
+            {matches === 0
+              ? "Ingen sopper funnet"
+              : matches === 1
+              ? "Søket fant 1 sopp"
+              : `Søket fant ${matches} sopper`}
           </Typography>
         </Box>
         <Box
@@ -248,9 +276,7 @@ export default function FungiList() {
             <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
               Det skjedde en feil ved henting av sopper: {error.message}
             </Typography>
-          ) : (
-            null
-          )}
+          ) : null}
           <NewObservationForm
             fungusId={selectedFungusIdForObservation}
             fungusName={selectedFungusNameForObservation}
@@ -267,23 +293,26 @@ export default function FungiList() {
           </Box>
         </Box>
       </Box>
-      
+
       <Box
-      sx={{
-        display: "flex",
-        position: "fixed",
-        bottom: 30,
-        left: "50vw",
-        transform: "translateX(-50%)",
-        zIndex: 20,
-        gap: "15px",
-      }}
+        sx={{
+          display: "flex",
+          position: "fixed",
+          bottom: 30,
+          left: "50vw",
+          transform: "translateX(-50%)",
+          zIndex: 20,
+          gap: "15px",
+        }}
       >
-        <Tooltip 
-        arrow
-        title={isSettingsVisible 
-          ? "Skjul filter og sortering" 
-          : "Vis filter og sortering"}>
+        <Tooltip
+          arrow
+          title={
+            isSettingsVisible
+              ? "Skjul filter og sortering"
+              : "Vis filter og sortering"
+          }
+        >
           <IconButton
             onClick={toggleSettings}
             sx={{
@@ -292,7 +321,7 @@ export default function FungiList() {
                 backgroundColor: theme.palette.secondary.main,
               },
             }}
-            >
+          >
             {isSettingsVisible ? (
               <PlaylistRemoveIcon sx={{ color: "white" }} />
             ) : (
@@ -316,7 +345,6 @@ export default function FungiList() {
           </Tooltip>
         )}
       </Box>
-
     </Box>
   );
 }
