@@ -200,8 +200,6 @@ const StyledTextField = styled(TextField)({
             sx={{
               color: "white",
               boxShadow: "none",
-              textTransform: "none",
-              alignItems: "left",
               backgroundColor: theme.palette.primary.main,
               "&:hover": {
                 backgroundColor: theme.palette.secondary.main,
