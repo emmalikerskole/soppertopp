@@ -187,7 +187,7 @@ export const NewObservationForm = ({
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
     >
-      <DialogTitle color="primary" sx={{ mr: 4, mt: 2 }}>
+      <DialogTitle color="primary" fontSize="24px" sx={{ mr: 4, mt: 2 }}>
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
       <IconButton
@@ -215,7 +215,7 @@ export const NewObservationForm = ({
       <DialogContent sx={{ overflow: "visible" }}>
         {isButtonDisabled ? (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography color="primary" variant="body2" sx={{ mt: 1 }}>
+            <Typography color="textPrimary" variant="body2" sx={{ mt: 1 }}>
               {!isImageInputWithinSize(imageInput)
                 ? "Bildet kan ikke være større enn 1 MB"
                 : !isDateTodayOrBefore(observationDateInput)

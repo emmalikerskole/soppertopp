@@ -179,13 +179,13 @@ export const FungiCard = ({
         <Box display="flex" justifyContent="space-between" width="100%">
           <Link to={`/fungi/${fungus.id}`}>
             <Button size="small">
-              <Typography variant="button" color="primary">
+              <Typography variant="button" color="textSecondary">
                 Les mer
               </Typography>
             </Button>
           </Link>
           <Button onClick={handleNewObservation} size="small">
-            <Typography variant="button" color="primary">
+            <Typography variant="button" color="textSecondary">
               Meld funn
             </Typography>
           </Button>
