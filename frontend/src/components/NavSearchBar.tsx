@@ -198,21 +198,22 @@ const StyledTextField = styled(TextField)({
           <Button
             onClick={resetSearchParameters}
             sx={{
-              borderRadius: 0,
+              color: "white",
               boxShadow: "none",
-              width: "10px",
-              maxWidt: "10px",
-              minWidth: "10px",
-              height: "35px",
+              textTransform: "none",
+              alignItems: "left",
               backgroundColor: theme.palette.primary.main,
               "&:hover": {
                 backgroundColor: theme.palette.secondary.main,
                 boxShadow: "none",
               },
               "&:active": {
-                backgroundColor: theme.palette.primary.main,
                 boxShadow: "none",
+                backgroundColor: theme.palette.primary.main,
               },
+              px: 0,
+              borderTopLeftRadius: 0,
+              borderBottomLeftRadius: 0,
             }}
           >
             <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
