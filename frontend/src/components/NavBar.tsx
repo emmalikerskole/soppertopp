@@ -1,4 +1,4 @@
-import { AppBar, Toolbar, Typography, Box } from "@mui/material";
+import { AppBar, Toolbar, Typography, Box, Button } from "@mui/material";
 import { NavSearchBar } from "./NavSearchBar";
 import { Link } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
@@ -33,14 +33,16 @@ const NavBar = () => {
           to="/"
           style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}
         >
-          <img
-            src={logo}
-            alt="Logo"
-            style={{
-              width: isScreenMinimumMedium ? "60px" : "42px",
-              marginRight: "5px",
-            }}
-          />
+          <Button>
+            <img
+              src={logo}
+              alt="Logo"
+              style={{
+                width: isScreenMinimumMedium ? "60px" : "42px",
+                marginRight: "5px",
+              }}
+            />
+          </Button>
           {isScreenMinimumMedium && (
             <Typography
               variant={"h5"}
