@@ -106,11 +106,11 @@ export default function SortButton() {
           <MenuItem value="Latin Å-A">
             <Typography variant="body2">Latin Å-A</Typography>
           </MenuItem>
-          <MenuItem value="Risiko A-Å">
-            <Typography variant="body2">Risiko A-Å</Typography>
+          <MenuItem value="Risiko Høy">
+            <Typography variant="body2">Risiko Høy</Typography>
           </MenuItem>
-          <MenuItem value="Risiko Å-A">
-            <Typography variant="body2">Risiko Å-A</Typography>
+          <MenuItem value="Risiko Lav">
+            <Typography variant="body2">Risiko Lav</Typography>
           </MenuItem>
         </Select>
       </Tooltip>
