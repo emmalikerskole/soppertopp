@@ -211,9 +211,7 @@ const StyledTextField = styled(TextField)({
                 boxShadow: "none",
                 backgroundColor: theme.palette.primary.main,
               },
-              px: 0,
-              borderTopLeftRadius: 0,
-              borderBottomLeftRadius: 0,
+              borderRadius: 0,
             }}
           >
             <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
