@@ -30,6 +30,9 @@ export const CustomButton = ({ label, onClick, sx }: Props) => {
     "&:hover": {
       backgroundColor: theme.palette.secondary.main,
       boxShadow: "none",
+      "& .MuiTypography-root": {
+        color: "#edeae4", // Change text color to white on button hover
+      },
     },
     "&:active": {
       boxShadow: "none",
@@ -39,7 +42,10 @@ export const CustomButton = ({ label, onClick, sx }: Props) => {
 
   return (
     <StyledButton color="primary" variant="contained" onClick={onClick} sx={sx}>
-      <Typography variant="body2">{label}</Typography>
+      <Typography variant="body2" 
+        sx={{ typography: { color: theme.palette.text.tertiary },
+          "&:hover": { color: "#edeae4" }}}
+      >{label}</Typography>
     </StyledButton>
   );
 };

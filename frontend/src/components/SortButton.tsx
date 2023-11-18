@@ -15,7 +15,15 @@ export const SortButton = () => {
   };
 
   return (
-    <Box>
+    <Box
+    sx={{
+      "&:hover": {
+        "& .MuiTypography-root": {
+          color: "#edeae4",
+        }
+      }
+    }}
+    >
       <FormControl
         variant="filled"
         sx={{
@@ -23,11 +31,16 @@ export const SortButton = () => {
           minWidth: 120,
           backgroundColor: theme.palette.primary.main,
           borderRadius: "4px",
-          ":hover": { backgroundColor: theme.palette.secondary.main },
+          "&:hover": { 
+            backgroundColor: theme.palette.secondary.main
+          },
         }}
       >
         <InputLabel>
-          <Typography variant="body2" color="white">
+          <Typography 
+            variant="body2" 
+            color={theme.palette.text.tertiary}
+            >
             Sortering
           </Typography>
         </InputLabel>
@@ -37,7 +50,7 @@ export const SortButton = () => {
           onChange={handleChange}
           inputProps={{ "aria-label": "Without label" }}
           sx={{
-            typography: { variant: "body2", color: theme.palette.text.primary },
+            typography: { variant: "body2", color: theme.palette.text.tertiary },
           }}
         >
           <MenuItem value="">

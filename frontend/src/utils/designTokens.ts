@@ -22,6 +22,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           text: {
             primary: "#3f3f37",
             secondary: "#878472",
+            tertiary: "#171717",
           },
           background: {
             paper: "#fff",
@@ -40,6 +41,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           text: {
             primary: "#edeae4",
             secondary: "#D3C6C6",
+            tertiary: "#171717",
           },
           background: {
             paper: "#232323",

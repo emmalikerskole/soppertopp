@@ -56,7 +56,16 @@ export const FilterButton = () => {
   };
 
   return (
-    <Box>
+    <Box
+      sx={{
+        "&:hover": {
+          color: "#edeae4",
+          "& .MuiTypography-root": {
+            color: "#edeae4",
+          }
+        }
+      }}
+    >
       <FormControl
         variant="filled"
         sx={{
@@ -64,12 +73,17 @@ export const FilterButton = () => {
           width: 200,
           backgroundColor: theme.palette.primary.main,
           borderRadius: "4px",
-          ":hover": { backgroundColor: theme.palette.secondary.main },
+          ":hover": { 
+            backgroundColor: theme.palette.secondary.main,
+          },
         }}
       >
         <InputLabel>
-          <Typography variant="body2" color="white">
-            Filtrer på slekt
+          <Typography 
+            variant="body2" 
+            color = {theme.palette.text.tertiary}
+            >
+           Filtrer på slekt
           </Typography>
         </InputLabel>
         <Select
@@ -80,7 +94,7 @@ export const FilterButton = () => {
           renderValue={(selected) => (
             <Typography
               variant="body2"
-              color="white"
+              color="black"
               sx={{
                 overflow: "hidden",
                 textOverflow: "ellipsis",
