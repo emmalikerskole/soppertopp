@@ -1,4 +1,11 @@
-import { Box, Container, Grid, IconButton, Tooltip } from "@mui/material";
+import {
+  Box,
+  Button,
+  Container,
+  Grid,
+  IconButton,
+  Tooltip,
+} from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
@@ -89,14 +96,15 @@ export const FungiInfo = ({ fungusId }: Props) => {
               }}
             >
               <Tooltip title="Klikk for å åpne fullvisning" arrow>
-                <img
-                  alt={"Bilde av " + fungus.getFungusBasedOnId.name}
-                  src={imageUrl ?? defaultImage}
-                  width={isScreenMinimumMedium ? "400px" : "300px"}
-                  height="auto"
-                  onClick={() => setImageDisplayVisible(true)}
-                  style={{ cursor: "pointer" }}
-                />
+                <Button onClick={() => setImageDisplayVisible(true)}>
+                  <img
+                    alt={"Bilde av " + fungus.getFungusBasedOnId.name}
+                    src={imageUrl ?? defaultImage}
+                    width={isScreenMinimumMedium ? "400px" : "300px"}
+                    height="auto"
+                    style={{ cursor: "pointer" }}
+                  />
+                </Button>
               </Tooltip>
               {isScreenMinimumMedium && (
                 <Box sx={{ px: 2 }}>
