@@ -151,6 +151,7 @@ const StyledTextField = styled(TextField)({
             borderBottomRightRadius: 0,
             borderColor: theme.palette.mode === "dark" ? "gray" : "lightgray",
             borderStyle: "solid",
+
             borderWidth: "1px",
             "&:hover": {
               borderColor: theme.palette.primary.main,

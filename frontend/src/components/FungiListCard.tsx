@@ -136,45 +136,49 @@ export const FungiCard = ({
         borderColor: theme.palette.background.paper,
       }}
     >
-      <CardActionArea component={Link} to={`/fungi/${fungus.id}`}>
-        <CardMedia
-          component="img"
-          width={"345px"}
-          height={isScreenMinimumSmall ? "240px" : "150px"}
-          image={imageUrl ?? defaultImage}
-          alt={fungus.name}
-        />
-        <CardContent
-          sx={{
-            textAlign: "left",
-            height: "70px",
-          }}
-        >
-          <Typography
-            variant="h6"
-            component="div"
-            noWrap
-            color="textPrimary"
-            sx={{ marginTop: "-3px" }}
+      <Link to={`/fungi/${fungus.id}`}>
+        <CardActionArea>
+          <CardMedia
+            component="img"
+            width={"345px"}
+            height={isScreenMinimumSmall ? "240px" : "150px"}
+            image={imageUrl ?? defaultImage}
+            alt={fungus.name}
+          />
+          <CardContent
+            sx={{
+              textAlign: "left",
+              height: "70px",
+            }}
           >
-            {fungus.name}
-          </Typography>
-          <Typography
-            variant="body2"
-            color="textPrimary"
-            sx={{ fontStyle: "italic" }}
-          >
-            {fungus.latinName}
-          </Typography>
-        </CardContent>
-      </CardActionArea>
+            <Typography
+              variant="h6"
+              component="div"
+              noWrap
+              color="textPrimary"
+              sx={{ marginTop: "-3px" }}
+            >
+              {fungus.name}
+            </Typography>
+            <Typography
+              variant="body2"
+              color="textPrimary"
+              sx={{ fontStyle: "italic" }}
+            >
+              {fungus.latinName}
+            </Typography>
+          </CardContent>
+        </CardActionArea>
+      </Link>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
-          <Button size="small" component={Link} to={`/fungi/${fungus.id}`}>
-            <Typography variant="button" color="primary">
-              Les mer
-            </Typography>
-          </Button>
+          <Link to={`/fungi/${fungus.id}`}>
+            <Button size="small">
+              <Typography variant="button" color="primary">
+                Les mer
+              </Typography>
+            </Button>
+          </Link>
           <Button onClick={handleNewObservation} size="small">
             <Typography variant="button" color="primary">
               Meld funn

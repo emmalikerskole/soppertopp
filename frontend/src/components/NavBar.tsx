@@ -29,18 +29,20 @@ const NavBar = () => {
           flexWrap: "nowrap",
         }}
       >
-        <Button
-          component={Link} to={"/"}
-          sx={{ display: "flex", position: "fixed", left: 6, zIndex: 100, textTransform: "none" }}
+        <Link
+          to="/"
+          style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}
         >
-          <img
-            src={logo}
-            alt="Logo"
-            style={{
-              width: isScreenMinimumMedium ? "60px" : "42px",
-              marginRight: "10px",
-            }}
-          />
+          <Button>
+            <img
+              src={logo}
+              alt="Logo"
+              style={{
+                width: isScreenMinimumMedium ? "60px" : "42px",
+                marginRight: "5px",
+              }}
+            />
+          </Button>
           {isScreenMinimumMedium && (
             <Typography
               variant={"h5"}
@@ -56,7 +58,7 @@ const NavBar = () => {
               SoppErTopp
             </Typography>
           )}
-        </Button>
+        </Link>
         <Toolbar
           sx={{
             display: "flex",
