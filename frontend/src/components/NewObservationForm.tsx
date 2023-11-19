@@ -201,7 +201,7 @@ export const NewObservationForm = ({
       >
         <CloseIcon />
       </IconButton>
-      <DialogContent>
+      <DialogContent sx={{ color: "backgroundPaper"}}>
         <NewObservationInputFields />
         <DialogContentText
           variant="body2"
@@ -225,7 +225,7 @@ export const NewObservationForm = ({
                 ? "Vennligst velg et sted i Norge eller Svalbard"
                 : "Vennligst fyll inn alle felt og velg et sted"}
             </Typography>
-            <Button disabled>Send inn</Button>
+            <Button disabled >Send inn</Button>
           </Box>
         ) : loading ? (
           <Typography>Laster opp...</Typography>

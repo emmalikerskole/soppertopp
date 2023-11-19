@@ -44,7 +44,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             tertiary: "#171717",
           },
           background: {
-            paper: "#1E1E1E",//"#232323",
+            paper: "#232323",//"#1E1E1E",
             default: "#171717",
           },
         }),
