@@ -9,11 +9,16 @@ import {
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { useEffect, useState } from "react";
-import { useRecoilState, useRecoilValue } from "recoil";
+import { useEffect } from "react";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import {
+  dateInputErrorState,
+  descriptionInputErrorState,
   descriptionInputState,
+  imageInputErrorState,
   imageInputState,
+  locationInputErrorState,
+  nameInputErrorState,
   observationDateInputState,
   observationPositionState,
   observerNameInputState,
@@ -23,10 +28,12 @@ import { NewObservationInputFields } from "./NewObservationInputFields";
 import { useMutation } from "@apollo/client";
 import { ADD_OBSERVATION } from "../api/observationQueries";
 import { useClearObservationFormInputFields } from "../hooks/useClearObservationFormInputFields";
-import { Dayjs } from "dayjs";
-import { LatLng } from "leaflet";
-import pointInPolygon from "point-in-polygon";
-import { norwayBounds } from "../utils/norwayBounds";
+import {
+  isDateTodayOrBefore,
+  isStringInputValid,
+  isImageInputWithinSize,
+  isPositionInsideNorway,
+} from "../utils/inputValidationMethods";
 
 interface Props {
   fungusId: number;
@@ -59,7 +66,15 @@ export const NewObservationForm = ({
   const observationPosition = useRecoilValue(observationPositionState);
   const observationDateInput = useRecoilValue(observationDateInputState);
   const [imageInput, setImageInput] = useRecoilState(imageInputState);
-  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const setDateInputError = useSetRecoilState(dateInputErrorState);
+  const setNameInputError = useSetRecoilState(nameInputErrorState);
+  const setDescriptionInputError = useSetRecoilState(
+    descriptionInputErrorState,
+  );
+  const setImageInputError = useSetRecoilState(imageInputErrorState);
+  const [locationInputError, setLocationInputError] = useRecoilState(
+    locationInputErrorState,
+  );
   const clearInputFields = useClearObservationFormInputFields(
     fungusId,
     fungusName,
@@ -70,101 +85,77 @@ export const NewObservationForm = ({
    * Sends the observation to the backend to be saved in the database
    */
   const handleSubmit = async () => {
-    if (observationPosition && observationDateInput) {
-      try {
-        const result = await addObservation({
-          variables: {
-            fungusId: fungusId,
-            observerName: observerNameInput,
-            description: descriptionInput,
-            date: observationDateInput.format("YYYY.MM.DD"),
-            lat: observationPosition.lat,
-            long: observationPosition.lng,
-          },
-        });
+    const errorHappened = checkForInputErrors();
+    if (!errorHappened) {
+      if (observationPosition && observationDateInput) {
+        try {
+          const result = await addObservation({
+            variables: {
+              fungusId: fungusId,
+              observerName: observerNameInput,
+              description: descriptionInput,
+              date: observationDateInput.format("YYYY.MM.DD"),
+              lat: observationPosition.lat,
+              long: observationPosition.lng,
+            },
+          });
 
-        if (result.data) {
-          setDisplayVisible(false);
-          clearInputFields();
-          setTimeout(() => {
-            window.location.reload();
-          }, 200);
+          if (result.data) {
+            setDisplayVisible(false);
+            clearInputFields();
+            setTimeout(() => {
+              window.location.reload();
+            }, 200);
+          }
+        } catch (error) {
+          alert(
+            "Det skjedde en feil ved opplastingen: " + (error as Error).message,
+          );
         }
-      } catch (error) {
-        alert(
-          "Det skjedde en feil ved opplastingen: " + (error as Error).message,
-        );
       }
     }
   };
 
   /**
-   * Image upload validation. Checks whether either an image is not uploaded, or whether the image
-   * size is under or equal to 1 MB.
+   * Validates all the input fields of the observation upload form and sets error states
+   * accordingly.
    *
-   * @param image A file to validate
-   * @returns A boolean
+   * @returns boolean - True if at least one error was detected, false is not
    */
-  const isImageInputWithinSize = (image: File | null) => {
-    return !image || image?.size <= 1048576;
-  };
-
-  /**
-   * Date input validation. Checks whether the input date is either today or the day before today.
-   *
-   * @param date A Dayjs object to validate
-   * @returns A boolean
-   */
-  const isDateTodayOrBefore = (date: Dayjs | null) => {
-    if (!date) {
-      return false;
-    }
-    const today = new Date();
-    return date.isSame(today, "day") || date.isBefore(today, "day");
-  };
-
-  /**
-   * String input validation. Checks whether a string is not merely whitespace.
-   *
-   * @param inputString A string to validate
-   * @returns A boolean
-   */
-  const isStringInputValid = (inputString: string) => {
-    return inputString.trim() !== "";
-  };
-
-  const isMarkerInsideNorway = (markerPosition: LatLng) => {
-    const point = [markerPosition.lng, markerPosition.lat];
-    return (
-      pointInPolygon(point, norwayBounds.features[0].geometry.coordinates[0]) ||
-      pointInPolygon(point, norwayBounds.features[1].geometry.coordinates[0])
-    );
-  };
-
-  /**
-   * Enables the submit button if all necessary requirements are met
-   */
-  useEffect(() => {
-    if (
-      isStringInputValid(observerNameInput) &&
-      isStringInputValid(descriptionInput) &&
-      observationPosition &&
-      observationDateInput &&
-      isImageInputWithinSize(imageInput) &&
-      isDateTodayOrBefore(observationDateInput) &&
-      isMarkerInsideNorway(observationPosition)
-    ) {
-      setIsButtonDisabled(false);
+  const checkForInputErrors = () => {
+    let errorHappened = false;
+    if (!isDateTodayOrBefore(observationDateInput)) {
+      errorHappened = true;
+      setDateInputError(true);
     } else {
-      setIsButtonDisabled(true);
+      setDateInputError(false);
     }
-  }, [
-    observerNameInput,
-    descriptionInput,
-    observationPosition,
-    observationDateInput,
-    imageInput,
-  ]);
+    if (!isStringInputValid(observerNameInput)) {
+      errorHappened = true;
+      setNameInputError(true);
+    } else {
+      setNameInputError(false);
+    }
+    if (!isStringInputValid(descriptionInput)) {
+      errorHappened = true;
+      setDescriptionInputError(true);
+    } else {
+      setDescriptionInputError(false);
+    }
+    if (!isImageInputWithinSize(imageInput)) {
+      errorHappened = true;
+      setImageInputError(true);
+    } else {
+      setImageInputError(false);
+    }
+    if (!observationPosition || !isPositionInsideNorway(observationPosition)) {
+      errorHappened = true;
+      setLocationInputError(true);
+    } else {
+      setLocationInputError(false);
+    }
+    return errorHappened;
+  };
 
   /**
    * Removes the image input when the form is reloaded, ensures no ambiguity of what file is
@@ -205,34 +196,28 @@ export const NewObservationForm = ({
         <NewObservationInputFields />
         <DialogContentText
           variant="body2"
-          color="textPrimary"
+          color={!locationInputError ? "textPrimary" : "error"}
           sx={{ mt: 4, mb: 1 }}
         >
-          Trykk for å velge stedet du gjorde observasjonen:
+          {!locationInputError
+            ? "* Trykk for å velge stedet du gjorde observasjonen:"
+            : "* Vennligst velg et observasjonssted i Norge eller Svalbard:"}
         </DialogContentText>
         <LocationSelectionMap />
       </DialogContent>
       <DialogContent sx={{ overflow: "visible" }}>
-        {isButtonDisabled ? (
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography color="primary" variant="body2" sx={{ mt: 1 }}>
-              {!isImageInputWithinSize(imageInput)
-                ? "Bildet kan ikke være større enn 1 MB"
-                : !isDateTodayOrBefore(observationDateInput)
-                ? "Vennligst velg en gyldig dato"
-                : observationPosition &&
-                  !isMarkerInsideNorway(observationPosition)
-                ? "Vennligst velg et sted i Norge eller Svalbard"
-                : "Vennligst fyll inn alle felt og velg et sted"}
-            </Typography>
-            <Button disabled>Send inn</Button>
-          </Box>
-        ) : loading ? (
+        {loading ? (
           <Typography>Laster opp...</Typography>
         ) : (
-          <Button sx={{ float: "right" }} onClick={handleSubmit}>
-            Send inn
-          </Button>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            {" "}
+            <Typography color="primary" variant="body2" sx={{ mt: 1 }}>
+              Alle felt med * er obligatoriske
+            </Typography>
+            <Button sx={{ float: "right" }} onClick={handleSubmit}>
+              Send inn
+            </Button>
+          </Box>
         )}
       </DialogContent>
     </Dialog>
