@@ -19,7 +19,15 @@ export default function SortButton() {
   };
 
   return (
-    <FormControl>
+    <FormControl
+      sx={{
+        "&:hover": {
+          color: "white",
+          "& .MuiTypography-root": {
+            color: "white"
+          }
+        }
+      }}>
       <Tooltip title="Velg hvordan soppene sorteres" placement="top" arrow>
         <Select
           value={selectedSort}
@@ -64,12 +72,17 @@ export default function SortButton() {
                   position: "absolute",
                   left: -3,
                   bottom: -4,
-                  color: "white",
+                  color: "black",
                 }}
               />
               <ArrowDropUpRoundedIcon
                 fontSize="large"
-                sx={{ position: "absolute", left: -3, top: -4, color: "white" }}
+                sx={{ 
+                  position: "absolute", 
+                  left: -3, 
+                  top: -4, 
+                  color: "black",
+                }}
               />
               {isScreenMinimumMedium && (
                 <Typography variant="body2" color="#F0EAD6">
@@ -78,7 +91,7 @@ export default function SortButton() {
               )}
               <Typography
                 variant="body2"
-                color="white"
+                color="black"
                 sx={{
                   overflow: "hidden",
                   textOverflow: "ellipsis",

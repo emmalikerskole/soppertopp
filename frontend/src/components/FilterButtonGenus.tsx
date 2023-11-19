@@ -59,7 +59,15 @@ export const FilterButtonGenus = () => {
   };
 
   return (
-    <FormControl>
+    <FormControl
+      sx={{
+        "&:hover": {
+          "& .MuiTypography-root": {
+            color: "white", // Change text color to white on button hover
+          },
+        }
+      }}
+    >
       <Tooltip title="Velg soppslekter som vises" placement="top" arrow>
         <Select
           displayEmpty
@@ -67,7 +75,7 @@ export const FilterButtonGenus = () => {
           value={fungiGenus}
           onChange={handleChange}
           sx={{
-            backgroundColor: theme.palette.primary.main,
+            backgroundColor: theme.palette.primary.main, 
             ":hover": { backgroundColor: theme.palette.secondary.main },
             borderRadius: "",
             pl: 2,
@@ -94,11 +102,23 @@ export const FilterButtonGenus = () => {
                 ml: "-2px",
                 mr: "-20px",
                 maxWidth: "30vw",
+
               }}
             >
               <FilterAltRoundedIcon
                 fontSize="medium"
-                sx={{ position: "absolute", left: 3, top: 6, color: "white" }}
+                sx={{ 
+                  position: "absolute", 
+                  left: 3, 
+                  top: 6, 
+                  color: "black",
+                  "&:hover": {
+                    color: "white",
+                    "& .MuiTypography-root": {
+                      color: "white"
+                    }
+                  }
+                }}
               />
               {isScreenMinimumMedium && (
                 <Typography variant="body2" color={"#F0EAD6"}>
@@ -107,7 +127,7 @@ export const FilterButtonGenus = () => {
               )}
               <Typography
                 variant="body2"
-                color="white"
+                color="black"
                 sx={{
                   overflow: "hidden",
                   textOverflow: "ellipsis",

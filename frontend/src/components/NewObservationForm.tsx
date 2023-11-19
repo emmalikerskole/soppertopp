@@ -201,7 +201,7 @@ export const NewObservationForm = ({
       >
         <CloseIcon />
       </IconButton>
-      <DialogContent sx={{ color: "backgroundPaper"}}>
+      <DialogContent>
         <NewObservationInputFields />
         <DialogContentText
           variant="body2"

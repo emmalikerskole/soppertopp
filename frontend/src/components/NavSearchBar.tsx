@@ -215,7 +215,7 @@ const StyledTextField = styled(TextField)({
               },
             }}
           >
-            <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
+            <ReplayRoundedIcon fontSize="small" sx={{ color: "black" }} />
           </Button>
         </Tooltip>
         <Tooltip
@@ -226,7 +226,7 @@ const StyledTextField = styled(TextField)({
         >
           <Button
             sx={{
-              color: "white",
+              color: "black",
               boxShadow: "none",
               width: "55px",
               textTransform: "none",
@@ -235,6 +235,7 @@ const StyledTextField = styled(TextField)({
               "&:hover": {
                 backgroundColor: theme.palette.secondary.main,
                 boxShadow: "none",
+                color: "white",
               },
               "&:active": {
                 boxShadow: "none",
@@ -248,7 +249,9 @@ const StyledTextField = styled(TextField)({
             }}
             onClick={handleSearchClick}
           >
-            <Typography variant="body2" sx={{ pr: 0.4 }}>
+            <Typography 
+              variant="body2" 
+              sx={{ pr: 0.4 }}>
               {isAllSearchParametersEmpty ? "Alle" : "Søk"}
             </Typography>
           </Button>
