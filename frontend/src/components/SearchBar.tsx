@@ -1,9 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Box, IconButton, InputAdornment, TextField } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
 import { CustomButton } from "./CustomButton";
-import { useRecoilState } from "recoil";
-import { searchBarState } from "../states/searchState";
+import { useRecoilState, useSetRecoilState } from "recoil";
+import {
+  activeSearchState,
+  selectedSearchState,
+  isSearchActivationAutoState,
+} from "../states/searchState";
+import {
+  checkboxGenusState,
+  checkboxRiskLevelState,
+} from "../states/filterState";
+import { selectedSortState } from "../states/sortState";
 import { useNavigate } from "react-router-dom";
 
 /**
@@ -13,41 +22,51 @@ import { useNavigate } from "react-router-dom";
  *
  * @returns A styled React functional component for a searchbar and a button
  */ export const SearchBar = () => {
-  const [searchBarValue, setSearchBarValue] = useRecoilState(searchBarState);
   const navigate = useNavigate();
-  const [searchText, setSearchText] = useState("");
+  const setActiveSearch = useSetRecoilState(activeSearchState);
+  const [selectedSearch, setSelectedSearch] =
+    useRecoilState(selectedSearchState);
+  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
+  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
+  const setSelectedSort = useSetRecoilState(selectedSortState);
+  const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
 
-  /**
-   * Ensures the text in the search bar is updated if there is an active search, when the component
-   * is mounted
-   */
-  useEffect(() => {
-    setSearchText(searchBarValue);
-  }, [searchBarValue]);
+  function resetSearchParameters() {
+    setSelectedSearch("");
+    setCheckboxGenus({});
+    setCheckboxRiskLevel({});
+    setSelectedSort("");
+  }
 
   const handleSearchInputChange = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
-    setSearchText(event.target.value);
+    setSelectedSearch(event.target.value);
   };
 
   /**
    * Issues to query to the backend with the searchbar value as a parameter and
    * navigates to the search results page
    */
-  const handleSearch = () => {
-    setSearchBarValue(searchText);
+  const handleSearchClick = () => {
+    setActiveSearch(selectedSearch);
+    if (selectedSearch.length === 0) {
+      resetSearchParameters();
+    }
     navigate("/searchresults");
     window.scrollTo({ top: 0 });
   };
 
-  const handleClearSearch = () => {
-    setSearchText("");
+  const handleResetSearchClick = () => {
+    setSelectedSearch("");
+    if (isSearchActivationAuto) {
+      setActiveSearch("");
+    }
   };
 
   const handleSearchKeyDown = (event: { key: string }) => {
     if (event.key === "Enter") {
-      handleSearch();
+      handleSearchClick();
     }
   };
 
@@ -63,7 +82,7 @@ import { useNavigate } from "react-router-dom";
         variant="filled"
         fullWidth
         onChange={handleSearchInputChange}
-        value={searchText}
+        value={selectedSearch}
         onKeyDown={handleSearchKeyDown}
         InputProps={{
           endAdornment: (
@@ -74,8 +93,8 @@ import { useNavigate } from "react-router-dom";
                 right: "3px",
               }}
             >
-              {searchText && (
-                <IconButton onClick={handleClearSearch}>
+              {selectedSearch && (
+                <IconButton onClick={handleResetSearchClick}>
                   <ClearIcon />
                 </IconButton>
               )}
@@ -84,12 +103,12 @@ import { useNavigate } from "react-router-dom";
         }}
       />
       <CustomButton
-        label={searchText.length === 0 ? "Se alle" : "Søk"}
+        label={selectedSearch.length === 0 ? "Se alle" : "Søk"}
         sx={{
           px: "20px",
           ml: "10px",
         }}
-        onClick={handleSearch}
+        onClick={handleSearchClick}
       />
     </Box>
   );

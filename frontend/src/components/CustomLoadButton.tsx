@@ -25,19 +25,22 @@ const StyledButton = styled(Button)({
  */
 export const CustomLoadButton = ({ label, onClick }: Props) => {
   return (
-    <StyledButton variant="contained" onClick={onClick} disabled sx={{ justifyContent: 'left', paddingLeft: 2}}>
-      <Typography variant="body2">
-        {label} 
-      </Typography>
-      <CircularProgress 
-      size={16} 
-      color="inherit" 
-      sx={{
-        color: "inherit",
-        animationDuration: '2000ms',
-        position: 'absolute',
-        right: 13,
-      }}
+    <StyledButton
+      variant="contained"
+      onClick={onClick}
+      disabled
+      sx={{ justifyContent: "left", paddingLeft: 2 }}
+    >
+      <Typography variant="body2">{label}</Typography>
+      <CircularProgress
+        size={16}
+        color="inherit"
+        sx={{
+          color: "inherit",
+          animationDuration: "2000ms",
+          position: "absolute",
+          right: 13,
+        }}
       />
     </StyledButton>
   );

@@ -20,6 +20,7 @@ import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
+import { FungusFromListData } from "../api/fungusQueries";
 import cr from "/icons/risk_CR_base.png";
 import dd from "/icons/risk_DD_base.png";
 import en from "/icons/risk_EN_base.png";
@@ -57,16 +58,6 @@ const getRiskImage = (riskLevel: string) => {
   }
 };
 
-interface FungiCardProps {
-  fungus: {
-    id: number;
-    name: string;
-    riskLevel: string;
-    latinName: string;
-  };
-  setIsNewObservationFormVisible: (b: boolean) => void;
-}
-
 // Get a tooltip based on the fungus' risk level
 const getRiskLevelTooltip = (riskLevel: string) => {
   switch (riskLevel) {
@@ -91,6 +82,10 @@ const getRiskLevelTooltip = (riskLevel: string) => {
   }
 };
 
+interface FungiCardProps {
+  fungus: FungusFromListData;
+  setIsNewObservationFormVisible: (b: boolean) => void;
+}
 export const FungiCard = ({
   fungus,
   setIsNewObservationFormVisible,

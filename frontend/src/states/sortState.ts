@@ -1,6 +1,11 @@
 import { atom } from "recoil";
 
-export const sortState = atom({
-  key: "sortState",
+export const activeSortState = atom({
+  key: "activeSortState",
+  default: "",
+});
+
+export const selectedSortState = atom({
+  key: "selectedSortState",
   default: "",
 });

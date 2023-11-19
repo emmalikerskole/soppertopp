@@ -42,9 +42,8 @@ export const ObservationsMap = ({
   displayVisible,
   setDisplayVisible,
 }: Props) => {
-  // Set initial coordinates to the middle of Norway
   const initialCoordinates = {
-    lat: parseFloat("65"),
+    lat: parseFloat("70"),
     lng: parseFloat("17"),
   };
   const [clickedObservationId, setClickedObservationId] = useState<number>();
@@ -86,7 +85,7 @@ export const ObservationsMap = ({
       <Box sx={{ minHeight: "100%", minWidth: "100%", display: "block" }}>
         <MapContainer
           center={initialCoordinates}
-          zoom={isScreenMinimumSmall ? 5 : 4}
+          zoom={3}
           style={{
             width: "100%",
             height: "70vh",
@@ -113,7 +112,7 @@ export const ObservationsMap = ({
                   }}
                 >
                   <Tooltip>
-                    <div
+                    <Box
                       style={{
                         textAlign: "center",
                         display: "flex",
@@ -127,7 +126,7 @@ export const ObservationsMap = ({
                       <Typography variant="body2">
                         {observation.date}
                       </Typography>
-                    </div>
+                    </Box>
                   </Tooltip>
                 </Marker>
               ),
