@@ -18,8 +18,8 @@ type Fungus {
 }
 
 type FungiListResponse {
-  fungiList: [Fungus]
-  matches: Int
+    fungiList: [Fungus]
+    matches: Int
 }
 
 type Observation {
@@ -32,19 +32,18 @@ type Observation {
     long: Float!
 }
 
+type Observations {
+    observations: [Observation]
+    matches: Int
+}
+
 type Query {
     getFungiSpecies: [String]
     getFungiForList(search: String, genus: [String], riskLevel: [String], first: Int, offset: Int, orderBy: String, order: String): FungiListResponse
     getFungusBasedOnId(id: Int): Fungus
-    getObservationsOfFungiId(fungusId: Int, first: Int, offset: Int, order: String): [Observation]
+    getObservationsOfFungiId(fungusId: Int, first: Int, offset: Int, order: String): Observations
     getObservationBasedOnId(id: Int): Observation
 }
-
-type FungiListResponse {
-    fungiList: [Fungus]
-    matches: Int
-}
-
 
 type Mutation {
     addFungusSpecies(
