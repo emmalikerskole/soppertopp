@@ -75,16 +75,16 @@ export default function FungiList() {
     "Navn Å-A": string[];
     "Latin A-Å": string[];
     "Latin Å-A": string[];
-    "Risiko A-Å": string[];
-    "Risiko Å-A": string[];
+    "Risiko Høy": string[];
+    "Risiko Lav": string[];
   } = {
     Standard: ["", ""],
     "Navn A-Å": ["asc", "name"],
     "Navn Å-A": ["desc", "name"],
     "Latin A-Å": ["asc", "latinName"],
     "Latin Å-A": ["desc", "latinName"],
-    "Risiko A-Å": ["asc", "riskLevel"],
-    "Risiko Å-A": ["desc", "riskLevel"],
+    "Risiko Høy": ["desc", "riskLevel"],
+    "Risiko Lav": ["asc", "riskLevel"],
   };
 
   const { loading, error, data, fetchMore } = useQuery(GET_FUNGI_FOR_LIST, {
