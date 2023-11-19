@@ -3,6 +3,7 @@ import Typography from "@mui/material/Typography";
 import RiskLevelList from "./RiskLevelList";
 import { IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { useThemeContext } from "../hooks/useThemeContext.ts";
 
 interface Props {
   fungusName: string;
@@ -26,6 +27,7 @@ export const RiskLevelDisplay = ({
   riskLevel,
   handleCloseRiskModal,
 }: Props) => {
+  const { theme } = useThemeContext();
   return (
     <Box
       sx={{
@@ -62,8 +64,12 @@ export const RiskLevelDisplay = ({
         <CloseIcon />
       </IconButton>
       <Typography sx={{ m: 1, textAlign: "center", color: "textPrimary" }}>
-        {fungusName} har blitt kategorisert under risikonivå {riskLevel} av
-        IUCN. Les mer om hver kategori under.
+        {fungusName} har blitt kategorisert under IUCN's risikovurdering "{riskLevel ? riskLevel : "NE" }. Les beskrivelsene for hver kategori nedenfor, eller utforsk {" "}
+        <a 
+          style={{ color: theme.palette.primary.main, cursor: "pointer", textDecoration: "underline"}}
+          href="https://www.iucnredlist.org/">IUCN's rødeliste
+        </a>
+        {" "} sin nettside.
       </Typography>
       <RiskLevelList />
     </Box>

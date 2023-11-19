@@ -1,4 +1,4 @@
-import { Box, Container, Grid, IconButton, Tooltip } from "@mui/material";
+import { Box, Container, Grid, IconButton, Modal, Tooltip } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
@@ -8,12 +8,15 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { useQuery } from "@apollo/client";
 import { GET_FUNGUS, GetFungusReturnData } from "../api/fungusQueries";
 import defaultImage from "/images/default.png";
+import { riskLevels } from "../utils/riskLevels.ts"; 
+import { RiskLevelDisplay } from "./RiskLevelDisplay";
 
 interface Props {
   fungusId: number;
 }
 import { ImageDisplay } from "./ImageDisplay.tsx";
 import { useThemeContext } from "../hooks/useThemeContext.ts";
+import RiskLevelButton from "./RiskLevelButton.tsx";
 
 /**
  * A React functional component for displaying details of each mushroom
@@ -31,8 +34,15 @@ export const FungiInfo = ({ fungusId }: Props) => {
   });
   const fungus: GetFungusReturnData = data;
   const { theme } = useThemeContext();
-
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const handleOpenRiskModal = () => setOpen(true);
+  const handleCloseRiskModal = () => setOpen(false);
+  const [riskLevel, setRiskLevel] = useState(fungus?.getFungusBasedOnId?.riskLevel || "NE");
+
+  useEffect(() => {
+    setRiskLevel(fungus?.getFungusBasedOnId?.riskLevel || "NE");
+  }, [data, fungus]);
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -175,6 +185,35 @@ export const FungiInfo = ({ fungusId }: Props) => {
                 >
                   {fungus.getFungusBasedOnId.similarSpecies}
                 </Typography>
+              </>
+            )}
+            {riskLevel.length > 0 && (
+              <>
+                <Typography variant="h6" sx={{ py: 1, display: "flex", justifyContent: "left", alignItems: "center", position: "relative", paddingRight: "50px" }}>
+                  <RiskLevelButton fungus={fungus.getFungusBasedOnId} size={45} buttonStyle={{ position: "absolute", right: -5, top: -3 }} />
+                  Risikovurdering:{` ${riskLevel}, "${riskLevels.find((rl) => rl.code === riskLevel)?.fullFormNorwegian.toLowerCase()}"`}
+                </Typography>
+                <Typography variant="body1" color="textPrimary" paragraph={true}>
+                  Etter kriterier fra IUCN's rødeliste har {fungus.getFungusBasedOnId.name.toLowerCase()} blitt kategorisert under risikovurdering "{riskLevels.find((rl) => rl.code === riskLevel)?.fullFormNorwegian}" ({riskLevel}, {riskLevels.find((rl) => rl.code === riskLevel)?.fullFormEnglish}). Om riskovurderingen "{riskLevel}" : {riskLevels.find((rl) => rl.code === riskLevel)?.description}
+                </Typography>
+                <Typography variant="body1" color="textPrimary" paragraph={true}>
+                  <span
+                    style={{ color: theme.palette.primary.main, cursor: "pointer", textDecoration: "underline" }}
+                    onClick={handleOpenRiskModal}
+                  >
+                    Klikk her
+                  </span>
+                  {" "} for en oversikt over all risikovurderingene.
+                </Typography>
+                <Modal open={open} onClose={handleCloseRiskModal}>
+                  <div>
+                    <RiskLevelDisplay
+                      fungusName={fungus.getFungusBasedOnId.name}
+                      riskLevel={riskLevel}
+                      handleCloseRiskModal={handleCloseRiskModal}
+                    />
+                  </div>
+                </Modal>
               </>
             )}
           </Grid>
