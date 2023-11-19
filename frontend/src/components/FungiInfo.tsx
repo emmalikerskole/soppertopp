@@ -8,7 +8,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { useQuery } from "@apollo/client";
 import { GET_FUNGUS, GetFungusReturnData } from "../api/fungusQueries";
 import defaultImage from "/images/default.png";
-import { riskLevels } from "../utils/riskLevels.ts"; 
+import { riskLevels, RiskLevel } from "../utils/riskLevels.ts"; 
 import { RiskLevelDisplay } from "./RiskLevelDisplay";
 
 interface Props {
@@ -38,12 +38,19 @@ export const FungiInfo = ({ fungusId }: Props) => {
   const [open, setOpen] = useState(false);
   const handleOpenRiskModal = () => setOpen(true);
   const handleCloseRiskModal = () => setOpen(false);
-  const [riskLevel, setRiskLevel] = useState(fungus?.getFungusBasedOnId?.riskLevel || "NE");
-
+  const [riskLevelData, setRiskLevelData] = useState({
+    code: "NE", 
+    fullFormNorwegian: "",
+    fullFormEnglish: "",
+    description: "",
+  });
+  
   useEffect(() => {
-    setRiskLevel(fungus?.getFungusBasedOnId?.riskLevel || "NE");
+    const riskLevel = fungus?.getFungusBasedOnId?.riskLevel || "NE";
+    const fungusRiskLevelData : RiskLevel = riskLevels.find((rl) => rl.code === riskLevel) || riskLevels[8];
+    setRiskLevelData(fungusRiskLevelData) ;
   }, [data, fungus]);
-
+  
   const loadImage = (url: string) => {
     const img = new Image();
     img.src = url;
@@ -187,14 +194,14 @@ export const FungiInfo = ({ fungusId }: Props) => {
                 </Typography>
               </>
             )}
-            {riskLevel.length > 0 && (
+            {riskLevelData.code.length > 0 && (
               <>
-                <Typography variant="h6" sx={{ py: 1, display: "flex", justifyContent: "left", alignItems: "center", position: "relative", paddingRight: "50px" }}>
-                  <RiskLevelButton fungus={fungus.getFungusBasedOnId} size={45} buttonStyle={{ position: "absolute", right: -5, top: -3 }} />
-                  Risikovurdering:{` ${riskLevel}, "${riskLevels.find((rl) => rl.code === riskLevel)?.fullFormNorwegian.toLowerCase()}"`}
+                <Typography variant="h6" sx={{ py: 1, display: "flex", justifyContent: "left", alignItems: "center", position: "relative", paddingRight: "50px", pl: "45px" }}>
+                  <RiskLevelButton fungus={fungus.getFungusBasedOnId} size={40} buttonStyle={{ position: "absolute", left: -10 }} />
+                  Risikovurdering:{` ${riskLevelData.code}, "${riskLevelData.fullFormNorwegian.toLowerCase()}"`}
                 </Typography>
                 <Typography variant="body1" color="textPrimary" paragraph={true}>
-                  Etter kriterier fra IUCN's rødeliste har {fungus.getFungusBasedOnId.name.toLowerCase()} blitt kategorisert under risikovurdering "{riskLevels.find((rl) => rl.code === riskLevel)?.fullFormNorwegian}" ({riskLevel}, {riskLevels.find((rl) => rl.code === riskLevel)?.fullFormEnglish}). Om riskovurderingen "{riskLevel}" : {riskLevels.find((rl) => rl.code === riskLevel)?.description}
+                  Etter kriterier fra IUCN's rødeliste har {fungus.getFungusBasedOnId.name.toLowerCase()} blitt kategorisert under risikovurdering "{riskLevelData.fullFormNorwegian}" ({riskLevelData.code}, {riskLevelData.fullFormEnglish}). Om risikovurderingen "{riskLevelData.description}
                 </Typography>
                 <Typography variant="body1" color="textPrimary" paragraph={true}>
                   <span
@@ -209,7 +216,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
                   <div>
                     <RiskLevelDisplay
                       fungusName={fungus.getFungusBasedOnId.name}
-                      riskLevel={riskLevel}
+                      riskLevel={riskLevelData.code}
                       handleCloseRiskModal={handleCloseRiskModal}
                     />
                   </div>
