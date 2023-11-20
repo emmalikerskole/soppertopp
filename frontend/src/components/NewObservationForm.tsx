@@ -189,9 +189,7 @@ export const NewObservationForm = ({
     <Dialog
       PaperProps={{
         style: {
-          // For some reason, this color is not appearing as dark as it should
-          // when in dark mode. Black wont appear black either, blut light 
-          // colors are fine.
+          //For some reason this color is not appearing as dark as it should
           backgroundColor: theme.palette.background.paper
         }
       }}
@@ -199,7 +197,13 @@ export const NewObservationForm = ({
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
     >
-      <DialogTitle color="primary" fontSize="24px" sx={{ mr: 4, mt: 2 }}>
+      <DialogTitle 
+        // Orange text in light mode and white in dark mode, as the background
+        // is not appearing as dark as it should, making the contrast too poor
+        color={theme.palette.mode === "light" ? "primary" : "text.primary"}
+        fontSize="24px" 
+        sx={{ mr: 4, mt: 2 }}
+        >
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
       <IconButton
