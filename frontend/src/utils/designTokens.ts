@@ -45,9 +45,6 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             paper: "#232323",
             default: "#171717",
           },
-          error: {
-            main: "#e25c28",
-          },
         }),
   },
 });

@@ -34,6 +34,7 @@ import {
   isImageInputWithinSize,
   isPositionInsideNorway,
 } from "../utils/inputValidationMethods";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 interface Props {
   fungusId: number;
@@ -80,6 +81,7 @@ export const NewObservationForm = ({
     fungusName,
   );
   const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
+  const { theme } = useThemeContext();
 
   /**
    * Sends the observation to the backend to be saved in the database
@@ -177,6 +179,11 @@ export const NewObservationForm = ({
       open={displayVisible}
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
+      sx={{
+        "& .MuiPaper-root": {
+          background: theme.palette.background.paper,
+        },
+      }}
     >
       <DialogTitle color="primary" sx={{ mr: 4, mt: 2 }}>
         Last opp ny observasjon av {fungusName}
