@@ -5,6 +5,10 @@ import {
   descriptionInputState,
   observationDateInputState,
   imageInputState,
+  dateInputErrorState,
+  nameInputErrorState,
+  descriptionInputErrorState,
+  imageInputErrorState,
 } from "../states/observationInputState";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -35,6 +39,15 @@ export const NewObservationInputFields = () => {
     descriptionInputState,
   );
   const [imageFile, setImageFile] = useRecoilState(imageInputState);
+  const [dateInputError, setDateInputError] =
+    useRecoilState(dateInputErrorState);
+  const [nameInputError, setNameInputError] =
+    useRecoilState(nameInputErrorState);
+  const [descriptionInputError, setDescriptionInputError] = useRecoilState(
+    descriptionInputErrorState,
+  );
+  const [imageInputError, setImageInputError] =
+    useRecoilState(imageInputErrorState);
   const { isScreenMinimumSmall } = useScreenBreakPoints();
 
   /**
@@ -47,6 +60,7 @@ export const NewObservationInputFields = () => {
     ) as HTMLInputElement;
     if (fileInput) {
       fileInput.value = "";
+      setImageInputError(false);
     }
   };
 
@@ -57,6 +71,7 @@ export const NewObservationInputFields = () => {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
       setImageFile(selectedFile);
+      setImageInputError(false);
     }
   };
 
@@ -65,6 +80,7 @@ export const NewObservationInputFields = () => {
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     setObserverNameInput(event.target.value);
+    setNameInputError(false);
   };
 
   /** Updates the description input state on input change */
@@ -72,12 +88,13 @@ export const NewObservationInputFields = () => {
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     setDescriptionInput(event.target.value);
+    setDescriptionInputError(false);
   };
 
   return (
     <Box>
       <Typography variant="body2" color="textPrimary" sx={{ mb: 2 }}>
-        Velg dato observasjonen ble gjort:
+        * Velg dato observasjonen ble gjort:
       </Typography>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DatePicker
@@ -85,15 +102,23 @@ export const NewObservationInputFields = () => {
           value={observationDateInput}
           onChange={(newValue) => {
             setObservationDateInput(newValue);
+            setDateInputError(false);
           }}
           shouldDisableDate={shouldDisableDate}
           format="DD/MM/YYYY" 
         />
       </LocalizationProvider>
+      {dateInputError && (
+        <Typography color="error" variant="body2" sx={{ mb: 1 }}>
+          Vennligst velg en gyldig dato
+        </Typography>
+      )}
       <TextField
+        error={nameInputError}
+        helperText={nameInputError ? "Vennligst fyll inn ditt navn" : ""}
         margin="dense"
         id="navn"
-        label="Ditt navn"
+        label="* Ditt navn"
         type="text"
         fullWidth
         variant="standard"
@@ -102,9 +127,13 @@ export const NewObservationInputFields = () => {
       />
       <TextField
         multiline
+        error={descriptionInputError}
+        helperText={
+          descriptionInputError ? "Vennligst fyll inn en beskrivelse" : ""
+        }
         margin="dense"
         id="beskrivelse"
-        label="Beskrivelse"
+        label="* Beskrivelse"
         type="text"
         fullWidth
         variant="standard"
@@ -129,6 +158,11 @@ export const NewObservationInputFields = () => {
               accept=".jpg"
               onChange={handleImageFileChange}
             />
+            {imageInputError && (
+              <Typography color="error" variant="body2" sx={{ mb: 1 }}>
+                Bildet kan ikke være større enn 1 MB
+              </Typography>
+            )}
           </Box>
           {imageFile && (
             <IconButton onClick={handleRemoveImage}>
