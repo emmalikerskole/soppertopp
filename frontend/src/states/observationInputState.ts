@@ -37,3 +37,27 @@ export const observationPositionState = atom<LatLng | null>({
   default: null,
 });
 
+export const dateInputErrorState = atom<boolean>({
+  key: "dateInputErrorState",
+  default: false,
+});
+
+export const nameInputErrorState = atom<boolean>({
+  key: "nameInputErrorState",
+  default: false,
+});
+
+export const descriptionInputErrorState = atom<boolean>({
+  key: "descriptionInputErrorState",
+  default: false,
+});
+
+export const imageInputErrorState = atom<boolean>({
+  key: "imageInputErrorState",
+  default: false,
+});
+
+export const locationInputErrorState = atom<boolean>({
+  key: "locationInputErrorState",
+  default: false,
+});
