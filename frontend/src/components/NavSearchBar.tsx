@@ -156,6 +156,11 @@ const StyledTextField = styled(TextField)({
             "&:hover": {
               borderColor: theme.palette.primary.main,
             },
+
+            "& input::placeholder": {
+              // Not able to use the theme here with effect?
+              color: theme.palette.text.primary
+            },
           },
           disableUnderline: true,
           endAdornment: (

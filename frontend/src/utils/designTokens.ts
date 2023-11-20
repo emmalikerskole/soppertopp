@@ -13,39 +13,37 @@ export const getDesignTokens = (mode: PaletteMode) => ({
       ? {
           // Palette values for light mode
           primary: {
-            main: "#C74510",
+            main: "#C74512", //orange
           },
           secondary: {
-            main: "#3f3f37",
+            main: "#3f3f37", //dark grey
           },
-          divider: "#3f3f37",
+          divider: "#3f3f37", //dark grey
           text: {
-            primary: "#3f3f37",
-            secondary: "#636258", //"#878472"
-            tertiary: "#171717",
+            primary: "#3f3f37", //dark grey
+            secondary: "#636258", //lighter grey
           },
           background: {
             paper: "#fff",
-            default: "#edeae4",
+            default: "#edeae4", //light beige
           },
         }
       : {
           // Palette values for dark mode
           primary: {
-            main: "#e25c28",
+            main: "#C74512", //orange
           },
           secondary: {
-            main: "#3f3f37",
+            main: "#3f3f37", //dark grey
           },
-          divider: "#D3C6C6",
+          divider: "#D3C6C6", //silver
           text: {
-            primary: "#edeae4",
-            secondary: "#D3C6C6",
-            tertiary: "#171717",
+            primary: "#edeae4", //light beige
+            secondary: "#D3C6C6", //silver
           },
           background: {
-            paper: "#1E1E1E",//"#232323",
-            default: "#171717",
+            paper: "#1E1E1E", //lighter almost black
+            default: "#171717", //almost black
           },
         }),
   },

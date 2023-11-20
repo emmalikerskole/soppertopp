@@ -27,6 +27,8 @@ import { Dayjs } from "dayjs";
 import { LatLng } from "leaflet";
 import pointInPolygon from "point-in-polygon";
 import { norwayBounds } from "../utils/norwayBounds";
+import { useThemeContext } from "../hooks/useThemeContext";
+
 
 interface Props {
   fungusId: number;
@@ -181,8 +183,18 @@ export const NewObservationForm = ({
     clearInputFields();
   }, [clearInputFields, fungusId]);
 
+  const { theme } = useThemeContext();
+
   return (
     <Dialog
+      PaperProps={{
+        style: {
+          // For some reason, this color is not appearing as dark as it should
+          // when in dark mode. Black wont appear black either, blut light 
+          // colors are fine.
+          backgroundColor: theme.palette.background.paper
+        }
+      }}
       open={displayVisible}
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
@@ -230,7 +242,13 @@ export const NewObservationForm = ({
         ) : loading ? (
           <Typography>Laster opp...</Typography>
         ) : (
-          <Button sx={{ float: "right" }} onClick={handleSubmit}>
+          <Button 
+            sx={{ 
+              float: "right" ,
+              color: theme.palette.mode === "light" ? "primary" : "text.primary"
+            }} 
+            onClick={handleSubmit}
+          >
             Send inn
           </Button>
         )}
