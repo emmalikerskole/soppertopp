@@ -297,6 +297,12 @@ export default function NavSettingsDrawer() {
           />
         </ListItem>
       </List>
+      <Box 
+        sx={{
+          backgroundColor: theme.palette.background.paper,
+          height: "420px"
+        }}>
+      </Box>
     </Box>
   );
 
@@ -316,7 +322,10 @@ export default function NavSettingsDrawer() {
         </IconButton>
       </Tooltip>
 
-      <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer(false)}>
+      <Drawer
+        anchor="right" 
+        open={drawerOpen} 
+        onClose={toggleDrawer(false)}>
         {list()}
       </Drawer>
     </div>
