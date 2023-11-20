@@ -21,40 +21,40 @@ import {
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 import { FungusFromListData } from "../api/fungusQueries";
-import cr from "/icons/risk_CR_base.png";
-import dd from "/icons/risk_DD_base.png";
-import en from "/icons/risk_EN_base.png";
-import ew from "/icons/risk_EW_base.png";
 import ex from "/icons/risk_EX_base.png";
-import lc from "/icons/risk_LC_base.png";
-import ne from "/icons/risk_NE_base.png";
-import nt from "/icons/risk_NT_base.png";
+import ew from "/icons/risk_EW_base.png";
+import cr from "/icons/risk_CR_base.png";
+import en from "/icons/risk_EN_base.png";
 import vu from "/icons/risk_VU_base.png";
+import nt from "/icons/risk_NT_base.png";
+import lc from "/icons/risk_LC_base.png";
+import dd from "/icons/risk_DD_base.png";
+import ne from "/icons/risk_NE_base.png";
 import defaultImage from "/images/default.png";
 import { useThemeContext } from "../hooks/useThemeContext";
 
 const getRiskImage = (riskLevel: string) => {
   switch (riskLevel) {
-    case "CR":
-      return cr;
-    case "DD":
-      return dd;
-    case "EN":
-      return en;
-    case "EW":
-      return ew;
     case "EX":
       return ex;
-    case "LC":
-      return lc;
-    case "NE":
-      return ne;
-    case "NT":
-      return nt;
+    case "EW":
+      return ew;
+    case "CR":
+      return cr;
+    case "EN":
+      return en;
     case "VU":
       return vu;
-    default:
+    case "NT":
+      return nt;
+    case "LC":
+      return lc;
+    case "DD":
       return dd;
+    case "NE":
+      return ne;
+    default:
+      return ne;
   }
 };
 
@@ -63,6 +63,8 @@ const getRiskLevelTooltip = (riskLevel: string) => {
   switch (riskLevel) {
     case "EX":
       return "EX = Utryddet (Extinct)";
+    case "EW":
+      return "EW = Utryddet i vill tilstand (Extinct in the wild)";
     case "CR":
       return "CR = Kritisk truet (Critically Endangered)";
     case "EN":
@@ -78,7 +80,7 @@ const getRiskLevelTooltip = (riskLevel: string) => {
     case "NE":
       return "NE = Ikke evaluert (Not evaluated)";
     default:
-      return "DD = Mangelfullt datagrunnlag (Data deficient)";
+      return "NE = Ikke evaluert (Not evaluated)";
   }
 };
 

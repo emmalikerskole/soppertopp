@@ -27,6 +27,9 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             paper: "#fff",
             default: "#edeae4",
           },
+          error: {
+            main: "#E70000",
+          }
         }
       : {
           // Palette values for dark mode
@@ -45,6 +48,9 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             paper: "#232323",
             default: "#171717",
           },
+          error: {
+            main: "#F44336",
+          }
         }),
   },
 });

@@ -1,6 +1,6 @@
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
-import { PrismaClient } from "@prisma/client";
+import { FungusSpecies, PrismaClient } from "@prisma/client";
 import typeDefs from "./schema.mjs";
 
 const prisma = new PrismaClient();
@@ -73,7 +73,7 @@ const resolvers = {
     },
     getFungiForList: async (parent: unknown, args: GetFungiForListArgs) => {
       const { search, genus, riskLevel, first, offset, orderBy, order } = args;
-      // Create a where condition object
+      // Create a where condition object to be used in the query
       let whereCondition: {
         genus?: {
           in: string[];
@@ -101,9 +101,12 @@ const resolvers = {
         };
       }
       // Risk level filtering
+      let updatedRiskLevel = riskLevel || [];
       if (riskLevel && riskLevel[0] && riskLevel[0].length > 0) {
+        // Append empty string if "NE" is present in riskLevel as fungi with no risk level share the same risk level as "NE"
+        updatedRiskLevel = riskLevel.includes("NE") ? [...riskLevel, ""] : riskLevel;
         whereCondition.riskLevel = {
-          in: riskLevel,
+          in: updatedRiskLevel,
         };
       }
       // Text search filtering
@@ -125,15 +128,74 @@ const resolvers = {
       const totalCount = await prisma.fungusSpecies.count({
         where: whereCondition,
       });
-      // Retrieve the records
-      const fungusSpecies = await prisma.fungusSpecies.findMany({
-        where: whereCondition,
-        orderBy: orderBy && order ? { [orderBy]: order } : undefined,
-        skip: offset || 0,
-        take: first,
-      });
-      // Return the records and the total count of matches
-      return { fungiList: fungusSpecies, matches: totalCount };
+      if (totalCount === 0) {
+        return { fungiList: [], matches: 0 };
+      }
+      // Retrieve and return the records
+      // If ordering by risk level, records must be fetched in batches to ensure correct ordering
+      if (orderBy === "riskLevel") {
+        const fungusSpecies: FungusSpecies[] = [];
+        let remainingToFetch = first;
+        const riskLevelOrder = ['EX', 'EW', 'CR', 'EN', 'VU', 'NT', 'LC', 'DD', 'NE', ''];
+        // If no risk levels are specified, fetch all risk levels 
+        let filteredRiskLevels = updatedRiskLevel.length > 0 ? updatedRiskLevel : riskLevelOrder; 
+        // Apply risk level ordering direction
+        filteredRiskLevels = filteredRiskLevels.sort((a, b) => {
+          if (order === "desc") {
+            return riskLevelOrder.indexOf(a) - riskLevelOrder.indexOf(b);
+          } else { 
+            return riskLevelOrder.indexOf(b) - riskLevelOrder.indexOf(a);
+          }
+        });
+        // Initialize offset shared between risk levels
+        let offsetRiskLevel = offset || 0;  
+        for (const level of filteredRiskLevels) {
+          // Stop fetching once enough records have been retrieved
+          if (remainingToFetch <= 0) {
+            break; 
+          }
+          // Count the number of matches for the current risk level
+          const matchCount = await prisma.fungusSpecies.count({
+            where: {
+              ...whereCondition,
+              riskLevel: {
+                in: [level],
+              }
+            }
+          });
+          // Skip to next risk level if offset is greater than or equal to match count or if there are no matches
+          if (matchCount <= offsetRiskLevel || matchCount === 0) {
+            offsetRiskLevel -= matchCount;
+            continue; 
+          }
+          // Fetch records for the current risk level
+          const foundSpecies = await prisma.fungusSpecies.findMany({
+            where: {
+              ...whereCondition,
+              riskLevel: {
+                in: [level],
+              },
+            },
+            skip: offsetRiskLevel,
+            take: remainingToFetch,
+          });
+          // Add fetched records to the list of records to return
+          fungusSpecies.push(...foundSpecies);
+          // Update remaining records to fetch
+          remainingToFetch -= foundSpecies.length;
+          // Update offset to account for records that were fetched
+          offsetRiskLevel = offsetRiskLevel + foundSpecies.length - matchCount;
+        }
+        return { fungiList: fungusSpecies, matches: totalCount };
+      } else { // If not ordering by risk level, fetch all records at once
+        const fungusSpecies = await prisma.fungusSpecies.findMany({
+          where: whereCondition,
+          orderBy: orderBy && order ? { [orderBy]: order } : undefined,
+          skip: offset || 0,
+          take: first,
+        });
+        return { fungiList: fungusSpecies, matches: totalCount };
+      }
     },
 
     getObservationsOfFungiId: async (
@@ -147,12 +209,19 @@ const resolvers = {
           fungusId,
         },
         orderBy: {
-          date: order || "desc", // Default to ascending order if not specified
+          date: order || "desc",
         },
         skip: offset || 0,
         take: first,
       });
-      return observations;
+
+      // Count the total number of matches
+      const totalCount = await prisma.observation.count({
+        where: {
+          fungusId,
+        },
+      });
+      return { observations: observations, matches: totalCount };
     },
     getObservationBasedOnId: (
       parent: unknown,
