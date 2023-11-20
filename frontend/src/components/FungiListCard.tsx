@@ -10,7 +10,7 @@ import {
   Modal,
   Tooltip,
 } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
@@ -103,6 +103,7 @@ export const FungiCard = ({
     selectedFungusNameForObservationState,
   );
   const { theme } = useThemeContext();
+  const navigate = useNavigate();
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -124,6 +125,10 @@ export const FungiCard = ({
     setSelectedFungusIdForObservation(parseInt(fungus.id.toString()));
     setSelectedFungusNameForObservation(fungus.name);
     setIsNewObservationFormVisible(true);
+  };
+
+  const navigateToFungiInfo = () => {
+    navigate(`/fungi/${fungus.id}`);
   };
 
   return (
@@ -172,13 +177,11 @@ export const FungiCard = ({
       </Link>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
-          <Link to={`/fungi/${fungus.id}`}>
-            <Button size="small">
-              <Typography variant="button" color="primary">
-                Les mer
-              </Typography>
-            </Button>
-          </Link>
+          <Button size="small" onClick={navigateToFungiInfo}>
+            <Typography variant="button" color="primary">
+              Les mer
+            </Typography>
+          </Button>
           <Button onClick={handleNewObservation} size="small">
             <Typography variant="button" color="primary">
               Meld funn

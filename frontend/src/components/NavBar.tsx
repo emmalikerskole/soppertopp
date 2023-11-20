@@ -1,6 +1,6 @@
 import { AppBar, Toolbar, Typography, Box, Button } from "@mui/material";
 import { NavSearchBar } from "./NavSearchBar";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import logo from "/logo.svg";
 import NavSettingsDrawer from "./NavSettingsDrawer";
@@ -14,6 +14,11 @@ import { useThemeContext } from "../hooks/useThemeContext";
 const NavBar = () => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const { theme } = useThemeContext();
+  const navigate = useNavigate();
+
+  const navigateToLanding = () => {
+    navigate("/");
+  };
 
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -29,11 +34,17 @@ const NavBar = () => {
           flexWrap: "nowrap",
         }}
       >
-        <Link
-          to="/"
+        <Box
           style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}
         >
-          <Button>
+          <Button
+            onClick={navigateToLanding}
+            sx={{
+              "&:hover": {
+                backgroundColor: "transparent",
+              },
+            }}
+          >
             <img
               src={logo}
               alt="Logo"
@@ -42,23 +53,25 @@ const NavBar = () => {
                 marginRight: "5px",
               }}
             />
+
+            {isScreenMinimumMedium && (
+              <Typography
+                variant={"h5"}
+                color="primary"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexGrow: 1,
+                  textDecoration: "none",
+                  fontWeight: 1000,
+                  textTransform: "none",
+                }}
+              >
+                SoppErTopp
+              </Typography>
+            )}
           </Button>
-          {isScreenMinimumMedium && (
-            <Typography
-              variant={"h5"}
-              color="primary"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                flexGrow: 1,
-                textDecoration: "none",
-                fontWeight: 1000,
-              }}
-            >
-              SoppErTopp
-            </Typography>
-          )}
-        </Link>
+        </Box>
         <Toolbar
           sx={{
             display: "flex",
