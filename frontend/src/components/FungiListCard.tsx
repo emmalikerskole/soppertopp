@@ -143,40 +143,38 @@ export const FungiCard = ({
         borderColor: theme.palette.background.paper,
       }}
     >
-      <Link to={`/fungi/${fungus.id}`}>
-        <CardActionArea>
-          <CardMedia
-            component="img"
-            width={"345px"}
-            height={isScreenMinimumSmall ? "240px" : "150px"}
-            image={imageUrl ?? defaultImage}
-            alt={fungus.name}
-          />
-          <CardContent
-            sx={{
-              textAlign: "left",
-              height: "70px",
-            }}
+      <CardActionArea onClick={navigateToFungiInfo}>
+        <CardMedia
+          component="img"
+          width={"345px"}
+          height={isScreenMinimumSmall ? "240px" : "150px"}
+          image={imageUrl ?? defaultImage}
+          alt={fungus.name}
+        />
+        <CardContent
+          sx={{
+            textAlign: "left",
+            height: "70px",
+          }}
+        >
+          <Typography
+            variant="h6"
+            component="div"
+            noWrap
+            color="textPrimary"
+            sx={{ marginTop: "-3px" }}
           >
-            <Typography
-              variant="h6"
-              component="div"
-              noWrap
-              color="textPrimary"
-              sx={{ marginTop: "-3px" }}
-            >
-              {fungus.name}
-            </Typography>
-            <Typography
-              variant="body2"
-              color="textPrimary"
-              sx={{ fontStyle: "italic" }}
-            >
-              {fungus.latinName}
-            </Typography>
-          </CardContent>
-        </CardActionArea>
-      </Link>
+            {fungus.name}
+          </Typography>
+          <Typography
+            variant="body2"
+            color="textPrimary"
+            sx={{ fontStyle: "italic" }}
+          >
+            {fungus.latinName}
+          </Typography>
+        </CardContent>
+      </CardActionArea>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
           <Button size="small" onClick={navigateToFungiInfo}>
