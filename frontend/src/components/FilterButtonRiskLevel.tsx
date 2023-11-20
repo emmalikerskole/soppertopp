@@ -54,16 +54,7 @@ export const FilterButtonRiskLevel = () => {
   };
 
   return (
-    <FormControl
-      sx={{
-        "&:hover": {
-          color: "white",
-          "& .MuiTypography-root": {
-            color: "white"
-          }
-        }
-      }}
-    >
+    <FormControl>
       <Tooltip title="Velg risikovurderinger som vises" placement="top" arrow>
         <Select
           displayEmpty
@@ -108,13 +99,7 @@ export const FilterButtonRiskLevel = () => {
                   left: 3,
                   top: 6,
                   flexShrink: "0",
-                  color: "black",
-                  "&:hover": {
-                    color: "white",
-                    "& .MuiTypography-root": {
-                      color: "white"
-                    }
-                  }
+                  color: "white",
                 }}
               />
               {isScreenMinimumMedium && (
@@ -124,7 +109,7 @@ export const FilterButtonRiskLevel = () => {
               )}
               <Typography
                 variant="body2"
-                color="black"
+                color="white"
                 sx={{
                   overflow: "hidden",
                   textOverflow: "ellipsis",

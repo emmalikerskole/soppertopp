@@ -59,15 +59,7 @@ export const FilterButtonGenus = () => {
   };
 
   return (
-    <FormControl
-      sx={{
-        "&:hover": {
-          "& .MuiTypography-root": {
-            color: "white", // Change text color to white on button hover
-          },
-        }
-      }}
-    >
+    <FormControl>
       <Tooltip title="Velg soppslekter som vises" placement="top" arrow>
         <Select
           displayEmpty
@@ -111,13 +103,7 @@ export const FilterButtonGenus = () => {
                   position: "absolute", 
                   left: 3, 
                   top: 6, 
-                  color: "black",
-                  "&:hover": {
-                    color: "white",
-                    "& .MuiTypography-root": {
-                      color: "white"
-                    }
-                  }
+                  color: "white",
                 }}
               />
               {isScreenMinimumMedium && (
@@ -127,7 +113,7 @@ export const FilterButtonGenus = () => {
               )}
               <Typography
                 variant="body2"
-                color="black"
+                color="white"
                 sx={{
                   overflow: "hidden",
                   textOverflow: "ellipsis",

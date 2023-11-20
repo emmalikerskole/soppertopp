@@ -215,7 +215,7 @@ const StyledTextField = styled(TextField)({
               },
             }}
           >
-            <ReplayRoundedIcon fontSize="small" sx={{ color: "black" }} />
+            <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
           </Button>
         </Tooltip>
         <Tooltip
@@ -226,7 +226,7 @@ const StyledTextField = styled(TextField)({
         >
           <Button
             sx={{
-              color: "black",
+              color: "white",
               boxShadow: "none",
               width: "55px",
               textTransform: "none",

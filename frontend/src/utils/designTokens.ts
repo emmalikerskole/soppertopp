@@ -13,7 +13,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
       ? {
           // Palette values for light mode
           primary: {
-            main: "#e25c28",
+            main: "#C74510",
           },
           secondary: {
             main: "#3f3f37",
@@ -44,7 +44,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             tertiary: "#171717",
           },
           background: {
-            paper: "#232323",//"#1E1E1E",
+            paper: "#1E1E1E",//"#232323",
             default: "#171717",
           },
         }),
