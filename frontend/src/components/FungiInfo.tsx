@@ -1,4 +1,11 @@
-import { Box, Container, Grid, IconButton, Modal, Tooltip } from "@mui/material";
+import {
+  Box,
+  Container,
+  Grid,
+  IconButton,
+  Modal,
+  Tooltip,
+} from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
@@ -8,7 +15,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { useQuery } from "@apollo/client";
 import { GET_FUNGUS, GetFungusReturnData } from "../api/fungusQueries";
 import defaultImage from "/images/default.png";
-import { riskLevels, RiskLevel } from "../utils/riskLevels.ts"; 
+import { riskLevels, RiskLevel } from "../utils/riskLevels.ts";
 import { RiskLevelDisplay } from "./RiskLevelDisplay";
 
 interface Props {
@@ -39,18 +46,19 @@ export const FungiInfo = ({ fungusId }: Props) => {
   const handleOpenRiskModal = () => setOpen(true);
   const handleCloseRiskModal = () => setOpen(false);
   const [riskLevelData, setRiskLevelData] = useState({
-    code: "NE", 
+    code: "NE",
     fullFormNorwegian: "",
     fullFormEnglish: "",
     description: "",
   });
-  
+
   useEffect(() => {
     const riskLevel = fungus?.getFungusBasedOnId?.riskLevel || "NE";
-    const fungusRiskLevelData : RiskLevel = riskLevels.find((rl) => rl.code === riskLevel) || riskLevels[8];
-    setRiskLevelData(fungusRiskLevelData) ;
+    const fungusRiskLevelData: RiskLevel =
+      riskLevels.find((rl) => rl.code === riskLevel) || riskLevels[8];
+    setRiskLevelData(fungusRiskLevelData);
   }, [data, fungus]);
-  
+
   const loadImage = (url: string) => {
     const img = new Image();
     img.src = url;
@@ -196,21 +204,52 @@ export const FungiInfo = ({ fungusId }: Props) => {
             )}
             {riskLevelData.code.length > 0 && (
               <>
-                <Typography variant="h6" sx={{ py: 1, display: "flex", justifyContent: "left", alignItems: "center", position: "relative", paddingRight: "50px", pl: "45px" }}>
-                  <RiskLevelButton fungus={fungus.getFungusBasedOnId} size={40} buttonStyle={{ position: "absolute", left: -10 }} />
-                  Risikovurdering:{` ${riskLevelData.code}, "${riskLevelData.fullFormNorwegian.toLowerCase()}"`}
+                <Typography
+                  variant="h6"
+                  sx={{
+                    py: 1,
+                    display: "flex",
+                    justifyContent: "left",
+                    alignItems: "center",
+                    position: "relative",
+                    paddingRight: "50px",
+                    pl: "45px",
+                  }}
+                >
+                  <RiskLevelButton
+                    fungus={fungus.getFungusBasedOnId}
+                    size={40}
+                    buttonStyle={{ position: "absolute", left: -10 }}
+                  />
+                  {` ${riskLevelData.fullFormNorwegian}`}
                 </Typography>
-                <Typography variant="body1" color="textPrimary" paragraph={true}>
-                  Etter kriterier fra IUCN's rødeliste har {fungus.getFungusBasedOnId.name.toLowerCase()} blitt kategorisert under risikovurdering "{riskLevelData.fullFormNorwegian}" ({riskLevelData.code}, {riskLevelData.fullFormEnglish}). Om risikovurderingen "{riskLevelData.description}
+                <Typography
+                  variant="body1"
+                  color="textPrimary"
+                  paragraph={true}
+                >
+                  Etter kriterier fra IUCN's rødeliste har{" "}
+                  {fungus.getFungusBasedOnId.name} blitt kategorisert under
+                  risikovurdering "{riskLevelData.fullFormNorwegian}" (
+                  {riskLevelData.code}, {riskLevelData.fullFormEnglish}): "
+                  {riskLevelData.description}"
                 </Typography>
-                <Typography variant="body1" color="textPrimary" paragraph={true}>
+                <Typography
+                  variant="body1"
+                  color="textPrimary"
+                  paragraph={true}
+                >
                   <span
-                    style={{ color: theme.palette.primary.main, cursor: "pointer", textDecoration: "underline" }}
+                    style={{
+                      color: theme.palette.primary.main,
+                      cursor: "pointer",
+                      textDecoration: "underline",
+                    }}
                     onClick={handleOpenRiskModal}
                   >
                     Klikk her
-                  </span>
-                  {" "} for en oversikt over all risikovurderingene.
+                  </span>{" "}
+                  for å se en oversikt over alle typer risikovurderinger.
                 </Typography>
                 <Modal open={open} onClose={handleCloseRiskModal}>
                   <div>
