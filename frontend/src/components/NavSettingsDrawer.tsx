@@ -117,11 +117,11 @@ export default function NavSettingsDrawer() {
 
   const commonToggleButtonStyle = {
     "&.Mui-selected": {
-      backgroundColor: "rgba(226,92,40,0.07)",
+      backgroundColor: mode === "light" ? "rgba(226,92,40,0.2)" : "rgba(226,92,40,0.07)",
       border: `1px solid ${theme.palette.primary.main}`,
     },
     "&.Mui-hovered": {
-      backgroundColor: "rgba(226,92,40,0.07)",
+      backgroundColor: mode === "light" ? "rgba(226,92,40,0.3)" : "rgba(226,92,40,0.14)",
       border: `1px solid ${theme.palette.primary.main}`,
       color: theme.palette.primary.main,
     },
@@ -131,7 +131,8 @@ export default function NavSettingsDrawer() {
     <Box 
       sx={{ 
         width: isScreenMinimumSmall ? 220 : "100vw", 
-        backgroundColor: theme.palette.background.paper
+        backgroundColor: theme.palette.background.paper,
+        height: "100%",
       }}>
       <List sx={{ display: "flex", justifyContent: "left" }}>
         <Typography variant="body1" sx={{ ml: 2, textAlign: "left" }}>

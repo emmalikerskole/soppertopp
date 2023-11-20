@@ -156,10 +156,12 @@ const StyledTextField = styled(TextField)({
             "&:hover": {
               borderColor: theme.palette.primary.main,
             },
-
+            "&.Mui-focused": {
+              borderColor: theme.palette.primary.main,      
+            },
             "& input::placeholder": {
-              // Not able to use the theme here with effect?
-              color: theme.palette.text.primary
+              color: theme.palette.text.primary,
+              opacity: 0.75,
             },
           },
           disableUnderline: true,
@@ -195,7 +197,7 @@ const StyledTextField = styled(TextField)({
         size="small"
         sx={{
           ".MuiButtonGroup-grouped:not(:last-of-type)": {
-            borderColor: "#d44222",
+            borderColor: "#a6351c",
           },
         }}
       >
@@ -217,6 +219,9 @@ const StyledTextField = styled(TextField)({
               "&:active": {
                 backgroundColor: theme.palette.primary.main,
                 boxShadow: "none",
+              },
+              "&:focus": {
+                backgroundColor: "#a73f11",
               },
             }}
           >
@@ -241,6 +246,9 @@ const StyledTextField = styled(TextField)({
                 backgroundColor: theme.palette.secondary.main,
                 boxShadow: "none",
                 color: "white",
+              },
+              "&:focus": {
+                backgroundColor: "#a73f11",
               },
               "&:active": {
                 boxShadow: "none",

@@ -30,6 +30,7 @@ export default function SortButton() {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
+            "&.Mui-focused": { backgroundColor: "#a73f11"},
             borderRadius: "",
             pl: 2,
             height: 35,
