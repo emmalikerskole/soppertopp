@@ -181,8 +181,10 @@ export const NewObservationForm = ({
       fullWidth={true}
       sx={{
         "& .MuiPaper-root": {
-          background: theme.palette.mode === "dark" ? "#171717" : "backgroundPaper",
-          //theme.palette.background.paper,
+          background:
+            theme.palette.mode === "light"
+              ? theme.palette.background.paper
+              : theme.palette.background.default,
         },
       }}
     >
