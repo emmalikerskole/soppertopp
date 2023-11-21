@@ -207,7 +207,8 @@ export const FungiInfo = ({ fungusId }: Props) => {
             {riskLevelData.code.length > 0 && (
               <>
                 <Typography
-                  variant="h6"
+                  variant="h2"
+                  fontSize={25}
                   sx={{
                     py: 1,
                     display: "flex",
