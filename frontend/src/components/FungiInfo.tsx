@@ -141,7 +141,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
                   Karakteristikker
                 </Typography>
                 <Typography
-                  variant="body2"
+                  variant="body1"
                   color="textPrimary"
                   paragraph={true}
                 >
@@ -155,7 +155,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
                   Habitat/utbredelse
                 </Typography>
                 <Typography
-                  variant="body2"
+                  variant="body1"
                   color="textPrimary"
                   paragraph={true}
                 >
@@ -169,7 +169,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
                   Lignende arter
                 </Typography>
                 <Typography
-                  variant="body2"
+                  variant="body1"
                   color="textPrimary"
                   paragraph={true}
                 >
