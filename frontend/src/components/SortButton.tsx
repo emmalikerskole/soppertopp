@@ -30,7 +30,7 @@ export default function SortButton() {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
-            "&.Mui-focused": { backgroundColor: "#a73f11"},
+            "&.Mui-focused": { backgroundColor: "#a73f11" },
             borderRadius: "",
             pl: 2,
             height: 35,
@@ -70,10 +70,10 @@ export default function SortButton() {
               />
               <ArrowDropUpRoundedIcon
                 fontSize="large"
-                sx={{ 
-                  position: "absolute", 
-                  left: -3, 
-                  top: -4, 
+                sx={{
+                  position: "absolute",
+                  left: -3,
+                  top: -4,
                   color: "white",
                 }}
               />

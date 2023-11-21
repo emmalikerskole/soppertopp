@@ -157,7 +157,7 @@ const StyledTextField = styled(TextField)({
               borderColor: theme.palette.primary.main,
             },
             "&.Mui-focused": {
-              borderColor: theme.palette.primary.main,      
+              borderColor: theme.palette.primary.main,
             },
             "& input::placeholder": {
               color: theme.palette.text.primary,
@@ -259,9 +259,7 @@ const StyledTextField = styled(TextField)({
             }}
             onClick={handleSearchClick}
           >
-            <Typography 
-              variant="body2" 
-              sx={{ pr: 0.4 }}>
+            <Typography variant="body2" sx={{ pr: 0.4 }}>
               {isAllSearchParametersEmpty ? "Alle" : "Søk"}
             </Typography>
           </Button>

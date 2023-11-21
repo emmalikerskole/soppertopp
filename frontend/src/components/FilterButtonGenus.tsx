@@ -67,9 +67,9 @@ export const FilterButtonGenus = () => {
           value={fungiGenus}
           onChange={handleChange}
           sx={{
-            backgroundColor: theme.palette.primary.main, 
+            backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
-            "&.Mui-focused": { backgroundColor: "#a73f11"},
+            "&.Mui-focused": { backgroundColor: "#a73f11" },
             borderRadius: "",
             pl: 2,
             height: 35,
@@ -95,15 +95,14 @@ export const FilterButtonGenus = () => {
                 ml: "-2px",
                 mr: "-20px",
                 maxWidth: "30vw",
-
               }}
             >
               <FilterAltRoundedIcon
                 fontSize="medium"
-                sx={{ 
-                  position: "absolute", 
-                  left: 3, 
-                  top: 6, 
+                sx={{
+                  position: "absolute",
+                  left: 3,
+                  top: 6,
                   color: "white",
                 }}
               />

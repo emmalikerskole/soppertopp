@@ -15,13 +15,15 @@ export const selectedGenusState = selector<string[]>({
   key: "selectedGenusState",
   get: ({ get }) => {
     const checkboxValues = get(checkboxGenusState);
-    return Object.keys(checkboxValues).filter((selectedGenus) => checkboxValues[selectedGenus]);
+    return Object.keys(checkboxValues).filter(
+      (selectedGenus) => checkboxValues[selectedGenus],
+    );
   },
 });
 
 export const activeGenusState = atom<string[]>({
   key: "activeGenusState",
-  default: [], 
+  default: [],
 });
 
 // Create a Recoil atom to hold the risk level checkbox state
@@ -34,11 +36,13 @@ export const selectedRiskLevelState = selector<string[]>({
   key: "selectedRiskLevelState",
   get: ({ get }) => {
     const checkboxValues = get(checkboxRiskLevelState);
-    return Object.keys(checkboxValues).filter((selectedRiskLevel) => checkboxValues[selectedRiskLevel]);
+    return Object.keys(checkboxValues).filter(
+      (selectedRiskLevel) => checkboxValues[selectedRiskLevel],
+    );
   },
 });
 
-export const activeRiskLevelState= atom<string[]>({
+export const activeRiskLevelState = atom<string[]>({
   key: "activeRiskLevelState",
-  default: [], 
+  default: [],
 });

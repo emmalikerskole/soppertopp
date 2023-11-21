@@ -31,7 +31,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           },
           error: {
             main: "#E70000",
-          }
+          },
         }
       : {
           // Palette values for dark mode
@@ -52,7 +52,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           },
           error: {
             main: "#F44336",
-          }
+          },
         }),
   },
 });
