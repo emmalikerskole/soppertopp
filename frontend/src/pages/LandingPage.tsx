@@ -62,7 +62,7 @@ export const LandingPage = () => {
           }}
         >
           <Typography
-            fontSize={isScreenMinimumMedium ? 50 : 45 }
+            fontSize={isScreenMinimumMedium ? 50 : 26}
             variant="h1"
             fontFamily={"Times New Roman, serif"}
             sx={{ paddingBottom: "25px" }}
