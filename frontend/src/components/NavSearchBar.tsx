@@ -205,21 +205,18 @@ const StyledTextField = styled(TextField)({
           <Button
             onClick={resetSearchParameters}
             sx={{
-              borderRadius: 0,
+              color: "white",
               boxShadow: "none",
-              width: "10px",
-              maxWidt: "10px",
-              minWidth: "10px",
-              height: "35px",
               backgroundColor: theme.palette.primary.main,
               "&:hover": {
                 backgroundColor: theme.palette.secondary.main,
                 boxShadow: "none",
               },
               "&:active": {
-                backgroundColor: theme.palette.primary.main,
                 boxShadow: "none",
+                backgroundColor: theme.palette.primary.main,
               },
+              borderRadius: 0,
               "&:focus": {
                 backgroundColor: "#a73f11",
               },

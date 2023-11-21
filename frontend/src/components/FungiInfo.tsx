@@ -1,6 +1,7 @@
 import {
   Box,
   Container,
+  Button,
   Grid,
   IconButton,
   Modal,
@@ -114,14 +115,15 @@ export const FungiInfo = ({ fungusId }: Props) => {
               }}
             >
               <Tooltip title="Klikk for å åpne fullvisning" arrow>
-                <img
-                  alt={"Bilde av " + fungus.getFungusBasedOnId.name}
-                  src={imageUrl ?? defaultImage}
-                  width={isScreenMinimumMedium ? "400px" : "300px"}
-                  height="auto"
-                  onClick={() => setImageDisplayVisible(true)}
-                  style={{ cursor: "pointer" }}
-                />
+                <Button onClick={() => setImageDisplayVisible(true)}>
+                  <img
+                    alt={"Bilde av " + fungus.getFungusBasedOnId.name}
+                    src={imageUrl ?? defaultImage}
+                    width={isScreenMinimumMedium ? "400px" : "300px"}
+                    height="auto"
+                    style={{ cursor: "pointer" }}
+                  />
+                </Button>
               </Tooltip>
               {isScreenMinimumMedium && (
                 <Box sx={{ px: 2 }}>

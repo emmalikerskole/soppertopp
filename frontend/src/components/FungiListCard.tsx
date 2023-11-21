@@ -8,7 +8,7 @@ import {
   CardActionArea,
   CardActions,
 } from "@mui/material";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
 import { useSetRecoilState } from "recoil";
@@ -38,6 +38,7 @@ export const FungiCard = ({
     selectedFungusNameForObservationState,
   );
   const { theme } = useThemeContext();
+  const navigate = useNavigate();
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -60,6 +61,10 @@ export const FungiCard = ({
     setIsNewObservationFormVisible(true);
   };
 
+  const navigateToFungiInfo = () => {
+    navigate(`/fungi/${fungus.id}`);
+  };
+
   return (
     <Card
       variant="outlined"
@@ -71,52 +76,48 @@ export const FungiCard = ({
         position: "relative",
       }}
     >
-      <Link to={`/fungi/${fungus.id}`}>
-        <CardActionArea>
-          <CardMedia
-            component="img"
-            width={"345px"}
-            height={isScreenMinimumSmall ? "240px" : "150px"}
-            image={imageUrl ?? defaultImage}
-            alt={fungus.name}
-          />
-          <CardContent
-            sx={{
-              textAlign: "left",
-              height: "70px",
-            }}
+      <CardActionArea onClick={navigateToFungiInfo}>
+        <CardMedia
+          component="img"
+          width={"345px"}
+          height={isScreenMinimumSmall ? "240px" : "150px"}
+          image={imageUrl ?? defaultImage}
+          alt={fungus.name}
+        />
+        <CardContent
+          sx={{
+            textAlign: "left",
+            height: "70px",
+          }}
+        >
+          <Typography
+            variant="h6"
+            component="div"
+            noWrap
+            color="textPrimary"
+            sx={{ marginTop: "-3px" }}
           >
-            <Typography
-              variant="h6"
-              component="div"
-              noWrap
-              color="textPrimary"
-              sx={{ marginTop: "-3px" }}
-            >
-              {fungus.name}
-            </Typography>
-            <Typography
-              variant="body2"
-              color="textPrimary"
-              sx={{ fontStyle: "italic" }}
-            >
-              {fungus.latinName}
-            </Typography>
-          </CardContent>
-        </CardActionArea>
-      </Link>
+            {fungus.name}
+          </Typography>
+          <Typography
+            variant="body2"
+            color="textPrimary"
+            sx={{ fontStyle: "italic" }}
+          >
+            {fungus.latinName}
+          </Typography>
+        </CardContent>
+      </CardActionArea>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
-          <Link to={`/fungi/${fungus.id}`}>
-            <Button size="small">
-              <Typography 
+          <Button size="small" onClick={navigateToFungiInfo}>
+            <Typography 
                 variant="button" 
                 color={theme.palette.mode === "light" ? "primary" : "text.primary"}
                 >
-                Les mer
-              </Typography>
-            </Button>
-          </Link>
+              Les mer
+            </Typography>
+          </Button>
           <Button onClick={handleNewObservation} size="small">
             <Typography 
               variant="button" 
