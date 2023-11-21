@@ -136,7 +136,7 @@ export default function NavSettingsDrawer() {
       }}>
       <List sx={{ display: "flex", justifyContent: "left" }}>
         <Typography variant="body1" sx={{ ml: 2, textAlign: "left" }}>
-          Instillinger
+          Innstillinger
         </Typography>
         <IconButton
           onClick={toggleDrawer(false)}
