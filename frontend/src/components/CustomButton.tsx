@@ -41,10 +41,12 @@ export const CustomButton = ({ label, onClick, sx }: Props) => {
 
   return (
     <StyledButton color="primary" variant="contained" onClick={onClick} sx={sx}>
-      <Typography variant="body2" 
-        sx={{ typography: { color: "white" },
-          "&:hover": { color: "#edeae4" }}}
-      >{label}</Typography>
+      <Typography
+        variant="body2"
+        sx={{ typography: { color: "white" }, "&:hover": { color: "#edeae4" } }}
+      >
+        {label}
+      </Typography>
     </StyledButton>
   );
 };

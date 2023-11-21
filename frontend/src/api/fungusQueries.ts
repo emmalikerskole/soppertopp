@@ -22,14 +22,30 @@ export interface FungusFromListData {
 
 export interface GetFungiForListReturnData {
   getFungiForList: {
-    fungiList: FungusFromListData[]; 
+    fungiList: FungusFromListData[];
     matches: number;
   };
 }
 
 export const GET_FUNGI_FOR_LIST = gql`
-  query GetFungiForList($search: String, $genus: [String], $riskLevel: [String], $first: Int, $offset: Int, $orderBy: String, $order: String) {
-    getFungiForList(search: $search, genus: $genus, riskLevel: $riskLevel, first: $first, offset: $offset, orderBy: $orderBy, order: $order) {
+  query GetFungiForList(
+    $search: String
+    $genus: [String]
+    $riskLevel: [String]
+    $first: Int
+    $offset: Int
+    $orderBy: String
+    $order: String
+  ) {
+    getFungiForList(
+      search: $search
+      genus: $genus
+      riskLevel: $riskLevel
+      first: $first
+      offset: $offset
+      orderBy: $orderBy
+      order: $order
+    ) {
       fungiList {
         id
         name

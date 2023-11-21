@@ -4,7 +4,10 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useSetRecoilState } from "recoil";
 import { selectedSearchState } from "../states/searchState";
 import { useEffect } from "react";
-import { checkboxGenusState, checkboxRiskLevelState } from "../states/filterState";
+import {
+  checkboxGenusState,
+  checkboxRiskLevelState,
+} from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import logo from "/logo.svg";
 
@@ -32,7 +35,7 @@ export const LandingPage = () => {
   }
 
   useEffect(() => {
-    resetSearchParameters()
+    resetSearchParameters();
   });
 
   return (

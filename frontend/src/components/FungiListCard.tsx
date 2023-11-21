@@ -2,12 +2,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
-import {
-  Box,
-  Button,
-  CardActionArea,
-  CardActions,
-} from "@mui/material";
+import { Box, Button, CardActionArea, CardActions } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
@@ -111,18 +106,22 @@ export const FungiCard = ({
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
           <Button size="small" onClick={navigateToFungiInfo}>
-            <Typography 
-                variant="button" 
-                color={theme.palette.mode === "light" ? "primary" : "text.primary"}
-                >
+            <Typography
+              variant="button"
+              color={
+                theme.palette.mode === "light" ? "primary" : "text.primary"
+              }
+            >
               Les mer
             </Typography>
           </Button>
           <Button onClick={handleNewObservation} size="small">
-            <Typography 
-              variant="button" 
-              color={theme.palette.mode === "light" ? "primary" : "text.primary"}
-              >
+            <Typography
+              variant="button"
+              color={
+                theme.palette.mode === "light" ? "primary" : "text.primary"
+              }
+            >
               Meld funn
             </Typography>
           </Button>

@@ -83,12 +83,12 @@ export const RiskLevelButton = ({
   size,
 }: RiskLevelButtonProps) => {
   const [riskToolTip, setRiskToolTip] = useState<string | null>(null);
-  
+
   // Set tooltip based on fungus risk level when component mounts
   useEffect(() => {
     setRiskToolTip(getRiskLevelTooltip(fungus.riskLevel));
   }, [fungus]);
-  
+
   const [open, setOpen] = useState(false);
   const handleOpenRiskModal = () => setOpen(true);
   const handleCloseRiskModal = () => setOpen(false);
@@ -112,7 +112,7 @@ export const RiskLevelButton = ({
           />
         </IconButton>
       </Tooltip>
-      <Modal open={open} onClose={handleCloseRiskModal}>    
+      <Modal open={open} onClose={handleCloseRiskModal}>
         <div>
           <RiskLevelDisplay
             fungusName={fungus.name}
@@ -125,4 +125,3 @@ export const RiskLevelButton = ({
   );
 };
 export default RiskLevelButton;
-
