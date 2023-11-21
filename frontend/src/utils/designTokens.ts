@@ -20,8 +20,6 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           },
           divider: "#3f3f37", //dark grey
           text: {
-            primary: "#3f3f37",
-            secondary: "#716F60",
             primary: "#3f3f37", //dark grey
             secondary: "#636258", //lighter grey
           },
@@ -30,7 +28,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             default: "#edeae4", //light beige
           },
           error: {
-            main: "#E70000",
+            main: "#E70000", //red
           },
         }
       : {
@@ -51,7 +49,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             default: "#171717", //almost black
           },
           error: {
-            main: "#F44336",
+            main: "#F44336", //red
           },
         }),
   },
