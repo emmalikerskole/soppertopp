@@ -64,6 +64,7 @@ export const FilterButtonRiskLevel = () => {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
+            "&.Mui-focused": { backgroundColor: "#a73f11"}, 
             borderRadius: "",
             pl: 2,
             height: 35,
@@ -98,8 +99,8 @@ export const FilterButtonRiskLevel = () => {
                   position: "absolute",
                   left: 3,
                   top: 6,
-                  color: "white",
                   flexShrink: "0",
+                  color: "white",
                 }}
               />
               {isScreenMinimumMedium && (
@@ -113,6 +114,7 @@ export const FilterButtonRiskLevel = () => {
                 sx={{
                   overflow: "hidden",
                   textOverflow: "ellipsis",
+                  
                 }}
               >
                 {!isScreenMinimumSmall
