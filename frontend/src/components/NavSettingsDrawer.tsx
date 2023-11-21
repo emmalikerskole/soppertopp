@@ -35,6 +35,14 @@ export default function NavSettingsDrawer() {
   const { isScreenMinimumSmall } = useScreenBreakPoints();
   const { theme, mode, toggleColorMode } = useThemeContext();
 
+  React.useEffect(() => {
+    localStorage.setItem('isSearchActivationAuto', JSON.stringify(isSearchActivationAuto));
+  }, [isSearchActivationAuto]);
+
+  React.useEffect(() => {
+    localStorage.setItem('selectedBatchSize', String(selectedBatchSize));
+  }, [selectedBatchSize]);
+
   const toggleDrawer =
     (open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
       if (
