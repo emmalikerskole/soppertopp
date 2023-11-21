@@ -123,7 +123,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       >
         <Typography
           color="textPrimary"
-          sx={{ paddingLeft: "25px", paddingTop: "5px", fontSize: 25 }}
+          sx={{ paddingLeft: "25px", paddingTop: "10px", fontSize: 18 }}
           variant="h2" 
         >
           Observasjoner ({matches})
