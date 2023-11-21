@@ -21,8 +21,6 @@ import defaultImage from "/images/default.png";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { RiskLevelButton } from "./RiskLevelButton";
 
-
-
 interface FungiCardProps {
   fungus: FungusFromListData;
   setIsNewObservationFormVisible: (b: boolean) => void;
@@ -113,12 +111,18 @@ export const FungiCard = ({
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
           <Button size="small" onClick={navigateToFungiInfo}>
-            <Typography variant="button" color="primary">
+            <Typography 
+                variant="button" 
+                color={theme.palette.mode === "light" ? "primary" : "text.primary"}
+                >
               Les mer
             </Typography>
           </Button>
           <Button onClick={handleNewObservation} size="small">
-            <Typography variant="button" color="primary">
+            <Typography 
+              variant="button" 
+              color={theme.palette.mode === "light" ? "primary" : "text.primary"}
+              >
               Meld funn
             </Typography>
           </Button>

@@ -105,7 +105,7 @@ export const NewObservationInputFields = () => {
             setDateInputError(false);
           }}
           shouldDisableDate={shouldDisableDate}
-          format="DD/MM/YYYY"
+          format="DD/MM/YYYY" 
         />
       </LocalizationProvider>
       {dateInputError && (

@@ -117,19 +117,23 @@ export default function NavSettingsDrawer() {
 
   const commonToggleButtonStyle = {
     "&.Mui-selected": {
-      backgroundColor: "rgba(226,92,40,0.15)",
+      backgroundColor: mode === "light" ? "rgba(226,92,40,0.2)" : "rgba(226,92,40,0.07)",
       border: `1px solid ${theme.palette.primary.main}`,
-      color: theme.palette.primary.main,
     },
     "&.Mui-hovered": {
-      backgroundColor: "rgba(226,92,40,0.15)",
+      backgroundColor: mode === "light" ? "rgba(226,92,40,0.3)" : "rgba(226,92,40,0.14)",
       border: `1px solid ${theme.palette.primary.main}`,
       color: theme.palette.primary.main,
     },
   };
 
   const list = () => (
-    <Box sx={{ width: isScreenMinimumSmall ? 220 : "100vw" }}>
+    <Box 
+      sx={{ 
+        width: isScreenMinimumSmall ? 220 : "100vw", 
+        backgroundColor: theme.palette.background.paper,
+        height: "100%",
+      }}>
       <List sx={{ display: "flex", justifyContent: "left" }}>
         <Typography variant="body1" sx={{ ml: 2, textAlign: "left" }}>
           Instillinger
@@ -182,7 +186,8 @@ export default function NavSettingsDrawer() {
               <Typography
                 variant="body2"
                 textTransform={"none"}
-                sx={{ textAlign: "left", color: "inherit" }}
+                sx={{ textAlign: "left", 
+                color: "inherit" }}
               >
                 Lys
               </Typography>
@@ -293,6 +298,12 @@ export default function NavSettingsDrawer() {
           />
         </ListItem>
       </List>
+      <Box 
+        sx={{
+          backgroundColor: theme.palette.background.paper,
+          height: "420px"
+        }}>
+      </Box>
     </Box>
   );
 
@@ -312,7 +323,10 @@ export default function NavSettingsDrawer() {
         </IconButton>
       </Tooltip>
 
-      <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer(false)}>
+      <Drawer
+        anchor="right" 
+        open={drawerOpen} 
+        onClose={toggleDrawer(false)}>
         {list()}
       </Drawer>
     </div>
