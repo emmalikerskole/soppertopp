@@ -72,7 +72,7 @@ export const LandingPage = () => {
           </Typography>
           <Typography
             color="textPrimary"
-            fontSize={isScreenMinimumMedium ? 20 : 15 }
+            fontSize={isScreenMinimumMedium ? 20 : 14}
             variant="body1"
             sx={{ mb: "40px" }}
           >
