@@ -115,8 +115,8 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       >
         <Typography
           color="textPrimary"
-          sx={{ paddingLeft: "25px", paddingTop: "5px" }}
-          variant="h6"
+          sx={{ paddingLeft: "25px", paddingTop: "5px", fontSize: 25 }}
+          variant="h2" 
         >
           Observasjoner
         </Typography>

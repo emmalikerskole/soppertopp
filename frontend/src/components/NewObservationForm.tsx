@@ -187,7 +187,7 @@ export const NewObservationForm = ({
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
     >
-      <DialogTitle color="primary" sx={{ mr: 4, mt: 2 }}>
+      <DialogTitle color="primary" variant="h2" sx={{ mr: 4, mt: 2, fontSize: 25 }}>
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
       <IconButton
