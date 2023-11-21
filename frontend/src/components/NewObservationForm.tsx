@@ -35,6 +35,7 @@ import {
   isPositionInsideNorway,
 } from "../utils/inputValidationMethods";
 import { useThemeContext } from "../hooks/useThemeContext";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 interface Props {
   fungusId: number;
