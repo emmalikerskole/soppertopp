@@ -116,10 +116,11 @@ export const ObservationDisplay = ({
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
             <Typography color="primary" variant="body2">
-              {observationData.getObservationBasedOnId.date
+              {observationData.getObservationBasedOnId.observerName + " "} 
+              ({observationData.getObservationBasedOnId.date
                 .split(".")
                 .reverse()
-                .join(".")}
+                .join(".")})
             </Typography>
           </DialogContent>
           <DialogContent
