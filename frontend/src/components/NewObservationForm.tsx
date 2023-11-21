@@ -83,6 +83,7 @@ export const NewObservationForm = ({
   );
   const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
   const { theme } = useThemeContext();
+const { isScreenMinimumMedium } = useScreenBreakPoints();
 
   /**
    * Sends the observation to the backend to be saved in the database
