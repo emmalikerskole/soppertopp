@@ -12,7 +12,8 @@ import { ObservationsMap } from "./ObservationsMap";
 import { NewObservationForm } from "./NewObservationForm";
 import { useEffect, useState } from "react";
 import {
-  GET_OBSERVATIONS_FOR_LIST, ObservationFromListData,
+  GET_OBSERVATIONS_FOR_LIST,
+  ObservationFromListData,
 } from "../api/observationQueries";
 import { useQuery } from "@apollo/client";
 import { CustomButton } from "./CustomButton";
@@ -91,18 +92,15 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
               observations: updatedObservationsList, // Update the merged list
             },
           };
-        }
+        },
       });
     }
-  }
-  
+  };
+
   const handleOrderChange = (newOrder: "asc" | "desc") => {
     setOrder(newOrder);
     // Manually refetch the data to clear the previous data
-    const newBatchSize = Math.max(
-      batchSize,
-      observations.length,
-    );
+    const newBatchSize = Math.max(batchSize, observations.length);
     refetch({ fungusId, first: newBatchSize, offset: 0, order: newOrder });
     if (listData && observations.length < batchSize) {
       setCanLoadMore(false);
@@ -125,8 +123,8 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
       >
         <Typography
           color="textPrimary"
-          sx={{ paddingLeft: "25px", paddingTop: "5px" }}
-          variant="h6"
+          sx={{ paddingLeft: "25px", paddingTop: "10px", fontSize: 18 }}
+          variant="h2" 
         >
           Observasjoner ({matches})
         </Typography>

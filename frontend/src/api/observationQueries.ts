@@ -54,14 +54,24 @@ export interface ObservationFromListData {
 
 export interface GetObserVationsForListReturnData {
   getObservationsForList: {
-    observations: ObservationFromListData[]; 
+    observations: ObservationFromListData[];
     matches: number;
   };
 }
 
 export const GET_OBSERVATIONS_FOR_LIST = gql`
-  query GetObservationsForList($fungusId: Int, $first: Int, $offset: Int, $order: String) {
-    getObservationsOfFungiId(fungusId: $fungusId, first: $first, offset: $offset, order: $order) {
+  query GetObservationsForList(
+    $fungusId: Int
+    $first: Int
+    $offset: Int
+    $order: String
+  ) {
+    getObservationsOfFungiId(
+      fungusId: $fungusId
+      first: $first
+      offset: $offset
+      order: $order
+    ) {
       observations {
         id
         observerName

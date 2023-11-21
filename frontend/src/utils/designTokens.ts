@@ -28,8 +28,8 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             default: "#edeae4", //light beige
           },
           error: {
-            main: "#E70000",
-          }
+            main: "#E70000", //red
+          },
         }
       : {
           // Palette values for dark mode
@@ -49,8 +49,8 @@ export const getDesignTokens = (mode: PaletteMode) => ({
             default: "#171717", //almost black
           },
           error: {
-            main: "#F44336",
-          }
+            main: "#F44336", //red
+          },
         }),
   },
 });

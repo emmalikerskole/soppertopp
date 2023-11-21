@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
+import {
+  MapContainer,
+  Marker,
+  TileLayer,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import { LatLng } from "leaflet";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
@@ -20,13 +26,24 @@ export const LocationSelectionMap = () => {
   const setLocationInputError = useSetRecoilState(locationInputErrorState);
 
   const MapEventComponent = () => {
+    const map = useMap();
+
     useMapEvents({
       click: (e) => {
         const latlng = e.latlng;
         setObservationPosition(latlng);
         setLocationInputError(false);
       },
+      keydown: (e) => {
+        const originalEvent = e.originalEvent as KeyboardEvent;
+        if (originalEvent.key === "Enter") {
+          const center = map.getCenter();
+          setObservationPosition(center);
+          setLocationInputError(false);
+        }
+      },
     });
+
     return null;
   };
 

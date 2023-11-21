@@ -157,7 +157,7 @@ const StyledTextField = styled(TextField)({
               borderColor: theme.palette.primary.main,
             },
             "&.Mui-focused": {
-              borderColor: theme.palette.primary.main,      
+              borderColor: theme.palette.primary.main,
             },
             "& input::placeholder": {
               color: theme.palette.text.primary,
@@ -205,21 +205,18 @@ const StyledTextField = styled(TextField)({
           <Button
             onClick={resetSearchParameters}
             sx={{
-              borderRadius: 0,
+              color: "white",
               boxShadow: "none",
-              width: "10px",
-              maxWidt: "10px",
-              minWidth: "10px",
-              height: "35px",
               backgroundColor: theme.palette.primary.main,
               "&:hover": {
                 backgroundColor: theme.palette.secondary.main,
                 boxShadow: "none",
               },
               "&:active": {
-                backgroundColor: theme.palette.primary.main,
                 boxShadow: "none",
+                backgroundColor: theme.palette.primary.main,
               },
+              borderRadius: 0,
               "&:focus": {
                 backgroundColor: "#a73f11",
               },
@@ -262,9 +259,7 @@ const StyledTextField = styled(TextField)({
             }}
             onClick={handleSearchClick}
           >
-            <Typography 
-              variant="body2" 
-              sx={{ pr: 0.4 }}>
+            <Typography variant="body2" sx={{ pr: 0.4 }}>
               {isAllSearchParametersEmpty ? "Alle" : "Søk"}
             </Typography>
           </Button>

@@ -5,7 +5,7 @@ import Divider from "@mui/material/Divider";
 import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import { ListItemIcon } from "@mui/material";
-import { riskLevels } from "../utils/riskLevels.ts"; 
+import { riskLevels } from "../utils/riskLevels.ts";
 /**
  * A React functional component for a list of the different risk levels of fungi.
  * Displays the risk level icon and a description of the risk level.
@@ -15,19 +15,34 @@ import { riskLevels } from "../utils/riskLevels.ts";
 export default function RiskLevelList() {
   return (
     <List
-      sx={{ width: "100%", bgcolor: "background.paper", overflowY: "scroll", pl: 1, pr: 3}}
+      sx={{
+        width: "100%",
+        bgcolor: "background.paper",
+        overflowY: "scroll",
+        pl: 1,
+        pr: 3,
+      }}
     >
       {riskLevels.map((level) => (
         <React.Fragment key={level.code}>
           <ListItem alignItems="flex-start">
             <ListItemIcon>
-              <img src={level.icon} height={45} width={45} alt="Risiko-kategori" />
+              <img
+                src={level.icon}
+                height={45}
+                width={45}
+                alt="Risiko-kategori"
+              />
             </ListItemIcon>
             <ListItemText
               primary={level.fullFormNorwegian}
               secondary={
                 <React.Fragment>
-                  <Typography component="span" variant="body2" color="textPrimary">
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    color="textPrimary"
+                  >
                     {`(${level.fullFormEnglish})`}
                   </Typography>
                   {` : ${level.description}`}
