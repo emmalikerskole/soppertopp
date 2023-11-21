@@ -179,8 +179,8 @@ export const NewObservationForm = ({
       PaperProps={{
         style: {
           //For some reason this color is not appearing as dark as it should
-          backgroundColor: theme.palette.background.paper
-        }
+          backgroundColor: theme.palette.background.paper,
+        },
       }}
       open={displayVisible}
       onClose={() => setDisplayVisible(false)}
@@ -194,12 +194,12 @@ export const NewObservationForm = ({
         },
       }}
     >
-      <DialogTitle 
+      <DialogTitle
         // Orange text in light mode and white in dark mode, as the background
         // is not appearing as dark as it should, making the contrast too poor
         color={theme.palette.mode === "light" ? "primary" : "text.primary"}
         sx={{ mr: 4, mt: 2 }}
-        >
+      >
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
       <IconButton

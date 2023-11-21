@@ -69,7 +69,9 @@ export const ObservationsMap = ({
       fullWidth={true}
       maxWidth={isScreenMinimumSmall ? "lg" : "xl"}
     >
-      <DialogTitle>Observasjonskart for {fungusName}</DialogTitle>
+      <DialogTitle sx={{ mr: 2, fontSize: 18 }}>
+        Observasjonskart for {fungusName}
+      </DialogTitle>
       <IconButton
         aria-label="close"
         onClick={() => setDisplayVisible(false)}

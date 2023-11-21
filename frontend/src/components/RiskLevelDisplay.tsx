@@ -64,12 +64,20 @@ export const RiskLevelDisplay = ({
         <CloseIcon />
       </IconButton>
       <Typography sx={{ m: 1, textAlign: "center", color: "textPrimary" }}>
-        {fungusName} har blitt kategorisert under IUCN's risikovurdering "{riskLevel ? riskLevel : "NE" }". Les beskrivelsene for hver kategori nedenfor, eller utforsk {" "}
-        <a 
-          style={{ color: theme.palette.primary.main, cursor: "pointer", textDecoration: "underline"}}
-          href="https://www.iucnredlist.org/">IUCN's rødeliste
-        </a>
-        {" "} sin nettside.
+        {fungusName} har blitt kategorisert under IUCN's risikovurdering "
+        {riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hver kategori
+        nedenfor, eller utforsk{" "}
+        <a
+          style={{
+            color: theme.palette.primary.main,
+            cursor: "pointer",
+            textDecoration: "underline",
+          }}
+          href="https://www.iucnredlist.org/"
+        >
+          IUCN's rødeliste
+        </a>{" "}
+        sin nettside.
       </Typography>
       <RiskLevelList />
     </Box>

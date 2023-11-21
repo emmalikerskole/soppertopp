@@ -57,7 +57,8 @@ export const riskLevels: RiskLevel[] = [
     code: "VU",
     fullFormNorwegian: "Sårbar",
     fullFormEnglish: "Vulnerable",
-    description: "Arter som er truet og har 10 % risiko for å dø ut innen 100 år.",
+    description:
+      "Arter som er truet og har 10 % risiko for å dø ut innen 100 år.",
     severityRanking: 5,
     icon: vu,
   },
