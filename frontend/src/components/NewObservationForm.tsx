@@ -201,7 +201,7 @@ const { isScreenMinimumMedium } = useScreenBreakPoints();
         // is not appearing as dark as it should, making the contrast too poor
         color={theme.palette.mode === "light" ? "primary" : "text.primary"}
         variant="h2"
-        sx={{ mr: 4, mt: 2, fontSize: 25 }}
+        sx={{ mr: 4, mt: 2, fontSize: isScreenMinimumMedium ? 25 : 20 }}
       >
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
