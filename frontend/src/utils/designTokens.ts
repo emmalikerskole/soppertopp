@@ -21,7 +21,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           divider: "#3f3f37",
           text: {
             primary: "#3f3f37",
-            secondary: "#878472",
+            secondary: "#716F60",
           },
           background: {
             paper: "#fff",
