@@ -137,7 +137,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
           </Grid>
           <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
             <Typography
-              variant="h2"
+              variant="h1"
               color="primary"
               sx={{
                 pt: 1,
@@ -164,7 +164,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
             </Typography>
             {fungus.getFungusBasedOnId.characteristics.length > 0 && (
               <>
-                <Typography variant="h6" sx={{ py: 1 }}>
+                <Typography variant="h2" sx={{ py: 1, fontSize: 25 }}>
                   Karakteristikker
                 </Typography>
                 <Typography
@@ -178,7 +178,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
             )}
             {fungus.getFungusBasedOnId.habitatAndPrevalence.length > 0 && (
               <>
-                <Typography variant="h6" sx={{ py: 1 }}>
+                <Typography variant="h2" sx={{ py: 1, fontSize: 25 }}>
                   Habitat/utbredelse
                 </Typography>
                 <Typography
@@ -192,7 +192,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
             )}
             {fungus.getFungusBasedOnId.similarSpecies.length > 0 && (
               <>
-                <Typography variant="h6" sx={{ py: 1 }}>
+                <Typography variant="h2" sx={{ py: 1, fontSize: 25 }}>
                   Lignende arter
                 </Typography>
                 <Typography
@@ -207,7 +207,8 @@ export const FungiInfo = ({ fungusId }: Props) => {
             {riskLevelData.code.length > 0 && (
               <>
                 <Typography
-                  variant="h6"
+                  variant="h2"
+                  fontSize={25}
                   sx={{
                     py: 1,
                     display: "flex",

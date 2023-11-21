@@ -62,7 +62,8 @@ export const LandingPage = () => {
           }}
         >
           <Typography
-            variant={isScreenMinimumMedium ? "h4" : "h5"}
+            fontSize={isScreenMinimumMedium ? 50 : 26}
+            variant="h1"
             fontFamily={"Times New Roman, serif"}
             sx={{ paddingBottom: "25px" }}
             color="textPrimary"
@@ -71,7 +72,8 @@ export const LandingPage = () => {
           </Typography>
           <Typography
             color="textPrimary"
-            variant={isScreenMinimumMedium ? "body1" : "body2"}
+            fontSize={isScreenMinimumMedium ? 20 : 14}
+            variant="body1"
             sx={{ mb: "40px" }}
           >
             Utforsk den rike soppbiologien i Norge, oppdag detaljert informasjon

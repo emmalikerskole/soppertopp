@@ -35,6 +35,7 @@ import {
   isPositionInsideNorway,
 } from "../utils/inputValidationMethods";
 import { useThemeContext } from "../hooks/useThemeContext";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 interface Props {
   fungusId: number;
@@ -82,6 +83,7 @@ export const NewObservationForm = ({
   );
   const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
   const { theme } = useThemeContext();
+const { isScreenMinimumMedium } = useScreenBreakPoints();
 
   /**
    * Sends the observation to the backend to be saved in the database
@@ -198,7 +200,8 @@ export const NewObservationForm = ({
         // Orange text in light mode and white in dark mode, as the background
         // is not appearing as dark as it should, making the contrast too poor
         color={theme.palette.mode === "light" ? "primary" : "text.primary"}
-        sx={{ mr: 4, mt: 2 }}
+        variant="h2"
+        sx={{ mr: 4, mt: 2, fontSize: isScreenMinimumMedium ? 25 : 20 }}
       >
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
