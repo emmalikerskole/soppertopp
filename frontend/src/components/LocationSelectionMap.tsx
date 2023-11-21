@@ -1,9 +1,18 @@
 import { useState } from "react";
-import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
-import { useRecoilState } from "recoil";
+import {
+  MapContainer,
+  Marker,
+  TileLayer,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
+import { useRecoilState, useSetRecoilState } from "recoil";
 import { LatLng } from "leaflet";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
-import { observationPositionState } from "../states/observationInputState";
+import {
+  locationInputErrorState,
+  observationPositionState,
+} from "../states/observationInputState";
 import { Box, Button, Tooltip } from "@mui/material";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
@@ -14,14 +23,27 @@ export const LocationSelectionMap = () => {
     observationPositionState,
   );
   const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const setLocationInputError = useSetRecoilState(locationInputErrorState);
 
   const MapEventComponent = () => {
+    const map = useMap();
+
     useMapEvents({
       click: (e) => {
         const latlng = e.latlng;
         setObservationPosition(latlng);
+        setLocationInputError(false);
+      },
+      keydown: (e) => {
+        const originalEvent = e.originalEvent as KeyboardEvent;
+        if (originalEvent.key === "Enter") {
+          const center = map.getCenter();
+          setObservationPosition(center);
+          setLocationInputError(false);
+        }
       },
     });
+
     return null;
   };
 
@@ -31,6 +53,7 @@ export const LocationSelectionMap = () => {
         const { latitude, longitude } = position.coords;
         const latlng = new LatLng(latitude, longitude);
         setObservationPosition(latlng);
+        setLocationInputError(false);
       },
       (error) => {
         console.log(error);
@@ -42,8 +65,8 @@ export const LocationSelectionMap = () => {
   };
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         position: "relative",
         width: "100%",
         height: "300px",
@@ -108,6 +131,6 @@ export const LocationSelectionMap = () => {
           Du har ikke gitt tilgang til posisjonen din.
         </Alert>
       </Snackbar>
-    </div>
+    </Box>
   );
 };

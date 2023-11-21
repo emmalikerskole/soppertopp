@@ -14,7 +14,7 @@ export const SearchAdvancedToggleButton = () => {
   const toggleSettings = () => {
     if (isAdvancedSearchVisible) {
       window.scrollBy(0, -40);
-    } else {
+    } else if (window.scrollY > 20) {
       window.scrollBy(0, 40);
     }
     setisAdvancedSearchVisible(!isAdvancedSearchVisible);

@@ -214,7 +214,14 @@ const resolvers = {
         skip: offset || 0,
         take: first,
       });
-      return observations;
+
+      // Count the total number of matches
+      const totalCount = await prisma.observation.count({
+        where: {
+          fungusId,
+        },
+      });
+      return { observations: observations, matches: totalCount };
     },
     getObservationBasedOnId: (
       parent: unknown,
