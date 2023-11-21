@@ -2,12 +2,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
-import {
-  Box,
-  Button,
-  CardActionArea,
-  CardActions,
-} from "@mui/material";
+import { Box, Button, CardActionArea, CardActions } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
@@ -20,6 +15,7 @@ import { FungusFromListData } from "../api/fungusQueries";
 import defaultImage from "/images/default.png";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { RiskLevelButton } from "./RiskLevelButton";
+import { scrollState } from "../states/scrollState";
 
 interface FungiCardProps {
   fungus: FungusFromListData;
@@ -39,6 +35,7 @@ export const FungiCard = ({
   );
   const { theme } = useThemeContext();
   const navigate = useNavigate();
+  const setScrollPosition = useSetRecoilState(scrollState);
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -61,7 +58,12 @@ export const FungiCard = ({
     setIsNewObservationFormVisible(true);
   };
 
+  /**
+   * Navigates to the fungus info page of the given fungus id. Also saves the scroll position on
+   * the page to a global state.
+   */
   const navigateToFungiInfo = () => {
+    setScrollPosition(window.scrollY);
     navigate(`/fungi/${fungus.id}`);
   };
 
@@ -111,18 +113,22 @@ export const FungiCard = ({
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
           <Button size="small" onClick={navigateToFungiInfo}>
-            <Typography 
-                variant="button" 
-                color={theme.palette.mode === "light" ? "primary" : "text.primary"}
-                >
+            <Typography
+              variant="button"
+              color={
+                theme.palette.mode === "light" ? "primary" : "text.primary"
+              }
+            >
               Les mer
             </Typography>
           </Button>
           <Button onClick={handleNewObservation} size="small">
-            <Typography 
-              variant="button" 
-              color={theme.palette.mode === "light" ? "primary" : "text.primary"}
-              >
+            <Typography
+              variant="button"
+              color={
+                theme.palette.mode === "light" ? "primary" : "text.primary"
+              }
+            >
               Meld funn
             </Typography>
           </Button>

@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import FungiList from "../components/FungiList";
 import NavBar from "../components/NavBar";
 import { useEffect } from "react";
-import { useRecoilState } from "recoil";
+import { useRecoilValue } from "recoil";
 import { scrollState } from "../states/scrollState";
 
 /**
@@ -12,22 +12,7 @@ import { scrollState } from "../states/scrollState";
  */
 
 export const SearchResults = () => {
-  const [scrollPosition, setScrollPosition] = useRecoilState(scrollState);
-
-  /**
-   * Adds an event listener that updates the scroll position state whenever the user scrolls.
-   */
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollPosition(window.scrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [setScrollPosition]);
+  const scrollPosition = useRecoilValue(scrollState);
 
   /**
    * Ensures automatic scrolling back to the same area of the screen when a user returns to the
