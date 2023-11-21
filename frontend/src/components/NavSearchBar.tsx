@@ -156,6 +156,13 @@ const StyledTextField = styled(TextField)({
             "&:hover": {
               borderColor: theme.palette.primary.main,
             },
+            "&.Mui-focused": {
+              borderColor: theme.palette.primary.main,      
+            },
+            "& input::placeholder": {
+              color: theme.palette.text.primary,
+              opacity: 0.75,
+            },
           },
           disableUnderline: true,
           endAdornment: (
@@ -190,7 +197,7 @@ const StyledTextField = styled(TextField)({
         size="small"
         sx={{
           ".MuiButtonGroup-grouped:not(:last-of-type)": {
-            borderColor: "#d44222",
+            borderColor: "#a6351c",
           },
         }}
       >
@@ -212,6 +219,9 @@ const StyledTextField = styled(TextField)({
               "&:active": {
                 backgroundColor: theme.palette.primary.main,
                 boxShadow: "none",
+              },
+              "&:focus": {
+                backgroundColor: "#a73f11",
               },
             }}
           >
@@ -235,6 +245,10 @@ const StyledTextField = styled(TextField)({
               "&:hover": {
                 backgroundColor: theme.palette.secondary.main,
                 boxShadow: "none",
+                color: "white",
+              },
+              "&:focus": {
+                backgroundColor: "#a73f11",
               },
               "&:active": {
                 boxShadow: "none",
@@ -248,7 +262,9 @@ const StyledTextField = styled(TextField)({
             }}
             onClick={handleSearchClick}
           >
-            <Typography variant="body2" sx={{ pr: 0.4 }}>
+            <Typography 
+              variant="body2" 
+              sx={{ pr: 0.4 }}>
               {isAllSearchParametersEmpty ? "Alle" : "Søk"}
             </Typography>
           </Button>
