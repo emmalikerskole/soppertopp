@@ -11,8 +11,10 @@ import {
 } from "../src/states/observationInputState";
 import { MockedProvider } from "@apollo/client/testing";
 import userEvent from "@testing-library/user-event";
+import dayjs from "dayjs";
+import { ADD_OBSERVATION } from "../src/api/observationQueries";
 
-describe("The form state should", () => {
+describe("Tests components related to uploading a new observation", () => {
   const onDateInputChange = vi.fn();
   const onNameInputChange = vi.fn();
   const onDescriptionInputChange = vi.fn();
@@ -23,7 +25,28 @@ describe("The form state should", () => {
     displayVisible = set;
   };
 
-  const mocks = [];
+  const mocks = [
+    {
+      request: {
+        query: ADD_OBSERVATION,
+        variables: {
+          date: "2023.07.28",
+          description: "Dette er en sopp",
+          fungusId: 428,
+          lat: 63,
+          long: 10,
+          observerName: "Kornelius",
+        },
+      },
+      result: {
+        data: {
+          addObservation: {
+            id: 15,
+          },
+        },
+      },
+    },
+  ];
 
   const toRender = (
     <MockedProvider mocks={mocks} addTypename={false}>
@@ -87,6 +110,7 @@ describe("The form state should", () => {
     await waitFor(() => {
       expect(dateInputField.value).toBe("28/07/2023");
       expect(onDateInputChange).toHaveBeenCalledWith(null);
+      expect(onDateInputChange).toHaveBeenCalledWith(dayjs("2023-07-28"));
     });
   });
 
@@ -117,29 +141,128 @@ describe("The form state should", () => {
       expect(onDescriptionInputChange).toHaveBeenCalledWith("Dette er en sopp");
     });
   });
-});
 
-/* await act(() => {
-    const fileInput = document.getElementById(
-      "imageInputElement",
+  test("Testing date input error message", async () => {
+    render(toRender);
+
+    expect(screen.queryByText("Vennligst velg en gyldig dato")).toBeNull();
+    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+    userEvent.click(sendButton);
+    await waitFor(() => {
+      expect(screen.getByText("Vennligst velg en gyldig dato")).toBeDefined();
+    });
+    const dateInputField = screen.getByPlaceholderText(
+      "DD/MM/YYYY",
     ) as HTMLInputElement;
-    const sampleFile = new File(["000"], "sample.jpg", {
-      type: "image/jpeg",
+    userEvent.type(dateInputField, "28/07/2023");
+    await waitFor(() => {
+      expect(screen.queryByText("Vennligst velg en gyldig dato")).toBeNull();
     });
-    userEvent.upload(fileInput, sampleFile);
-  }); */
+  });
 
-/*  const leafletMap = document.getElementsByClassName(
-    "leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom",
-  )[0] as HTMLDivElement;
-  if (leafletMap) {
-    act(() => {
-      leafletMap.focus();
-    });
+  test("Testing name input error message", async () => {
+    render(toRender);
 
-    act(() => {
-      userEvent.keyboard("{enter}");
+    expect(screen.queryByText("Vennligst fyll inn ditt navn")).toBeNull();
+    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+    userEvent.click(sendButton);
+    await waitFor(() => {
+      expect(screen.getByText("Vennligst fyll inn ditt navn")).toBeDefined();
     });
-  } else {
-    console.error("Leaflet map element not found");
-  } */
+    const nameInputField = screen.getByLabelText(
+      "* Ditt navn",
+    ) as HTMLInputElement;
+    userEvent.type(nameInputField, "Kornelius");
+    await waitFor(() => {
+      expect(screen.queryByText("Vennligst fyll inn ditt navn")).toBeNull();
+    });
+  });
+
+  test("Testing description input error message", async () => {
+    render(toRender);
+
+    expect(screen.queryByText("Vennligst fyll inn en beskrivelse")).toBeNull();
+    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+    userEvent.click(sendButton);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Vennligst fyll inn en beskrivelse"),
+      ).toBeDefined();
+    });
+    const descriptionInputField = screen.getByLabelText(
+      "* Beskrivelse",
+    ) as HTMLInputElement;
+    userEvent.type(descriptionInputField, "Dette er en sopp");
+    await waitFor(() => {
+      expect(
+        screen.queryByText("Vennligst fyll inn en beskrivelse"),
+      ).toBeNull();
+    });
+  });
+
+  test("Testing location input error message", async () => {
+    render(toRender);
+
+    const confirmManualCoordinatesButton = screen.getByText(
+      "Bekreft koordinater",
+    ) as HTMLButtonElement;
+    userEvent.click(confirmManualCoordinatesButton);
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          'Vennligst fyll inn koordinater riktig (eks: "63.4/10.4")',
+        ),
+      ).toBeDefined();
+    });
+    const manualCoordinatesField = screen.getByPlaceholderText(
+      "breddegrad/lengdegrad",
+    ) as HTMLInputElement;
+    userEvent.type(manualCoordinatesField, "63/10");
+    await waitFor(() => {
+      expect(
+        screen.queryByText(
+          'Vennligst fyll inn koordinater riktig (eks: "63.4/10.4")',
+        ),
+      ).toBeNull();
+    });
+  });
+
+  test("Testing submitting data", async () => {
+    render(toRender);
+
+    const dateInputField = screen.getByPlaceholderText(
+      "DD/MM/YYYY",
+    ) as HTMLInputElement;
+    userEvent.type(dateInputField, "28/07/2023");
+
+    const nameInputField = screen.getByLabelText(
+      "* Ditt navn",
+    ) as HTMLInputElement;
+    userEvent.type(nameInputField, "Kornelius");
+
+    const descriptionInputField = screen.getByLabelText(
+      "* Beskrivelse",
+    ) as HTMLInputElement;
+    userEvent.type(descriptionInputField, "Dette er en sopp");
+
+    const manualCoordinatesField = screen.getByPlaceholderText(
+      "breddegrad/lengdegrad",
+    ) as HTMLInputElement;
+    userEvent.type(manualCoordinatesField, "63/10");
+    const confirmManualCoordinatesButton = screen.getByText(
+      "Bekreft koordinater",
+    ) as HTMLButtonElement;
+    userEvent.click(confirmManualCoordinatesButton);
+
+    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+    userEvent.click(sendButton);
+
+    await waitFor(() => {
+      expect(
+        screen.queryByText(
+          "* Vennligst velg et observasjonssted i Norge eller Svalbard:",
+        ),
+      ).toBeNull();
+    });
+  });
+});
