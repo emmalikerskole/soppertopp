@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MapContainer,
   Marker,
@@ -7,13 +7,13 @@ import {
   useMapEvents,
 } from "react-leaflet";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { LatLng } from "leaflet";
+import { LatLng, LatLngExpression } from "leaflet";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
 import {
   locationInputErrorState,
   observationPositionState,
 } from "../states/observationInputState";
-import { Box, Button, Tooltip } from "@mui/material";
+import { Box, Button, TextField, Tooltip } from "@mui/material";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import { markerIcon } from "../utils/leafletMarkerIcon";
@@ -23,10 +23,53 @@ export const LocationSelectionMap = () => {
     observationPositionState,
   );
   const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [manualCoordinates, setManualCoordinates] = useState("");
+  const [manualCoordinatesError, setManualCoordinatesError] = useState(false);
+  const [mapCenter, setMapCenter] = useState<LatLngExpression>([
+    63.446827, 10.421906,
+  ]);
   const setLocationInputError = useSetRecoilState(locationInputErrorState);
 
+  /**
+   * Updates the state holding the manual coordination inputs.
+   */
+  const handleManualCoordinatesChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    setManualCoordinates(event.target.value);
+    setManualCoordinatesError(false);
+  };
+
+  /**
+   * Function for setting the location input state to the manual coordinates input, it the input
+   * is valid.
+   */
+  const handleConfirmManualCoordinates = () => {
+    const coordinatesPattern =
+      /^-?(\d{1,2}(?:\.\d{1,})?|90(?:\.0{1,})?)\/-?(\d{1,3}(?:\.\d{1,})?|180(?:\.0{1,})?)$/;
+    if (coordinatesPattern.test(manualCoordinates)) {
+      setManualCoordinatesError(false);
+      const [lat, lng] = manualCoordinates.split("/").map(parseFloat);
+      const newLatLng = new LatLng(lat, lng);
+      setObservationPosition(newLatLng);
+      setMapCenter([lat, lng]);
+    } else {
+      setManualCoordinatesError(true);
+    }
+  };
+
+  /**
+   * Component with a Leaflet map and event handlers for adding a location marker. The user may
+   * either click the map or press Enter when the map is in focus, to add a marker.
+   *
+   * @returns A React functional component
+   */
   const MapEventComponent = () => {
     const map = useMap();
+
+    useEffect(() => {
+      map.panTo(mapCenter);
+    }, [map]);
 
     useMapEvents({
       click: (e) => {
@@ -47,12 +90,17 @@ export const LocationSelectionMap = () => {
     return null;
   };
 
+  /**
+   * Function for getting the current location of the user, and setting the location input state
+   * accordingly.
+   */
   const handleGetCurrentLocation = () => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
         const latlng = new LatLng(latitude, longitude);
         setObservationPosition(latlng);
+        setMapCenter([latitude, longitude]);
         setLocationInputError(false);
       },
       (error) => {
@@ -131,6 +179,26 @@ export const LocationSelectionMap = () => {
           Du har ikke gitt tilgang til posisjonen din.
         </Alert>
       </Snackbar>
+      <TextField
+        margin="dense"
+        error={manualCoordinatesError}
+        helperText={
+          manualCoordinatesError
+            ? 'Vennligst fyll inn koordinater riktig (eks: "63.4/10.4")'
+            : ""
+        }
+        id="navn"
+        label="Legg inn koordinater manuelt"
+        placeholder="breddegrad/lengdegrad"
+        type="text"
+        fullWidth
+        variant="standard"
+        value={manualCoordinates}
+        onChange={handleManualCoordinatesChange}
+      />
+      <Button onClick={handleConfirmManualCoordinates}>
+        Bekreft koordinater
+      </Button>
     </Box>
   );
 };
