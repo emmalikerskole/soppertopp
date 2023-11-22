@@ -36,11 +36,14 @@ export default function NavSettingsDrawer() {
   const { theme, mode, toggleColorMode } = useThemeContext();
 
   React.useEffect(() => {
-    localStorage.setItem('isSearchActivationAuto', JSON.stringify(isSearchActivationAuto));
+    localStorage.setItem(
+      "isSearchActivationAuto",
+      JSON.stringify(isSearchActivationAuto),
+    );
   }, [isSearchActivationAuto]);
 
   React.useEffect(() => {
-    localStorage.setItem('selectedBatchSize', String(selectedBatchSize));
+    localStorage.setItem("selectedBatchSize", String(selectedBatchSize));
   }, [selectedBatchSize]);
 
   const toggleDrawer =
@@ -95,7 +98,7 @@ export default function NavSettingsDrawer() {
   }
 
   const handleColorMode = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newColorMode: string,
   ) => {
     if (
@@ -107,7 +110,7 @@ export default function NavSettingsDrawer() {
   };
 
   const handleSearchActivation = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newSearchActivation: boolean,
   ) => {
     if (newSearchActivation !== null) {
@@ -116,7 +119,7 @@ export default function NavSettingsDrawer() {
   };
 
   const handleSelectedBatchSizeChange = (
-    event: Event,
+    _event: Event,
     value: number | number[],
   ) => {
     const newSize = Array.isArray(value) ? value[0] : value;
