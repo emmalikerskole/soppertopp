@@ -197,6 +197,10 @@ The data has been selectively collected, but no changes have been made to it oth
 
 Although thoroughly code reviewed and user tested by the contributors, no unit testing, integration testing, or end-to-end testing is implemented yet. This will be added in the next delivery! Promise.
 
+## End-to-End Testing
+End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). These tests aim to test adding a new observation and the searching functionality with the filter and sorting options. Following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices) has been a goal.
+
+
 ---
 
 ### Contributors
