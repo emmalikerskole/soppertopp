@@ -100,9 +100,9 @@ When uploading an observation, the user must provide the following information:
 - Name of the observer
 - Description of the observation
 - Image of the observation (optional)
-- Location of the observation, either by clicking on the map or by clicking the map's "Current location" button
+- Location of the observation, either by clicking on the map, by clicking the map's "Current location" button, or by adding the coordinates manually
 
-Once these fields are filled out, the user may click the "Send inn" button to upload the observation. The observation will then be displayed in the observations list for that species.
+Once these fields are filled out, the user may click the "Send inn" button to upload the observation. If there are any errors in the inputs or there are missing required inputs, the user will be alerted and guided to take necessary steps. After successfully uploading, the observation will then be displayed in the observations list for that species.
 
 ---
 
