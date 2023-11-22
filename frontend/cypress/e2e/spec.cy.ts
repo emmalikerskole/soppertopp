@@ -2,7 +2,7 @@
  * Tests adding new observation
  */
 describe('Add new observation', () => {
-  it('', () => {
+  it('Add new observation', () => {
     cy.visit('http://localhost:5173/project2#/fungi/1') 
     cy.get('[data-testid="AddIcon"]').click() // clicks on new observation button
     cy.get('.MuiInputAdornment-root > .MuiButtonBase-root').click()
