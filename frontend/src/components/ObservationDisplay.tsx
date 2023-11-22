@@ -22,6 +22,7 @@ import { ImageDisplay } from "./ImageDisplay";
 import { useEffect, useState } from "react";
 import defaultImage from "/images/default.png";
 import { markerIcon } from "../utils/leafletMarkerIcon";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 interface Props {
   observationId: number;
@@ -62,6 +63,7 @@ export const ObservationDisplay = ({
   const { isScreenMinimumSmall } = useScreenBreakPoints();
   const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const { theme, mode } = useThemeContext();
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -86,6 +88,14 @@ export const ObservationDisplay = ({
       open={displayVisible}
       onClose={() => setDisplayVisible(false)}
       fullWidth={true}
+      sx={{
+        "& .MuiPaper-root": {
+          background:
+            theme.palette.mode === "light"
+              ? theme.palette.background.paper
+              : theme.palette.background.default,
+        },
+      }}
     >
       <DialogTitle sx={{ mr: 4, mt: 1 }}>
         Observasjon av {selectedFungusNameForObservation}
@@ -115,11 +125,19 @@ export const ObservationDisplay = ({
       ) : data ? (
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
-            <Typography color="primary" variant="body2">
-              {observationData.getObservationBasedOnId.date
+            <Typography 
+            variant="body2"
+            color= {
+              mode === "light" 
+             ? "primary" 
+             : "primary.light"
+            }
+            >
+              {observationData.getObservationBasedOnId.observerName + " "} 
+              ({observationData.getObservationBasedOnId.date
                 .split(".")
                 .reverse()
-                .join(".")}
+                .join(".")})
             </Typography>
           </DialogContent>
           <DialogContent

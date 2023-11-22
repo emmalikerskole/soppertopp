@@ -35,6 +35,7 @@ import {
   isPositionInsideNorway,
 } from "../utils/inputValidationMethods";
 import { useThemeContext } from "../hooks/useThemeContext";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 
 interface Props {
   fungusId: number;
@@ -81,7 +82,8 @@ export const NewObservationForm = ({
     fungusName,
   );
   const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
+const { isScreenMinimumMedium } = useScreenBreakPoints();
 
   /**
    * Sends the observation to the backend to be saved in the database
@@ -197,8 +199,13 @@ export const NewObservationForm = ({
       <DialogTitle
         // Orange text in light mode and white in dark mode, as the background
         // is not appearing as dark as it should, making the contrast too poor
-        color={theme.palette.mode === "light" ? "primary" : "text.primary"}
-        sx={{ mr: 4, mt: 2 }}
+        color= {
+          mode === "light" 
+         ? "primary" 
+         : "primary.light"
+        }
+        variant="h2"
+        sx={{ mr: 4, mt: 2, fontSize: isScreenMinimumMedium ? 25 : 20 }}
       >
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
@@ -232,7 +239,14 @@ export const NewObservationForm = ({
         ) : (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             {" "}
-            <Typography color="primary" variant="body2" sx={{ mt: 1 }}>
+            <Typography 
+            variant="body2" 
+            color= {
+              mode === "light" 
+             ? "primary" 
+             : "primary.light"
+            }
+            sx={{ mt: 1 }}>
               Alle felt med * er obligatoriske
             </Typography>
             <Button sx={{ float: "right" }} onClick={handleSubmit}>

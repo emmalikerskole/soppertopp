@@ -27,7 +27,7 @@ export const FilterButtonRiskLevel = () => {
   const [checkboxValues, setCheckboxValues] = useRecoilState(
     checkboxRiskLevelState,
   );
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
   const { isScreenMinimumMedium, isScreenMinimumSmall } =
     useScreenBreakPoints();
 
@@ -64,7 +64,11 @@ export const FilterButtonRiskLevel = () => {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
-            "&.Mui-focused": { backgroundColor: "#a73f11" },
+            "&.Mui-focused": {
+              backgroundColor: mode === "light"
+              ? theme.palette.primary.dark
+              : theme.palette.primary.light
+            },
             borderRadius: "",
             pl: 2,
             height: 35,
@@ -135,7 +139,9 @@ export const FilterButtonRiskLevel = () => {
                 sx={{
                   color: "primary",
                   "&.Mui-checked": {
-                    color: theme.palette.primary.main,
+                    color: mode === "light"
+                    ? theme.palette.primary.main
+                    : theme.palette.primary.light
                   },
                 }}
               />

@@ -53,7 +53,7 @@ export interface ObservationFromListData {
 }
 
 export interface GetObserVationsForListReturnData {
-  getFungiForList: {
+  getObservationsForList: {
     observations: ObservationFromListData[];
     matches: number;
   };
@@ -82,24 +82,32 @@ export const GET_OBSERVATIONS_FOR_LIST = gql`
   }
 `;
 
+export interface ObservationFromMapData {
+  id: number;
+  observerName: string;
+  date: string;
+  lat: number;
+  long: number;
+}
+
 export interface GetObservationsForMapReturnData {
-  getObservationsOfFungiId: {
-    id: number;
-    observerName: string;
-    date: string;
-    lat: number;
-    long: number;
-  }[];
+  getObservationsForMap: {
+    observations: ObservationFromMapData[]; 
+    matches: number;
+  };
 }
 
 export const GET_OBSERVATIONS_FOR_MAP = gql`
-  query GetObservationsOfFungiId($fungusId: Int) {
+  query GetObservationsForMap($fungusId: Int) {
     getObservationsOfFungiId(fungusId: $fungusId) {
-      id
-      observerName
-      date
-      lat
-      long
+      observations {
+        id
+        observerName
+        date
+        lat
+        long
+      }
+      matches
     }
   }
 `;

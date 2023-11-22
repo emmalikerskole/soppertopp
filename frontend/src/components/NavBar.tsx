@@ -35,7 +35,7 @@ const NavBar = () => {
         }}
       >
         <Box
-          style={{ display: "flex", position: "fixed", left: 6, zIndex: 100 }}
+          style={{ display: "flex", position: "fixed", left: -2, zIndex: 100 }}
         >
           <Button
             onClick={navigateToLanding}
@@ -57,7 +57,7 @@ const NavBar = () => {
             {isScreenMinimumMedium && (
               <Typography
                 variant={"h5"}
-                color="primary"
+                color= {theme.palette.primary.light}
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -96,7 +96,7 @@ const NavBar = () => {
             <NavSearchBar />
           </Box>
         </Toolbar>
-        <Box sx={{ display: "flex", position: "fixed", right: 0 }}>
+        <Box sx={{ display: "flex", position: "fixed", right: 1 }}>
           <NavSettingsDrawer />
         </Box>
       </AppBar>

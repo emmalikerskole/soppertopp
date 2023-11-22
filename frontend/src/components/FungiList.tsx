@@ -220,9 +220,15 @@ export default function FungiList() {
           }}
         >
           <QueryStatsRoundedIcon
-            sx={{ mr: 0.8, mb: 0.2, color: "textSecondary" }}
+            sx={{ mr: 0.75, mb: 0.2, color: "textSecondary", opacity: 0.8 }}
           />
-          <Typography color={"textSecondary"} sx={{ textAlign: "left" }}>
+          <Typography 
+            variant={"body2"} 
+            color={"textSecondary"} 
+            sx={{ 
+              textAlign: "left"
+            }}
+            >
             {matches === 0
               ? "Ingen sopper funnet"
               : matches === 1

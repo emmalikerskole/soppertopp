@@ -14,7 +14,7 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useQuery } from "@apollo/client";
 import {
   GET_OBSERVATIONS_FOR_MAP,
-  GetObservationsForMapReturnData,
+  ObservationFromMapData,
 } from "../api/observationQueries";
 import { markerIcon } from "../utils/leafletMarkerIcon";
 
@@ -60,7 +60,15 @@ export const ObservationsMap = ({
     skip: !displayVisible,
   });
 
-  const observationsData: GetObservationsForMapReturnData = data;
+  const listData =
+    data && data.getObservationsOfFungiId
+      ? data.getObservationsOfFungiId
+      : {
+          observations: [],
+          matches: 0,
+        };
+
+  const { observations, matches } = listData;
 
   return (
     <Dialog
@@ -70,7 +78,7 @@ export const ObservationsMap = ({
       maxWidth={isScreenMinimumSmall ? "lg" : "xl"}
     >
       <DialogTitle sx={{ mr: 2, fontSize: 18 }}>
-        Observasjonskart for {fungusName}
+        Observasjonskart for {fungusName} ({matches})
       </DialogTitle>
       <IconButton
         aria-label="close"
@@ -98,9 +106,9 @@ export const ObservationsMap = ({
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {observationsData &&
-            observationsData.getObservationsOfFungiId.map(
-              (observation, index) => (
+          {listData && 
+            observations.map(
+              (observation :  ObservationFromMapData, index : number) => (
                 <Marker
                   icon={markerIcon}
                   key={index}

@@ -27,7 +27,7 @@ export const RiskLevelDisplay = ({
   riskLevel,
   handleCloseRiskModal,
 }: Props) => {
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
   return (
     <Box
       sx={{
@@ -47,7 +47,11 @@ export const RiskLevelDisplay = ({
       <Typography
         variant="h6"
         component="h2"
-        color="primary"
+        color= {
+          mode === "light" 
+         ? "primary" 
+         : "primary.light"
+        }
         sx={{ mt: 2, textAlign: "center" }}
       >
         IUCN Rødliste-kategorier
@@ -69,7 +73,10 @@ export const RiskLevelDisplay = ({
         nedenfor, eller utforsk{" "}
         <a
           style={{
-            color: theme.palette.primary.main,
+            color: 
+              mode === "light" 
+              ? theme.palette.primary.main
+              : theme.palette.primary.light,
             cursor: "pointer",
             textDecoration: "underline",
           }}

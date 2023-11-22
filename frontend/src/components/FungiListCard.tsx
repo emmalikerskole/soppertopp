@@ -15,6 +15,7 @@ import { FungusFromListData } from "../api/fungusQueries";
 import defaultImage from "/images/default.png";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { RiskLevelButton } from "./RiskLevelButton";
+import { scrollState } from "../states/scrollState";
 
 interface FungiCardProps {
   fungus: FungusFromListData;
@@ -34,6 +35,7 @@ export const FungiCard = ({
   );
   const { theme } = useThemeContext();
   const navigate = useNavigate();
+  const setScrollPosition = useSetRecoilState(scrollState);
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -56,7 +58,12 @@ export const FungiCard = ({
     setIsNewObservationFormVisible(true);
   };
 
+  /**
+   * Navigates to the fungus info page of the given fungus id. Also saves the scroll position on
+   * the page to a global state.
+   */
   const navigateToFungiInfo = () => {
+    setScrollPosition(window.scrollY);
     navigate(`/fungi/${fungus.id}`);
   };
 
