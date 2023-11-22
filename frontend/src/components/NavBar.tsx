@@ -57,7 +57,7 @@ const NavBar = () => {
             {isScreenMinimumMedium && (
               <Typography
                 variant={"h5"}
-                color="primary"
+                color= {theme.palette.primary.light}
                 sx={{
                   display: "flex",
                   alignItems: "center",

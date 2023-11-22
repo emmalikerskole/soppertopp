@@ -326,7 +326,7 @@ export default function NavSettingsDrawer() {
             height: "35px",
             width: "35px",
             mx: "10px",
-            color: theme.palette.primary.main,
+            color: theme.palette.primary.light,
           }}
         >
           <MoreVertRoundedIcon fontSize="medium" />

@@ -139,7 +139,9 @@ export const FilterButtonRiskLevel = () => {
                 sx={{
                   color: "primary",
                   "&.Mui-checked": {
-                    color: theme.palette.primary.main,
+                    color: mode === "light"
+                    ? theme.palette.primary.main
+                    : theme.palette.primary.light
                   },
                 }}
               />

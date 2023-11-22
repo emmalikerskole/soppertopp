@@ -41,7 +41,7 @@ export const FungiInfo = ({ fungusId }: Props) => {
     },
   });
   const fungus: GetFungusReturnData = data;
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const handleOpenRiskModal = () => setOpen(true);
@@ -138,7 +138,11 @@ export const FungiInfo = ({ fungusId }: Props) => {
           <Grid item md={7} sm={12} xs={12} sx={{ textAlign: "left", p: 2 }}>
             <Typography
               variant="h1"
-              color="primary"
+              color= {
+                mode === "light" 
+               ? "primary" 
+               : "primary.light"
+              }
               sx={{
                 pt: 1,
                 pb: 1,
