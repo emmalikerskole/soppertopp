@@ -151,7 +151,6 @@ const StyledTextField = styled(TextField)({
             borderBottomRightRadius: 0,
             borderColor: theme.palette.mode === "dark" ? "gray" : "lightgray",
             borderStyle: "solid",
-
             borderWidth: "1px",
             "&:hover": {
               borderColor: theme.palette.primary.main,
@@ -197,7 +196,9 @@ const StyledTextField = styled(TextField)({
         size="small"
         sx={{
           ".MuiButtonGroup-grouped:not(:last-of-type)": {
-            borderColor: "#a6351c",
+            borderColor: mode === "light"
+            ? theme.palette.primary.dark
+            : theme.palette.primary.light
           },
         }}
       >

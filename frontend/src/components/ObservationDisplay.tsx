@@ -63,7 +63,7 @@ export const ObservationDisplay = ({
   const { isScreenMinimumSmall } = useScreenBreakPoints();
   const [imageDisplayVisible, setImageDisplayVisible] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
 
   const loadImage = (url: string) => {
     const img = new Image();
@@ -125,7 +125,14 @@ export const ObservationDisplay = ({
       ) : data ? (
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
-            <Typography color="primary" variant="body2">
+            <Typography 
+            variant="body2"
+            color= {
+              mode === "light" 
+             ? "primary" 
+             : "primary.light"
+            }
+            >
               {observationData.getObservationBasedOnId.observerName + " "} 
               ({observationData.getObservationBasedOnId.date
                 .split(".")
