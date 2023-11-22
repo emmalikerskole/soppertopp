@@ -107,9 +107,7 @@ Once these fields are filled out, the user may click the "Send inn" button to up
 
 ### Accessibility
 
-As of now, the development of the web application has to a limited degree taken accessibility considerations into account. The web application is fully usable by the means of only a keyboard, but needs improvements when it comes to contrast, aria-labels and alternative text, to name a few examples. In future updates, web accessibility will be thoroughly improved in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard.
-
-To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/) has been followed.
+To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) has been followed.
 
 For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
 
@@ -132,21 +130,17 @@ Sustainability measures that are implemented as of now include:
 - Efficient queries and mutations by using [GraphQL](https://graphql.org)
 - Low image sizes
 - Not allowing image uploads larger than 1 MB
+- Option to togle between light mode and dark mode
 
 ---
 
 ### Planned functionality/improvements
 
-- Option to activate darkmode
-- Enable image uploads for observations
-- Sorting based on risk level severity instead of alphabetically on risk level abbreviation
-- Disable selection of a position outside of Norway's borders when registering an observation
-- Display of risk level information on the fungus species information page
 - URL containing search term, filter selection and sorting selection
 - Return to correct window scroll location when going back to the grid list after viewing information about a fungus species
 - Map taking up more space when an image isn't added in an observation upload
 - Add load animations to indicate that data is being fetched
-- Accessibility improvements in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard
+
 
 ---
 
@@ -168,6 +162,9 @@ Sustainability measures that are implemented as of now include:
 - [Express](https://expressjs.com) - A server framework for node js.
 - [Prisma](https://www.prisma.io) - An Object-Relational Mapping (ORM) framework enabelig interaction with the relational database using TypeScript
 - [SQLite](https://www.sqlite.org/index.html) - A relational database for storing data
+
+#### Testing
+- [Cypress](https://www.cypress.io/) - Tool for automation of end-2-end and component testing
 
 ---
 
