@@ -191,6 +191,12 @@ Prisma was chosen as it streamlines database operations by generating type-safe 
 
 SQLite was selected for its simplicity and portability, and because it was already well known by multiple contributors.
 
+#### Other
+In general, the peer review feedback has been taken into consideration, however a few points have been decided against. One of these was a suggestion to save the URLs of the fungi-pictures and add it to the FungusSpecies-model to avoid the Express-server. We agree that this would have been a more elegant solution, however this was decided against as the pictures are sourced from [artsdatabanken](https://www.artsdatabanken.no/), and it felt inappropriate to directly retrieve and store them in this manner.
+
+Another suggestion was to save the filtering and sorting options in session storage. Although this was a reuirement for project 1, the group agreed that it was unneseccary for this application. 
+
+
 ---
 
 ### Data sources
