@@ -199,7 +199,7 @@ Although thoroughly code reviewed and user tested by the contributors, no unit t
 
 **End-to-End Testing**
 
-End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). These tests aim to test adding a new observation and the searching functionality with the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices) has been a goal. 
+End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). These tests aim to test adding a new observation and the searching functionality with the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of a _new observations_ tries to add a new observation, make sure it can not be posted without marking a location on the map, and then see if the observation appears as the most recent one. Testing the search bare checks if _se alle_ returns 336 fungi. It then tests the filter buttons and sort button, to make sure the correct fungis appear first according to the parameters.
 
 To run the test make sure you are in /frontend. Then run the command npm run cypress:open.
 
