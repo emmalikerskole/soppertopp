@@ -47,7 +47,7 @@ const StyledTextField = styled(TextField)({
  * @returns A styled React functional component for a searchbar and a button
  */ export const NavSearchBar = () => {
   const navigate = useNavigate();
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
   const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
 
   const [selectedSearch, setSelectedSearch] =
@@ -218,7 +218,9 @@ const StyledTextField = styled(TextField)({
               },
               borderRadius: 0,
               "&:focus": {
-                backgroundColor: "#a73f11",
+                backgroundColor: mode === "light"
+                ? theme.palette.primary.dark
+                : theme.palette.primary.light
               },
             }}
           >
@@ -245,7 +247,9 @@ const StyledTextField = styled(TextField)({
                 color: "white",
               },
               "&:focus": {
-                backgroundColor: "#a73f11",
+                backgroundColor: mode === "light"
+                ? theme.palette.primary.dark
+                : theme.palette.primary.light
               },
               "&:active": {
                 boxShadow: "none",

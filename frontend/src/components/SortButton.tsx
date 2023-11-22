@@ -12,7 +12,7 @@ import { useThemeContext } from "../hooks/useThemeContext";
 export default function SortButton() {
   const [selectedSort, setSelectedSort] = useRecoilState(selectedSortState);
   const { isScreenMinimumMedium } = useScreenBreakPoints();
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
 
   const handleChange = (event: SelectChangeEvent) => {
     setSelectedSort(event.target.value);
@@ -30,7 +30,11 @@ export default function SortButton() {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
-            "&.Mui-focused": { backgroundColor: "#a73f11" },
+            "&.Mui-focused": { 
+              backgroundColor: mode === "light"
+              ? theme.palette.primary.dark
+              : theme.palette.primary.light
+            },
             borderRadius: "",
             pl: 2,
             height: 35,

@@ -32,7 +32,7 @@ export const FilterButtonGenus = () => {
   const [fungiGenus, setFungiGenus] = useState<string[]>([]);
   const [checkboxValues, setCheckboxValues] =
     useRecoilState(checkboxGenusState);
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
   const { isScreenMinimumMedium, isScreenMinimumSmall } =
     useScreenBreakPoints();
 
@@ -69,7 +69,11 @@ export const FilterButtonGenus = () => {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
-            "&.Mui-focused": { backgroundColor: "#a73f11" },
+            "&.Mui-focused": {
+              backgroundColor: mode === "light"
+              ? theme.palette.primary.dark
+              : theme.palette.primary.light
+            },
             borderRadius: "",
             pl: 2,
             height: 35,
