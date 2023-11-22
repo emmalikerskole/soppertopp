@@ -68,6 +68,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
     if (listData) {
       setCanLoadMore(hasNext);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listData]);
 
   const handleLoadMore = () => {
@@ -124,7 +125,7 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         <Typography
           color="textPrimary"
           sx={{ paddingLeft: "25px", paddingTop: "10px", fontSize: 18 }}
-          variant="h2" 
+          variant="h2"
         >
           Observasjoner ({matches})
         </Typography>
