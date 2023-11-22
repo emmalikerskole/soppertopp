@@ -109,6 +109,18 @@ Once these fields are filled out, the user may click the "Send inn" button to up
 
 As of now, the development of the web application has to a limited degree taken accessibility considerations into account. The web application is fully usable by the means of only a keyboard, but needs improvements when it comes to contrast, aria-labels and alternative text, to name a few examples. In future updates, web accessibility will be thoroughly improved in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard.
 
+To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/) has been followed.
+
+For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
+
+The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2 etc. 
+
+Other:
+- The application allows for zooming in at 400% without losing content or functionality.
+- The application allows for navigation by keyboard only.
+- Usage of aria-labels.
+
+
 ---
 
 ### Sustainability
