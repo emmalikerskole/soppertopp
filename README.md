@@ -130,7 +130,7 @@ Sustainability measures that are implemented as of now include:
 - Efficient queries and mutations by using [GraphQL](https://graphql.org)
 - Low image sizes
 - Not allowing image uploads larger than 1 MB
-- Option to togle between light mode and dark mode
+- Option to toggle between light mode and dark mode
 
 ---
 
@@ -165,6 +165,7 @@ Sustainability measures that are implemented as of now include:
 
 #### Testing
 - [Cypress](https://www.cypress.io/) - Tool for automation of end-2-end and component testing
+- [Vitest](https://vitest.dev/) - A Vite-native framework for testing
 
 ---
 
@@ -211,6 +212,7 @@ End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/g
 To run the test make sure you are in /frontend. Then run the command npm run cypress:open.
 
 #### Unit Testing
+As per the requirements, the unit testing is using Vitest.
 
 #### Snap Shot Test
 
