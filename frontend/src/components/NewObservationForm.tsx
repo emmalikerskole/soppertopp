@@ -221,7 +221,7 @@ export const NewObservationForm = ({
           sx={{ mt: 4, mb: 1 }}
         >
           {!locationInputError
-            ? "* Trykk for å velge stedet du gjorde observasjonen:"
+            ? "* Trykk på stedet du gjorde observasjonen, eller skriv inn koordinatene manuelt:"
             : "* Vennligst velg et observasjonssted i Norge eller Svalbard:"}
         </DialogContentText>
         <LocationSelectionMap />
