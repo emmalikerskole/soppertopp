@@ -107,7 +107,17 @@ Once these fields are filled out, the user may click the "Send inn" button to up
 
 ### Accessibility
 
-As of now, the development of the web application has to a limited degree taken accessibility considerations into account. The web application is fully usable by the means of only a keyboard, but needs improvements when it comes to contrast, aria-labels and alternative text, to name a few examples. In future updates, web accessibility will be thoroughly improved in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard.
+To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) has been followed.
+
+For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
+
+The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2 etc. 
+
+Other:
+- The application allows for zooming in at 400% without losing content or functionality.
+- The application allows for navigation by keyboard only.
+- Usage of aria-labels.
+
 
 ---
 
@@ -120,21 +130,17 @@ Sustainability measures that are implemented as of now include:
 - Efficient queries and mutations by using [GraphQL](https://graphql.org)
 - Low image sizes
 - Not allowing image uploads larger than 1 MB
+- Option to toggle between light mode and dark mode
 
 ---
 
 ### Planned functionality/improvements
 
-- Option to activate darkmode
-- Enable image uploads for observations
-- Sorting based on risk level severity instead of alphabetically on risk level abbreviation
-- Disable selection of a position outside of Norway's borders when registering an observation
-- Display of risk level information on the fungus species information page
 - URL containing search term, filter selection and sorting selection
 - Return to correct window scroll location when going back to the grid list after viewing information about a fungus species
 - Map taking up more space when an image isn't added in an observation upload
 - Add load animations to indicate that data is being fetched
-- Accessibility improvements in line with the [WCAG](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) standard
+
 
 ---
 
@@ -156,6 +162,10 @@ Sustainability measures that are implemented as of now include:
 - [Express](https://expressjs.com) - A server framework for node js.
 - [Prisma](https://www.prisma.io) - An Object-Relational Mapping (ORM) framework enabelig interaction with the relational database using TypeScript
 - [SQLite](https://www.sqlite.org/index.html) - A relational database for storing data
+
+#### Testing
+- [Cypress](https://www.cypress.io/) - Tool for automation of end-2-end and component testing
+- [Vitest](https://vitest.dev/) - A Vite-native framework for testing
 
 ---
 
@@ -181,6 +191,12 @@ Prisma was chosen as it streamlines database operations by generating type-safe 
 
 SQLite was selected for its simplicity and portability, and because it was already well known by multiple contributors.
 
+#### Other
+In general, the peer review feedback has been taken into consideration, however a few points have been decided against. One of these was a suggestion to save the URLs of the fungi-pictures and add it to the FungusSpecies-model to avoid the Express-server. We agree that this would have been a more elegant solution, however this was decided against as the pictures are sourced from [artsdatabanken](https://www.artsdatabanken.no/) and private photographers, and it felt inappropriate to directly retrieve and store them in this manner.
+
+Another suggestion was to save the filtering and sorting options in session storage. Although this was a reuirement for project 1, the group agreed that it was unneseccary for this application. 
+
+
 ---
 
 ### Data sources
@@ -195,7 +211,18 @@ The data has been selectively collected, but no changes have been made to it oth
 
 ### Testing
 
-Although thoroughly code reviewed and user tested by the contributors, no unit testing, integration testing, or end-to-end testing is implemented yet. This will be added in the next delivery! Promise.
+#### End-to-End Testing
+
+End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). These tests aim to test adding a new observation and the searching functionality with the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of a _new observations_ tries to add a new observation, make sure it can not be posted without marking a location on the map, and then see if the observation appears as the most recent one. Testing the search bare checks if _se alle_ returns 336 fungi. It then tests the filter buttons and sort button, to make sure the correct fungis appear first according to the parameters.
+
+To run the test make sure you are in /frontend. Then run the command npm run cypress:open.
+
+#### Unit Testing
+As per the requirements, the unit testing is using Vitest.
+
+#### Snap Shot Test
+
+As of delivery P2-3, we have not been able to implement a snapshot test.
 
 ---
 
