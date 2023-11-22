@@ -196,10 +196,7 @@ export const LocationSelectionMap = () => {
         value={manualCoordinates}
         onChange={handleManualCoordinatesChange}
       />
-      <Button
-        disabled={manualCoordinates.length < 1}
-        onClick={handleConfirmManualCoordinates}
-      >
+      <Button onClick={handleConfirmManualCoordinates}>
         Bekreft koordinater
       </Button>
     </Box>

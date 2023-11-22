@@ -89,7 +89,9 @@ describe("Tests components related to uploading a new observation", () => {
       screen.getByText("Last opp et .jpg bilde (valgfritt)"),
     ).toBeDefined();
     expect(
-      screen.getByText("* Trykk for å velge stedet du gjorde observasjonen:"),
+      screen.getByText(
+        "* Trykk på stedet du gjorde observasjonen, eller skriv inn koordinatene manuelt:",
+      ),
     ).toBeDefined();
     expect(
       screen.getByTitle("A JavaScript library for interactive maps"),
