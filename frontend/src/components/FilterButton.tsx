@@ -1,113 +1,175 @@
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import Select, { SelectChangeEvent } from "@mui/material/Select";
-import Checkbox from "@mui/material/Checkbox";
-import { useRecoilState } from "recoil";
-import { checkboxGenusState } from "../states/filterState";
-import { Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { useRecoilState } from "recoil";
+import {
+  Box,
+  Checkbox,
+  FormControl,
+  MenuItem,
+  Select,
+  SelectChangeEvent,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import FilterAltRoundedIcon from "@mui/icons-material/FilterAltRounded";
+import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
+import { useThemeContext } from "../hooks/useThemeContext.ts";
+import { FilterOptionKeys, filterVariants } from "../utils/filterOptions.ts";
 
-const ITEM_HEIGHT = 48;
+interface Props {
+  variant: FilterOptionKeys;
+}
+
+const ITEM_HEIGHT = 80;
 const ITEM_PADDING_TOP = 8;
 const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 200,
     },
   },
 };
 
-const names = [
-  "Slørsopper",
-  "Korallsopper",
-  "Hettesopper",
-  "Kartlaver",
-  "Begerlavslekta",
-];
+/**
+ * A React functional component for a filter button, enabling filtering of seaches
+ *
+ * @param variant The filter button variant. Variants can be seen in filterOptions.ts
+ * @returns A React funtional component
+ */
+export const FilterButton = ({ variant }: Props) => {
+  const filterUtils = filterVariants[variant];
+  const options = filterUtils.options;
+  const [selectionValues, setSelectionValues] = useState<string[]>([]);
+  const [checkboxValues, setCheckboxValues] = useRecoilState(
+    filterUtils.checkboxState,
+  );
+  const { theme, mode } = useThemeContext();
+  const { isScreenMinimumMedium, isScreenMinimumSmall } =
+    useScreenBreakPoints();
 
-export const FilterButton = () => {
-  const [fungiGenus, setFungiGenus] = useState<string[]>([]);
-  const [checkboxValues, setCheckboxValues] =
-    useRecoilState(checkboxGenusState);
-  const { theme } = useThemeContext();
-
+  /**
+   * Sets selected values based on the checkbox state
+   */
   useEffect(() => {
-    const listOfFungiNames: string[] = names.filter(
-      (name) => checkboxValues[name],
+    const listOfSelected: string[] = options.filter(
+      (option) => checkboxValues[option],
     );
-    setFungiGenus(listOfFungiNames);
-  }, [checkboxValues]);
+    setSelectionValues(listOfSelected);
+  }, [checkboxValues, options]);
 
+  /**
+   * Handles a change in filter selection
+   */
   const handleChange = (event: SelectChangeEvent<string[]>) => {
     const {
       target: { value },
     } = event;
 
-    // Update the Recoil state when a genus is selected/deselected
     setCheckboxValues((prevValues) => {
       const updatedValues = { ...prevValues };
-      names.forEach((genus) => {
-        updatedValues[genus] = value.includes(genus);
+      options.forEach((option) => {
+        updatedValues[option] = value.includes(option);
       });
       return updatedValues;
     });
   };
 
   return (
-    <Box>
-      <FormControl
-        variant="filled"
-        sx={{
-          m: 1,
-          width: 200,
-          backgroundColor: theme.palette.primary.main,
-          borderRadius: "4px",
-          ":hover": { backgroundColor: theme.palette.secondary.main },
-        }}
-      >
-        <InputLabel>
-          <Typography variant="body2" color="white">
-            Filtrer på slekt
-          </Typography>
-        </InputLabel>
+    <FormControl>
+      <Tooltip title={filterUtils.tooltip} placement="top" arrow>
         <Select
-          disableUnderline
+          displayEmpty
           multiple
-          value={fungiGenus}
+          value={selectionValues}
           onChange={handleChange}
+          sx={{
+            backgroundColor: theme.palette.primary.main,
+            ":hover": { backgroundColor: theme.palette.secondary.main },
+            "&.Mui-focused": {
+              backgroundColor:
+                mode === "light"
+                  ? theme.palette.primary.dark
+                  : theme.palette.primary.light,
+            },
+            borderRadius: "",
+            pl: 2,
+            height: 35,
+            m: 1,
+            typography: { variant: "body2", color: "white" },
+            boxShadow: "none",
+            ".MuiOutlinedInput-notchedOutline": { border: 0 },
+            "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
+              border: 0,
+            },
+            "&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
+              {
+                border: 0,
+              },
+          }}
+          IconComponent={() => null}
           renderValue={(selected) => (
-            <Typography
-              variant="body2"
-              color="white"
+            <Box
               sx={{
-                overflow: "hidden",
-                textOverflow: "ellipsis",
+                display: "flex",
+                gap: "5px",
+                pt: "2px",
+                ml: "-2px",
+                mr: "-20px",
+                maxWidth: "30vw",
               }}
             >
-              {selected.join(", ")}
-            </Typography>
+              <FilterAltRoundedIcon
+                fontSize="medium"
+                sx={{
+                  position: "absolute",
+                  left: 3,
+                  top: 6,
+                  color: "white",
+                }}
+              />
+              {isScreenMinimumMedium && (
+                <Typography variant="body2" color={"#F0EAD6"}>
+                  {filterUtils.name} er
+                </Typography>
+              )}
+              <Typography
+                variant="body2"
+                color="white"
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {!isScreenMinimumSmall
+                  ? selected.length
+                    ? selected[0] + (selected.length > 1 ? "..." : "")
+                    : "Alle"
+                  : selected.length
+                  ? selected.join(" / ")
+                  : "Alle"}
+              </Typography>
+            </Box>
           )}
           MenuProps={MenuProps}
         >
-          {names.map((name) => (
-            <MenuItem key={name} value={name}>
+          {options.map((option) => (
+            <MenuItem key={option} value={option}>
               <Checkbox
-                checked={fungiGenus.includes(name)}
-                color="primary"
+                checked={selectionValues.includes(option)}
                 sx={{
+                  color: "primary",
                   "&.Mui-checked": {
-                    color: theme.palette.primary.main,
+                    color:
+                      mode === "light"
+                        ? theme.palette.primary.main
+                        : theme.palette.primary.light,
                   },
                 }}
               />
-              <Typography variant="body2">{name}</Typography>
+              <Typography variant="body2">{option}</Typography>
             </MenuItem>
           ))}
         </Select>
-      </FormControl>
-    </Box>
+      </Tooltip>
+    </FormControl>
   );
 };

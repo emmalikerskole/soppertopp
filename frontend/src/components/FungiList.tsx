@@ -18,8 +18,6 @@ import {
   selectedSearchState,
   activeSearchState,
 } from "../states/searchState";
-import { FilterButtonGenus } from "./FilterButtonGenus";
-import { FilterButtonRiskLevel } from "./FilterButtonRiskLevel";
 import SortButton from "./SortButton";
 import { useQuery } from "@apollo/client";
 import { selectedSortState, activeSortState } from "../states/sortState";
@@ -35,6 +33,7 @@ import {
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
 import { BackToTopButton } from "./BackToTopButton";
+import { FilterButton } from "./FilterButton";
 
 /**
  * A React functional component for displaying list of fungi cards
@@ -198,8 +197,8 @@ export default function FungiList() {
             zIndex: 1,
           }}
         >
-          <FilterButtonGenus />
-          <FilterButtonRiskLevel />
+          <FilterButton variant={"genus"} />
+          <FilterButton variant={"riskLevel"} />
           <SortButton />
         </Box>
       )}
