@@ -196,9 +196,10 @@ const StyledTextField = styled(TextField)({
         size="small"
         sx={{
           ".MuiButtonGroup-grouped:not(:last-of-type)": {
-            borderColor: mode === "light"
-            ? theme.palette.primary.dark
-            : theme.palette.primary.light
+            borderColor:
+              mode === "light"
+                ? theme.palette.primary.dark
+                : theme.palette.primary.light,
           },
         }}
       >
@@ -219,9 +220,10 @@ const StyledTextField = styled(TextField)({
               },
               borderRadius: 0,
               "&:focus": {
-                backgroundColor: mode === "light"
-                ? theme.palette.primary.dark
-                : theme.palette.primary.light
+                backgroundColor:
+                  mode === "light"
+                    ? theme.palette.primary.dark
+                    : theme.palette.primary.light,
               },
             }}
           >
@@ -235,6 +237,7 @@ const StyledTextField = styled(TextField)({
           }
         >
           <Button
+            data-testid="searchConfirmButton"
             sx={{
               color: "white",
               boxShadow: "none",
@@ -248,9 +251,10 @@ const StyledTextField = styled(TextField)({
                 color: "white",
               },
               "&:focus": {
-                backgroundColor: mode === "light"
-                ? theme.palette.primary.dark
-                : theme.palette.primary.light
+                backgroundColor:
+                  mode === "light"
+                    ? theme.palette.primary.dark
+                    : theme.palette.primary.light,
               },
               "&:active": {
                 boxShadow: "none",
