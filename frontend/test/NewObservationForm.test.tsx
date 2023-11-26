@@ -1,4 +1,4 @@
-import { vi, test, expect, describe } from "vitest";
+import { vi, test, expect, describe, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { RecoilRoot } from "recoil";
 import { RecoilObserver } from "./RecoilObserver";
@@ -48,34 +48,55 @@ describe("Tests components related to uploading a new observation", () => {
     },
   ];
 
-  const toRender = (
-    <MockedProvider mocks={mocks} addTypename={false}>
-      <RecoilRoot>
-        <RecoilObserver
-          node={observationDateInputState}
-          onChange={onDateInputChange}
-        />
-        <RecoilObserver
-          node={observerNameInputState}
-          onChange={onNameInputChange}
-        />
-        <RecoilObserver
-          node={descriptionInputState}
-          onChange={onDescriptionInputChange}
-        />
-        <NewObservationForm
-          fungusId={428}
-          fungusName={"Kantarell"}
-          displayVisible={displayVisible}
-          setDisplayVisible={setDisplayVisibleState}
-        />
-      </RecoilRoot>
-    </MockedProvider>
-  );
+  let dateInputField: HTMLInputElement,
+    nameInputField: HTMLInputElement,
+    descriptionInputField: HTMLInputElement,
+    sendButton: HTMLButtonElement,
+    manualCoordinatesField: HTMLInputElement,
+    confirmManualCoordinatesButton: HTMLButtonElement;
+
+  beforeEach(() => {
+    render(
+      <MockedProvider mocks={mocks} addTypename={false}>
+        <RecoilRoot>
+          <RecoilObserver
+            node={observationDateInputState}
+            onChange={onDateInputChange}
+          />
+          <RecoilObserver
+            node={observerNameInputState}
+            onChange={onNameInputChange}
+          />
+          <RecoilObserver
+            node={descriptionInputState}
+            onChange={onDescriptionInputChange}
+          />
+          <NewObservationForm
+            fungusId={428}
+            fungusName={"Kantarell"}
+            displayVisible={displayVisible}
+            setDisplayVisible={setDisplayVisibleState}
+          />
+        </RecoilRoot>
+      </MockedProvider>,
+    );
+    dateInputField = screen.getByPlaceholderText(
+      "DD/MM/YYYY",
+    ) as HTMLInputElement;
+    nameInputField = screen.getByLabelText("* Ditt navn") as HTMLInputElement;
+    descriptionInputField = screen.getByLabelText(
+      "* Beskrivelse",
+    ) as HTMLInputElement;
+    sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+    manualCoordinatesField = screen.getByPlaceholderText(
+      "breddegrad/lengdegrad",
+    ) as HTMLInputElement;
+    confirmManualCoordinatesButton = screen.getByText(
+      "Bekreft koordinater",
+    ) as HTMLButtonElement;
+  });
 
   test("Testing if elements are rendered", async () => {
-    render(toRender);
-
     expect(
       screen.getByText("Last opp ny observasjon av Kantarell"),
     ).toBeDefined();
@@ -100,14 +121,11 @@ describe("Tests components related to uploading a new observation", () => {
     expect(screen.getByText("−")).toBeDefined();
     expect(screen.getByText("Send inn")).toBeDefined();
     expect(screen.getByTestId("MyLocationIcon")).toBeDefined();
+    expect(screen.getByPlaceholderText("breddegrad/lengdegrad")).toBeDefined();
+    expect(screen.getByText("Bekreft koordinater")).toBeDefined();
   });
 
   test("Testing that date input field can be altered and that the state is set", async () => {
-    render(toRender);
-
-    const dateInputField = screen.getByPlaceholderText(
-      "DD/MM/YYYY",
-    ) as HTMLInputElement;
     userEvent.type(dateInputField, "28/07/2023");
     await waitFor(() => {
       expect(dateInputField.value).toBe("28/07/2023");
@@ -117,11 +135,6 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing that name input field can be altered and that the state is set", async () => {
-    render(toRender);
-
-    const nameInputField = screen.getByLabelText(
-      "* Ditt navn",
-    ) as HTMLInputElement;
     userEvent.type(nameInputField, "Kornelius");
     await waitFor(() => {
       expect(nameInputField.value).toBe("Kornelius");
@@ -131,11 +144,6 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing that description input field can be altered and that the state is set", async () => {
-    render(toRender);
-
-    const descriptionInputField = screen.getByLabelText(
-      "* Beskrivelse",
-    ) as HTMLInputElement;
     userEvent.type(descriptionInputField, "Dette er en sopp");
     await waitFor(() => {
       expect(descriptionInputField.value).toBe("Dette er en sopp");
@@ -145,17 +153,12 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing date input error message", async () => {
-    render(toRender);
-
     expect(screen.queryByText("Vennligst velg en gyldig dato")).toBeNull();
-    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+
     userEvent.click(sendButton);
     await waitFor(() => {
       expect(screen.getByText("Vennligst velg en gyldig dato")).toBeDefined();
     });
-    const dateInputField = screen.getByPlaceholderText(
-      "DD/MM/YYYY",
-    ) as HTMLInputElement;
     userEvent.type(dateInputField, "28/07/2023");
     await waitFor(() => {
       expect(screen.queryByText("Vennligst velg en gyldig dato")).toBeNull();
@@ -163,17 +166,12 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing name input error message", async () => {
-    render(toRender);
-
     expect(screen.queryByText("Vennligst fyll inn ditt navn")).toBeNull();
-    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+
     userEvent.click(sendButton);
     await waitFor(() => {
       expect(screen.getByText("Vennligst fyll inn ditt navn")).toBeDefined();
     });
-    const nameInputField = screen.getByLabelText(
-      "* Ditt navn",
-    ) as HTMLInputElement;
     userEvent.type(nameInputField, "Kornelius");
     await waitFor(() => {
       expect(screen.queryByText("Vennligst fyll inn ditt navn")).toBeNull();
@@ -181,19 +179,15 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing description input error message", async () => {
-    render(toRender);
-
     expect(screen.queryByText("Vennligst fyll inn en beskrivelse")).toBeNull();
-    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
+
     userEvent.click(sendButton);
     await waitFor(() => {
       expect(
         screen.getByText("Vennligst fyll inn en beskrivelse"),
       ).toBeDefined();
     });
-    const descriptionInputField = screen.getByLabelText(
-      "* Beskrivelse",
-    ) as HTMLInputElement;
+
     userEvent.type(descriptionInputField, "Dette er en sopp");
     await waitFor(() => {
       expect(
@@ -203,11 +197,6 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing location input error message", async () => {
-    render(toRender);
-
-    const confirmManualCoordinatesButton = screen.getByText(
-      "Bekreft koordinater",
-    ) as HTMLButtonElement;
     userEvent.click(confirmManualCoordinatesButton);
     await waitFor(() => {
       expect(
@@ -216,9 +205,6 @@ describe("Tests components related to uploading a new observation", () => {
         ),
       ).toBeDefined();
     });
-    const manualCoordinatesField = screen.getByPlaceholderText(
-      "breddegrad/lengdegrad",
-    ) as HTMLInputElement;
     userEvent.type(manualCoordinatesField, "63/10");
     await waitFor(() => {
       expect(
@@ -230,33 +216,11 @@ describe("Tests components related to uploading a new observation", () => {
   });
 
   test("Testing submitting data", async () => {
-    render(toRender);
-
-    const dateInputField = screen.getByPlaceholderText(
-      "DD/MM/YYYY",
-    ) as HTMLInputElement;
     userEvent.type(dateInputField, "28/07/2023");
-
-    const nameInputField = screen.getByLabelText(
-      "* Ditt navn",
-    ) as HTMLInputElement;
     userEvent.type(nameInputField, "Kornelius");
-
-    const descriptionInputField = screen.getByLabelText(
-      "* Beskrivelse",
-    ) as HTMLInputElement;
     userEvent.type(descriptionInputField, "Dette er en sopp");
-
-    const manualCoordinatesField = screen.getByPlaceholderText(
-      "breddegrad/lengdegrad",
-    ) as HTMLInputElement;
     userEvent.type(manualCoordinatesField, "63/10");
-    const confirmManualCoordinatesButton = screen.getByText(
-      "Bekreft koordinater",
-    ) as HTMLButtonElement;
     userEvent.click(confirmManualCoordinatesButton);
-
-    const sendButton = screen.getByText("Send inn") as HTMLButtonElement;
     userEvent.click(sendButton);
 
     await waitFor(() => {
