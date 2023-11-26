@@ -62,7 +62,7 @@ export const FungiCard = ({
    * Navigates to the fungus info page of the given fungus id. Also saves the scroll position on
    * the page to a global state.
    */
-  const navigateToFungiInfo = () => {
+  const navigateToFungusInfo = () => {
     setScrollPosition(window.scrollY);
     navigate(`/fungi/${fungus.id}`);
   };
@@ -78,7 +78,7 @@ export const FungiCard = ({
         position: "relative",
       }}
     >
-      <CardActionArea onClick={navigateToFungiInfo}>
+      <CardActionArea onClick={navigateToFungusInfo}>
         <CardMedia
           component="img"
           width={"345px"}
@@ -112,7 +112,7 @@ export const FungiCard = ({
       </CardActionArea>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
-          <Button size="small" onClick={navigateToFungiInfo}>
+          <Button size="small" onClick={navigateToFungusInfo}>
             <Typography
               variant="button"
               color={
