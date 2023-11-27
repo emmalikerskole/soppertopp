@@ -93,7 +93,7 @@ export const FungiList = () => {
   }, [listData]);
 
   /**
-   * Handles additional lodaing of fungus objects when more search results are requested
+   * Handles additional loading of fungus objects when more search results are requested
    */
   const handleLoadMore = () => {
     if (canLoadMore && !loading) {
