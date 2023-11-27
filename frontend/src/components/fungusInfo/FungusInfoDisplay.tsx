@@ -18,7 +18,7 @@ import { FungusInfoRiskLevel } from "./FungusInfoRiskLevel.tsx";
 import { FungusInfoText } from "./FungusInfoText.tsx";
 
 /**
- * A React functional component for displaying details of each fungus. Displays name, lating name,
+ * A React functional component for displaying details of each fungus. Displays norwegian name, latin name,
  * taxonomi, descriptions, risk level, and observations.
  *
  * @returns A React functional component displaying details of each fungus
