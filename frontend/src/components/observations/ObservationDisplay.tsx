@@ -8,21 +8,22 @@ import {
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import { Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
 import { useQuery } from "@apollo/client";
 import {
   GET_OBSERVATION,
   GetObservationReturnData,
-} from "../api/observationQueries";
+} from "../../api/observationQueries";
 import { useRecoilValue } from "recoil";
-import { selectedFungusNameForObservationState } from "../states/observationInputState";
-import { ImageDisplay } from "./utilComponents/ImageDisplay";
+import { selectedFungusNameForObservationState } from "../../states/observationInputState";
+import { ImageDisplay } from "../utilComponents/ImageDisplay";
 import { useEffect, useState } from "react";
 import defaultImage from "/images/default.png";
-import { markerIcon } from "../utils/leafletMarkerIcon";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { markerIcon } from "../../utils/leafletMarkerIcon";
+import { useThemeContext } from "../../hooks/useThemeContext";
+import { LeafletBaseMap } from "./LeafletBaseMap";
 
 interface Props {
   observationId: number;
@@ -51,7 +52,6 @@ export const ObservationDisplay = ({
     },
     skip: !displayVisible,
   });
-
   const observationData: GetObservationReturnData = data;
   const selectedFungusNameForObservation = useRecoilValue(
     selectedFungusNameForObservationState,
@@ -173,22 +173,15 @@ export const ObservationDisplay = ({
               {observationData.getObservationBasedOnId.description}
             </Typography>
           </DialogContent>
-
-          {/* Leaflet map */}
-          <MapContainer
-            center={coordinates}
-            zoom={10}
+          <LeafletBaseMap
+            centerCoordinates={coordinates}
             style={{
               width: "100%",
-              height: "200px",
+              height: "50vh",
             }}
           >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
             <Marker icon={markerIcon} position={coordinates}></Marker>
-          </MapContainer>
+          </LeafletBaseMap>
           <ImageDisplay
             altText={"Bilde av observasjonen"}
             imageUrl={imageUrl ?? defaultImage}

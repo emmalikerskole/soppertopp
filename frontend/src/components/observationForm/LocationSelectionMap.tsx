@@ -39,13 +39,15 @@ export const LocationSelectionMap = () => {
 
     useEffect(() => {
       map.panTo(mapCenter);
-    }, [map]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [mapCenter]);
 
     useMapEvents({
       click: (e) => {
         const latlng = e.latlng;
         setObservationPosition(latlng);
         setLocationInputError(false);
+        setMapCenter(latlng);
       },
       keydown: (e) => {
         const originalEvent = e.originalEvent as KeyboardEvent;
@@ -53,6 +55,7 @@ export const LocationSelectionMap = () => {
           const center = map.getCenter();
           setObservationPosition(center);
           setLocationInputError(false);
+          setMapCenter(center);
         }
       },
     });

@@ -6,17 +6,18 @@ import {
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { MapContainer, TileLayer, Marker, Tooltip } from "react-leaflet";
+import { Marker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { ObservationDisplay } from "./ObservationDisplay";
 import { useState } from "react";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
 import { useQuery } from "@apollo/client";
 import {
   GET_OBSERVATIONS_FOR_MAP,
   ObservationFromMapData,
-} from "../api/observationQueries";
-import { markerIcon } from "../utils/leafletMarkerIcon";
+} from "../../api/observationQueries";
+import { markerIcon } from "../../utils/leafletMarkerIcon";
+import { LeafletBaseMap } from "./LeafletBaseMap";
 
 interface Props {
   fungusName: string;
@@ -93,22 +94,17 @@ export const ObservationsMap = ({
         <CloseIcon />
       </IconButton>
       <Box sx={{ minHeight: "100%", minWidth: "100%", display: "block" }}>
-        <MapContainer
-          center={initialCoordinates}
-          zoom={3}
+        <LeafletBaseMap
+          centerCoordinates={initialCoordinates}
           style={{
             width: "100%",
             height: "70vh",
             maxHeight: "1200px",
           }}
         >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          {listData && 
+          {listData &&
             observations.map(
-              (observation :  ObservationFromMapData, index : number) => (
+              (observation: ObservationFromMapData, index: number) => (
                 <Marker
                   icon={markerIcon}
                   key={index}
@@ -141,7 +137,7 @@ export const ObservationsMap = ({
                 </Marker>
               ),
             )}
-        </MapContainer>
+        </LeafletBaseMap>
         {clickedObservationId && (
           <ObservationDisplay
             observationId={clickedObservationId}

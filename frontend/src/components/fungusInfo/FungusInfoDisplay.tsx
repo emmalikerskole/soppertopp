@@ -3,7 +3,7 @@ import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints.ts";
 import { useEffect } from "react";
-import { ObservationList } from "../ObservationList.tsx";
+import { ObservationList } from "../observations/ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
 import { useQuery } from "@apollo/client";
 import { GET_FUNGUS, GetFungusReturnData } from "../../api/fungusQueries.ts";

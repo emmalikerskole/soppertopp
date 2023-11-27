@@ -1,25 +1,15 @@
-import {
-  Box,
-  ButtonGroup,
-  IconButton,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
-import AddIcon from "@mui/icons-material/Add";
-import PublicIcon from "@mui/icons-material/Public";
-import { ObservationsMap } from "./ObservationsMap";
-import { NewObservationForm } from "./observationForm/NewObservationForm";
 import { useEffect, useState } from "react";
 import {
   GET_OBSERVATIONS_FOR_LIST,
   ObservationFromListData,
-} from "../api/observationQueries";
+} from "../../api/observationQueries";
 import { useQuery } from "@apollo/client";
-import { CustomButton } from "./utilComponents/CustomButton";
-import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CustomLoadButton } from "./utilComponents/CustomLoadButton";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { CustomButton } from "../utilComponents/CustomButton";
+import { CustomLoadButton } from "../utilComponents/CustomLoadButton";
+import { useThemeContext } from "../../hooks/useThemeContext";
+import { ObservationListHeader } from "./ObservationListHeader";
 
 interface Props {
   fungusId: number;
@@ -34,9 +24,6 @@ interface Props {
  * @returns A React functional component
  */
 export const ObservationList = ({ fungusId, fungusName }: Props) => {
-  const [newObservationFormVisible, setNewObservationFormVisible] =
-    useState(false);
-  const [observationsMapVisible, setObservationsMapVisible] = useState(false);
   const [batchSize] = useState(7);
   const { loading, error, data, fetchMore, refetch } = useQuery(
     GET_OBSERVATIONS_FOR_LIST,
@@ -112,73 +99,13 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
 
   return (
     <Box>
-      <Box
-        sx={{
-          width: "100%",
-          backgroundColor: theme.palette.background.paper,
-          paddingTop: "25px",
-          display: "flex",
-          justifyContent: "space-between",
-          position: "relative",
-        }}
-      >
-        <Typography
-          color="textPrimary"
-          sx={{ paddingLeft: "25px", paddingTop: "10px", fontSize: 18 }}
-          variant="h2"
-        >
-          Observasjoner ({matches})
-        </Typography>
-        <ButtonGroup>
-          {order === "asc" ? (
-            <Tooltip title="Eldste dato først" arrow>
-              <IconButton
-                sx={{ marginRight: "7.5px" }}
-                onClick={() => handleOrderChange("desc")}
-              >
-                <KeyboardArrowUp />
-              </IconButton>
-            </Tooltip>
-          ) : (
-            <Tooltip title="Nyeste dato først" arrow>
-              <IconButton
-                sx={{ marginRight: "7.5px" }}
-                onClick={() => handleOrderChange("asc")}
-              >
-                <KeyboardArrowDown />
-              </IconButton>
-            </Tooltip>
-          )}
-          <Tooltip title="Klikk for å åpne observasjonskart" arrow>
-            <IconButton
-              sx={{ marginRight: "7.5px" }}
-              onClick={() => setObservationsMapVisible(true)}
-            >
-              <PublicIcon />
-            </IconButton>
-          </Tooltip>
-          <Tooltip title="Klikk for å melde et nytt funn" arrow>
-            <IconButton
-              sx={{ marginRight: "25px" }}
-              onClick={() => setNewObservationFormVisible(true)}
-            >
-              <AddIcon />
-            </IconButton>
-          </Tooltip>
-        </ButtonGroup>
-        <ObservationsMap
-          fungusName={fungusName}
-          displayVisible={observationsMapVisible}
-          setDisplayVisible={setObservationsMapVisible}
-          fungusId={fungusId}
-        />
-        <NewObservationForm
-          fungusId={fungusId}
-          fungusName={fungusName}
-          displayVisible={newObservationFormVisible}
-          setDisplayVisible={setNewObservationFormVisible}
-        />
-      </Box>
+      <ObservationListHeader
+        handleOrderChange={handleOrderChange}
+        matches={matches}
+        order={order}
+        fungusName={fungusName}
+        fungusId={fungusId}
+      />
       <Box
         sx={{
           width: "100%",
