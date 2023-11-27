@@ -17,6 +17,9 @@ export type RiskLevel = {
   icon: string;
 };
 
+/**
+ * Information about the different risk levels fungi species may have
+ */
 export const riskLevels: RiskLevel[] = [
   {
     code: "EX",

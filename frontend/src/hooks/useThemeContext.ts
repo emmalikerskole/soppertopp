@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ThemeContext } from "../components/ThemeContextProvider";
+import { ThemeContext } from "../components/utilComponents/ThemeContextProvider";
 
 /**
  * A custom hook for returning the active theme, mode and a callback function for setting the mode,

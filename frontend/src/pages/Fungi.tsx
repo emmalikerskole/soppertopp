@@ -1,12 +1,12 @@
 import { Box } from "@mui/material";
-import NavBar from "../components/NavBar";
+import { NavBar } from "../components/navbar/NavBar";
 import { Navigate, useParams } from "react-router-dom";
-import { FungiInfo } from "../components/FungiInfo";
+import { FungusInfoDisplay } from "../components/fungusInfo/FungusInfoDisplay";
 
 /**
- * The page for displaying details of each mushroom
+ * The page for displaying details of each fungus
  *
- * @returns a page for displaying details of each mushroom
+ * @returns a page for displaying details of each fungus
  */
 export const Fungi = () => {
   const { id } = useParams();
@@ -19,7 +19,7 @@ export const Fungi = () => {
     <Box sx={{ width: "100%" }}>
       <NavBar />
       <Box sx={{ minHeight: "80vh", my: 10 }}>
-        <FungiInfo fungusId={parseInt(id)} />
+        <FungusInfoDisplay fungusId={parseInt(id)} />
       </Box>
     </Box>
   );
