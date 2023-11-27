@@ -10,32 +10,23 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useEffect } from "react";
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
-  dateInputErrorState,
-  descriptionInputErrorState,
   descriptionInputState,
-  imageInputErrorState,
   imageInputState,
   locationInputErrorState,
-  nameInputErrorState,
   observationDateInputState,
   observationPositionState,
   observerNameInputState,
-} from "../states/observationInputState";
+} from "../../states/observationInputState";
 import { LocationSelectionMap } from "./LocationSelectionMap";
 import { NewObservationInputFields } from "./NewObservationInputFields";
 import { useMutation } from "@apollo/client";
-import { ADD_OBSERVATION } from "../api/observationQueries";
-import { useClearObservationFormInputFields } from "../hooks/useClearObservationFormInputFields";
-import {
-  isDateTodayOrBefore,
-  isStringInputValid,
-  isImageInputWithinSize,
-  isPositionInsideNorway,
-} from "../utils/inputValidationMethods";
-import { useThemeContext } from "../hooks/useThemeContext";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { ADD_OBSERVATION } from "../../api/observationQueries";
+import { useClearObservationFormInputFields } from "../../hooks/useClearObservationFormInputFields";
+import { useThemeContext } from "../../hooks/useThemeContext";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
+import { useNewObservationInputValidation } from "../../hooks/useNewObservationInputValidation";
 
 interface Props {
   fungusId: number;
@@ -67,23 +58,16 @@ export const NewObservationForm = ({
   const descriptionInput = useRecoilValue(descriptionInputState);
   const observationPosition = useRecoilValue(observationPositionState);
   const observationDateInput = useRecoilValue(observationDateInputState);
-  const [imageInput, setImageInput] = useRecoilState(imageInputState);
-  const setDateInputError = useSetRecoilState(dateInputErrorState);
-  const setNameInputError = useSetRecoilState(nameInputErrorState);
-  const setDescriptionInputError = useSetRecoilState(
-    descriptionInputErrorState,
-  );
-  const setImageInputError = useSetRecoilState(imageInputErrorState);
-  const [locationInputError, setLocationInputError] = useRecoilState(
-    locationInputErrorState,
-  );
+  const setImageInput = useSetRecoilState(imageInputState);
+  const locationInputError = useRecoilValue(locationInputErrorState);
   const clearInputFields = useClearObservationFormInputFields(
     fungusId,
     fungusName,
   );
   const [addObservation, { loading }] = useMutation(ADD_OBSERVATION);
   const { theme, mode } = useThemeContext();
-const { isScreenMinimumMedium } = useScreenBreakPoints();
+  const { isScreenMinimumMedium } = useScreenBreakPoints();
+  const checkForInputErrors = useNewObservationInputValidation();
 
   /**
    * Sends the observation to the backend to be saved in the database
@@ -118,47 +102,6 @@ const { isScreenMinimumMedium } = useScreenBreakPoints();
         }
       }
     }
-  };
-
-  /**
-   * Validates all the input fields of the observation upload form and sets error states
-   * accordingly.
-   *
-   * @returns boolean - True if at least one error was detected, false is not
-   */
-  const checkForInputErrors = () => {
-    let errorHappened = false;
-    if (!isDateTodayOrBefore(observationDateInput)) {
-      errorHappened = true;
-      setDateInputError(true);
-    } else {
-      setDateInputError(false);
-    }
-    if (!isStringInputValid(observerNameInput)) {
-      errorHappened = true;
-      setNameInputError(true);
-    } else {
-      setNameInputError(false);
-    }
-    if (!isStringInputValid(descriptionInput)) {
-      errorHappened = true;
-      setDescriptionInputError(true);
-    } else {
-      setDescriptionInputError(false);
-    }
-    if (!isImageInputWithinSize(imageInput)) {
-      errorHappened = true;
-      setImageInputError(true);
-    } else {
-      setImageInputError(false);
-    }
-    if (!observationPosition || !isPositionInsideNorway(observationPosition)) {
-      errorHappened = true;
-      setLocationInputError(true);
-    } else {
-      setLocationInputError(false);
-    }
-    return errorHappened;
   };
 
   /**
@@ -199,11 +142,7 @@ const { isScreenMinimumMedium } = useScreenBreakPoints();
       <DialogTitle
         // Orange text in light mode and white in dark mode, as the background
         // is not appearing as dark as it should, making the contrast too poor
-        color= {
-          mode === "light" 
-         ? "primary" 
-         : "primary.light"
-        }
+        color={mode === "light" ? "primary" : "primary.light"}
         variant="h2"
         sx={{ mr: 4, mt: 2, fontSize: isScreenMinimumMedium ? 25 : 20 }}
       >
@@ -239,14 +178,11 @@ const { isScreenMinimumMedium } = useScreenBreakPoints();
         ) : (
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             {" "}
-            <Typography 
-            variant="body2" 
-            color= {
-              mode === "light" 
-             ? "primary" 
-             : "primary.light"
-            }
-            sx={{ mt: 1 }}>
+            <Typography
+              variant="body2"
+              color={mode === "light" ? "primary" : "primary.light"}
+              sx={{ mt: 1 }}
+            >
               Alle felt med * er obligatoriske
             </Typography>
             <Button sx={{ float: "right" }} onClick={handleSubmit}>

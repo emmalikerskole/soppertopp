@@ -5,7 +5,7 @@ import {
   activeGenusState,
   activeRiskLevelState,
 } from "../../states/filterState";
-import { NewObservationForm } from "../NewObservationForm";
+import { NewObservationForm } from "../observationForm/NewObservationForm";
 import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,

@@ -9,12 +9,12 @@ import {
   nameInputErrorState,
   descriptionInputErrorState,
   imageInputErrorState,
-} from "../states/observationInputState";
+} from "../../states/observationInputState";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { Dayjs } from "dayjs";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
 import ClearIcon from "@mui/icons-material/Clear";
 
 const shouldDisableDate = (date: Dayjs) => {

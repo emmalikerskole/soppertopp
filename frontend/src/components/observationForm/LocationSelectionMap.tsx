@@ -7,56 +7,26 @@ import {
   useMapEvents,
 } from "react-leaflet";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { LatLng, LatLngExpression } from "leaflet";
+import { LatLng } from "leaflet";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
 import {
   locationInputErrorState,
+  mapCenterState,
   observationPositionState,
-} from "../states/observationInputState";
-import { Box, Button, TextField, Tooltip } from "@mui/material";
+} from "../../states/observationInputState";
+import { Box, Button, Tooltip } from "@mui/material";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
-import { markerIcon } from "../utils/leafletMarkerIcon";
+import { markerIcon } from "../../utils/leafletMarkerIcon";
+import { ManualCoordinatesInput } from "./manualCoordinatesInput";
 
 export const LocationSelectionMap = () => {
   const [observationPosition, setObservationPosition] = useRecoilState(
     observationPositionState,
   );
   const [snackbarOpen, setSnackbarOpen] = useState(false);
-  const [manualCoordinates, setManualCoordinates] = useState("");
-  const [manualCoordinatesError, setManualCoordinatesError] = useState(false);
-  const [mapCenter, setMapCenter] = useState<LatLngExpression>([
-    63.446827, 10.421906,
-  ]);
+  const [mapCenter, setMapCenter] = useRecoilState(mapCenterState);
   const setLocationInputError = useSetRecoilState(locationInputErrorState);
-
-  /**
-   * Updates the state holding the manual coordination inputs.
-   */
-  const handleManualCoordinatesChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    setManualCoordinates(event.target.value);
-    setManualCoordinatesError(false);
-  };
-
-  /**
-   * Function for setting the location input state to the manual coordinates input, it the input
-   * is valid.
-   */
-  const handleConfirmManualCoordinates = () => {
-    const coordinatesPattern =
-      /^-?(\d{1,2}(?:\.\d{1,})?|90(?:\.0{1,})?)\/-?(\d{1,3}(?:\.\d{1,})?|180(?:\.0{1,})?)$/;
-    if (coordinatesPattern.test(manualCoordinates)) {
-      setManualCoordinatesError(false);
-      const [lat, lng] = manualCoordinates.split("/").map(parseFloat);
-      const newLatLng = new LatLng(lat, lng);
-      setObservationPosition(newLatLng);
-      setMapCenter([lat, lng]);
-    } else {
-      setManualCoordinatesError(true);
-    }
-  };
 
   /**
    * Component with a Leaflet map and event handlers for adding a location marker. The user may
@@ -179,26 +149,7 @@ export const LocationSelectionMap = () => {
           Du har ikke gitt tilgang til posisjonen din.
         </Alert>
       </Snackbar>
-      <TextField
-        margin="dense"
-        error={manualCoordinatesError}
-        helperText={
-          manualCoordinatesError
-            ? 'Vennligst fyll inn koordinater riktig (eks: "63.4/10.4")'
-            : ""
-        }
-        id="navn"
-        label="Legg inn koordinater manuelt"
-        placeholder="breddegrad/lengdegrad"
-        type="text"
-        fullWidth
-        variant="standard"
-        value={manualCoordinates}
-        onChange={handleManualCoordinatesChange}
-      />
-      <Button onClick={handleConfirmManualCoordinates}>
-        Bekreft koordinater
-      </Button>
+      <ManualCoordinatesInput />
     </Box>
   );
 };

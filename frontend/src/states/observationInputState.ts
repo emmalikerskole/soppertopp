@@ -1,4 +1,4 @@
-import { LatLng } from "leaflet";
+import { LatLng, LatLngExpression } from "leaflet";
 import { atom } from "recoil";
 import { Dayjs } from "dayjs";
 
@@ -60,4 +60,9 @@ export const imageInputErrorState = atom<boolean>({
 export const locationInputErrorState = atom<boolean>({
   key: "locationInputErrorState",
   default: false,
+});
+
+export const mapCenterState = atom<LatLngExpression>({
+  key: "mapCenterState",
+  default: [63.446827, 10.421906],
 });

@@ -9,7 +9,7 @@ import { ObservationListItem } from "./ObservationListItem";
 import AddIcon from "@mui/icons-material/Add";
 import PublicIcon from "@mui/icons-material/Public";
 import { ObservationsMap } from "./ObservationsMap";
-import { NewObservationForm } from "./NewObservationForm";
+import { NewObservationForm } from "./observationForm/NewObservationForm";
 import { useEffect, useState } from "react";
 import {
   GET_OBSERVATIONS_FOR_LIST,
