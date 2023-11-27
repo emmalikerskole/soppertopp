@@ -30,7 +30,7 @@ export const ManualCoordinatesInput = () => {
   };
 
   /**
-   * Function for setting the location input state to the manual coordinates input, it the input
+   * Function for setting the location input state to the manual coordinates input, if the input
    * is valid.
    */
   const handleConfirmManualCoordinates = () => {
