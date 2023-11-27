@@ -5,7 +5,7 @@ export interface CheckboxValue {
 }
 
 /**
- * Holds checkbox values of all fungi genus
+ * Holds checkbox values of all fungi genera
  */
 export const checkboxGenusState = atom<CheckboxValue>({
   key: "checkboxGenusState",
