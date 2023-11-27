@@ -1,42 +1,29 @@
 import React from "react";
 import { Box, IconButton, InputAdornment, TextField } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
-import { CustomButton } from "./utilComponents/CustomButton";
+import { CustomButton } from "../utilComponents/CustomButton";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import {
   activeSearchState,
   selectedSearchState,
   isSearchActivationAutoState,
-} from "../states/searchState";
-import {
-  checkboxGenusState,
-  checkboxRiskLevelState,
-} from "../states/filterState";
-import { selectedSortState } from "../states/sortState";
+} from "../../states/searchState";
 import { useNavigate } from "react-router-dom";
+import { useResetSearchParams } from "../../hooks/useResetSearchParams";
 
 /**
- * A defined React functional component for the searchbar of the mushroom website
- *
- * Uses a Recoil state to save its value.
+ * A React functional component for a standard searchbar
  *
  * @returns A styled React functional component for a searchbar and a button
- */ export const SearchBar = () => {
+ */
+export const SearchBar = () => {
   const navigate = useNavigate();
   const setActiveSearch = useSetRecoilState(activeSearchState);
   const [selectedSearch, setSelectedSearch] =
     useRecoilState(selectedSearchState);
-  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
-  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
-  const setSelectedSort = useSetRecoilState(selectedSortState);
-  const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
 
-  function resetSearchParameters() {
-    setSelectedSearch("");
-    setCheckboxGenus({});
-    setCheckboxRiskLevel({});
-    setSelectedSort("");
-  }
+  const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
+  const resetSearchParameters = useResetSearchParams();
 
   const handleSearchInputChange = (
     event: React.ChangeEvent<HTMLInputElement>,

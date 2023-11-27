@@ -1,17 +1,18 @@
 import { AppBar, Toolbar, Typography, Box, Button } from "@mui/material";
 import { NavSearchBar } from "./NavSearchBar";
 import { useNavigate } from "react-router-dom";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
 import logo from "/logo.svg";
-import NavSettingsDrawer from "./NavSettingsDrawer";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { NavSettingsDrawer } from "./NavSettingsDrawer";
+import { useThemeContext } from "../../hooks/useThemeContext";
 
 /**
- * A navigation bar
+ * A React functional component for a navigation bar, containing a logo, a searchbar, and
+ * settings menu.
  *
- * @returns a navigation bar including a logo and a searchbox
+ * @returns A React functional component
  */
-const NavBar = () => {
+export const NavBar = () => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const { theme } = useThemeContext();
   const navigate = useNavigate();
@@ -57,7 +58,7 @@ const NavBar = () => {
             {isScreenMinimumMedium && (
               <Typography
                 variant={"h5"}
-                color= {theme.palette.primary.light}
+                color={theme.palette.primary.light}
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -103,4 +104,3 @@ const NavBar = () => {
     </Box>
   );
 };
-export default NavBar;

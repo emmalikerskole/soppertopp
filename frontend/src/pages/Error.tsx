@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { SearchBar } from "../components/SearchBar";
+import { SearchBar } from "../components/navbar/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useClearSearchOptions } from "../hooks/useClearSearchOptions";
 

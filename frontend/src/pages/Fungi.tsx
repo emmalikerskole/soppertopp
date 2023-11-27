@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import NavBar from "../components/NavBar";
+import { NavBar } from "../components/navbar/NavBar";
 import { Navigate, useParams } from "react-router-dom";
 import { FungusInfoDisplay } from "../components/fungusInfo/FungusInfoDisplay";
 
