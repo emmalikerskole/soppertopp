@@ -39,11 +39,19 @@ or by using SSH:
 git@gitlab.stud.idi.ntnu.no:it2810-h23/Team-62/prosjekt-2.git
 ```
 
-To run the project, you need to run both the client and the servers.
+Open a terminal in the root folder and install necessary dependencies by running the command
 
-1. To run the servers, see [the backend README](/backend/README.md).
-2. To run the client, see [the frontend README](/frontend/README.md).
-3. To run tests, see [Testing](#testing).
+```
+npm i
+```
+
+To start the servers and the client, run the command
+
+```
+npm start
+```
+
+To run tests, see [Testing](#testing).
 
 ---
 
@@ -111,18 +119,19 @@ Once these fields are filled out, the user may click the "Send inn" button to up
 To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) has been followed.
 
 Main considerations:
+
 - For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
-- The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2 etc. 
+- The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2 etc.
 - The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit.
 - The web application is fully accessible trhough the use of only a keyboard. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
 - The application allows for zooming in at 400% without losing content or functionality.
-
 
 ---
 
 ### Sustainability
 
 Sustainability measures taken include:
+
 - Fetching data only when needed
 - Caching fetched data
 - Efficient queries and mutations by using [GraphQL](https://graphql.org)
@@ -136,7 +145,6 @@ Sustainability measures taken include:
 
 - URL containing search term, filter selection and sorting selection
 - Images being saved when image is added on an observation upload
-
 
 ---
 
@@ -160,6 +168,7 @@ Sustainability measures taken include:
 - [SQLite](https://www.sqlite.org/index.html) - A relational database for storing data
 
 #### Tests
+
 - [Cypress](https://www.cypress.io/) - Tool for automation of end-2-end and component testing
 - [Vitest](https://vitest.dev/) - A Vite-native framework for testing
 - [React testing library](https://testing-library.com/docs/react-testing-library/intro/) - Packages for testing React components
@@ -191,10 +200,10 @@ Prisma was chosen as it streamlines database operations by generating type-safe 
 SQLite was selected for its simplicity and portability, and because it was already well known by multiple contributors.
 
 #### Based on feedback
+
 In general, the peer review feedback has been taken into consideration, however a few suggestions were not implemented. One of these was a suggestion to save images in a database online, only saving the links for these in the SQLite database. This would render the Express server unnecessary. We decided against this mainly due to the reason that we are using images which we do not own the right to. Also, we thoght it more valuable to create our own backend service for saving and serving images.
 
 Another suggestion was to save the filtering and sorting options in session storage. We settled for having these options saved only in state, as we thought it unlikely that users would want to have search options saved longer than when navigating between the search results and the information of species.
-
 
 ---
 
@@ -210,19 +219,44 @@ The data has been selectively collected, but no changes have been made to it oth
 
 ### Testing
 
+#### How to run tests
+
+Open a terminal in the root folder.
+
+To run unit and component tests, run the command
+
+```
+npm run unit
+```
+
+To run end-to-end tests, run the command
+
+```
+npm run e2e
+```
+
+To lint the project, using both ESLint and Prettier, run the command
+
+```
+npm run lint
+```
+
 #### End-to-End Testing
 
 End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). These tests aim to test adding a new observation and the searching functionality with the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of a _new observations_ tries to add a new observation, make sure it can not be posted without marking a location on the map, and then see if the observation appears as the most recent one. Testing the search bare checks if _se alle_ returns 336 fungi. It then tests the filter buttons and sort button, to make sure the correct fungis appear first according to the parameters.
 
-To run the test make sure you are in /frontend and are running all servers and the client. Then run the command 
+To run the test make sure you are in /frontend and are running all servers and the client. Then run the command
+
 ```
 npm run cypress:open
 ```
 
 #### Component Testing
-So far, we have tested the components related to adding new user observations, as these components contain important validation. 
+
+So far, we have tested the components related to adding new user observations, as these components contain important validation.
 
 To run the component tests, navigate to /frontend, and run
+
 ```
 npm run test
 ```
