@@ -11,9 +11,9 @@ import {
   Typography,
 } from "@mui/material";
 import FilterAltRoundedIcon from "@mui/icons-material/FilterAltRounded";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
-import { useThemeContext } from "../hooks/useThemeContext.ts";
-import { FilterOptionKeys, filterVariants } from "../utils/filterOptions.ts";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints.ts";
+import { useThemeContext } from "../../hooks/useThemeContext.ts";
+import { FilterOptionKeys, filterVariants } from "../../utils/filterOptions.ts";
 
 interface Props {
   variant: FilterOptionKeys;

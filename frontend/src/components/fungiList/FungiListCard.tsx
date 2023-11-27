@@ -4,18 +4,18 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import { Box, Button, CardActionArea, CardActions } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
 import { useEffect, useState } from "react";
 import { useSetRecoilState } from "recoil";
 import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
-} from "../states/observationInputState";
-import { FungusFromListData } from "../api/fungusQueries";
+} from "../../states/observationInputState";
+import { FungusFromListData } from "../../api/fungusQueries";
 import defaultImage from "/images/default.png";
-import { useThemeContext } from "../hooks/useThemeContext";
-import { RiskLevelButton } from "./RiskLevelButton";
-import { scrollState } from "../states/scrollState";
+import { useThemeContext } from "../../hooks/useThemeContext";
+import { RiskLevelButton } from "../RiskLevelButton";
+import { scrollState } from "../../states/scrollState";
 
 interface FungiCardProps {
   fungus: FungusFromListData;
@@ -52,6 +52,9 @@ export const FungiCard = ({
     loadImage(`http://localhost:4040/img/${fungus.id}.jpg`);
   }, [fungus]);
 
+  /**
+   * Handles request for adding a new observation of the given fungus id
+   */
   const handleNewObservation = () => {
     setSelectedFungusIdForObservation(parseInt(fungus.id.toString()));
     setSelectedFungusNameForObservation(fungus.name);

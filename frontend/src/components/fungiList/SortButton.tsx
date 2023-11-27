@@ -2,14 +2,19 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
-import { selectedSortState } from "../states/sortState";
+import { selectedSortState } from "../../states/sortState";
 import { Box, Tooltip, Typography } from "@mui/material";
 import ArrowDropDownRoundedIcon from "@mui/icons-material/ArrowDropDownRounded";
 import ArrowDropUpRoundedIcon from "@mui/icons-material/ArrowDropUpRounded";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
+import { useThemeContext } from "../../hooks/useThemeContext";
 
-export default function SortButton() {
+/**
+ * A React functional component for handling sorting of search results of fungi.
+ *
+ * @returns A React functional component
+ */
+export const SortButton = () => {
   const [selectedSort, setSelectedSort] = useRecoilState(selectedSortState);
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const { theme, mode } = useThemeContext();
@@ -30,10 +35,11 @@ export default function SortButton() {
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
-            "&.Mui-focused": { 
-              backgroundColor: mode === "light"
-              ? theme.palette.primary.dark
-              : theme.palette.primary.light
+            "&.Mui-focused": {
+              backgroundColor:
+                mode === "light"
+                  ? theme.palette.primary.dark
+                  : theme.palette.primary.light,
             },
             borderRadius: "",
             pl: 2,
@@ -126,4 +132,4 @@ export default function SortButton() {
       </Tooltip>
     </FormControl>
   );
-}
+};

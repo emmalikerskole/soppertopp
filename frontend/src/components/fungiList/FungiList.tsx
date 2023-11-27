@@ -2,55 +2,46 @@ import { Box, Typography } from "@mui/material";
 import { FungiCard } from "./FungiListCard";
 import { useRecoilState, useRecoilValue } from "recoil";
 import {
-  selectedGenusState,
-  selectedRiskLevelState,
   activeGenusState,
   activeRiskLevelState,
-} from "../states/filterState";
-import { NewObservationForm } from "./NewObservationForm";
+} from "../../states/filterState";
+import { NewObservationForm } from "../NewObservationForm";
 import {
   selectedFungusIdForObservationState,
   selectedFungusNameForObservationState,
-} from "../states/observationInputState";
+} from "../../states/observationInputState";
 import { useEffect, useState } from "react";
-import {
-  isSearchActivationAutoState,
-  selectedSearchState,
-  activeSearchState,
-} from "../states/searchState";
-import SortButton from "./SortButton";
+import { activeSearchState } from "../../states/searchState";
 import { useQuery } from "@apollo/client";
-import { selectedSortState, activeSortState } from "../states/sortState";
-import { FungusFromListData, GET_FUNGI_FOR_LIST } from "../api/fungusQueries";
-import { CustomButton } from "./CustomButton";
-import { CustomLoadButton } from "./CustomLoadButton";
-import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
+import { activeSortState } from "../../states/sortState";
+import {
+  FungusFromListData,
+  GET_FUNGI_FOR_LIST,
+} from "../../api/fungusQueries";
+import { CustomButton } from "../CustomButton";
+import { CustomLoadButton } from "../CustomLoadButton";
 import {
   selectedBatchSizeState,
   activeBatchSizeState,
   isAdvancedSearchVisibleState,
-} from "../states/searchState";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
-import { BackToTopButton } from "./BackToTopButton";
-import { FilterButton } from "./FilterButton";
+} from "../../states/searchState";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
+import { AdvancedSearchOptions } from "./AdvancedSearchOptions";
+import { SearchMatchCountDisplay } from "./SearchMatchCountDisplay";
+import { useUpdateActiveSearchParams } from "../../hooks/useUpdateActiveSearchParams";
+import { sortDictionary } from "../../utils/sortOptions";
+import { FungiListFooterButtons } from "./FungiListFooterButtons";
 
 /**
  * A React functional component for displaying list of fungi cards
  *
  * @returns A React functional component for a list of fungi cards
  */
-export default function FungiList() {
-  const selectedSearch = useRecoilValue(selectedSearchState);
-  const selectedGenus = useRecoilValue(selectedGenusState);
-  const selectedRiskLevel = useRecoilValue(selectedRiskLevelState);
-  const selectedSort = useRecoilValue(selectedSortState);
-
-  const [activeSearch, setActiveSearch] = useRecoilState(activeSearchState);
-  const [activeGenus, setActiveGenus] = useRecoilState(activeGenusState);
-  const [activeRiskLevel, setActiveRiskLevel] =
-    useRecoilState(activeRiskLevelState);
-  const [activeSort, setActiveSort] = useRecoilState(activeSortState);
+export const FungiList = () => {
+  const activeSearch = useRecoilValue(activeSearchState);
+  const activeGenus = useRecoilValue(activeGenusState);
+  const activeRiskLevel = useRecoilValue(activeRiskLevelState);
+  const activeSort = useRecoilValue(activeSortState);
 
   const [isNewObservationFormVisible, setIsNewObservationFormVisible] =
     useState(false);
@@ -61,30 +52,9 @@ export default function FungiList() {
     selectedFungusNameForObservationState,
   );
   const isAdvancedSearchVisible = useRecoilValue(isAdvancedSearchVisibleState);
-  const isSearchActivationAuto = useRecoilValue(isSearchActivationAutoState);
   const [selectedBatchSize] = useRecoilState(selectedBatchSizeState);
-  const [activeBatchSize, setActiveBatchSize] =
-    useRecoilState(activeBatchSizeState);
+  const activeBatchSize = useRecoilValue(activeBatchSizeState);
   const { isScreenMinimumMedium } = useScreenBreakPoints();
-
-  const sortDictionary: {
-    [key: string]: string[];
-    Standard: string[];
-    "Navn A-Å": string[];
-    "Navn Å-A": string[];
-    "Latin A-Å": string[];
-    "Latin Å-A": string[];
-    "Risiko Høy": string[];
-    "Risiko Lav": string[];
-  } = {
-    Standard: ["", ""],
-    "Navn A-Å": ["asc", "name"],
-    "Navn Å-A": ["desc", "name"],
-    "Latin A-Å": ["asc", "latinName"],
-    "Latin Å-A": ["desc", "latinName"],
-    "Risiko Høy": ["desc", "riskLevel"],
-    "Risiko Lav": ["asc", "riskLevel"],
-  };
 
   const { loading, error, data, fetchMore } = useQuery(GET_FUNGI_FOR_LIST, {
     variables: {
@@ -111,31 +81,20 @@ export default function FungiList() {
         };
 
   const { fungiList, matches } = listData;
-  const hasNext = fungiList.length < matches;
-  const [canLoadMore, setCanLoadMore] = useState(hasNext);
+  const isThereMoreToLoad = fungiList.length < matches;
+  const [canLoadMore, setCanLoadMore] = useState(isThereMoreToLoad);
+  useUpdateActiveSearchParams();
 
   useEffect(() => {
     if (listData) {
-      setCanLoadMore(hasNext);
+      setCanLoadMore(isThereMoreToLoad);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listData]);
 
-  function updateActiveSearchParameters() {
-    setActiveSearch(selectedSearch);
-    setActiveGenus(selectedGenus);
-    setActiveRiskLevel(selectedRiskLevel);
-    setActiveSort(selectedSort);
-    setActiveBatchSize(selectedBatchSize);
-  }
-
-  useEffect(() => {
-    if (isSearchActivationAuto) {
-      updateActiveSearchParameters();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedGenus, selectedRiskLevel, selectedSort, isSearchActivationAuto]);
-
+  /**
+   * Handles additional lodaing of fungus objects when more search results are requested
+   */
   const handleLoadMore = () => {
     if (canLoadMore && !loading) {
       const newOffset = fungiList.length;
@@ -185,23 +144,7 @@ export default function FungiList() {
         justifyContent: "center",
       }}
     >
-      {isAdvancedSearchVisible && (
-        <Box
-          sx={{
-            display: "flex",
-            position: "fixed",
-            gap: "1px",
-            justifyContent: "center",
-            width: "100vw",
-            left: 0,
-            zIndex: 1,
-          }}
-        >
-          <FilterButton variant={"genus"} />
-          <FilterButton variant={"riskLevel"} />
-          <SortButton />
-        </Box>
-      )}
+      {isAdvancedSearchVisible && <AdvancedSearchOptions />}
       <Box
         sx={{
           display: "flex",
@@ -210,33 +153,7 @@ export default function FungiList() {
           flexDirection: "column",
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            pt: 7,
-            pb: 1,
-            flex: "1",
-          }}
-        >
-          <QueryStatsRoundedIcon
-            sx={{ mr: 0.75, mb: 0.2, color: "textSecondary", opacity: 0.8 }}
-          />
-          <Typography
-            variant={"body2"}
-            color={"textSecondary"}
-            sx={{
-              textAlign: "left",
-            }}
-          >
-            {matches === 0
-              ? "Ingen sopper funnet"
-              : matches === 1
-              ? "Søket fant 1 sopp"
-              : `Søket fant ${matches} sopper`}
-          </Typography>
-        </Box>
+        <SearchMatchCountDisplay numberOfMatches={matches} />
         <Box
           sx={{
             display: "flex",
@@ -276,21 +193,7 @@ export default function FungiList() {
           </Box>
         </Box>
       </Box>
-
-      <Box
-        sx={{
-          display: "flex",
-          position: "fixed",
-          bottom: 30,
-          left: "50vw",
-          transform: "translateX(-50%)",
-          zIndex: 20,
-          gap: "15px",
-        }}
-      >
-        <SearchAdvancedToggleButton />
-        <BackToTopButton />
-      </Box>
+      <FungiListFooterButtons />
     </Box>
   );
-}
+};

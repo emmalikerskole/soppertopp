@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { IconButton, Tooltip } from "@mui/material";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { useThemeContext } from "../../hooks/useThemeContext";
 
 /**
  * A React functional component for a button that scrolls to the top of the active page when

@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import FungiList from "../components/FungiList";
+import { FungiList } from "../components/fungiList/FungiList";
 import NavBar from "../components/NavBar";
 import { useEffect } from "react";
 import { useRecoilValue } from "recoil";
