@@ -4,11 +4,11 @@ import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import { useClearSearchOptions } from "../hooks/useClearSearchOptions";
 
 /**
- * A React functional component for the Landing page of the mushroom website
+ * A React functional component for an error page
  *
  * Contains a logo, introductory information, and a searchbar.
  *
- * @returns A styled and responsive React functional component for the Landing page of the mushroom
+ * @returns A styled and responsive React functional component
  * website
  */
 export const Error = () => {

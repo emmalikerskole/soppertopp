@@ -4,9 +4,9 @@ import { Navigate, useParams } from "react-router-dom";
 import { FungusInfoDisplay } from "../components/fungusInfo/FungusInfoDisplay";
 
 /**
- * The page for displaying details of each mushroom
+ * The page for displaying details of each fungus
  *
- * @returns a page for displaying details of each mushroom
+ * @returns a page for displaying details of each fungus
  */
 export const Fungi = () => {
   const { id } = useParams();
