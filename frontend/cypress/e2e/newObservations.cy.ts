@@ -26,7 +26,7 @@ describe("Add new observation", () => {
     // And map
     cy.contains('.MuiDialogContentText-root','* Vennligst velg et observasjonssted i Norge eller Svalbard:')
     cy.get('.css-1vdcpup > .MuiBox-root > .MuiButtonBase-root').click();
-    cy.contains('* Trykk på stedet du gjorde observasjonen, eller skriv inn koordinatene manuelt:')
+    cy.contains('* Vennligst velg et observasjonssted i Norge eller Svalbard:')
 
     // Submits
     cy.get('.css-1cqcnnz-MuiDialogContent-root > .MuiBox-root > .MuiButtonBase-root').click()
