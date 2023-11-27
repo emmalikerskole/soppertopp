@@ -3,16 +3,16 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { RecoilRoot } from "recoil";
 import { RecoilObserver } from "./RecoilObserver";
 import React from "react";
-import { NewObservationForm } from "../src/components/observationForm/NewObservationForm";
+import { NewObservationForm } from "../../src/components/observationForm/NewObservationForm";
 import {
   observerNameInputState,
   observationDateInputState,
   descriptionInputState,
-} from "../src/states/observationInputState";
+} from "../../src/states/observationInputState";
 import { MockedProvider } from "@apollo/client/testing";
 import userEvent from "@testing-library/user-event";
 import dayjs from "dayjs";
-import { ADD_OBSERVATION } from "../src/api/observationQueries";
+import { ADD_OBSERVATION } from "../../src/api/observationQueries";
 
 describe("Tests components related to uploading a new observation", () => {
   const onDateInputChange = vi.fn();
