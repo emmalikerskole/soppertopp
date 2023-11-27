@@ -14,7 +14,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           // Palette values for light mode
           primary: {
             main: "#C74512", //orange
-            light: "#e25c28" //lighter orange
+            light: "#e25c28", //lighter orange
           },
           secondary: {
             main: "#3f3f37", //dark grey
@@ -36,7 +36,7 @@ export const getDesignTokens = (mode: PaletteMode) => ({
           // Palette values for dark mode
           primary: {
             main: "#C74512", //orange
-            light: "#e25c28" //lighter orange
+            light: "#e25c28", //lighter orange
           },
           secondary: {
             main: "#3f3f37", //dark grey
