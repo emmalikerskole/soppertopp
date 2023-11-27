@@ -1,5 +1,5 @@
 import { Typography } from "@mui/material";
-import { GetFungusReturnData } from "../api/fungusQueries";
+import { GetFungusReturnData } from "../../api/fungusQueries";
 
 interface Props {
   fungusData: GetFungusReturnData;

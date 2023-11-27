@@ -1,7 +1,7 @@
 import { Box, Typography } from "@mui/material";
-import { useThemeContext } from "../hooks/useThemeContext";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { GetFungusReturnData } from "../api/fungusQueries";
+import { useThemeContext } from "../../hooks/useThemeContext";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
+import { GetFungusReturnData } from "../../api/fungusQueries";
 
 interface Props {
   fungusData: GetFungusReturnData;

@@ -1,17 +1,17 @@
 import { Box, Container, Grid, IconButton } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints.ts";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints.ts";
 import { useEffect } from "react";
-import { ObservationList } from "./ObservationList.tsx";
+import { ObservationList } from "../ObservationList.tsx";
 import ClearIcon from "@mui/icons-material/Clear";
 import { useQuery } from "@apollo/client";
-import { GET_FUNGUS, GetFungusReturnData } from "../api/fungusQueries.ts";
+import { GET_FUNGUS, GetFungusReturnData } from "../../api/fungusQueries.ts";
 
 interface Props {
   fungusId: number;
 }
-import { useThemeContext } from "../hooks/useThemeContext.ts";
+import { useThemeContext } from "../../hooks/useThemeContext.ts";
 import { FungusInfoImage } from "./FungusInfoImage.tsx";
 import { FungusInfoTaxonomy } from "./FungusInfoTaxonomy.tsx";
 import { FungusInfoRiskLevel } from "./FungusInfoRiskLevel.tsx";
@@ -23,7 +23,7 @@ import { FungusInfoText } from "./FungusInfoText.tsx";
  *
  * @returns A React functional component displaying details of each fungus
  */
-export const FungusInfo = ({ fungusId }: Props) => {
+export const FungusInfoDisplay = ({ fungusId }: Props) => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
   const navigate = useNavigate();
   const { loading, error, data } = useQuery(GET_FUNGUS, {

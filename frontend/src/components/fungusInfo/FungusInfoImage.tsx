@@ -1,8 +1,8 @@
 import { Button, Tooltip } from "@mui/material";
 import defaultImage from "/images/default.png";
 import { useEffect, useState } from "react";
-import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { ImageDisplay } from "./ImageDisplay";
+import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
+import { ImageDisplay } from "../utilComponents/ImageDisplay";
 
 interface Props {
   fungusName: string;

@@ -18,7 +18,7 @@ import {
 } from "../api/observationQueries";
 import { useRecoilValue } from "recoil";
 import { selectedFungusNameForObservationState } from "../states/observationInputState";
-import { ImageDisplay } from "./ImageDisplay";
+import { ImageDisplay } from "./utilComponents/ImageDisplay";
 import { useEffect, useState } from "react";
 import defaultImage from "/images/default.png";
 import { markerIcon } from "../utils/leafletMarkerIcon";
@@ -125,19 +125,16 @@ export const ObservationDisplay = ({
       ) : data ? (
         <Box>
           <DialogContent sx={{ overflow: "visible" }}>
-            <Typography 
-            variant="body2"
-            color= {
-              mode === "light" 
-             ? "primary" 
-             : "primary.light"
-            }
+            <Typography
+              variant="body2"
+              color={mode === "light" ? "primary" : "primary.light"}
             >
-              {observationData.getObservationBasedOnId.observerName + " "} 
-              ({observationData.getObservationBasedOnId.date
+              {observationData.getObservationBasedOnId.observerName + " "}(
+              {observationData.getObservationBasedOnId.date
                 .split(".")
                 .reverse()
-                .join(".")})
+                .join(".")}
+              )
             </Typography>
           </DialogContent>
           <DialogContent

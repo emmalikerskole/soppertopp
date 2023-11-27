@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import NavBar from "../components/NavBar";
 import { Navigate, useParams } from "react-router-dom";
-import { FungusInfo } from "../components/FungusInfo";
+import { FungusInfoDisplay } from "../components/fungusInfo/FungusInfoDisplay";
 
 /**
  * The page for displaying details of each mushroom
@@ -19,7 +19,7 @@ export const Fungi = () => {
     <Box sx={{ width: "100%" }}>
       <NavBar />
       <Box sx={{ minHeight: "80vh", my: 10 }}>
-        <FungusInfo fungusId={parseInt(id)} />
+        <FungusInfoDisplay fungusId={parseInt(id)} />
       </Box>
     </Box>
   );
