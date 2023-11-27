@@ -15,6 +15,13 @@ import {
   selectedFungusNameForObservationState,
 } from "../states/observationInputState";
 
+/**
+ * A custom hook for clearing the input field states of the new observation form
+ *
+ * @param fungusId number
+ * @param fungusName string
+ * @returns
+ */
 export const useClearObservationFormInputFields = (
   fungusId: number,
   fungusName: string,
