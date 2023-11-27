@@ -43,6 +43,7 @@ export const ConfirmSearchButton = ({ handleSearchClick }: Props) => {
       }
     >
       <Button
+        data-testid="searchConfirmButton"
         sx={{
           color: "white",
           boxShadow: "none",
