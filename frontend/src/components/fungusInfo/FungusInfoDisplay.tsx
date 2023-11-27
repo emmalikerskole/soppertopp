@@ -21,7 +21,7 @@ import { FungusInfoText } from "./FungusInfoText.tsx";
  * A React functional component for displaying details of each fungus. Displays norwegian name, latin name,
  * taxonomi, descriptions, risk level, and observations.
  *
- * @returns A React functional component displaying details of each fungus
+ * @returns A React functional component displaying details of any fungus
  */
 export const FungusInfoDisplay = ({ fungusId }: Props) => {
   const { isScreenMinimumMedium } = useScreenBreakPoints();
