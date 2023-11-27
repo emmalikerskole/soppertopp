@@ -92,7 +92,7 @@ export interface ObservationFromMapData {
 
 export interface GetObservationsForMapReturnData {
   getObservationsForMap: {
-    observations: ObservationFromMapData[]; 
+    observations: ObservationFromMapData[];
     matches: number;
   };
 }
