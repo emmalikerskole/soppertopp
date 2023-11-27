@@ -18,7 +18,7 @@ import { Box, Button, Tooltip } from "@mui/material";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import { markerIcon } from "../../utils/leafletMarkerIcon";
-import { ManualCoordinatesInput } from "./manualCoordinatesInput";
+import { ManualCoordinatesInput } from "./ManualCoordinatesInput";
 
 export const LocationSelectionMap = () => {
   const [observationPosition, setObservationPosition] = useRecoilState(
