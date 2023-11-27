@@ -13,7 +13,7 @@ interface Props {
 }
 
 /**
- * A React functional component for a button to confirm a surch for a fungus species
+ * A React functional component for a button that confirms a search for a fungus species
  *
  * @param handleResetSearchClick () => void - A callback function for handling the button click
  * @returns A React functional component
