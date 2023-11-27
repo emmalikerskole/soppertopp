@@ -1,7 +1,5 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import RiskLevelList from "./RiskLevelList";
-import { IconButton } from "@mui/material";
+import { RiskLevelList } from "./RiskLevelList";
+import { Box, IconButton, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useThemeContext } from "../../hooks/useThemeContext.ts";
 
@@ -86,5 +84,3 @@ export const RiskLevelDisplay = ({
     </Box>
   );
 };
-
-export default RiskLevelDisplay;

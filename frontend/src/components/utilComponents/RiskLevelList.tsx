@@ -12,7 +12,7 @@ import { riskLevels } from "../../utils/riskLevels.ts";
  *
  * @returns A React functional component
  */
-export default function RiskLevelList() {
+export const RiskLevelList = () => {
   return (
     <List
       sx={{
@@ -55,4 +55,4 @@ export default function RiskLevelList() {
       ))}
     </List>
   );
-}
+};
