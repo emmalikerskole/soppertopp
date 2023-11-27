@@ -13,46 +13,46 @@ import { riskLevels } from "../../utils/riskLevels.ts";
  * @returns A React functional component
  */
 export const RiskLevelList = () => {
-  return (
-    <List
-      sx={{
-        width: "100%",
-        bgcolor: "background.paper",
-        overflowY: "scroll",
-        pl: 1,
-        pr: 3,
-      }}
-    >
-      {riskLevels.map((level) => (
-        <React.Fragment key={level.code}>
-          <ListItem alignItems="flex-start">
-            <ListItemIcon>
-              <img
-                src={level.icon}
-                height={45}
-                width={45}
-                alt="Risiko-kategori"
-              />
-            </ListItemIcon>
-            <ListItemText
-              primary={level.fullFormNorwegian}
-              secondary={
-                <React.Fragment>
-                  <Typography
-                    component="span"
-                    variant="body2"
-                    color="textPrimary"
-                  >
-                    {`(${level.fullFormEnglish})`}
-                  </Typography>
-                  {` : ${level.description}`}
+    return (
+        <List
+            sx={{
+                width: "100%",
+                bgcolor: "background.paper",
+                overflowY: "scroll",
+                pl: 1,
+                pr: 3,
+            }}
+        >
+            {riskLevels.map((level) => (
+                <React.Fragment key={level.code}>
+                    <ListItem alignItems="flex-start">
+                        <ListItemIcon>
+                            <img
+                                src={level.icon}
+                                height={45}
+                                width={45}
+                                alt="Risiko-kategori"
+                            />
+                        </ListItemIcon>
+                        <ListItemText
+                            primary={level.fullFormNorwegian}
+                            secondary={
+                                <React.Fragment>
+                                    <Typography
+                                        component="span"
+                                        variant="body2"
+                                        color="textPrimary"
+                                    >
+                                        {`(${level.fullFormEnglish})`}
+                                    </Typography>
+                                    {` : ${level.description}`}
+                                </React.Fragment>
+                            }
+                        />
+                    </ListItem>
+                    <Divider variant="inset" component="li" />
                 </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider variant="inset" component="li" />
-        </React.Fragment>
-      ))}
-    </List>
-  );
+            ))}
+        </List>
+    );
 };

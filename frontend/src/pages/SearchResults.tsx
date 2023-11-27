@@ -12,29 +12,29 @@ import { scrollState } from "../states/scrollState";
  */
 
 export const SearchResults = () => {
-  const scrollPosition = useRecoilValue(scrollState);
+    const scrollPosition = useRecoilValue(scrollState);
 
-  /**
-   * Ensures automatic scrolling back to the same area of the screen when a user returns to the
-   * search results after viewing info about a fungus species.
-   */
-  useEffect(() => {
-    window.scrollTo({ top: scrollPosition });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    /**
+     * Ensures automatic scrolling back to the same area of the screen when a user returns to the
+     * search results after viewing info about a fungus species.
+     */
+    useEffect(() => {
+        window.scrollTo({ top: scrollPosition });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-  return (
-    <>
-      <NavBar />
-      <Box
-        sx={{
-          width: "100vw",
-          minHeight: "100vh",
-          display: "flex",
-        }}
-      >
-        <FungiList />
-      </Box>
-    </>
-  );
+    return (
+        <>
+            <NavBar />
+            <Box
+                sx={{
+                    width: "100vw",
+                    minHeight: "100vh",
+                    display: "flex",
+                }}
+            >
+                <FungiList />
+            </Box>
+        </>
+    );
 };

@@ -4,9 +4,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useThemeContext } from "../../hooks/useThemeContext.ts";
 
 interface Props {
-  fungusName: string;
-  riskLevel: string;
-  handleCloseRiskModal: () => void;
+    fungusName: string;
+    riskLevel: string;
+    handleCloseRiskModal: () => void;
 }
 
 /**
@@ -21,66 +21,68 @@ interface Props {
  */
 
 export const RiskLevelDisplay = ({
-  fungusName,
-  riskLevel,
-  handleCloseRiskModal,
+    fungusName,
+    riskLevel,
+    handleCloseRiskModal,
 }: Props) => {
-  const { theme, mode } = useThemeContext();
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        position: "absolute",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        maxWidth: 650,
-        width: "80%",
-        maxHeight: "80%",
-        bgcolor: "background.paper",
-        boxShadow: 24,
-      }}
-    >
-      <Typography
-        variant="h6"
-        component="h2"
-        color={mode === "light" ? "primary" : "primary.light"}
-        sx={{ mt: 2, textAlign: "center" }}
-      >
-        IUCN Rødliste-kategorier
-      </Typography>
-      <IconButton
-        aria-label="close"
-        onClick={handleCloseRiskModal}
-        sx={{
-          position: "absolute",
-          right: 8,
-          top: 8,
-        }}
-      >
-        <CloseIcon />
-      </IconButton>
-      <Typography sx={{ m: 1, textAlign: "center", color: "textPrimary" }}>
-        {fungusName} har blitt kategorisert under IUCN's risikovurdering "
-        {riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hver kategori
-        nedenfor, eller utforsk{" "}
-        <a
-          style={{
-            color:
-              mode === "light"
-                ? theme.palette.primary.main
-                : theme.palette.primary.light,
-            cursor: "pointer",
-            textDecoration: "underline",
-          }}
-          href="https://www.iucnredlist.org/"
+    const { theme, mode } = useThemeContext();
+    return (
+        <Box
+            sx={{
+                display: "flex",
+                flexDirection: "column",
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                maxWidth: 650,
+                width: "80%",
+                maxHeight: "80%",
+                bgcolor: "background.paper",
+                boxShadow: 24,
+            }}
         >
-          IUCN's rødeliste
-        </a>{" "}
-        sin nettside.
-      </Typography>
-      <RiskLevelList />
-    </Box>
-  );
+            <Typography
+                variant="h6"
+                component="h2"
+                color={mode === "light" ? "primary" : "primary.light"}
+                sx={{ mt: 2, textAlign: "center" }}
+            >
+                IUCN Rødliste-kategorier
+            </Typography>
+            <IconButton
+                aria-label="close"
+                onClick={handleCloseRiskModal}
+                sx={{
+                    position: "absolute",
+                    right: 8,
+                    top: 8,
+                }}
+            >
+                <CloseIcon />
+            </IconButton>
+            <Typography
+                sx={{ m: 1, textAlign: "center", color: "textPrimary" }}
+            >
+                {fungusName} har blitt kategorisert under IUCN's risikovurdering
+                "{riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hver
+                kategori nedenfor, eller utforsk{" "}
+                <a
+                    style={{
+                        color:
+                            mode === "light"
+                                ? theme.palette.primary.main
+                                : theme.palette.primary.light,
+                        cursor: "pointer",
+                        textDecoration: "underline",
+                    }}
+                    href="https://www.iucnredlist.org/"
+                >
+                    IUCN's rødeliste
+                </a>{" "}
+                sin nettside.
+            </Typography>
+            <RiskLevelList />
+        </Box>
+    );
 };

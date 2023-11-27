@@ -5,14 +5,14 @@ import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
 import { ThemeContextProvider } from "./components/utilComponents/ThemeContextProvider.tsx";
 
 const client = new ApolloClient({
-  uri: "http://localhost:4000/",
-  cache: new InMemoryCache(),
+    uri: "http://localhost:4000/",
+    cache: new InMemoryCache(),
 });
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <ApolloProvider client={client}>
-    <ThemeContextProvider>
-      <App />
-    </ThemeContextProvider>
-  </ApolloProvider>,
+    <ApolloProvider client={client}>
+        <ThemeContextProvider>
+            <App />
+        </ThemeContextProvider>
+    </ApolloProvider>
 );

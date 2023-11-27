@@ -1,9 +1,9 @@
 import { InputAdornment, IconButton } from "@mui/material";
 import { ClearIcon } from "@mui/x-date-pickers";
 import {
-  activeSearchState,
-  isSearchActivationAutoState,
-  selectedSearchState,
+    activeSearchState,
+    isSearchActivationAutoState,
+    selectedSearchState,
 } from "../../states/searchState";
 import { useRecoilState, useSetRecoilState } from "recoil";
 
@@ -13,31 +13,31 @@ import { useRecoilState, useSetRecoilState } from "recoil";
  * @returns A React functional component
  */
 export const ClearSearchbarButton = () => {
-  const [selectedSearch, setSelectedSearch] =
-    useRecoilState(selectedSearchState);
-  const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
-  const setActiveSearch = useSetRecoilState(activeSearchState);
+    const [selectedSearch, setSelectedSearch] =
+        useRecoilState(selectedSearchState);
+    const isSearchActivationAuto = useRecoilState(isSearchActivationAutoState);
+    const setActiveSearch = useSetRecoilState(activeSearchState);
 
-  const handleResetSearchClick = () => {
-    setSelectedSearch("");
-    if (isSearchActivationAuto) {
-      setActiveSearch("");
-    }
-  };
+    const handleResetSearchClick = () => {
+        setSelectedSearch("");
+        if (isSearchActivationAuto) {
+            setActiveSearch("");
+        }
+    };
 
-  return (
-    <InputAdornment
-      position="end"
-      sx={{
-        position: "absolute",
-        right: "3px",
-      }}
-    >
-      {selectedSearch && (
-        <IconButton onClick={handleResetSearchClick}>
-          <ClearIcon fontSize="small" />
-        </IconButton>
-      )}
-    </InputAdornment>
-  );
+    return (
+        <InputAdornment
+            position="end"
+            sx={{
+                position: "absolute",
+                right: "3px",
+            }}
+        >
+            {selectedSearch && (
+                <IconButton onClick={handleResetSearchClick}>
+                    <ClearIcon fontSize="small" />
+                </IconButton>
+            )}
+        </InputAdornment>
+    );
 };

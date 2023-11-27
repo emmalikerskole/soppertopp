@@ -3,18 +3,18 @@ import { FC, PropsWithChildren, createContext } from "react";
 import { useColorTheme } from "../../hooks/useColorTheme";
 
 interface ThemeContextType {
-  mode: string;
-  toggleColorMode: () => void;
-  theme: Theme;
+    mode: string;
+    toggleColorMode: () => void;
+    theme: Theme;
 }
 
 /**
  * Context for managing the application theme.
  */
 export const ThemeContext = createContext<ThemeContextType>({
-  mode: "light",
-  toggleColorMode: () => {},
-  theme: createTheme(),
+    mode: "light",
+    toggleColorMode: () => {},
+    theme: createTheme(),
 });
 
 /**
@@ -24,8 +24,8 @@ export const ThemeContext = createContext<ThemeContextType>({
  * @returns The rendered provider component.
  */
 export const ThemeContextProvider: FC<PropsWithChildren> = ({ children }) => {
-  const value = useColorTheme();
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
+    const value = useColorTheme();
+    return (
+        <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+    );
 };

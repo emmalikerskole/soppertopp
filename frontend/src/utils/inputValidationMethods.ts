@@ -11,7 +11,7 @@ import { norwayBounds } from "./norwayBounds";
  * @returns A boolean
  */
 export const isImageInputWithinSize = (image: File | null) => {
-  return !image || image?.size <= 1048576;
+    return !image || image?.size <= 1048576;
 };
 
 /**
@@ -21,11 +21,11 @@ export const isImageInputWithinSize = (image: File | null) => {
  * @returns A boolean
  */
 export const isDateTodayOrBefore = (date: Dayjs | null) => {
-  if (!date) {
-    return false;
-  }
-  const today = new Date();
-  return date.isSame(today, "day") || date.isBefore(today, "day");
+    if (!date) {
+        return false;
+    }
+    const today = new Date();
+    return date.isSame(today, "day") || date.isBefore(today, "day");
 };
 
 /**
@@ -35,7 +35,7 @@ export const isDateTodayOrBefore = (date: Dayjs | null) => {
  * @returns A boolean
  */
 export const isStringInputValid = (inputString: string) => {
-  return inputString.trim() !== "";
+    return inputString.trim() !== "";
 };
 
 /**
@@ -46,9 +46,12 @@ export const isStringInputValid = (inputString: string) => {
  * @returns A boolean
  */
 export const isPositionInsideNorway = (position: LatLng) => {
-  const point = [position.lng, position.lat];
-  return (
-    pointInPolygon(point, norwayBounds.features[0].geometry.coordinates[0]) ||
-    pointInPolygon(point, norwayBounds.features[1].geometry.coordinates[0])
-  );
+    const point = [position.lng, position.lat];
+    return (
+        pointInPolygon(
+            point,
+            norwayBounds.features[0].geometry.coordinates[0]
+        ) ||
+        pointInPolygon(point, norwayBounds.features[1].geometry.coordinates[0])
+    );
 };
