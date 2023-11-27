@@ -2,7 +2,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
-import { ThemeContextProvider } from "./components/ThemeContextProvider.tsx";
+import { ThemeContextProvider } from "./components/utilComponents/ThemeContextProvider.tsx";
 
 const client = new ApolloClient({
   uri: "http://localhost:4000/",

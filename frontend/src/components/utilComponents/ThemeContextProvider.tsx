@@ -1,6 +1,6 @@
 import { Theme, createTheme } from "@mui/material";
 import { FC, PropsWithChildren, createContext } from "react";
-import { useColorTheme } from "../hooks/useColorTheme";
+import { useColorTheme } from "../../hooks/useColorTheme";
 
 interface ThemeContextType {
   mode: string;

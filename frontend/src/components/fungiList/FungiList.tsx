@@ -18,8 +18,8 @@ import {
   FungusFromListData,
   GET_FUNGI_FOR_LIST,
 } from "../../api/fungusQueries";
-import { CustomButton } from "../CustomButton";
-import { CustomLoadButton } from "../CustomLoadButton";
+import { CustomButton } from "../utilComponents/CustomButton";
+import { CustomLoadButton } from "../utilComponents/CustomLoadButton";
 import {
   selectedBatchSizeState,
   activeBatchSizeState,

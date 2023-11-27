@@ -14,7 +14,7 @@ import {
 import { FungusFromListData } from "../../api/fungusQueries";
 import defaultImage from "/images/default.png";
 import { useThemeContext } from "../../hooks/useThemeContext";
-import { RiskLevelButton } from "../RiskLevelButton";
+import { RiskLevelButton } from "../utilComponents/RiskLevelButton";
 import { scrollState } from "../../states/scrollState";
 
 interface FungiCardProps {

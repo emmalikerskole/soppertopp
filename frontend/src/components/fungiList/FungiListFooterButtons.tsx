@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import { BackToTopButton } from "./BackToTopButton";
-import { SearchAdvancedToggleButton } from "../SearchAdvancedToggleButton";
+import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
 
 /**
  * A React functional component for fixed footer buttons for the search result page.

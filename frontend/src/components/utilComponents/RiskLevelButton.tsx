@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { IconButton, Tooltip, Modal } from "@mui/material";
 import RiskLevelDisplay from "./RiskLevelDisplay";
-import { FungusFromListData } from "../api/fungusQueries";
+import { FungusFromListData } from "../../api/fungusQueries";
 import cr from "/icons/risk_CR_base.png";
 import dd from "/icons/risk_DD_base.png";
 import en from "/icons/risk_EN_base.png";

@@ -1,6 +1,6 @@
 import { Typography, Modal, Box } from "@mui/material";
-import RiskLevelButton from "./RiskLevelButton";
-import RiskLevelDisplay from "./RiskLevelDisplay";
+import RiskLevelButton from "./utilComponents/RiskLevelButton";
+import RiskLevelDisplay from "./utilComponents/RiskLevelDisplay";
 import { GetFungusReturnData } from "../api/fungusQueries";
 import { useEffect, useState } from "react";
 import { RiskLevel, riskLevels } from "../utils/riskLevels";

@@ -5,7 +5,7 @@ import Divider from "@mui/material/Divider";
 import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import { ListItemIcon } from "@mui/material";
-import { riskLevels } from "../utils/riskLevels.ts";
+import { riskLevels } from "../../utils/riskLevels.ts";
 /**
  * A React functional component for a list of the different risk levels of fungi.
  * Displays the risk level icon and a description of the risk level.

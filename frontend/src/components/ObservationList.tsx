@@ -16,9 +16,9 @@ import {
   ObservationFromListData,
 } from "../api/observationQueries";
 import { useQuery } from "@apollo/client";
-import { CustomButton } from "./CustomButton";
+import { CustomButton } from "./utilComponents/CustomButton";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CustomLoadButton } from "./CustomLoadButton";
+import { CustomLoadButton } from "./utilComponents/CustomLoadButton";
 import { useThemeContext } from "../hooks/useThemeContext";
 
 interface Props {

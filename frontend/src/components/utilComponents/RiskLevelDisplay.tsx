@@ -3,7 +3,7 @@ import Typography from "@mui/material/Typography";
 import RiskLevelList from "./RiskLevelList";
 import { IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { useThemeContext } from "../hooks/useThemeContext.ts";
+import { useThemeContext } from "../../hooks/useThemeContext.ts";
 
 interface Props {
   fungusName: string;
@@ -47,11 +47,7 @@ export const RiskLevelDisplay = ({
       <Typography
         variant="h6"
         component="h2"
-        color= {
-          mode === "light" 
-         ? "primary" 
-         : "primary.light"
-        }
+        color={mode === "light" ? "primary" : "primary.light"}
         sx={{ mt: 2, textAlign: "center" }}
       >
         IUCN Rødliste-kategorier
@@ -73,10 +69,10 @@ export const RiskLevelDisplay = ({
         nedenfor, eller utforsk{" "}
         <a
           style={{
-            color: 
-              mode === "light" 
-              ? theme.palette.primary.main
-              : theme.palette.primary.light,
+            color:
+              mode === "light"
+                ? theme.palette.primary.main
+                : theme.palette.primary.light,
             cursor: "pointer",
             textDecoration: "underline",
           }}

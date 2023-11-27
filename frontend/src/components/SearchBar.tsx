@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, IconButton, InputAdornment, TextField } from "@mui/material";
 import ClearIcon from "@mui/icons-material/Clear";
-import { CustomButton } from "./CustomButton";
+import { CustomButton } from "./utilComponents/CustomButton";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import {
   activeSearchState,

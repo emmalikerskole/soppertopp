@@ -1,5 +1,5 @@
 import { Button, SxProps, Theme, Typography, styled } from "@mui/material";
-import { useThemeContext } from "../hooks/useThemeContext";
+import { useThemeContext } from "../../hooks/useThemeContext";
 
 interface Props {
   label: string;
