@@ -7,11 +7,11 @@ import { RecoilObserver } from "./RecoilObserver";
 import {
   activeSearchState,
   selectedSearchState,
-} from "../src/states/searchState";
-import { SearchResults } from "../src/pages/SearchResults";
+} from "../../src/states/searchState";
+import { SearchResults } from "../../src/pages/SearchResults";
 import { MemoryRouter } from "react-router-dom";
 import userEvent from "@testing-library/user-event";
-import { GET_FUNGI_FOR_LIST } from "../src/api/fungusQueries";
+import { GET_FUNGI_FOR_LIST } from "../../src/api/fungusQueries";
 
 describe("Tests components related to search", () => {
   const onActiveSearchStateChange = vi.fn();
