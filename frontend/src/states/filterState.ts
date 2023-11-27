@@ -1,16 +1,20 @@
 import { atom, selector } from "recoil";
 
-// Define a type for the checkbox values
 export interface CheckboxValue {
   [key: string]: boolean;
 }
 
-// Create a Recoil atom to hold the genus checkbox state
+/**
+ * Holds checkbox values of all fungi genera
+ */
 export const checkboxGenusState = atom<CheckboxValue>({
   key: "checkboxGenusState",
   default: {},
 });
 
+/**
+ * Holds a list of the selected fungi genus to filter on
+ */
 export const selectedGenusState = selector<string[]>({
   key: "selectedGenusState",
   get: ({ get }) => {
@@ -21,17 +25,25 @@ export const selectedGenusState = selector<string[]>({
   },
 });
 
+/**
+ * Holds a list of the applied fungi genus to filter on
+ */
 export const activeGenusState = atom<string[]>({
   key: "activeGenusState",
   default: [],
 });
 
-// Create a Recoil atom to hold the risk level checkbox state
+/**
+ * Holds checkbox values of all risk levels
+ */
 export const checkboxRiskLevelState = atom<CheckboxValue>({
   key: "checkboxRiskLevelState",
   default: {},
 });
 
+/**
+ * Holds a list of the selected risk levels to filter on
+ */
 export const selectedRiskLevelState = selector<string[]>({
   key: "selectedRiskLevelState",
   get: ({ get }) => {
@@ -42,6 +54,9 @@ export const selectedRiskLevelState = selector<string[]>({
   },
 });
 
+/**
+ * Holds a list of the applied risk levels to filter on
+ */
 export const activeRiskLevelState = atom<string[]>({
   key: "activeRiskLevelState",
   default: [],

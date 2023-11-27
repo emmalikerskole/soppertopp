@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { RecoilRoot } from "recoil";
 import { RecoilObserver } from "./RecoilObserver";
 import React from "react";
-import { NewObservationForm } from "../src/components/NewObservationForm";
+import { NewObservationForm } from "../src/components/observationForm/NewObservationForm";
 import {
   observerNameInputState,
   observationDateInputState,

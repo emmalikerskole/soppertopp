@@ -1,11 +1,11 @@
 import { Box, Typography } from "@mui/material";
-import { SearchBar } from "../components/SearchBar";
+import { SearchBar } from "../components/navbar/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
 import logo from "/logo.svg";
 import { useClearSearchOptions } from "../hooks/useClearSearchOptions";
 
 /**
- * A React functional component for the Landing page of the mushroom website
+ * A React functional component for the Landing page
  *
  * Contains a logo, introductory information, and a searchbar.
  *

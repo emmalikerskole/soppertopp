@@ -21,7 +21,7 @@ function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Updates local storge with the preferred mode, everytime it changes
+  // Updates local storage with the preferred mode, everytime it changes
   useEffect(() => {
     localStorage.setItem("mode", mode);
   }, [mode]);

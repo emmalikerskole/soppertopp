@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
-import FungiList from "../components/FungiList";
-import NavBar from "../components/NavBar";
+import { FungiList } from "../components/fungiList/FungiList";
+import { NavBar } from "../components/navbar/NavBar";
 import { useEffect } from "react";
 import { useRecoilValue } from "recoil";
 import { scrollState } from "../states/scrollState";
