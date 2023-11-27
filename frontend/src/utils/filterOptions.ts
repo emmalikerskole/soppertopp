@@ -3,6 +3,9 @@ import {
   checkboxGenusState,
 } from "../states/filterState";
 
+/**
+ * An object containing filter variants for searching for fungi species
+ */
 export const filterVariants = {
   riskLevel: {
     name: "Risikonivå",
