@@ -9,31 +9,18 @@ exports[`FungiCard test > fungicard 1`] = `
         class="MuiPaper-root MuiPaper-outlined MuiPaper-rounded MuiCard-root css-1r8rueb-MuiPaper-root-MuiCard-root"
       >
         <button
+          aria-label="Åpne info-side for mock fungus"
           class="MuiButtonBase-root MuiCardActionArea-root css-1oitmrd-MuiButtonBase-root-MuiCardActionArea-root"
           tabindex="0"
           type="button"
         >
           <img
-            alt="mock fungus"
+            alt="Bilde ikke tilgjengelig for mock fungus"
             class="MuiCardMedia-root MuiCardMedia-media MuiCardMedia-img css-o69gx8-MuiCardMedia-root"
             height="150px"
             src="/project2/images/default.png"
             width="345px"
           />
-          <div
-            class="MuiCardContent-root css-fpo1vx-MuiCardContent-root"
-          >
-            <div
-              class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap css-1m8t3en-MuiTypography-root"
-            >
-              mock fungus
-            </div>
-            <p
-              class="MuiTypography-root MuiTypography-body2 css-hope4d-MuiTypography-root"
-            >
-              mock latin name
-            </p>
-          </div>
           <span
             class="MuiCardActionArea-focusHighlight css-1v2exvi-MuiCardActionArea-focusHighlight"
           />
@@ -42,12 +29,27 @@ exports[`FungiCard test > fungicard 1`] = `
           />
         </button>
         <div
+          class="MuiCardContent-root css-fpo1vx-MuiCardContent-root"
+        >
+          <div
+            class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap css-1m8t3en-MuiTypography-root"
+          >
+            mock fungus
+          </div>
+          <p
+            class="MuiTypography-root MuiTypography-body2 css-hope4d-MuiTypography-root"
+          >
+            mock latin name
+          </p>
+        </div>
+        <div
           class="MuiCardActions-root MuiCardActions-spacing css-1t6e9jv-MuiCardActions-root"
         >
           <div
             class="MuiBox-root css-z7mtfw"
           >
             <button
+              aria-label="Les mer om mock fungus"
               class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall css-1knaqv7-MuiButtonBase-root-MuiButton-root"
               tabindex="0"
               type="button"
@@ -62,6 +64,7 @@ exports[`FungiCard test > fungicard 1`] = `
               />
             </button>
             <button
+              aria-label="Meld funn av mock fungus"
               class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall css-1knaqv7-MuiButtonBase-root-MuiButton-root"
               tabindex="0"
               type="button"
@@ -78,14 +81,14 @@ exports[`FungiCard test > fungicard 1`] = `
           </div>
         </div>
         <button
-          aria-label="riskLevel"
+          aria-label="Risikonivå for mock fungus: EN"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-pnqh6z-MuiButtonBase-root-MuiIconButton-root"
           data-mui-internal-clone-element="true"
           tabindex="0"
           type="button"
         >
           <img
-            alt="Risk level icon"
+            alt="Ikon for mock fungus's risikonivå: EN"
             height="50"
             src="/project2/icons/risk_EN_base.png"
             width="50"
@@ -102,31 +105,18 @@ exports[`FungiCard test > fungicard 1`] = `
       class="MuiPaper-root MuiPaper-outlined MuiPaper-rounded MuiCard-root css-1r8rueb-MuiPaper-root-MuiCard-root"
     >
       <button
+        aria-label="Åpne info-side for mock fungus"
         class="MuiButtonBase-root MuiCardActionArea-root css-1oitmrd-MuiButtonBase-root-MuiCardActionArea-root"
         tabindex="0"
         type="button"
       >
         <img
-          alt="mock fungus"
+          alt="Bilde ikke tilgjengelig for mock fungus"
           class="MuiCardMedia-root MuiCardMedia-media MuiCardMedia-img css-o69gx8-MuiCardMedia-root"
           height="150px"
           src="/project2/images/default.png"
           width="345px"
         />
-        <div
-          class="MuiCardContent-root css-fpo1vx-MuiCardContent-root"
-        >
-          <div
-            class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap css-1m8t3en-MuiTypography-root"
-          >
-            mock fungus
-          </div>
-          <p
-            class="MuiTypography-root MuiTypography-body2 css-hope4d-MuiTypography-root"
-          >
-            mock latin name
-          </p>
-        </div>
         <span
           class="MuiCardActionArea-focusHighlight css-1v2exvi-MuiCardActionArea-focusHighlight"
         />
@@ -135,12 +125,27 @@ exports[`FungiCard test > fungicard 1`] = `
         />
       </button>
       <div
+        class="MuiCardContent-root css-fpo1vx-MuiCardContent-root"
+      >
+        <div
+          class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap css-1m8t3en-MuiTypography-root"
+        >
+          mock fungus
+        </div>
+        <p
+          class="MuiTypography-root MuiTypography-body2 css-hope4d-MuiTypography-root"
+        >
+          mock latin name
+        </p>
+      </div>
+      <div
         class="MuiCardActions-root MuiCardActions-spacing css-1t6e9jv-MuiCardActions-root"
       >
         <div
           class="MuiBox-root css-z7mtfw"
         >
           <button
+            aria-label="Les mer om mock fungus"
             class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall css-1knaqv7-MuiButtonBase-root-MuiButton-root"
             tabindex="0"
             type="button"
@@ -155,6 +160,7 @@ exports[`FungiCard test > fungicard 1`] = `
             />
           </button>
           <button
+            aria-label="Meld funn av mock fungus"
             class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeSmall MuiButton-textSizeSmall css-1knaqv7-MuiButtonBase-root-MuiButton-root"
             tabindex="0"
             type="button"
@@ -171,14 +177,14 @@ exports[`FungiCard test > fungicard 1`] = `
         </div>
       </div>
       <button
-        aria-label="riskLevel"
+        aria-label="Risikonivå for mock fungus: EN"
         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-pnqh6z-MuiButtonBase-root-MuiIconButton-root"
         data-mui-internal-clone-element="true"
         tabindex="0"
         type="button"
       >
         <img
-          alt="Risk level icon"
+          alt="Ikon for mock fungus's risikonivå: EN"
           height="50"
           src="/project2/icons/risk_EN_base.png"
           width="50"
