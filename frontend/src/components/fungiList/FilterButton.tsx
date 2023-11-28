@@ -4,6 +4,7 @@ import {
   Box,
   Checkbox,
   FormControl,
+  InputLabel,
   MenuItem,
   Select,
   SelectChangeEvent,
@@ -75,8 +76,14 @@ export const FilterButton = ({ variant }: Props) => {
 
   return (
     <FormControl>
+      <InputLabel
+        htmlFor={variant + "-select"}
+        sx={{visibility: "hidden"}}>
+          Velg {filterUtils.name.toLowerCase()} filter
+      </InputLabel>
       <Tooltip title={filterUtils.tooltip} placement="top" arrow>
         <Select
+          inputProps={{id: variant + "-select"}}
           displayEmpty
           multiple
           value={selectionValues}

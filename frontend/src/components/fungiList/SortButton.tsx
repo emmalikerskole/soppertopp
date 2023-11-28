@@ -3,7 +3,7 @@ import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
 import { selectedSortState } from "../../states/sortState";
-import { Box, Tooltip, Typography } from "@mui/material";
+import { Box, InputLabel, Tooltip, Typography } from "@mui/material";
 import ArrowDropDownRoundedIcon from "@mui/icons-material/ArrowDropDownRounded";
 import ArrowDropUpRoundedIcon from "@mui/icons-material/ArrowDropUpRounded";
 import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
@@ -25,13 +25,18 @@ export const SortButton = () => {
 
   return (
     <FormControl>
+      <InputLabel 
+        htmlFor={"sort-select"}
+        sx={{visibility: "hidden"}}>
+          Velg sortering
+      </InputLabel>
       <Tooltip title="Velg hvordan soppene sorteres" placement="top" arrow>
         <Select
           value={selectedSort}
           onChange={handleChange}
           displayEmpty
           defaultValue=""
-          inputProps={{ "aria-label": "Without label" }}
+          inputProps={{id: "sort-select"}}
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },
