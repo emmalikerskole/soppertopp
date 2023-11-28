@@ -3,7 +3,7 @@ import FormControl from "@mui/material/FormControl";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useRecoilState } from "recoil";
 import { selectedSortState } from "../../states/sortState";
-import { Box, Tooltip, Typography } from "@mui/material";
+import { Box, InputLabel, Tooltip, Typography } from "@mui/material";
 import ArrowDropDownRoundedIcon from "@mui/icons-material/ArrowDropDownRounded";
 import ArrowDropUpRoundedIcon from "@mui/icons-material/ArrowDropUpRounded";
 import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints";
@@ -25,6 +25,13 @@ export const SortButton = () => {
 
     return (
         <FormControl>
+            <InputLabel
+                htmlFor={"sort-select"}
+                id={"sort-select-label"}
+                sx={{ visibility: "hidden" }}
+            >
+                Velg sortering
+            </InputLabel>
             <Tooltip
                 title="Velg hvordan soppene sorteres"
                 placement="top"
@@ -35,7 +42,8 @@ export const SortButton = () => {
                     onChange={handleChange}
                     displayEmpty
                     defaultValue=""
-                    inputProps={{ "aria-label": "Without label" }}
+                    labelId={"sort-select-label"}
+                    inputProps={{ id: "sort-select" }}
                     sx={{
                         backgroundColor: theme.palette.primary.main,
                         ":hover": {
@@ -47,14 +55,10 @@ export const SortButton = () => {
                                     ? theme.palette.primary.dark
                                     : theme.palette.primary.light,
                         },
-                        borderRadius: "",
                         pl: 2,
                         height: 35,
                         m: 1,
-                        typography: {
-                            variant: "body2",
-                            color: theme.palette.text.primary,
-                        },
+                        typography: { variant: "body2", color: "white" },
                         boxShadow: "none",
                         ".MuiOutlinedInput-notchedOutline": { border: 0 },
                         "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
@@ -98,7 +102,7 @@ export const SortButton = () => {
                                 }}
                             />
                             {isScreenMinimumMedium && (
-                                <Typography variant="body2" color="#F0EAD6">
+                                <Typography variant="body2" color="#FFF6D7">
                                     Sorter på
                                 </Typography>
                             )}

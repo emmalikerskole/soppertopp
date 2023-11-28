@@ -65,7 +65,7 @@ export const BatchSlider = () => {
                 sx={{ justifyContent: "center", mt: -0.5, mb: 2 }}
             >
                 <Slider
-                    aria-label="Restricted values"
+                    aria-label="Antall lastede sopper"
                     value={selectedBatchSize}
                     onChange={handleSelectedBatchSizeChange}
                     valueLabelFormat={valueLabelFormat}

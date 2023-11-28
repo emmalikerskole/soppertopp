@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, List, Typography } from "@mui/material";
 import { ObservationListItem } from "./ObservationListItem";
 import { useEffect, useState } from "react";
 import {
@@ -117,12 +117,19 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
                 }}
             >
                 {listData && observations.length > 0 ? (
-                    observations.map((observation: ObservationFromListData) => (
-                        <ObservationListItem
-                            key={`Observation-${observation.id}`}
-                            observation={observation}
-                        />
-                    ))
+                    <List
+                        sx={{ width: "90%", mx: "auto" }}
+                        aria-label="Observasjonsliste"
+                    >
+                        {observations.map(
+                            (observation: ObservationFromListData) => (
+                                <ObservationListItem
+                                    key={`Observation-${observation.id}`}
+                                    observation={observation}
+                                />
+                            )
+                        )}
+                    </List>
                 ) : error ? (
                     <Typography
                         color="textSecondary"

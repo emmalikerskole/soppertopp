@@ -41,7 +41,7 @@ export const ConfirmSearchButton = ({ handleSearchClick }: Props) => {
             title={
                 isAllSearchParametersEmpty
                     ? "Se alle soppene"
-                    : "Søk etter en sopp"
+                    : "Søk etter sopp"
             }
         >
             <Button

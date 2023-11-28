@@ -1,4 +1,4 @@
-import { Typography, Modal, Box } from "@mui/material";
+import { Typography, Modal, Box, Link } from "@mui/material";
 import RiskLevelButton from "../utilComponents/RiskLevelButton";
 import { RiskLevelDisplay } from "../utilComponents/RiskLevelDisplay";
 import { GetFungusReturnData } from "../../api/fungusQueries";
@@ -26,7 +26,7 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
         fullFormEnglish: "",
         description: "",
     });
-    const { theme } = useThemeContext();
+    const { theme, mode } = useThemeContext();
 
     // Sets the risk level data state to fetched value, or a default value
     useEffect(() => {
@@ -38,69 +38,64 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
 
     return (
         <>
-            {riskLevelData.code.length > 0 && (
-                <>
-                    <Typography
-                        variant="h2"
-                        fontSize={25}
-                        sx={{
-                            mt: 3,
-                            py: 1,
-                            display: "flex",
-                            justifyContent: "left",
-                            alignItems: "center",
-                            position: "relative",
-                            paddingRight: "50px",
-                            pl: "45px",
-                        }}
-                    >
-                        <RiskLevelButton
-                            fungus={fungusData.getFungusBasedOnId}
-                            size={40}
-                            buttonStyle={{ position: "absolute", left: -10 }}
-                        />
-                        {` ${riskLevelData.fullFormNorwegian}`}
-                    </Typography>
-                    <Typography
-                        variant="body1"
-                        color="textPrimary"
-                        paragraph={true}
-                        sx={{ mt: 1 }}
-                    >
-                        Etter kriterier fra IUCN's rødeliste har{" "}
-                        {fungusData.getFungusBasedOnId.name} blitt kategorisert
-                        under risikovurdering "{riskLevelData.fullFormNorwegian}
-                        " ({riskLevelData.code}, {riskLevelData.fullFormEnglish}
-                        ): "{riskLevelData.description}"
-                    </Typography>
-                    <Typography
-                        variant="body1"
-                        color="textPrimary"
-                        paragraph={true}
-                    >
-                        <span
-                            style={{
-                                color: theme.palette.primary.main,
-                                cursor: "pointer",
-                                textDecoration: "underline",
-                            }}
-                            onClick={handleOpenRiskModal}
-                        >
-                            Klikk her
-                        </span>{" "}
-                        for å se en oversikt over alle typer risikovurderinger.
-                    </Typography>
-                    <Modal open={open} onClose={handleCloseRiskModal}>
-                        <Box>
-                            <RiskLevelDisplay
-                                fungusName={fungusData.getFungusBasedOnId.name}
-                                riskLevel={riskLevelData.code}
-                                handleCloseRiskModal={handleCloseRiskModal}
-                            />
-                        </Box>
-                    </Modal>
-                </>
-            )}
+            <Typography
+                variant="h2"
+                fontSize={25}
+                sx={{
+                    mt: 3,
+                    py: 1,
+                    display: "flex",
+                    justifyContent: "left",
+                    alignItems: "center",
+                    position: "relative",
+                    paddingRight: "50px",
+                    pl: "45px",
+                }}
+            >
+                <RiskLevelButton
+                    fungus={fungusData.getFungusBasedOnId}
+                    size={40}
+                    buttonStyle={{ position: "absolute", left: -10 }}
+                />
+                {` ${riskLevelData.fullFormNorwegian}`}
+            </Typography>
+            <Typography
+                variant="body1"
+                color="textPrimary"
+                paragraph={true}
+                sx={{ mt: 1 }}
+            >
+                Etter kriterier fra IUCN's rødeliste har{" "}
+                {fungusData.getFungusBasedOnId.name} blitt kategorisert under
+                risikonivå "{riskLevelData.fullFormNorwegian}" (
+                {riskLevelData.code}, {riskLevelData.fullFormEnglish}): "
+                {riskLevelData.description}"
+            </Typography>
+            <Typography variant="body1" color="textPrimary" paragraph={true}>
+                <Link
+                    style={{
+                        color:
+                            mode === "light"
+                                ? theme.palette.primary.main
+                                : theme.palette.primary.light,
+                        cursor: "pointer",
+                        textDecoration: "underline",
+                    }}
+                    onClick={handleOpenRiskModal}
+                >
+                    Klikk her
+                </Link>{" "}
+                for å se en oversikt over alle risikonivåene.
+            </Typography>
+            <Modal open={open} onClose={handleCloseRiskModal}>
+                <Box>
+                    <RiskLevelDisplay
+                        fungusName={fungusData.getFungusBasedOnId.name}
+                        riskLevel={riskLevelData.code}
+                        handleCloseRiskModal={handleCloseRiskModal}
+                    />
+                </Box>
+            </Modal>
         </>
     );
 };

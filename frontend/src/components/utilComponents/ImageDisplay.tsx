@@ -1,4 +1,4 @@
-import { Button, Dialog } from "@mui/material";
+import { Button, Dialog, Tooltip } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import "leaflet/dist/leaflet.css";
 import defaultImage from "/images/default.png";
@@ -35,34 +35,36 @@ export const ImageDisplay = ({
                 },
             }}
         >
-            <Button
-                size="medium"
-                variant="contained"
-                aria-label="close"
-                disableElevation
-                onClick={() => setDisplayVisible(false)}
-                sx={{
-                    position: "absolute",
-                    right: 8,
-                    top: 8,
-                    color: (theme) => theme.palette.grey[800],
-                    maxWidth: "32px",
-                    minWidth: "32px",
-                    minHeight: "32px",
-                    maxHeight: "32px",
-                    borderRadius: "50%",
-                    backgroundColor: "rgba(255,255,255, 0.65)",
-                    ":hover": {
-                        backgroundColor: "rgba(255,255,255, 0.8)",
+            <Tooltip arrow title="Lukk bildvisning">
+                <Button
+                    size="medium"
+                    variant="contained"
+                    aria-label="Lukk bildevisning"
+                    disableElevation
+                    onClick={() => setDisplayVisible(false)}
+                    sx={{
+                        position: "absolute",
+                        right: 8,
+                        top: 8,
                         color: (theme) => theme.palette.grey[800],
-                    },
-                }}
-            >
-                <CloseIcon />
-            </Button>
+                        maxWidth: "32px",
+                        minWidth: "32px",
+                        minHeight: "32px",
+                        maxHeight: "32px",
+                        borderRadius: "50%",
+                        backgroundColor: "rgba(255,255,255, 0.65)",
+                        ":hover": {
+                            backgroundColor: "rgba(255,255,255, 0.8)",
+                            color: (theme) => theme.palette.grey[800],
+                        },
+                    }}
+                >
+                    <CloseIcon />
+                </Button>
+            </Tooltip>
             <img
                 src={imageUrl ?? defaultImage}
-                alt={altText}
+                alt={altText + " (fullvisning)"}
                 style={{
                     maxWidth: "100vw",
                     maxHeight: "100vh",

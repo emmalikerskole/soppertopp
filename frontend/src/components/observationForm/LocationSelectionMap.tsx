@@ -93,7 +93,11 @@ export const LocationSelectionMap = () => {
                 height: "300px",
             }}
         >
-            <Tooltip title="Sett til nåværende posisjon" placement="right">
+            <Tooltip
+                arrow
+                title="Sett til nåværende posisjon"
+                placement="right"
+            >
                 <Box
                     style={{
                         backgroundColor: "rgba(0,0,0, 0.2)",
@@ -109,6 +113,7 @@ export const LocationSelectionMap = () => {
                     <Button
                         disableElevation
                         onClick={handleGetCurrentLocation}
+                        aria-label="Sett koordinater til nåværende posisjon"
                         sx={{
                             backgroundColor: "#ffffff",
                             maxWidth: "30px",

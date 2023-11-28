@@ -1,11 +1,5 @@
 import React from "react";
-import {
-    Box,
-    ButtonGroup,
-    InputAdornment,
-    TextField,
-    styled,
-} from "@mui/material";
+import { Box, ButtonGroup, InputAdornment, TextField } from "@mui/material";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import {
     activeBatchSizeState,
@@ -26,12 +20,6 @@ import { useThemeContext } from "../../hooks/useThemeContext";
 import { ResetSearchButton } from "./ResetSearchButton";
 import { ConfirmSearchButton } from "./ConfirmSearchButton";
 import { ClearSearchbarButton } from "./ClearSearchbarButton";
-
-const StyledTextField = styled(TextField)({
-    "& label.Mui-focused": {
-        color: "#e25c28",
-    },
-});
 
 /**
  * A  React functional component for a searchbar in the navbar
@@ -89,7 +77,8 @@ export const NavSearchBar = () => {
                 height: "35px",
             }}
         >
-            <StyledTextField
+            <TextField
+                id="navSearchField"
                 type="text"
                 placeholder="Søk etter sopp..."
                 autoComplete="off"
@@ -123,6 +112,9 @@ export const NavSearchBar = () => {
                             color: theme.palette.text.primary,
                             opacity: 0.75,
                         },
+                    },
+                    inputProps: {
+                        "aria-label": "Søk etter sopp",
                     },
                     disableUnderline: true,
                     endAdornment: <ClearSearchbarButton />,

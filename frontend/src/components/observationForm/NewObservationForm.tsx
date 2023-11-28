@@ -6,6 +6,7 @@ import {
     DialogContentText,
     DialogTitle,
     IconButton,
+    Tooltip,
     Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -179,17 +180,19 @@ export const NewObservationForm = ({
             >
                 Last opp ny observasjon av {fungusName}
             </DialogTitle>
-            <IconButton
-                aria-label="close"
-                onClick={() => setDisplayVisible(false)}
-                sx={{
-                    position: "absolute",
-                    right: 8,
-                    top: 8,
-                }}
-            >
-                <CloseIcon />
-            </IconButton>
+            <Tooltip arrow title="Lukk observasjonsskjema">
+                <IconButton
+                    aria-label="Lukk observasjonsskjema"
+                    onClick={() => setDisplayVisible(false)}
+                    sx={{
+                        position: "absolute",
+                        right: 8,
+                        top: 8,
+                    }}
+                >
+                    <CloseIcon />
+                </IconButton>
+            </Tooltip>
             <DialogContent>
                 <NewObservationInputFields />
                 <DialogContentText
@@ -224,7 +227,16 @@ export const NewObservationForm = ({
                             Alle felt med * er obligatoriske
                         </Typography>
                         <Button sx={{ float: "right" }} onClick={handleSubmit}>
-                            Send inn
+                            <Typography
+                                variant="body2"
+                                color={
+                                    mode === "light"
+                                        ? "primary"
+                                        : "primary.light"
+                                }
+                            >
+                                Send inn
+                            </Typography>
                         </Button>
                     </Box>
                 )}
