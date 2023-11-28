@@ -30,6 +30,7 @@ describe("Add new observation", () => {
 
     // Submits
     cy.get('.css-1cqcnnz-MuiDialogContent-root > .MuiBox-root > .MuiButtonBase-root').click()
+    cy.get('.css-qsfli3-MuiButtonBase-root-MuiIconButton-root').click()
 
     // Checks that the most recent observations is from Randi Berg on 09.11.2023
     cy.contains(":nth-child(1)", "Randi Berg");
