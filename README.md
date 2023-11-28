@@ -225,6 +225,8 @@ This data falls under [CC BY 4.0 license](https://creativecommons.org/licenses/b
 
 The data has been selectively collected, but no changes have been made to it other than hierarchical organization.
 
+Not all fungus species found on Artsdatabanken have images, and these do not have images in our app either. We've handled this by enabling a placeholder image.
+
 ---
 
 ### Testing
