@@ -6,33 +6,32 @@ import { MemoryRouter } from "react-router-dom";
 import React from "react";
 
 let mockFungiCardData: FungusFromListData = {
-  id: 1,
-  name: "",
-  latinName: "",
-  riskLevel: "",
+    id: 1,
+    name: "",
+    latinName: "",
+    riskLevel: "",
 };
 
 beforeEach(() => {
     mockFungiCardData = {
-    id: 1,
-    name: "mock fungus",
-    latinName: "mock latin name",
-    riskLevel: "EN",
-  };
+        id: 1,
+        name: "mock fungus",
+        latinName: "mock latin name",
+        riskLevel: "EN",
+    };
 });
 
 describe("FungiCard test", () => {
-  test("fungicard", () => {
-    const card = render(
-      <MemoryRouter>
-        <FungiCard
-          fungus={mockFungiCardData}
-          setIsNewObservationFormVisible={() => false}
-        />
-      </MemoryRouter>
-    );
+    test("fungicard", () => {
+        const card = render(
+            <MemoryRouter>
+                <FungiCard
+                    fungus={mockFungiCardData}
+                    setIsNewObservationFormVisible={() => false}
+                />
+            </MemoryRouter>
+        );
 
-    expect(card).toMatchSnapshot();
-  });
+        expect(card).toMatchSnapshot();
+    });
 });
-

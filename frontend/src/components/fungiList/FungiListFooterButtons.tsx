@@ -10,20 +10,20 @@ import { SearchAdvancedToggleButton } from "./SearchAdvancedToggleButton";
  * @returns A React functional component
  */
 export const FungiListFooterButtons = () => {
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        position: "fixed",
-        bottom: 30,
-        left: "50vw",
-        transform: "translateX(-50%)",
-        zIndex: 20,
-        gap: "15px",
-      }}
-    >
-      <SearchAdvancedToggleButton />
-      <BackToTopButton />
-    </Box>
-  );
+    return (
+        <Box
+            sx={{
+                display: "flex",
+                position: "fixed",
+                bottom: 30,
+                left: "50vw",
+                transform: "translateX(-50%)",
+                zIndex: 20,
+                gap: "15px",
+            }}
+        >
+            <SearchAdvancedToggleButton />
+            <BackToTopButton />
+        </Box>
+    );
 };

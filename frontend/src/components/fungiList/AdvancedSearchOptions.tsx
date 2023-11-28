@@ -8,21 +8,21 @@ import { SortButton } from "./SortButton";
  * @returns A React functional component
  */
 export const AdvancedSearchOptions = () => {
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        position: "fixed",
-        gap: "1px",
-        justifyContent: "center",
-        width: "100vw",
-        left: 0,
-        zIndex: 1,
-      }}
-    >
-      <FilterButton variant={"genus"} />
-      <FilterButton variant={"riskLevel"} />
-      <SortButton />
-    </Box>
-  );
+    return (
+        <Box
+            sx={{
+                display: "flex",
+                position: "fixed",
+                gap: "1px",
+                justifyContent: "center",
+                width: "100vw",
+                left: 0,
+                zIndex: 1,
+            }}
+        >
+            <FilterButton variant={"genus"} />
+            <FilterButton variant={"riskLevel"} />
+            <SortButton />
+        </Box>
+    );
 };

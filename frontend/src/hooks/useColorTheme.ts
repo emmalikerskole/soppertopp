@@ -9,17 +9,20 @@ import { getDesignTokens } from "../utils/designTokens";
  * @returns The active theme based on the mode, the mode, and a callback function toggling the mode
  */
 export const useColorTheme = () => {
-  const [mode, setMode] = useState<PaletteMode>("light");
+    const [mode, setMode] = useState<PaletteMode>("light");
 
-  const toggleColorMode = () => {
-    setMode((prevMode: string) => (prevMode == "light" ? "dark" : "light"));
-  };
+    const toggleColorMode = () => {
+        setMode((prevMode: string) => (prevMode == "light" ? "dark" : "light"));
+    };
 
-  const customTheme = useMemo(() => createTheme(getDesignTokens(mode)), [mode]);
+    const customTheme = useMemo(
+        () => createTheme(getDesignTokens(mode)),
+        [mode]
+    );
 
-  return {
-    theme: customTheme,
-    mode,
-    toggleColorMode,
-  };
+    return {
+        theme: customTheme,
+        mode,
+        toggleColorMode,
+    };
 };

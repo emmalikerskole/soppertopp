@@ -8,5 +8,5 @@ import { ThemeContext } from "../components/utilComponents/ThemeContextProvider"
  * @returnsTthe active theme, mode and a callback function for setting the mode
  */
 export const useThemeContext = () => {
-  return useContext(ThemeContext);
+    return useContext(ThemeContext);
 };

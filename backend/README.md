@@ -76,7 +76,7 @@ The server is configured and run through [server.ts](/backend/src/server.ts).
 
 ### Resources
 
-- [Apollo Server docs](https://www.apollographql.com/docs/apollo-server/)
-- [GraphQL docs](https://graphql.org/learn/)
-- [Prisma docs](https://www.prisma.io/docs)
-- [Express docs](https://expressjs.com/en/starter/installing.html)
+-   [Apollo Server docs](https://www.apollographql.com/docs/apollo-server/)
+-   [GraphQL docs](https://graphql.org/learn/)
+-   [Prisma docs](https://www.prisma.io/docs)
+-   [Express docs](https://expressjs.com/en/starter/installing.html)

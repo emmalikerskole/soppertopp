@@ -9,18 +9,18 @@ import { FungusInfoDisplay } from "../components/fungusInfo/FungusInfoDisplay";
  * @returns a page for displaying details of each fungus
  */
 export const Fungi = () => {
-  const { id } = useParams();
+    const { id } = useParams();
 
-  if (id === undefined) {
-    return <Navigate replace to="/error" />;
-  }
+    if (id === undefined) {
+        return <Navigate replace to="/error" />;
+    }
 
-  return (
-    <Box sx={{ width: "100%" }}>
-      <NavBar />
-      <Box sx={{ minHeight: "80vh", my: 10 }}>
-        <FungusInfoDisplay fungusId={parseInt(id)} />
-      </Box>
-    </Box>
-  );
+    return (
+        <Box sx={{ width: "100%" }}>
+            <NavBar />
+            <Box sx={{ minHeight: "80vh", my: 10 }}>
+                <FungusInfoDisplay fungusId={parseInt(id)} />
+            </Box>
+        </Box>
+    );
 };

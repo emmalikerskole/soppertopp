@@ -1,7 +1,7 @@
 import { useSetRecoilState } from "recoil";
 import {
-  checkboxGenusState,
-  checkboxRiskLevelState,
+    checkboxGenusState,
+    checkboxRiskLevelState,
 } from "../states/filterState";
 import { selectedSortState } from "../states/sortState";
 import { selectedSearchState } from "../states/searchState";
@@ -12,15 +12,15 @@ import { selectedSearchState } from "../states/searchState";
  * @returns () => void - A callback function
  */
 export const useResetSearchParams = () => {
-  const setSelectedSearch = useSetRecoilState(selectedSearchState);
-  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
-  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
-  const setSelectedSort = useSetRecoilState(selectedSortState);
+    const setSelectedSearch = useSetRecoilState(selectedSearchState);
+    const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
+    const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
+    const setSelectedSort = useSetRecoilState(selectedSortState);
 
-  return () => {
-    setSelectedSearch("");
-    setCheckboxGenus({});
-    setCheckboxRiskLevel({});
-    setSelectedSort("");
-  };
+    return () => {
+        setSelectedSearch("");
+        setCheckboxGenus({});
+        setCheckboxRiskLevel({});
+        setSelectedSort("");
+    };
 };

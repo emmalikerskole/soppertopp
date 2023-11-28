@@ -9,36 +9,36 @@ import { useResetSearchParams } from "../../hooks/useResetSearchParams";
  * @returns A React functional component
  */
 export const ResetSearchButton = () => {
-  const { theme, mode } = useThemeContext();
-  const resetSearchParameters = useResetSearchParams();
+    const { theme, mode } = useThemeContext();
+    const resetSearchParameters = useResetSearchParams();
 
-  return (
-    <Tooltip arrow title="Reset alle søkeparametere">
-      <Button
-        onClick={resetSearchParameters}
-        sx={{
-          color: "white",
-          boxShadow: "none",
-          backgroundColor: theme.palette.primary.main,
-          "&:hover": {
-            backgroundColor: theme.palette.secondary.main,
-            boxShadow: "none",
-          },
-          "&:active": {
-            boxShadow: "none",
-            backgroundColor: theme.palette.primary.main,
-          },
-          borderRadius: 0,
-          "&:focus": {
-            backgroundColor:
-              mode === "light"
-                ? theme.palette.primary.dark
-                : theme.palette.primary.light,
-          },
-        }}
-      >
-        <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
-      </Button>
-    </Tooltip>
-  );
+    return (
+        <Tooltip arrow title="Reset alle søkeparametere">
+            <Button
+                onClick={resetSearchParameters}
+                sx={{
+                    color: "white",
+                    boxShadow: "none",
+                    backgroundColor: theme.palette.primary.main,
+                    "&:hover": {
+                        backgroundColor: theme.palette.secondary.main,
+                        boxShadow: "none",
+                    },
+                    "&:active": {
+                        boxShadow: "none",
+                        backgroundColor: theme.palette.primary.main,
+                    },
+                    borderRadius: 0,
+                    "&:focus": {
+                        backgroundColor:
+                            mode === "light"
+                                ? theme.palette.primary.dark
+                                : theme.palette.primary.light,
+                    },
+                }}
+            >
+                <ReplayRoundedIcon fontSize="small" sx={{ color: "white" }} />
+            </Button>
+        </Tooltip>
+    );
 };
