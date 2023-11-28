@@ -120,11 +120,11 @@ To ensure accessibility in the application, the WCAG standard as defined by [Til
 
 Main considerations:
 
-- For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
-- The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2 etc.
-- The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit.
-- The web application is fully accessible trhough the use of only a keyboard. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
-- The application allows for zooming in at 400% without losing content or functionality.
+-   For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
+-   The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2 etc.
+-   The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit.
+-   The web application is fully accessible trhough the use of only a keyboard. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
+-   The application allows for zooming in at 400% without losing content or functionality.
 
 ---
 
@@ -132,19 +132,19 @@ Main considerations:
 
 Sustainability measures taken include:
 
-- Fetching data only when needed
-- Caching fetched data
-- Efficient queries and mutations by using [GraphQL](https://graphql.org)
-- Low image sizes
-- Not allowing image uploads larger than 1 MB
-- Option to toggle between light mode and dark mode
+-   Fetching data only when needed
+-   Caching fetched data
+-   Efficient queries and mutations by using [GraphQL](https://graphql.org)
+-   Low image sizes
+-   Not allowing image uploads larger than 1 MB
+-   Option to toggle between light mode and dark mode
 
 ---
 
 ### Planned functionality/improvements
 
-- URL containing search term, filter selection and sorting selection
-- Images being saved when image is added on an observation upload
+-   URL containing search term, filter selection and sorting selection
+-   Images being saved when image is added on an observation upload
 
 ---
 
@@ -169,11 +169,11 @@ Sustainability measures taken include:
 
 #### Tests
 
-- [Cypress](https://www.cypress.io/) - Tool for automation of end-2-end and component testing
-- [Vitest](https://vitest.dev/) - A Vite-native framework for testing
-- [React testing library](https://testing-library.com/docs/react-testing-library/intro/) - Packages for testing React components
-- [Recoil testing](https://recoiljs.org/docs/guides/testing/) - Functionality in the Recoil state management library for testing states
-- [Apollo client testing](https://www.apollographql.com/docs/react/development-testing/testing/) - Functionality in the Apollo Client library for mocking GraphQL queries and mutations
+-   [Cypress](https://www.cypress.io/) - Tool for automation of end-2-end and component testing
+-   [Vitest](https://vitest.dev/) - A Vite-native framework for testing
+-   [React testing library](https://testing-library.com/docs/react-testing-library/intro/) - Packages for testing React components
+-   [Recoil testing](https://recoiljs.org/docs/guides/testing/) - Functionality in the Recoil state management library for testing states
+-   [Apollo client testing](https://www.apollographql.com/docs/react/development-testing/testing/) - Functionality in the Apollo Client library for mocking GraphQL queries and mutations
 
 ---
 

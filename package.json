@@ -1,18 +1,18 @@
 {
-  "scripts": {
-    "start": "concurrently \"npm run start:apollo\" \"npm run start:express\" \"npm run start:dev\"",
-    "start:apollo": "cd backend && npm run apollo",
-    "start:express": "cd backend && npm run express",
-    "start:dev": "cd frontend && npm run dev",
-    "start:e2e": "cd frontend && npm run cypress:open",
-    "unit": "cd frontend && npm run test",
-    "e2e": "concurrently \"npm run start:apollo\" \"npm run start:express\" \"npm run start:dev\" \"npm run start:e2e\"",
-    "postinstall": "npm run install:backend && npm run install:frontend",
-    "install:backend": "cd backend && npm install",
-    "install:frontend": "cd frontend && npm install",
-    "lint": "cd frontend && npx prettier . --check && npx eslint ."
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.2"
-  }
+    "scripts": {
+        "start": "concurrently \"npm run start:apollo\" \"npm run start:express\" \"npm run start:dev\"",
+        "start:apollo": "cd backend && npm run apollo",
+        "start:express": "cd backend && npm run express",
+        "start:dev": "cd frontend && npm run dev",
+        "start:e2e": "cd frontend && npm run cypress:open",
+        "unit": "cd frontend && npm run test",
+        "e2e": "concurrently \"npm run start:apollo\" \"npm run start:express\" \"npm run start:dev\" \"npm run start:e2e\"",
+        "postinstall": "npm run install:backend && npm run install:frontend",
+        "install:backend": "cd backend && npm install",
+        "install:frontend": "cd frontend && npm install",
+        "lint": "cd frontend && npx prettier . --check && npx eslint ."
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
 }

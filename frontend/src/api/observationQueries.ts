@@ -91,10 +91,10 @@ export interface ObservationFromMapData {
 }
 
 export interface GetObservationsForMapReturnData {
-  getObservationsForMap: {
-    observations: ObservationFromMapData[];
-    matches: number;
-  };
+    getObservationsForMap: {
+        observations: ObservationFromMapData[];
+        matches: number;
+    };
 }
 
 export const GET_OBSERVATIONS_FOR_MAP = gql`
