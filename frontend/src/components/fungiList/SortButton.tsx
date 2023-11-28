@@ -49,7 +49,7 @@ export const SortButton = () => {
             pl: 2,
             height: 35,
             m: 1,
-            typography: { variant: "body2", color: theme.palette.text.primary },
+            typography: { variant: "body2", color: "white" },
             boxShadow: "none",
             ".MuiOutlinedInput-notchedOutline": { border: 0 },
             "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
