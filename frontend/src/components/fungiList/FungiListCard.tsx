@@ -92,6 +92,7 @@ export const FungiCard = ({
             ? "Bilde av " + fungus.name
             : "Bilde ikke tilgjengelig for " + fungus.name}
         />
+        </CardActionArea>
         <CardContent
           sx={{
             textAlign: "left",
@@ -115,7 +116,6 @@ export const FungiCard = ({
             {fungus.latinName}
           </Typography>
         </CardContent>
-      </CardActionArea>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
           <Button size="small" onClick={navigateToFungusInfo} 
