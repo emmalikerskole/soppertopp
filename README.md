@@ -12,15 +12,15 @@ This repository contains the frontend and backend source code for a Norwegian we
 
 ### Table of contents
 
-- [How to run](#how-to-run)
-- [Functionality](#functionality)
-- [Accessibility](#accessibility)
-- [Sustainability](#sustainability)
-- [Libraries, frameworks and tech stack](#libraries-frameworks-and-tech-stack)
-- [Choices](#choices)
-- [Data sources](#data-sources)
-- [Testing](#testing)
-- [Contributors](#contributors)
+-   [How to run](#how-to-run)
+-   [Functionality](#functionality)
+-   [Accessibility](#accessibility)
+-   [Sustainability](#sustainability)
+-   [Libraries, frameworks and tech stack](#libraries-frameworks-and-tech-stack)
+-   [Choices](#choices)
+-   [Data sources](#data-sources)
+-   [Testing](#testing)
+-   [Contributors](#contributors)
 
 ---
 
@@ -77,14 +77,14 @@ The species are displayed on cards in a grid list with a picture, common name, l
 
 Having opened the information page for a particular species, the user is presented with the following information:
 
-- Taxonomy (kingdom, phylum, class, order, family, genus, species)
-- General description
-- Characteristics
-- Habitat
-- Prevalence
-- Similar species
-- Risk assessment
-- Image, which is expanded when clicked
+-   Taxonomy (kingdom, phylum, class, order, family, genus, species)
+-   General description
+-   Characteristics
+-   Habitat
+-   Prevalence
+-   Similar species
+-   Risk assessment
+-   Image, which is expanded when clicked
 
 Note that not all species have information available for all of these fields.
 
@@ -92,17 +92,17 @@ Note that not all species have information available for all of these fields.
 
 When viewing the information page for a particular species, a list of user reported observations is displayed to the right (or at the bottom of the page for smaller screens). If more observations than what is displayed are available, a button for loading more observations will be appear at the bottom of the list. Clicking an observation will open up a modal displaying more detailed information about the observation, including:
 
-- Who reported the observation
-- Date of the observation
-- The observer's description of the observation
-- Interactive map with a marker at the location where the observation was made
-- Image (if provided by the observer), which is expanded when clicked
+-   Who reported the observation
+-   Date of the observation
+-   The observer's description of the observation
+-   Interactive map with a marker at the location where the observation was made
+-   Image (if provided by the observer), which is expanded when clicked
 
 Above the observations list the following icons can be clicked to perform actions:
 
-- Chevron : Toggle sorting between most recent and oldest observation date
-- Globe : View an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
-- Plus : Upload an observation, providing the necessary information
+-   Chevron : Toggle sorting between most recent and oldest observation date
+-   Globe : View an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
+-   Plus : Upload an observation, providing the necessary information
 
 We have added several mock observations for the species _Hasselslørsopp_, to display all functionality related to viewing observations.
 
@@ -124,12 +124,12 @@ To ensure accessibility in the application, the WCAG standard as defined by [Til
 
 Main considerations:
 
-- For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
-- The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2.
-- The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit. Helper text is also provided.
-- The web application is fully accessible trhough the use of keyboard only. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
-- The application allows for zooming in at 400% without losing content or functionality.
-- Alt attributes and aria labels have been added where appropriate
+-   For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
+-   The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2.
+-   The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit. Helper text is also provided.
+-   The web application is fully accessible trhough the use of keyboard only. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
+-   The application allows for zooming in at 400% without losing content or functionality.
+-   Alt attributes and aria labels have been added where appropriate
 
 ---
 
@@ -137,19 +137,19 @@ Main considerations:
 
 For sustainability, the web application has a settings menu which can be accessed by clicking the menu button to the right in the navigation bar. The settings menu contain several options for providing a more sustainable web application:
 
-- Switching to dark mode
-- Enabling a "click search" option which fetches matches from the server only when the search button is pressed. This allows for changing of both search term, filter options and sorting options, before the data is fetched, thereby reducing the amount of fetches.
-- Adjustment of batch size, defining how many search matches will be added to the list when the "Last flere" button is pressed.
+-   Switching to dark mode
+-   Enabling a "click search" option which fetches matches from the server only when the search button is pressed. This allows for changing of both search term, filter options and sorting options, before the data is fetched, thereby reducing the amount of fetches.
+-   Adjustment of batch size, defining how many search matches will be added to the list when the "Last flere" button is pressed.
 
 All of these settings are saved in local storage. See the [component file](/frontend/src/components/navbar/NavSettingsDrawer.tsx) for details.
 
 Other sustainability measures applied include:
 
-- Fetching data only when needed
-- Caching fetched data using Apollo Client
-- Efficient queries and mutations by using [GraphQL](https://graphql.org)
-- Low image sizes
-- Not allowing image uploads larger than 1 MB
+-   Fetching data only when needed
+-   Caching fetched data using Apollo Client
+-   Efficient queries and mutations by using [GraphQL](https://graphql.org)
+-   Low image sizes
+-   Not allowing image uploads larger than 1 MB
 
 ---
 
@@ -157,13 +157,13 @@ Other sustainability measures applied include:
 
 #### Frontend
 
-- [Vite](https://vitejs.dev) - A modern frontend build tool and local development server, including support for Hot Module Replacement (HMR)
-- [React with Typescript](https://react.dev) - Framework and library for building the user interface, using Typescript for type safety
-- [Recoil state management](https://recoiljs.org) - Library providing easy and suffiecient global state management
-- [React Leaflet](https://react-leaflet.js.org) - Library providing components for [Leaflet](https://leafletjs.com) interactive maps
-- [Apollo Client](https://www.apollographql.com/docs/react/) - Library for fetching, caching and modifying remote data using [GraphQL](https://graphql.org)
-- [Material UI](https://mui.com) - Library for user interface components
-- [Day JS](https://day.js.org) - Library for parsing, validating, manipulating, and displaying dates and times
+-   [Vite](https://vitejs.dev) - A modern frontend build tool and local development server, including support for Hot Module Replacement (HMR)
+-   [React with Typescript](https://react.dev) - Framework and library for building the user interface, using Typescript for type safety
+-   [Recoil state management](https://recoiljs.org) - Library providing easy and suffiecient global state management
+-   [React Leaflet](https://react-leaflet.js.org) - Library providing components for [Leaflet](https://leafletjs.com) interactive maps
+-   [Apollo Client](https://www.apollographql.com/docs/react/) - Library for fetching, caching and modifying remote data using [GraphQL](https://graphql.org)
+-   [Material UI](https://mui.com) - Library for user interface components
+-   [Day JS](https://day.js.org) - Library for parsing, validating, manipulating, and displaying dates and times
 
 #### Backend
 
