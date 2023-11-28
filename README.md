@@ -120,14 +120,17 @@ Once these fields are filled out, the user may click the "Send inn" button to up
 
 ### Accessibility
 
-To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) has been followed.
+To ensure accessibility in the application, the WCAG standard as defined by [Tilsynet for universell utforming av IKT](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86?f%5B0%5D=t2%3A130) has been followed. To ease the process of discovering and fixing accessibility issues in the application, the following tools have been applied:
+  - [Lighthouse](https://chromewebstore.google.com/detail/lighthouse/blipmdconlkpinefehnmjammfjpmpbjk?pli=1)
+  - [WAVE Evaluation Tool](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh)
+  - [Screen Reader](https://chromewebstore.google.com/detail/screen-reader/kgejglhpjiefppelpmljglcjbhoiplfn), which offered us first hand experience of how the application is experienced when screen readers are used.
 
 Main considerations:
 
 -   For readability, a color contrast analyzer has been used to ensure a high enough color contrast between text and background. WCAG requires the contrast to be at least 4,5:1, unless the text is 24px or higher or 19px or higher and bold, the requirement is then 3.0:1. The colors used in both light mode and dark mode fulfill this requirement.
 -   The application also enforces a logical text structure. This is done by having consequent font sizes throughout the application and ensuring correct use of type sizes. The main titles for example are h1, and the subtitles are h2.
 -   The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit. Helper text is also provided.
--   The web application is fully accessible trhough the use of keyboard only. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
+-   The web application is fully accessible through the use of keyboard only. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
 -   The application allows for zooming in at 400% without losing content or functionality.
 -   Alt attributes and aria labels have been added where appropriate
 
