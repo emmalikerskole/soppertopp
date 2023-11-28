@@ -87,7 +87,9 @@ export const FungiCard = ({
           width={"345px"}
           height={isScreenMinimumSmall ? "240px" : "150px"}
           image={imageUrl ?? defaultImage}
-          alt={fungus.name}
+          alt= {imageUrl
+            ? "Bilde av " + fungus.name
+            : "Bilde ikke tilgjengelig for " + fungus.name}
         />
         <CardContent
           sx={{
