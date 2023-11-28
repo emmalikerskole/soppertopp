@@ -56,7 +56,7 @@ To run tests, see [Testing](#testing).
 
 ### Functionality
 
-There are two main functions of the web application.
+The web application has two main functions.
 
 #### 1. Learning about the various fungi species in Norway
 
