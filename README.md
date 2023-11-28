@@ -253,7 +253,8 @@ npm run lint
 
 #### End-2-end testing
 
-End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). The tests files can be seen [here](/frontend/cypress/e2e/). They test adding a new observation and the searching functionality with the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of adding a new observation tries uploading user data, makes sure it can not be posted without marking a location on the map, and checks whether the observation appears as the most recent one. Testing the search functionality checks if 336 fungi are initially returned. It then tests the filter buttons and sort button, to make sure the correct fungis appear first according to the parameters.
+End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). The tests files can be seen [here](/frontend/cypress/e2e/). They test adding a new observation, the searching functionality and the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of adding a new observation tries uploading user data, and for each field it checks for error messages, and makes sure they disappear when properly filled in. The test for filter and sort checks filtering for vulnerability and and genus, and it also checks for sorting from Å-A to make sure it returns the correct fungi. The search bar test tries searching for different fungi, and also filters them, to make sure the correct ones appear.
+
 
 #### Unit and component testing
 
@@ -262,6 +263,10 @@ Components related to the uploading of a user observation has been tested using 
 Components related to searching by search term are also tested using the same testing libraries. You can see the test file [here](/frontend/test/componentTests/SearchComponents.test.tsx). Correct change of input values and associated states are asserted. The tests also assert whether correct search results appear based on active search term, utilizing mocking of GraphQL queries. Filtering and sorting have not been component tested in this file, as we've had difficulties with accessing menu items of MUI Select elements. Since we've thoroughly user tested and end-2-end tested the filtering and sorting functionality, we did not deem this to be a major issue.
 
 Util tests have also been written in [this file](/frontend/test/utilTests/inputValidation.test.ts), which tests input validation functions related to uploading a new observation.
+
+### Snapshot testing
+
+Snapshot testing have been conducted using [Vitest](https://vitest.dev/). It takes a snapshot of a fungi card to make sure it renders with its data.
 
 ### Contributors
 
