@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useEffect } from "react";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilState, useRecoilValue } from "recoil";
 import {
   descriptionInputState,
   imageInputState,
@@ -58,7 +58,7 @@ export const NewObservationForm = ({
   const descriptionInput = useRecoilValue(descriptionInputState);
   const observationPosition = useRecoilValue(observationPositionState);
   const observationDateInput = useRecoilValue(observationDateInputState);
-  const setImageInput = useSetRecoilState(imageInputState);
+  const [imageInput, setImageInput] = useRecoilState(imageInputState);
   const locationInputError = useRecoilValue(locationInputErrorState);
   const clearInputFields = useClearObservationFormInputFields(
     fungusId,
@@ -70,37 +70,61 @@ export const NewObservationForm = ({
   const checkForInputErrors = useNewObservationInputValidation();
 
   /**
+   * Clears the form and reloads the page.
+   */
+  const finalizeSubmission = () => {
+    setDisplayVisible(false);
+    clearInputFields();
+    setTimeout(() => {
+      window.location.reload();
+    }, 200);
+  };
+
+  /**
    * Sends the observation to the backend to be saved in the database
    */
   const handleSubmit = async () => {
     const errorHappened = checkForInputErrors();
-    if (!errorHappened) {
-      if (observationPosition && observationDateInput) {
-        try {
-          const result = await addObservation({
-            variables: {
-              fungusId: fungusId,
-              observerName: observerNameInput,
-              description: descriptionInput,
-              date: observationDateInput.format("YYYY.MM.DD"),
-              lat: observationPosition.lat,
-              long: observationPosition.lng,
-            },
-          });
+    if (errorHappened || !observationPosition || !observationDateInput) {
+      return;
+    }
 
-          if (result.data) {
-            setDisplayVisible(false);
-            clearInputFields();
-            setTimeout(() => {
-              window.location.reload();
-            }, 200);
-          }
-        } catch (error) {
-          alert(
-            "Det skjedde en feil ved opplastingen: " + (error as Error).message,
-          );
+    try {
+      // Uploads text data
+      const result = await addObservation({
+        variables: {
+          fungusId: fungusId,
+          observerName: observerNameInput,
+          description: descriptionInput,
+          date: observationDateInput.format("YYYY.MM.DD"),
+          lat: observationPosition.lat,
+          long: observationPosition.lng,
+        },
+      });
+
+      // Uploads image
+      if (result.data.addObservation && imageInput) {
+        const idOfObservation = result.data.addObservation.id;
+        const newBlob = new Blob([imageInput], { type: imageInput.type });
+        const formData = new FormData();
+        formData.append("obsImg", newBlob, String(idOfObservation) + ".jpg");
+
+        const response = await fetch("http://localhost:4040/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          alert("Det skjedde en feil ved bildeopplastingen");
+          return;
         }
       }
+
+      finalizeSubmission();
+    } catch (error) {
+      alert(
+        "Det skjedde en feil ved opplastingen: " + (error as Error).message,
+      );
     }
   };
 
