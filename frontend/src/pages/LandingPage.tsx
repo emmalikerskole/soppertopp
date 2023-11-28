@@ -1,18 +1,11 @@
 import { Box, Typography } from "@mui/material";
-import { SearchBar } from "../components/SearchBar";
+import { SearchBar } from "../components/navbar/SearchBar";
 import { useScreenBreakPoints } from "../hooks/useScreenBreakPoints";
-import { useSetRecoilState } from "recoil";
-import { selectedSearchState } from "../states/searchState";
-import { useEffect } from "react";
-import {
-  checkboxGenusState,
-  checkboxRiskLevelState,
-} from "../states/filterState";
-import { selectedSortState } from "../states/sortState";
 import logo from "/logo.svg";
+import { useClearSearchOptions } from "../hooks/useClearSearchOptions";
 
 /**
- * A React functional component for the Landing page of the mushroom website
+ * A React functional component for the Landing page
  *
  * Contains a logo, introductory information, and a searchbar.
  *
@@ -22,21 +15,7 @@ import logo from "/logo.svg";
 export const LandingPage = () => {
   const { isScreenMinimumMedium, isScreenMinimumLarge } =
     useScreenBreakPoints();
-  const setSelectedSearch = useSetRecoilState(selectedSearchState);
-  const setCheckboxGenus = useSetRecoilState(checkboxGenusState);
-  const setCheckboxRiskLevel = useSetRecoilState(checkboxRiskLevelState);
-  const setSelectedSort = useSetRecoilState(selectedSortState);
-
-  function resetSearchParameters() {
-    setSelectedSearch("");
-    setCheckboxGenus({});
-    setCheckboxRiskLevel({});
-    setSelectedSort("");
-  }
-
-  useEffect(() => {
-    resetSearchParameters();
-  });
+  useClearSearchOptions();
 
   return (
     <Box>
@@ -62,7 +41,8 @@ export const LandingPage = () => {
           }}
         >
           <Typography
-            variant={isScreenMinimumMedium ? "h4" : "h5"}
+            fontSize={isScreenMinimumMedium ? 50 : 26}
+            variant="h1"
             fontFamily={"Times New Roman, serif"}
             sx={{ paddingBottom: "25px" }}
             color="textPrimary"
@@ -71,7 +51,8 @@ export const LandingPage = () => {
           </Typography>
           <Typography
             color="textPrimary"
-            variant={isScreenMinimumMedium ? "body1" : "body2"}
+            fontSize={isScreenMinimumMedium ? 20 : 14}
+            variant="body1"
             sx={{ mb: "40px" }}
           >
             Utforsk den rike soppbiologien i Norge, oppdag detaljert informasjon
