@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { IconButton, Tooltip, Modal } from "@mui/material";
 import { RiskLevelDisplay } from "./RiskLevelDisplay";
 import { FungusFromListData } from "../../api/fungusQueries";
@@ -38,35 +38,9 @@ const getRiskImage = (riskLevel: string) => {
   }
 };
 
-// Function to get a tooltip based on the fungus' risk level
-const getRiskLevelTooltip = (riskLevel: string) => {
-  switch (riskLevel) {
-    case "EX":
-      return "EX = Utryddet (Extinct)";
-    case "EW":
-      return "EW = Utryddet i vill tilstand (Extinct in the wild)";
-    case "CR":
-      return "CR = Kritisk truet (Critically Endangered)";
-    case "EN":
-      return "EN = Sterkt truet (Endangered)";
-    case "VU":
-      return "VU = Sårbar (Vulnerable)";
-    case "NT":
-      return "NT = Nær truet (Near Threatened)";
-    case "LC":
-      return "LC = Livskraftig (Least concern)";
-    case "DD":
-      return "DD = Mangelfullt datagrunnlag (Data deficient)";
-    case "NE":
-      return "NE = Ikke evaluert (Not evaluated)";
-    default:
-      return "DD = Mangelfullt datagrunnlag (Data deficient)";
-  }
-};
-
 interface RiskLevelButtonProps {
   fungus: FungusFromListData;
-  buttonStyle?: React.CSSProperties; // new prop for button style
+  buttonStyle?: React.CSSProperties; // prop for button style
   size: number;
 }
 
@@ -76,26 +50,20 @@ interface RiskLevelButtonProps {
  * @buttonStyle The style of the button
  * @size The size of the button
  * @returns A React functional component
- */
+*/
 export const RiskLevelButton = ({
   fungus,
   buttonStyle = {},
   size,
 }: RiskLevelButtonProps) => {
-  const [riskToolTip, setRiskToolTip] = useState<string | null>(null);
-
-  // Set tooltip based on fungus risk level when component mounts
-  useEffect(() => {
-    setRiskToolTip(getRiskLevelTooltip(fungus.riskLevel));
-  }, [fungus]);
-
+  
   const [open, setOpen] = useState(false);
   const handleOpenRiskModal = () => setOpen(true);
   const handleCloseRiskModal = () => setOpen(false);
-
+  
   return (
     <>
-      <Tooltip title={riskToolTip}>
+      <Tooltip arrow title={"Risikonivå: " + fungus.riskLevel + " (Klikk for mer info)"}>
         <IconButton
           onClick={handleOpenRiskModal}
           aria-label="riskLevel"
@@ -103,13 +71,13 @@ export const RiskLevelButton = ({
             outline: "none",
             ...buttonStyle,
           }}
-        >
+          >
           <img
             src={getRiskImage(fungus.riskLevel)}
             height={size}
             width={size}
-            alt="Risk level icon"
-          />
+            alt={"Ikon for " + fungus.name + "'s risikonivå: " + fungus.riskLevel}
+            />
         </IconButton>
       </Tooltip>
       <Modal open={open} onClose={handleCloseRiskModal}>

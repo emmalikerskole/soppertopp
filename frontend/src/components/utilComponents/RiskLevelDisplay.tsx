@@ -62,8 +62,8 @@ export const RiskLevelDisplay = ({
         <CloseIcon />
       </IconButton>
       <Typography sx={{ m: 1, textAlign: "center", color: "textPrimary" }}>
-        {fungusName} har blitt kategorisert under IUCN's risikovurdering "
-        {riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hver kategori
+        {fungusName} har blitt kategorisert under IUCN's risikonivå "
+        {riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hvert nivå
         nedenfor, eller utforsk{" "}
         <a
           style={{

@@ -69,7 +69,7 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
           >
             Etter kriterier fra IUCN's rødeliste har{" "}
             {fungusData.getFungusBasedOnId.name} blitt kategorisert under
-            risikovurdering "{riskLevelData.fullFormNorwegian}" (
+            risikonivå "{riskLevelData.fullFormNorwegian}" (
             {riskLevelData.code}, {riskLevelData.fullFormEnglish}): "
             {riskLevelData.description}"
           </Typography>
@@ -84,7 +84,7 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
             >
               Klikk her
             </span>{" "}
-            for å se en oversikt over alle typer risikovurderinger.
+            for å se en oversikt over alle risikonivåene.
           </Typography>
           <Modal open={open} onClose={handleCloseRiskModal}>
             <Box>

@@ -31,11 +31,11 @@ export const RiskLevelList = () => {
                 src={level.icon}
                 height={45}
                 width={45}
-                alt="Risiko-kategori"
+                alt={"Ikon for risikonivå: " + level.code}
               />
             </ListItemIcon>
             <ListItemText
-              primary={level.fullFormNorwegian}
+              primary={level.code + ", " + level.fullFormNorwegian}
               secondary={
                 <React.Fragment>
                   <Typography
