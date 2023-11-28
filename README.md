@@ -104,6 +104,8 @@ Above the observations list the following icons can be clicked to perform action
 - Globe : View an interactive map displaying markers for observations reported for that species. Clicking a marker will display the observation modal described above.
 - Plus : Upload an observation, providing the necessary information
 
+We have added several mock observations for the species _Hasselslørsopp_, to display all functionality related to viewing observations.
+
 When uploading an observation, the user must provide the following information:
 
 - Date of the observation
@@ -209,6 +211,10 @@ In general, the peer review feedback has been very useful and provided several g
 
 A few suggestions were however not implemented. One of these was a suggestion to save images in a database online, and saving the links for these in the SQLite database. This would render the Express server unnecessary. We decided against this mainly due to the reason that we are using images which we do not own the right to. Also, we thought it more valuable and educational to create our own backend service for saving and serving images. Another suggestion was to save the filtering and sorting options in session storage. We settled for having these options saved only in state, as we thought it unlikely that users would want to have search options saved longer than when navigating between the search results and the species information page.
 
+#### Planned features not implemented
+
+There were a couple of features we planned to implement, but did not get around to due to shortage of time. One being a spinner compnent to serve as an indication when a resource is being fetched. We planned on using the [MUI Progress component](https://mui.com/material-ui/react-progress/). The other was to display active search term, selected filters, and selected sorting in the URL, to enable sharing of search results. These features were down prioritized in favor of more important features.
+
 ---
 
 ### Data sources
@@ -259,7 +265,7 @@ Util tests have also been written in [this file](/frontend/test/utilTests/inputV
 
 ### Contributors
 
-This project was developed as a part of the course IT2810 - Web Development at NTNU during the fall of 2023.
+This project is developed as a part of the course IT2810 - Web Development at NTNU during the fall of 2023.
 
 The contributors are:
 
