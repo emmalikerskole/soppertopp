@@ -127,7 +127,7 @@ export const FilterButton = ({ variant }: Props) => {
                 }}
               />
               {isScreenMinimumMedium && (
-                <Typography variant="body2" color={"#F0EAD6"}>
+                <Typography variant="body2" color="#FFF6D7">
                   {filterUtils.name} er
                 </Typography>
               )}

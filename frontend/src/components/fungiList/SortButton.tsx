@@ -41,7 +41,6 @@ export const SortButton = () => {
                   ? theme.palette.primary.dark
                   : theme.palette.primary.light,
             },
-            borderRadius: "",
             pl: 2,
             height: 35,
             m: 1,
@@ -88,7 +87,7 @@ export const SortButton = () => {
                 }}
               />
               {isScreenMinimumMedium && (
-                <Typography variant="body2" color="#F0EAD6">
+                <Typography variant="body2" color="#FFF6D7">
                   Sorter på
                 </Typography>
               )}
