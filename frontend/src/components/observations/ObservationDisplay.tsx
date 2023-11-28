@@ -83,7 +83,9 @@ export const ObservationDisplay = ({
             observationData &&
             observationData.getObservationBasedOnId
         ) {
-            loadImage(`http://localhost:4040/obs/${observationId}.jpg`);
+            loadImage(
+                `http://it2810-62.idi.ntnu.no:4040/obs/${observationId}.jpg`
+            );
         }
     }, [data, observationData, observationId]);
 

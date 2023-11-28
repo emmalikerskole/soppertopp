@@ -38,7 +38,7 @@ export const FungusInfoImage = ({ fungusName, fungusId }: Props) => {
 
     // Load the image when the component mounts, and set the name state
     useEffect(() => {
-        loadImage(`http://localhost:4040/img/${fungusId}.jpg`);
+        loadImage(`http://it2810-62.idi.ntnu.no:4040/img/${fungusId}.jpg`);
     }, [fungusId]);
 
     return (

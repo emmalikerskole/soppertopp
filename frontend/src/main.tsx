@@ -5,7 +5,7 @@ import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
 import { ThemeContextProvider } from "./components/utilComponents/ThemeContextProvider.tsx";
 
 const client = new ApolloClient({
-    uri: "http://localhost:4000/",
+    uri: "http://it2810-62.idi.ntnu.no:4000/",
     cache: new InMemoryCache(),
 });
 

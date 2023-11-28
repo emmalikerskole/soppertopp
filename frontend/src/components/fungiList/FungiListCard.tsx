@@ -49,7 +49,7 @@ export const FungiCard = ({
     };
 
     useEffect(() => {
-        loadImage(`http://localhost:4040/img/${fungus.id}.jpg`);
+        loadImage(`http://it2810-62.idi.ntnu.no:4040/img/${fungus.id}.jpg`);
     }, [fungus]);
 
     /**

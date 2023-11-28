@@ -116,10 +116,13 @@ export const NewObservationForm = ({
                     String(idOfObservation) + ".jpg"
                 );
 
-                const response = await fetch("http://localhost:4040/upload", {
-                    method: "POST",
-                    body: formData,
-                });
+                const response = await fetch(
+                    "http://it2810-62.idi.ntnu.no:4040/upload",
+                    {
+                        method: "POST",
+                        body: formData,
+                    }
+                );
 
                 if (!response.ok) {
                     alert("Det skjedde en feil ved bildeopplastingen");
