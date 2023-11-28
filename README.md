@@ -213,7 +213,7 @@ A few suggestions were however not implemented. One of these was a suggestion to
 
 #### Planned features not implemented
 
-There were a couple of features we planned to implement, but did not get around to due to shortage of time. One being a spinner compnent to serve as an indication when a resource is being fetched. We planned on using the [MUI Progress component](https://mui.com/material-ui/react-progress/). The other was to display active search term, selected filters, and selected sorting in the URL, to enable sharing of search results. These features were down prioritized in favor of more important features.
+There were a couple of features we planned to implement, but did not get around to due to shortage of time. One being a spinner component to serve as an indication when a resource is being fetched. We planned on using the [MUI Progress component](https://mui.com/material-ui/react-progress/). The other was to display active search term, selected filters, and selected sorting in the URL, to enable sharing of search results. These features were not prioritized, favoring more important features.
 
 ---
 
