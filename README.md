@@ -132,7 +132,7 @@ Main considerations:
 -   The input form shows what fields are required, and highlights fields where errors are present or values are lacking when trying to submit. Helper text is also provided.
 -   The web application is fully accessible through the use of keyboard only. One exception is clicking on observation markers in the observation map of a species. We considered this to be of little importance however, as observations can be viewed through the observation lists instead.
 -   The application allows for zooming in at 400% without losing content or functionality.
--   Alt attributes and aria labels have been added where appropriate
+-   Alt attributes and aria labels have been added where appropriate to provide screen readers with information about images and buttons.
 
 ---
 
