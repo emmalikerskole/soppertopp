@@ -25,7 +25,7 @@ export const Error = () => {
         alignItems: "center",
       }}
     >
-      <img width={"70px"} src="/logo.svg" alt="Logo" />
+      <img width={"70px"} src="/logo.svg" alt="SoppErTopp's Logo ikon" />
       <Box
         sx={{
           p: "25px",

@@ -4,6 +4,8 @@ import {
   Box,
   Checkbox,
   FormControl,
+  FormControlLabel,
+  InputLabel,
   MenuItem,
   Select,
   SelectChangeEvent,
@@ -75,10 +77,20 @@ export const FilterButton = ({ variant }: Props) => {
 
   return (
     <FormControl>
+      <InputLabel
+        htmlFor={variant + "-select"}
+        id={variant + "-select-label"}
+        sx={{ visibility: "hidden" }}
+      >
+        Velg {filterUtils.name.toLowerCase()} filter
+      </InputLabel>
       <Tooltip title={filterUtils.tooltip} placement="top" arrow>
         <Select
+          labelId={variant + "-select-label"}
+          inputProps={{ id: variant + "-select" }}
           displayEmpty
           multiple
+          label={"Velg " + filterUtils.name.toLowerCase() + "filter"}
           value={selectionValues}
           onChange={handleChange}
           sx={{
@@ -127,7 +139,7 @@ export const FilterButton = ({ variant }: Props) => {
                 }}
               />
               {isScreenMinimumMedium && (
-                <Typography variant="body2" color={"#F0EAD6"}>
+                <Typography variant="body2" color="#FFF6D7">
                   {filterUtils.name} er
                 </Typography>
               )}
@@ -153,19 +165,24 @@ export const FilterButton = ({ variant }: Props) => {
         >
           {options.map((option) => (
             <MenuItem key={option} value={option}>
-              <Checkbox
-                checked={selectionValues.includes(option)}
-                sx={{
-                  color: "primary",
-                  "&.Mui-checked": {
-                    color:
-                      mode === "light"
-                        ? theme.palette.primary.main
-                        : theme.palette.primary.light,
-                  },
-                }}
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={selectionValues.includes(option)}
+                    sx={{
+                      color: "primary",
+                      "&.Mui-checked": {
+                        color:
+                          mode === "light"
+                            ? theme.palette.primary.main
+                            : theme.palette.primary.light,
+                      },
+                    }}
+                  />
+                }
+                labelPlacement="end"
+                label={<Typography variant="body2">{option}</Typography>}
               />
-              <Typography variant="body2">{option}</Typography>
             </MenuItem>
           ))}
         </Select>

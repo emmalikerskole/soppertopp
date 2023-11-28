@@ -53,7 +53,7 @@ export const SeachSettingsButtons = () => {
           exclusive
           onChange={handleSearchActivation}
           value={isSearchActivationAuto}
-          aria-label="search"
+          aria-label="Søksaktivering"
         >
           <ToggleButton
             value={true}

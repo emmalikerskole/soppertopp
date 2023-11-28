@@ -38,9 +38,7 @@ export const ConfirmSearchButton = ({ handleSearchClick }: Props) => {
   return (
     <Tooltip
       arrow
-      title={
-        isAllSearchParametersEmpty ? "Se alle soppene" : "Søk etter en sopp"
-      }
+      title={isAllSearchParametersEmpty ? "Se alle soppene" : "Søk etter sopp"}
     >
       <Button
         data-testid="searchConfirmButton"

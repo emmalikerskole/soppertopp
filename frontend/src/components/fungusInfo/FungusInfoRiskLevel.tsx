@@ -1,4 +1,4 @@
-import { Typography, Modal, Box } from "@mui/material";
+import { Typography, Modal, Box, Link } from "@mui/material";
 import RiskLevelButton from "../utilComponents/RiskLevelButton";
 import { RiskLevelDisplay } from "../utilComponents/RiskLevelDisplay";
 import { GetFungusReturnData } from "../../api/fungusQueries";
@@ -26,7 +26,7 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
     fullFormEnglish: "",
     description: "",
   });
-  const { theme } = useThemeContext();
+  const { theme, mode } = useThemeContext();
 
   // Sets the risk level data state to fetched value, or a default value
   useEffect(() => {
@@ -69,22 +69,24 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
           >
             Etter kriterier fra IUCN's rødeliste har{" "}
             {fungusData.getFungusBasedOnId.name} blitt kategorisert under
-            risikovurdering "{riskLevelData.fullFormNorwegian}" (
-            {riskLevelData.code}, {riskLevelData.fullFormEnglish}): "
-            {riskLevelData.description}"
+            risikonivå "{riskLevelData.fullFormNorwegian}" ({riskLevelData.code}
+            , {riskLevelData.fullFormEnglish}): "{riskLevelData.description}"
           </Typography>
           <Typography variant="body1" color="textPrimary" paragraph={true}>
-            <span
+            <Link
               style={{
-                color: theme.palette.primary.main,
+                color:
+                  mode === "light"
+                    ? theme.palette.primary.main
+                    : theme.palette.primary.light,
                 cursor: "pointer",
                 textDecoration: "underline",
               }}
               onClick={handleOpenRiskModal}
             >
               Klikk her
-            </span>{" "}
-            for å se en oversikt over alle typer risikovurderinger.
+            </Link>{" "}
+            for å se en oversikt over alle risikonivåene.
           </Typography>
           <Modal open={open} onClose={handleCloseRiskModal}>
             <Box>

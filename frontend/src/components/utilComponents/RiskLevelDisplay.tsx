@@ -1,5 +1,5 @@
 import { RiskLevelList } from "./RiskLevelList";
-import { Box, IconButton, Typography } from "@mui/material";
+import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useThemeContext } from "../../hooks/useThemeContext.ts";
 
@@ -50,20 +50,22 @@ export const RiskLevelDisplay = ({
       >
         IUCN Rødliste-kategorier
       </Typography>
-      <IconButton
-        aria-label="close"
-        onClick={handleCloseRiskModal}
-        sx={{
-          position: "absolute",
-          right: 8,
-          top: 8,
-        }}
-      >
-        <CloseIcon />
-      </IconButton>
+      <Tooltip arrow title="Lukk risikonivå-info">
+        <IconButton
+          aria-label="Lukk risikonivå-info"
+          onClick={handleCloseRiskModal}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </Tooltip>
       <Typography sx={{ m: 1, textAlign: "center", color: "textPrimary" }}>
-        {fungusName} har blitt kategorisert under IUCN's risikovurdering "
-        {riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hver kategori
+        {fungusName} har blitt kategorisert under IUCN's risikonivå "
+        {riskLevel ? riskLevel : "NE"}". Les beskrivelsene for hvert nivå
         nedenfor, eller utforsk{" "}
         <a
           style={{

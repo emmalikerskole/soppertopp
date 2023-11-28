@@ -1,4 +1,4 @@
-import { Box, Container, Grid, IconButton } from "@mui/material";
+import { Box, Container, Grid, IconButton, Tooltip } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
 import { useScreenBreakPoints } from "../../hooks/useScreenBreakPoints.ts";
@@ -46,12 +46,15 @@ export const FungusInfoDisplay = ({ fungusId }: Props) => {
         mt: isScreenMinimumMedium ? 14 : 11,
       }}
     >
-      <IconButton
-        sx={{ float: "right" }}
-        onClick={() => navigate("/searchresults")}
-      >
-        <ClearIcon />
-      </IconButton>
+      <Tooltip arrow title="Lukk fungus-info">
+        <IconButton
+          sx={{ float: "right" }}
+          onClick={() => navigate("/searchresults")}
+          aria-label="Lukk soppinfo"
+        >
+          <ClearIcon />
+        </IconButton>
+      </Tooltip>
       {loading && <Typography variant="h2">Laster...</Typography>}
       {error && <Typography variant="h2">Feil ved lasting av sopp</Typography>}
       {!loading && !error && fungus && fungus.getFungusBasedOnId && (

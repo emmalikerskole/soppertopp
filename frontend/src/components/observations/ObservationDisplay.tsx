@@ -100,18 +100,20 @@ export const ObservationDisplay = ({
       <DialogTitle sx={{ mr: 4, mt: 1 }}>
         Observasjon av {selectedFungusNameForObservation}
       </DialogTitle>
-      <IconButton
-        aria-label="close"
-        onClick={() => setDisplayVisible(false)}
-        sx={{
-          position: "absolute",
-          right: 8,
-          top: 8,
-          color: (theme) => theme.palette.grey[500],
-        }}
-      >
-        <CloseIcon />
-      </IconButton>
+      <Tooltip arrow title="Lukk observasjonsvisning">
+        <IconButton
+          aria-label="Lukk observasjonvisning"
+          onClick={() => setDisplayVisible(false)}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </Tooltip>
       {loading ? (
         <DialogContent>
           <Typography>Laster ...</Typography>

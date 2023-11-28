@@ -81,41 +81,52 @@ export const FungiCard = ({
         position: "relative",
       }}
     >
-      <CardActionArea onClick={navigateToFungusInfo}>
+      <CardActionArea
+        onClick={navigateToFungusInfo}
+        aria-label={"Åpne info-side for " + fungus.name}
+      >
         <CardMedia
           component="img"
           width={"345px"}
           height={isScreenMinimumSmall ? "240px" : "150px"}
           image={imageUrl ?? defaultImage}
-          alt={fungus.name}
+          alt={
+            imageUrl
+              ? "Bilde av " + fungus.name
+              : "Bilde ikke tilgjengelig for " + fungus.name
+          }
         />
-        <CardContent
-          sx={{
-            textAlign: "left",
-            height: "70px",
-          }}
-        >
-          <Typography
-            variant="h6"
-            component="div"
-            noWrap
-            color="textPrimary"
-            sx={{ marginTop: "-3px" }}
-          >
-            {fungus.name}
-          </Typography>
-          <Typography
-            variant="body2"
-            color="textPrimary"
-            sx={{ fontStyle: "italic" }}
-          >
-            {fungus.latinName}
-          </Typography>
-        </CardContent>
       </CardActionArea>
+      <CardContent
+        sx={{
+          textAlign: "left",
+          height: "70px",
+        }}
+      >
+        <Typography
+          variant="h6"
+          component="div"
+          noWrap
+          color="textPrimary"
+          sx={{ marginTop: "-3px" }}
+        >
+          {fungus.name}
+        </Typography>
+        <Typography
+          variant="body2"
+          color="textPrimary"
+          sx={{ fontStyle: "italic" }}
+        >
+          {fungus.latinName}
+        </Typography>
+      </CardContent>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
-          <Button size="small" onClick={navigateToFungusInfo}>
+          <Button
+            size="small"
+            onClick={navigateToFungusInfo}
+            aria-label={"Les mer om " + fungus.name}
+          >
             <Typography
               variant="button"
               color={
@@ -125,7 +136,11 @@ export const FungiCard = ({
               Les mer
             </Typography>
           </Button>
-          <Button onClick={handleNewObservation} size="small">
+          <Button
+            size="small"
+            onClick={handleNewObservation}
+            aria-label={"Meld funn av " + fungus.name}
+          >
             <Typography
               variant="button"
               color={
