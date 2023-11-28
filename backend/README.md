@@ -4,7 +4,7 @@ This directory contains the backend code of the SoppErTopp web application. To r
 
 ---
 
-### Running the backend server
+### Running only the backend servers
 
 Open a new terminal in the project and navigate to the backend folder by executing the following command in the terminal:
 
@@ -62,7 +62,7 @@ The address shown in your terminal is the one you have to go to in your browser 
 
 #### Apollo
 
-The Apollo Server is running on `localhost:4000`. To view the GraphQL playground, run the server as described in [Running the backend server](#running-the-backend-server) and go to `localhost:4000` in the browser. This is where you can create query and mutation strings to be used in Apollo Client requests in the frontend.
+The Apollo Server is running on `localhost:4000`. To view the GraphQL playground, run the server as described in [Running only the backend servers](#running-only-the-backend-servers) and go to `localhost:4000` in the browser. This is where you can create query and mutation strings to be used in Apollo Client requests in the frontend.
 
 Queries and mutations are defined in the [schema.mts](/backend/src/schema.mts) file, the implementations of which are defined in [index.ts](/backend/src/index.ts) as resolvers.
 
@@ -72,7 +72,7 @@ Queries and mutations are defined in the [schema.mts](/backend/src/schema.mts) f
 
 The Express Server is running on `localhost:4040`. This is a simple server that serves the images and other static files the app uses.
 
-The server is configured and run thrugh [server.ts](/backend/src/server.ts).
+The server is configured and run through [server.ts](/backend/src/server.ts).
 
 ### Resources
 
