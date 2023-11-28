@@ -186,7 +186,9 @@ export const NewObservationForm = ({
               Alle felt med * er obligatoriske
             </Typography>
             <Button sx={{ float: "right" }} onClick={handleSubmit}>
-              Send inn
+              <Typography variant="body2" color={mode === "light" ? "primary" : "primary.light"}> 
+                Send inn
+              </Typography>
             </Button>
           </Box>
         )}

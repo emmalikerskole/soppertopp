@@ -98,6 +98,7 @@ export const NewObservationInputFields = () => {
       </Typography>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DatePicker
+          label="Dato"
           autoFocus
           value={observationDateInput}
           onChange={(newValue) => {
@@ -126,7 +127,7 @@ export const NewObservationInputFields = () => {
         onChange={handleObserverNameInputChange}
       />
       <TextField
-        multiline
+        multiline //Bug: causes "Missing form label" from Wave
         error={descriptionInputError}
         helperText={
           descriptionInputError ? "Vennligst fyll inn en beskrivelse" : ""
@@ -157,6 +158,7 @@ export const NewObservationInputFields = () => {
               type="file"
               accept=".jpg"
               onChange={handleImageFileChange}
+              aria-label="Last opp bilde"
             />
             {imageInputError && (
               <Typography color="error" variant="body2" sx={{ mb: 1 }}>

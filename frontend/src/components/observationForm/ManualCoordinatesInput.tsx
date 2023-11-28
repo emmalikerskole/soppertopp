@@ -1,4 +1,4 @@
-import { TextField, Button } from "@mui/material";
+import { TextField, Button, Typography } from "@mui/material";
 import { useState } from "react";
 import {
   mapCenterState,
@@ -6,6 +6,7 @@ import {
 } from "../../states/observationInputState";
 import { LatLng } from "leaflet";
 import { useSetRecoilState } from "recoil";
+import { useThemeContext } from "../../hooks/useThemeContext";
 
 /**
  * A React functional component for manual supporting manual inputs of cooridinates for a map
@@ -18,6 +19,7 @@ export const ManualCoordinatesInput = () => {
   const [manualCoordinatesError, setManualCoordinatesError] = useState(false);
   const setObservationPosition = useSetRecoilState(observationPositionState);
   const setMapCenter = useSetRecoilState(mapCenterState);
+  const { mode } = useThemeContext();
 
   /**
    * Updates the state holding the manual coordination inputs.
@@ -57,7 +59,7 @@ export const ManualCoordinatesInput = () => {
             ? 'Vennligst fyll inn koordinater riktig (eks: "63.4/10.4")'
             : ""
         }
-        id="navn"
+        id="koordinater"
         label="Legg inn koordinater manuelt"
         placeholder="breddegrad/lengdegrad"
         type="text"
@@ -67,7 +69,9 @@ export const ManualCoordinatesInput = () => {
         onChange={handleManualCoordinatesChange}
       />
       <Button onClick={handleConfirmManualCoordinates}>
-        Bekreft koordinater
+        <Typography color= {mode === "light" ? "primary" : "primary.light"}>
+          Bekreft koordinater
+        </Typography>
       </Button>
     </>
   );

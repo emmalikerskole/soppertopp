@@ -109,6 +109,7 @@ export const LocationSelectionMap = () => {
           <Button
             disableElevation
             onClick={handleGetCurrentLocation}
+            aria-label="Sett koordinater til nåværende posisjon"
             sx={{
               backgroundColor: "#ffffff",
               maxWidth: "30px",
