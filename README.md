@@ -255,7 +255,7 @@ npm run lint
 
 #### End-2-end testing
 
-End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). The tests files can be seen [here](/frontend/cypress/e2e/). They test adding a new observation, the searching functionality and the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of adding a new observation tries uploading user data, and for each field it checks for error messages, and makes sure they disappear when properly filled in. The test for filter and sort checks filtering for vulnerability and and genus, and it also checks for sorting from Å-A to make sure it returns the correct fungi. The search bar test tries searching for different fungi, and also filters them, to make sure the correct ones appear.
+End-2-end testing has been implemented using [Cypress](https://docs.cypress.io/guides/overview/why-cypress). The tests files can be seen [here](/frontend/cypress/e2e/). They test adding a new observation, the searching functionality and the filter and sorting options, while following [Cypress' best practices](https://docs.cypress.io/guides/references/best-practices). The testing of adding a new observation tries uploading user data, and for each field it checks for error messages, and makes sure they disappear when properly filled in. The test for filter and sort checks filtering for vulnerability and and genus, and it also checks for sorting from Å-A to make sure it returns the correct fungi. The search bar test tries searching for different fungi, and also filters them, to make sure the correct ones appear. These e2e tests have been tested with both Chrome v119 and Firefox v120.
 
 
 #### Unit and component testing
@@ -268,7 +268,7 @@ Util tests have also been written in [this file](/frontend/test/utilTests/inputV
 
 ### Snapshot testing
 
-Snapshot testing have been conducted using [Vitest](https://vitest.dev/). It takes a snapshot of a fungi card to make sure it renders with its data.
+Snapshot testing have been conducted using [Vitest](https://vitest.dev/). It takes a snapshot of a fungi card to make sure it renders with its data. When running the test, it is compared with the existing snapshot.
 
 ### Contributors
 
