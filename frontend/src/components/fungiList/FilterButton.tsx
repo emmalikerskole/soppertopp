@@ -4,6 +4,7 @@ import {
   Box,
   Checkbox,
   FormControl,
+  FormControlLabel,
   InputLabel,
   MenuItem,
   Select,
@@ -160,19 +161,21 @@ export const FilterButton = ({ variant }: Props) => {
         >
           {options.map((option) => (
             <MenuItem key={option} value={option}>
-              <Checkbox
+              <FormControlLabel control={
+                <Checkbox
                 checked={selectionValues.includes(option)}
-                sx={{
-                  color: "primary",
-                  "&.Mui-checked": {
-                    color:
-                      mode === "light"
+                  sx={{
+                    color: "primary",
+                    "&.Mui-checked": {
+                      color: mode === "light"
                         ? theme.palette.primary.main
                         : theme.palette.primary.light,
-                  },
-                }}
-              />
-              <Typography variant="body2">{option}</Typography>
+                    },
+                  }} 
+                />} 
+                labelPlacement= "end"
+                label={<Typography variant="body2">{option}</Typography>} 
+                />
             </MenuItem>
           ))}
         </Select>
