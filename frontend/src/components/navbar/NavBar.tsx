@@ -48,7 +48,7 @@ export const NavBar = () => {
           >
             <img
               src={logo}
-              alt="Logo"
+              alt="SoppErTopp's logo ikon"
               style={{
                 width: isScreenMinimumMedium ? "60px" : "42px",
                 marginRight: "5px",

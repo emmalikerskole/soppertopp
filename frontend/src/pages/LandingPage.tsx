@@ -27,7 +27,7 @@ export const LandingPage = () => {
           alignItems: "center",
         }}
       >
-        <img width={"70px"} src={logo} alt="SoppErTopp logo" />
+        <img width={"70px"} src={logo} alt="SoppErTopp's logo ikon" />
         <Box
           sx={{
             p: "25px",
