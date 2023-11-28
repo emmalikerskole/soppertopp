@@ -1,9 +1,6 @@
-import { expect, it } from 'vitest'
-import fungiCard from "";
+import { expect, test } from "vitest";
 
-it('fungiCard', () => {
-  const result = fungiCard('')
-  expect(result).toMatchSnapshot()
+test('image snapshot', () => {
+    expect(readFileSync('http://localhost:4040/img/1.jpg'))
+      .toMatchImageSnapshot()
 })
-
-
