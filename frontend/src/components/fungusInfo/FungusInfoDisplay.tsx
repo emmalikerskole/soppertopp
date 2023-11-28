@@ -50,7 +50,7 @@ export const FungusInfoDisplay = ({ fungusId }: Props) => {
         <IconButton
           sx={{ float: "right" }}
           onClick={() => navigate("/searchresults")}
-          aria-label="Lukk soppinfo-side"
+          aria-label="Lukk soppinfo"
           >
           <ClearIcon />
         </IconButton>
