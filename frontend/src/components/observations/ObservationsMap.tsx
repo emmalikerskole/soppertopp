@@ -3,10 +3,11 @@ import {
   Dialog,
   DialogTitle,
   IconButton,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { Marker, Tooltip } from "react-leaflet";
+import { Marker, Tooltip as LeafletToolTip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { ObservationDisplay } from "./ObservationDisplay";
 import { useState } from "react";
@@ -81,18 +82,20 @@ export const ObservationsMap = ({
       <DialogTitle sx={{ mr: 2, fontSize: 18 }}>
         Observasjonskart for {fungusName} ({matches})
       </DialogTitle>
-      <IconButton
-        aria-label="close"
-        onClick={() => setDisplayVisible(false)}
-        sx={{
-          position: "absolute",
-          right: 8,
-          top: 8,
-          color: (theme) => theme.palette.grey[500],
-        }}
-      >
-        <CloseIcon />
-      </IconButton>
+      <Tooltip arrow title= "Lukk kartvisning">
+        <IconButton
+          aria-label="Lukk kartvisning"
+          onClick={() => setDisplayVisible(false)}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </Tooltip>
       <Box sx={{ minHeight: "100%", minWidth: "100%", display: "block" }}>
         <LeafletBaseMap
           centerCoordinates={initialCoordinates}
@@ -117,7 +120,7 @@ export const ObservationsMap = ({
                     click: () => handleMarkerClick(observation.id),
                   }}
                 >
-                  <Tooltip>
+                  <LeafletToolTip>
                     <Box
                       style={{
                         textAlign: "center",
@@ -133,7 +136,7 @@ export const ObservationsMap = ({
                         {observation.date}
                       </Typography>
                     </Box>
-                  </Tooltip>
+                  </LeafletToolTip>
                 </Marker>
               ),
             )}
