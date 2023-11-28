@@ -66,7 +66,7 @@ export const RiskLevelButton = ({
       <Tooltip arrow title={"Risikonivå: " + fungus.riskLevel + " (Klikk for mer info)"}>
         <IconButton
           onClick={handleOpenRiskModal}
-          aria-label="riskLevel"
+          aria-label= {"Risikonivå for " + fungus.name + ": " + fungus.riskLevel}
           sx={{
             outline: "none",
             ...buttonStyle,

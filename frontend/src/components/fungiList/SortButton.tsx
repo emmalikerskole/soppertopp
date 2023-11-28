@@ -27,6 +27,7 @@ export const SortButton = () => {
     <FormControl>
       <InputLabel 
         htmlFor={"sort-select"}
+        id={"sort-select-label"}
         sx={{visibility: "hidden"}}>
           Velg sortering
       </InputLabel>
@@ -36,6 +37,7 @@ export const SortButton = () => {
           onChange={handleChange}
           displayEmpty
           defaultValue=""
+          labelId={"sort-select-label"}
           inputProps={{id: "sort-select"}}
           sx={{
             backgroundColor: theme.palette.primary.main,

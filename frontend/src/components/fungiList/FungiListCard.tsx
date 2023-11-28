@@ -81,7 +81,8 @@ export const FungiCard = ({
         position: "relative",
       }}
     >
-      <CardActionArea onClick={navigateToFungusInfo}>
+      <CardActionArea onClick={navigateToFungusInfo} 
+        aria-label={"Åpne info-side for " + fungus.name} >      
         <CardMedia
           component="img"
           width={"345px"}
@@ -117,7 +118,8 @@ export const FungiCard = ({
       </CardActionArea>
       <CardActions>
         <Box display="flex" justifyContent="space-between" width="100%">
-          <Button size="small" onClick={navigateToFungusInfo}>
+          <Button size="small" onClick={navigateToFungusInfo} 
+            aria-label={"Les mer om " + fungus.name} >
             <Typography
               variant="button"
               color={
@@ -127,7 +129,9 @@ export const FungiCard = ({
               Les mer
             </Typography>
           </Button>
-          <Button onClick={handleNewObservation} size="small">
+          <Button size="small" onClick={handleNewObservation} 
+            aria-label={"Meld funn av " + fungus.name}
+            >
             <Typography
               variant="button"
               color={

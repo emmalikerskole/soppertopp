@@ -115,7 +115,7 @@ export const ObservationsMap = ({
                     lat: observation.lat,
                     lng: observation.long,
                   }}
-                  alt={`Observasjon av ${fungusName}`}
+                  alt={`Observasjon fra ${observation.observerName} den ${observation.date}`} 
                   eventHandlers={{
                     click: () => handleMarkerClick(observation.id),
                   }}

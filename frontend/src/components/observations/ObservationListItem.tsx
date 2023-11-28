@@ -1,7 +1,6 @@
 import {
-  Box,
   Divider,
-  List,
+  ListItem,
   ListItemButton,
   ListItemIcon,
   ListItemText,
@@ -33,21 +32,24 @@ export const ObservationListItem = ({ observation }: Props) => {
   const reformattedDateString = `${day}.${month}.${year}`;
 
   return (
-    <Box>
-      <Tooltip title="Klikk for å lese mer om observasjonen" arrow>
-        <List sx={{ width: "90%", mx: "auto" }} aria-label="mailbox folders">
-          <ListItemButton onClick={() => setExpandedInfoOpen(true)}>
-            <ListItemText primary={reformattedDateString} />
+    <>
+      <ListItem>
+        <Tooltip arrow
+          title={"Klikk for å lese mer om " + observation.observerName + "'s observasjon"}>
+          <ListItemButton onClick={() => setExpandedInfoOpen(true)}
+            aria-label={"Observasjon " + reformattedDateString + ": " + observation.observerName + "'s observasjon"}
+          >
+            <ListItemText primary={reformattedDateString}/>
             <ListItemIcon>{observation.observerName}</ListItemIcon>
           </ListItemButton>
-          <Divider />
-        </List>
-      </Tooltip>
-      <ObservationDisplay
-        observationId={observation.id}
-        displayVisible={expandedInfoOpen}
-        setDisplayVisible={setExpandedInfoOpen}
-      />
-    </Box>
+        </Tooltip>
+        <ObservationDisplay
+          observationId={observation.id}
+          displayVisible={expandedInfoOpen}
+          setDisplayVisible={setExpandedInfoOpen}
+        />
+      </ListItem>
+      <Divider />
+    </>
   );
 };

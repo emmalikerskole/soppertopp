@@ -76,19 +76,21 @@ export const NavSettingsDrawer = () => {
             <Typography variant="body1" sx={{ ml: 2, textAlign: "left" }}>
               Innstillinger
             </Typography>
-            <IconButton
-              onClick={toggleDrawer(false)}
-              sx={{
-                height: "30px",
-                width: "30px",
-                mx: "5x",
-                position: "absolute",
-                right: 8,
-                top: 5,
-              }}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
+            <Tooltip arrow title="Lukk instillinger">
+              <IconButton
+                onClick={toggleDrawer(false)}
+                aria-label="Lukk instillinger"
+                sx={{
+                  height: "30px",
+                  width: "30px",
+                  mx: "5x",
+                  position: "absolute",
+                  right: 8,
+                  top: 5,
+                }}>
+                <CloseIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
           </List>
           <Divider />
           <List

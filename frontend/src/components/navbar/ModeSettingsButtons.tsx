@@ -45,7 +45,7 @@ export const ModeSettingsButtons = () => {
           exclusive
           onChange={handleColorMode}
           value={mode}
-          aria-label="colorTheme"
+          aria-label="Fargemodus"
         >
           <ToggleButton
             value="light"
