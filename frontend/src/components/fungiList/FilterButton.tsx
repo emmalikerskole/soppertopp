@@ -148,8 +148,8 @@ export const FilterButton = ({ variant }: Props) => {
                                           (selected.length > 1 ? "..." : "")
                                         : "Alle"
                                     : selected.length
-                                      ? selected.join(" / ")
-                                      : "Alle"}
+                                    ? selected.join(" / ")
+                                    : "Alle"}
                             </Typography>
                         </Box>
                     )}

@@ -28,8 +28,8 @@ export const FungusInfoText = ({ fungusData }: Props) => {
                     fontSize: isScreenMinimumMedium
                         ? "3em"
                         : fungusData.getFungusBasedOnId.name.length > 14 // Ensures smaller font size if name is long enough to cover the screen
-                          ? "2em"
-                          : "2.5em",
+                        ? "2em"
+                        : "2.5em",
                     fontWeight: "600",
                 }}
             >

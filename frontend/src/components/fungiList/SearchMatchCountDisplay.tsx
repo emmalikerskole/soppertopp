@@ -37,8 +37,8 @@ export const SearchMatchCountDisplay = ({ numberOfMatches }: Props) => {
                 {numberOfMatches === 0
                     ? "Ingen sopper funnet"
                     : numberOfMatches === 1
-                      ? "Søket fant 1 sopp"
-                      : `Søket fant ${numberOfMatches} sopper`}
+                    ? "Søket fant 1 sopp"
+                    : `Søket fant ${numberOfMatches} sopper`}
             </Typography>
         </Box>
     );

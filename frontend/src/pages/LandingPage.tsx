@@ -36,8 +36,8 @@ export const LandingPage = () => {
                         width: isScreenMinimumLarge
                             ? "50%"
                             : isScreenMinimumMedium
-                              ? "70%"
-                              : "90%",
+                            ? "70%"
+                            : "90%",
                     }}
                 >
                     <Typography
