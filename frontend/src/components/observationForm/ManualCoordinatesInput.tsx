@@ -69,7 +69,7 @@ export const ManualCoordinatesInput = () => {
         onChange={handleManualCoordinatesChange}
       />
       <Button onClick={handleConfirmManualCoordinates}>
-        <Typography color= {mode === "light" ? "primary" : "primary.light"}>
+        <Typography color={mode === "light" ? "primary" : "primary.light"}>
           Bekreft koordinater
         </Typography>
       </Button>

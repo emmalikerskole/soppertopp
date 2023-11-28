@@ -34,9 +34,7 @@ export const ClearSearchbarButton = () => {
       }}
     >
       {selectedSearch && (
-        <IconButton 
-          aria-label="Tøm søkefelt"
-          onClick={handleResetSearchClick} >
+        <IconButton aria-label="Tøm søkefelt" onClick={handleResetSearchClick}>
           <ClearIcon fontSize="small" />
         </IconButton>
       )}

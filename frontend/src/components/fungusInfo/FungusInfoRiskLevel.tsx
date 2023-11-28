@@ -69,17 +69,16 @@ export const FungusInfoRiskLevel = ({ fungusData }: Props) => {
           >
             Etter kriterier fra IUCN's rødeliste har{" "}
             {fungusData.getFungusBasedOnId.name} blitt kategorisert under
-            risikonivå "{riskLevelData.fullFormNorwegian}" (
-            {riskLevelData.code}, {riskLevelData.fullFormEnglish}): "
-            {riskLevelData.description}"
+            risikonivå "{riskLevelData.fullFormNorwegian}" ({riskLevelData.code}
+            , {riskLevelData.fullFormEnglish}): "{riskLevelData.description}"
           </Typography>
-          <Typography
-            variant="body1"
-            color="textPrimary"
-            paragraph={true}>
+          <Typography variant="body1" color="textPrimary" paragraph={true}>
             <Link
               style={{
-                color: mode === "light" ? theme.palette.primary.main : theme.palette.primary.light,
+                color:
+                  mode === "light"
+                    ? theme.palette.primary.main
+                    : theme.palette.primary.light,
                 cursor: "pointer",
                 textDecoration: "underline",
               }}

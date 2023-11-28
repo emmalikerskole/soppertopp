@@ -149,7 +149,7 @@ export const NewObservationForm = ({
       >
         Last opp ny observasjon av {fungusName}
       </DialogTitle>
-      <Tooltip arrow title= "Lukk observasjonsskjema">
+      <Tooltip arrow title="Lukk observasjonsskjema">
         <IconButton
           aria-label="Lukk observasjonsskjema"
           onClick={() => setDisplayVisible(false)}
@@ -158,7 +158,7 @@ export const NewObservationForm = ({
             right: 8,
             top: 8,
           }}
-          >
+        >
           <CloseIcon />
         </IconButton>
       </Tooltip>
@@ -189,7 +189,10 @@ export const NewObservationForm = ({
               Alle felt med * er obligatoriske
             </Typography>
             <Button sx={{ float: "right" }} onClick={handleSubmit}>
-              <Typography variant="body2" color={mode === "light" ? "primary" : "primary.light"}> 
+              <Typography
+                variant="body2"
+                color={mode === "light" ? "primary" : "primary.light"}
+              >
                 Send inn
               </Typography>
             </Button>

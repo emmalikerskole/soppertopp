@@ -50,7 +50,7 @@ export const RiskLevelDisplay = ({
       >
         IUCN Rødliste-kategorier
       </Typography>
-      <Tooltip arrow title= "Lukk risikonivå-info">
+      <Tooltip arrow title="Lukk risikonivå-info">
         <IconButton
           aria-label="Lukk risikonivå-info"
           onClick={handleCloseRiskModal}

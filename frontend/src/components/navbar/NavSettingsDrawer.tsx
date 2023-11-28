@@ -87,7 +87,8 @@ export const NavSettingsDrawer = () => {
                   position: "absolute",
                   right: 8,
                   top: 5,
-                }}>
+                }}
+              >
                 <CloseIcon fontSize="small" />
               </IconButton>
             </Tooltip>

@@ -80,13 +80,14 @@ export const FilterButton = ({ variant }: Props) => {
       <InputLabel
         htmlFor={variant + "-select"}
         id={variant + "-select-label"}
-        sx={{visibility: "hidden"}}>
-          Velg {filterUtils.name.toLowerCase()} filter
+        sx={{ visibility: "hidden" }}
+      >
+        Velg {filterUtils.name.toLowerCase()} filter
       </InputLabel>
       <Tooltip title={filterUtils.tooltip} placement="top" arrow>
         <Select
           labelId={variant + "-select-label"}
-          inputProps={{id: variant + "-select"}}
+          inputProps={{ id: variant + "-select" }}
           displayEmpty
           multiple
           label={"Velg " + filterUtils.name.toLowerCase() + "filter"}
@@ -164,21 +165,24 @@ export const FilterButton = ({ variant }: Props) => {
         >
           {options.map((option) => (
             <MenuItem key={option} value={option}>
-              <FormControlLabel control={
-                <Checkbox
-                checked={selectionValues.includes(option)}
-                  sx={{
-                    color: "primary",
-                    "&.Mui-checked": {
-                      color: mode === "light"
-                        ? theme.palette.primary.main
-                        : theme.palette.primary.light,
-                    },
-                  }} 
-                />} 
-                labelPlacement= "end"
-                label={<Typography variant="body2">{option}</Typography>} 
-                />
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={selectionValues.includes(option)}
+                    sx={{
+                      color: "primary",
+                      "&.Mui-checked": {
+                        color:
+                          mode === "light"
+                            ? theme.palette.primary.main
+                            : theme.palette.primary.light,
+                      },
+                    }}
+                  />
+                }
+                labelPlacement="end"
+                label={<Typography variant="body2">{option}</Typography>}
+              />
             </MenuItem>
           ))}
         </Select>

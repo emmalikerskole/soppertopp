@@ -100,7 +100,7 @@ export const ObservationDisplay = ({
       <DialogTitle sx={{ mr: 4, mt: 1 }}>
         Observasjon av {selectedFungusNameForObservation}
       </DialogTitle>
-      <Tooltip arrow title= "Lukk observasjonsvisning">
+      <Tooltip arrow title="Lukk observasjonsvisning">
         <IconButton
           aria-label="Lukk observasjonvisning"
           onClick={() => setDisplayVisible(false)}

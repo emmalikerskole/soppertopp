@@ -35,7 +35,7 @@ export const ImageDisplay = ({
         },
       }}
     >
-      <Tooltip arrow title= "Lukk bildvisning">
+      <Tooltip arrow title="Lukk bildvisning">
         <Button
           size="medium"
           variant="contained"

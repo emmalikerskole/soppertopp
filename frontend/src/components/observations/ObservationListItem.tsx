@@ -34,12 +34,25 @@ export const ObservationListItem = ({ observation }: Props) => {
   return (
     <>
       <ListItem>
-        <Tooltip arrow
-          title={"Klikk for å lese mer om " + observation.observerName + "'s observasjon"}>
-          <ListItemButton onClick={() => setExpandedInfoOpen(true)}
-            aria-label={"Observasjon " + reformattedDateString + ": " + observation.observerName + "'s observasjon"}
+        <Tooltip
+          arrow
+          title={
+            "Klikk for å lese mer om " +
+            observation.observerName +
+            "'s observasjon"
+          }
+        >
+          <ListItemButton
+            onClick={() => setExpandedInfoOpen(true)}
+            aria-label={
+              "Observasjon " +
+              reformattedDateString +
+              ": " +
+              observation.observerName +
+              "'s observasjon"
+            }
           >
-            <ListItemText primary={reformattedDateString}/>
+            <ListItemText primary={reformattedDateString} />
             <ListItemIcon>{observation.observerName}</ListItemIcon>
           </ListItemButton>
         </Tooltip>

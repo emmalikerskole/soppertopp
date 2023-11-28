@@ -25,11 +25,12 @@ export const SortButton = () => {
 
   return (
     <FormControl>
-      <InputLabel 
+      <InputLabel
         htmlFor={"sort-select"}
         id={"sort-select-label"}
-        sx={{visibility: "hidden"}}>
-          Velg sortering
+        sx={{ visibility: "hidden" }}
+      >
+        Velg sortering
       </InputLabel>
       <Tooltip title="Velg hvordan soppene sorteres" placement="top" arrow>
         <Select
@@ -38,7 +39,7 @@ export const SortButton = () => {
           displayEmpty
           defaultValue=""
           labelId={"sort-select-label"}
-          inputProps={{id: "sort-select"}}
+          inputProps={{ id: "sort-select" }}
           sx={{
             backgroundColor: theme.palette.primary.main,
             ":hover": { backgroundColor: theme.palette.secondary.main },

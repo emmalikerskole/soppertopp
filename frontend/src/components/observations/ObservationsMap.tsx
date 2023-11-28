@@ -82,7 +82,7 @@ export const ObservationsMap = ({
       <DialogTitle sx={{ mr: 2, fontSize: 18 }}>
         Observasjonskart for {fungusName} ({matches})
       </DialogTitle>
-      <Tooltip arrow title= "Lukk kartvisning">
+      <Tooltip arrow title="Lukk kartvisning">
         <IconButton
           aria-label="Lukk kartvisning"
           onClick={() => setDisplayVisible(false)}
@@ -115,7 +115,7 @@ export const ObservationsMap = ({
                     lat: observation.lat,
                     lng: observation.long,
                   }}
-                  alt={`Observasjon fra ${observation.observerName} den ${observation.date}`} 
+                  alt={`Observasjon fra ${observation.observerName} den ${observation.date}`}
                   eventHandlers={{
                     click: () => handleMarkerClick(observation.id),
                   }}

@@ -50,34 +50,38 @@ interface RiskLevelButtonProps {
  * @buttonStyle The style of the button
  * @size The size of the button
  * @returns A React functional component
-*/
+ */
 export const RiskLevelButton = ({
   fungus,
   buttonStyle = {},
   size,
 }: RiskLevelButtonProps) => {
-  
   const [open, setOpen] = useState(false);
   const handleOpenRiskModal = () => setOpen(true);
   const handleCloseRiskModal = () => setOpen(false);
-  
+
   return (
     <>
-      <Tooltip arrow title={"Risikonivå: " + fungus.riskLevel + " (Klikk for mer info)"}>
+      <Tooltip
+        arrow
+        title={"Risikonivå: " + fungus.riskLevel + " (Klikk for mer info)"}
+      >
         <IconButton
           onClick={handleOpenRiskModal}
-          aria-label= {"Risikonivå for " + fungus.name + ": " + fungus.riskLevel}
+          aria-label={"Risikonivå for " + fungus.name + ": " + fungus.riskLevel}
           sx={{
             outline: "none",
             ...buttonStyle,
           }}
-          >
+        >
           <img
             src={getRiskImage(fungus.riskLevel)}
             height={size}
             width={size}
-            alt={"Ikon for " + fungus.name + "'s risikonivå: " + fungus.riskLevel}
-            />
+            alt={
+              "Ikon for " + fungus.name + "'s risikonivå: " + fungus.riskLevel
+            }
+          />
         </IconButton>
       </Tooltip>
       <Modal open={open} onClose={handleCloseRiskModal}>

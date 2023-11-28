@@ -116,14 +116,17 @@ export const ObservationList = ({ fungusId, fungusName }: Props) => {
         }}
       >
         {listData && observations.length > 0 ? (
-        <List sx={{ width: "90%", mx: "auto" }} aria-label="Observasjonsliste">
-        {observations.map((observation: ObservationFromListData) => (
-          <ObservationListItem
-            key={`Observation-${observation.id}`}
-            observation={observation}
-          />
-        ))}
-      </List>
+          <List
+            sx={{ width: "90%", mx: "auto" }}
+            aria-label="Observasjonsliste"
+          >
+            {observations.map((observation: ObservationFromListData) => (
+              <ObservationListItem
+                key={`Observation-${observation.id}`}
+                observation={observation}
+              />
+            ))}
+          </List>
         ) : error ? (
           <Typography color="textSecondary" sx={{ px: 4, textAlign: "left" }}>
             Det skjedde en feil ved henting av observasjoner: {error.message}
