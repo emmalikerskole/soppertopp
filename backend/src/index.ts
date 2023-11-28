@@ -52,7 +52,7 @@ export const getFungiForListResolver = async (
 ) => {
     const { search, genus, riskLevel, first, offset, orderBy, order } = args;
     // Create a where condition object to be used in the query
-    let whereCondition: {
+    const whereCondition: {
         genus?: {
             in: string[];
         };

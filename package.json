@@ -10,7 +10,9 @@
         "postinstall": "npm run install:backend && npm run install:frontend",
         "install:backend": "cd backend && npm install",
         "install:frontend": "cd frontend && npm install",
-        "lint": "cd frontend && npx prettier . --check && npx eslint ."
+        "lint": "concurrently \"npm run lint:frontend\" \"npm run lint:backend\"",
+        "lint:frontend": "cd frontend && npx prettier . --check && npx eslint .",
+        "lint:backend": "cd backend && npx prettier . --check && npx eslint ."
     },
     "devDependencies": {
         "concurrently": "^8.2.2"

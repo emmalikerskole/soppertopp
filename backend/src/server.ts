@@ -2,7 +2,7 @@ import express from "express";
 import fileUpload from "express-fileupload";
 import cors from "cors";
 
-let app = express();
+const app = express();
 app.use(cors());
 app.use("/img", express.static("./public/images"));
 app.use("/obs", express.static("./public/observationImages"));
@@ -14,7 +14,7 @@ app.post("/upload", function (req, res) {
         return res.status(400).send("No files were recieved.");
     }
 
-    let imgFile = req.files.obsImg as fileUpload.UploadedFile;
+    const imgFile = req.files.obsImg as fileUpload.UploadedFile;
 
     imgFile.mv("./public/observationImages/" + imgFile.name, function (err) {
         if (err) return res.status(500).send(err);
