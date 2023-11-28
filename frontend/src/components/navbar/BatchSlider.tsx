@@ -36,6 +36,10 @@ export const BatchSlider = () => {
             value: 24,
             label: "24",
         },
+        {
+            value: 30,
+            label: "30",
+        },
     ];
 
     const valuetext = (value: number) => {
@@ -73,7 +77,7 @@ export const BatchSlider = () => {
                     step={null}
                     valueLabelDisplay="auto"
                     marks={marks}
-                    max={24}
+                    max={30}
                     min={6}
                     sx={{
                         width: "65%",
